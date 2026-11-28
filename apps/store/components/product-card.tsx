@@ -4,7 +4,7 @@ import Image from "next/image";
 import { trackStoreEvent } from "@/lib/analytics";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { FiPackage, FiPenTool, FiTrendingUp } from "react-icons/fi";
+import { FiLayers, FiPackage, FiPenTool, FiTrendingUp } from "react-icons/fi";
 import { Kicker, RatingStars, Text, Tooltip } from "@ryanmeetup/ui";
 import { getListingSale } from "@/lib/money";
 import { getListingColorPreviews, getListingStyleCount } from "@/lib/product-colors";
@@ -111,7 +111,9 @@ export function ProductCard({ product, eager = false, from, feature }: { product
 
   // One row only; padding inside the clip keeps focus and pressed rings visible.
   // Styles are counted apart from colors, so "+N" only ever means more colors.
-  const swatchBlock = (colors.length > 0 || styleCount > 0) && (
+  // A feature card lists the style count with its facts, so only a shelf card counts it here.
+  const countStyles = !feature && styleCount > 0;
+  const swatchBlock = (colors.length > 0 || countStyles) && (
     <div className="flex items-center gap-2">
       {colors.length > 0 && <div ref={swatchRow} role="group" aria-label={`${product.title} colors`} className="flex min-w-0 flex-1 flex-nowrap items-center gap-1 overflow-hidden p-0.5">
         {swatches.map((preview) => {
@@ -141,13 +143,14 @@ export function ProductCard({ product, eager = false, from, feature }: { product
         )}
         <span className="sr-only" aria-live="polite">{color ? `Showing ${color.value}` : ""}</span>
       </div>}
-      {styleCount > 0 && <p className="ml-auto shrink-0 text-xs text-black/70 dark:text-white/70">{styleCount} styles</p>}
+      {countStyles && <p className="ml-auto shrink-0 text-xs text-black/70 dark:text-white/70">{styleCount} styles</p>}
     </div>
   );
   // Keyed by the preview, so choosing a swatch resets its picks.
   const quickAdd = product.availableForSale && !product.externalUrl && <QuickAdd key={href} product={product} href={href} />;
   const facts = feature ? [
     feature.milestone && { key: "milestone", icon: FiTrendingUp, content: feature.milestone },
+    styleCount > 0 && { key: "styles", icon: FiLayers, content: `${styleCount} styles` },
     feature.designer && { key: "designer", icon: FiPenTool, content: <>Designed by <span className="font-semibold text-black dark:text-white">{feature.designer}</span></> },
     !product.externalUrl && { key: "production", icon: FiPackage, content: feature.productionTime ? `Made to order in ${feature.productionTime}` : "Made to order" },
   ].filter((fact) => !!fact) : [];
