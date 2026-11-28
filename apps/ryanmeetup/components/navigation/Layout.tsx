@@ -1,7 +1,3 @@
-"use client";
-
-import { useState, useEffect } from "react";
-
 // Components
 import { Banner, Header } from "@/components/navigation";
 import { FloatingCta } from "@/components/global";
@@ -11,7 +7,6 @@ import {
   FaCalendarAlt as Calendar,
   FaMapMarkerAlt as MapPin,
 } from "react-icons/fa";
-import { useTheme } from "next-themes";
 import { layoutPaddingX } from "@/lib/constants";
 import { siteBanners } from "@/lib/banners";
 
@@ -41,22 +36,15 @@ const californiaCampaignExpiresAt = "2026-09-13T00:00:00-07:00";
 const Layout = (props: LayoutProps) => {
   const { className, children, fullscreen = false } = props;
 
-  const { theme } = useTheme();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
   return (
     <main>
       <Banner banners={siteBanners} className={layoutPaddingX} />
       <Header />
       <section
-        className={`${className}f 
-                    text-white h-full flex flex-col dark:bg-black dark:text-white
-                    ${isClient && theme === "light" ? "bg-[url('/crumbled.png')] bg-repeat bg-cover bg-white" : "bg-white from-white bg-gradient-to-b from-neutral-00 to-neutral-200 to-neutral-00 dark:from-neutral-900 dark:to-black"} 
-                    ${fullscreen ? "bg-black" : `py-8 ${layoutPaddingX}`}`}
+        // The paper texture is the light background and the gradient the
+        // dark one. Both come from the theme class, so the first paint is
+        // already right instead of waiting for the client to read the theme.
+        className={`${className ?? ""} flex h-full flex-col bg-white bg-[url('/crumbled.png')] bg-cover bg-repeat text-white dark:bg-black dark:bg-gradient-to-b dark:from-neutral-900 dark:to-black dark:text-white ${fullscreen ? "bg-black" : `py-8 ${layoutPaddingX}`}`}
       >
         {children}
       </section>
