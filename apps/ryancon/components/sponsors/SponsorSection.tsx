@@ -1,4 +1,7 @@
-import { SponsorSection as SharedSponsorSection } from "@ryanmeetup/sponsors";
+import {
+  SponsorSection as SharedSponsorSection,
+  sponsorLogos,
+} from "@ryanmeetup/sponsors";
 import { convertImageUrl } from "@ryanmeetup/utils";
 import type { Sponsor } from "@/lib/types";
 
@@ -19,12 +22,10 @@ const SponsorSection = ({
   emptyMessage,
   sponsorSize = "default",
 }: SponsorSectionProps) => {
-  const normalized = [...sponsors]
-    .sort((a, b) => b.eventsSponsored - a.eventsSponsored)
-    .flatMap((sponsor) => {
-      const src = convertImageUrl(sponsor.image);
-      return src ? [{ name: sponsor.name, href: sponsor.href, src }] : [];
-    });
+  const normalized = sponsorLogos(
+    [...sponsors].sort((a, b) => b.eventsSponsored - a.eventsSponsored),
+    (sponsor) => ({ src: convertImageUrl(sponsor.image) }),
+  );
 
   const gridClassName =
     sponsorSize === "default"

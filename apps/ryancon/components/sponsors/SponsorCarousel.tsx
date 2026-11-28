@@ -1,6 +1,6 @@
 "use client";
 
-import { SponsorLogoMarquee } from "@ryanmeetup/sponsors";
+import { SponsorLogoMarquee, sponsorLogos } from "@ryanmeetup/sponsors";
 import { convertImageUrl } from "@ryanmeetup/utils";
 import { useMemo } from "react";
 import type { Sponsor } from "@/lib/types";
@@ -8,10 +8,9 @@ import type { Sponsor } from "@/lib/types";
 const SponsorCarousel = ({ sponsors }: { sponsors: Sponsor[] }) => {
   const logos = useMemo(
     () =>
-      sponsors.flatMap((sponsor) => {
-        const src = convertImageUrl(sponsor.image);
-        return src ? [{ href: sponsor.href, name: sponsor.name, src }] : [];
-      }),
+      sponsorLogos(sponsors, (sponsor) => ({
+        src: convertImageUrl(sponsor.image),
+      })),
     [sponsors],
   );
   const topRow = logos.filter((_, index) => index % 2 === 0);

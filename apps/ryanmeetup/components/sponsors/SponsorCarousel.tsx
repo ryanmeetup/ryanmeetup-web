@@ -12,7 +12,7 @@ import {
   Text,
   ThemedImage,
 } from "@ryanmeetup/ui";
-import { SponsorLogoMarquee } from "@ryanmeetup/sponsors";
+import { SponsorLogoMarquee, sponsorLogos } from "@ryanmeetup/sponsors";
 import { SponsorLink } from "@/components/sponsors/SponsorLink";
 import { buildSponsorTrackingHref } from "@/components/sponsors/SponsorLink";
 
@@ -35,34 +35,22 @@ const SponsorCarousel = (props: SponsorCarousel) => {
 
   const { sponsors } = props;
 
-  const sponsorLogos = useMemo(
-    () =>
-      sponsors.map((sponsor) => ({
-        href: sponsor.href,
-        name: sponsor.name,
-        active: sponsor.active,
-        partnershipType: sponsor.partnershipType,
-        backerTier: sponsor.backerTier,
-        src: convertImageUrl(sponsor.lightModeImage) as string,
-        darkSrc: convertImageUrl(sponsor.darkModeImage) as string,
-      })),
-    [sponsors],
-  );
-
   const { topRow, bottomRow, featuredRecurringSponsor } = useMemo(() => {
-    const recurring = sponsorLogos.filter(
+    // Only sponsors with a logo can appear; the rest would render as gaps.
+    const withLogo = sponsors.filter((sponsor) =>
+      convertImageUrl(sponsor.lightModeImage),
+    );
+    const recurring = withLogo.filter(
       (sponsor) =>
         sponsor.partnershipType === "Recurring Sponsor" && sponsor.active,
     );
-    const featured = sponsorLogos.filter(
+    const featured = withLogo.filter(
       (sponsor) => sponsor.partnershipType === "Featured Brand Partner",
     );
-    const community = sponsorLogos.filter(
+    const community = withLogo.filter(
       (sponsor) => sponsor.partnershipType === "Community Supporter",
     );
-    const unassigned = sponsorLogos.filter(
-      (sponsor) => !sponsor.partnershipType,
-    );
+    const unassigned = withLogo.filter((sponsor) => !sponsor.partnershipType);
 
     const primaryRow = featured;
     const secondaryRow = [...community, ...unassigned];
@@ -73,7 +61,20 @@ const SponsorCarousel = (props: SponsorCarousel) => {
       bottomRow: secondaryRow.length > 0 ? secondaryRow : nonRecurringSponsors,
       featuredRecurringSponsor: recurring.length === 1 ? recurring[0] : null,
     };
-  }, [sponsorLogos]);
+  }, [sponsors]);
+
+  const rowLogos = (row: Sponsor[], placement: string) =>
+    sponsorLogos(row, (sponsor) => ({
+      src: convertImageUrl(sponsor.lightModeImage),
+      darkSrc: convertImageUrl(sponsor.darkModeImage),
+      href: buildSponsorTrackingHref({
+        href: sponsor.href,
+        sponsorName: sponsor.name,
+        placement,
+        partnershipType: sponsor.partnershipType,
+        source: pathname,
+      }),
+    }));
 
   return (
     <div className="-mb-8 flex flex-col gap-4">
@@ -116,8 +117,8 @@ const SponsorCarousel = (props: SponsorCarousel) => {
                       ?.name ?? "Monthly Backer"}
                   </span>
                   <ThemedImage
-                    src={featuredRecurringSponsor.src}
-                    darkSrc={featuredRecurringSponsor.darkSrc}
+                    src={convertImageUrl(featuredRecurringSponsor.lightModeImage) ?? ""}
+                    darkSrc={convertImageUrl(featuredRecurringSponsor.darkModeImage)}
                     alt={featuredRecurringSponsor.name}
                     width={1100}
                     height={550}
@@ -159,34 +160,12 @@ const SponsorCarousel = (props: SponsorCarousel) => {
       ) : null}
 
       <SponsorLogoMarquee
-        sponsors={topRow.map((sponsor) => ({
-          name: sponsor.name,
-          src: sponsor.src,
-          darkSrc: sponsor.darkSrc,
-          href: buildSponsorTrackingHref({
-            href: sponsor.href,
-            sponsorName: sponsor.name,
-            placement: "homepage_carousel_top",
-            partnershipType: sponsor.partnershipType,
-            source: pathname,
-          }),
-        }))}
+        sponsors={rowLogos(topRow, "homepage_carousel_top")}
         itemClassName="mx-4 h-[120px] w-[11.5rem] sm:mx-6 sm:h-[176px] sm:w-[18rem]"
         imageClassName="h-[88px] sm:h-[128px]"
       />
       <SponsorLogoMarquee
-        sponsors={bottomRow.map((sponsor) => ({
-          name: sponsor.name,
-          src: sponsor.src,
-          darkSrc: sponsor.darkSrc,
-          href: buildSponsorTrackingHref({
-            href: sponsor.href,
-            sponsorName: sponsor.name,
-            placement: "homepage_carousel_bottom",
-            partnershipType: sponsor.partnershipType,
-            source: pathname,
-          }),
-        }))}
+        sponsors={rowLogos(bottomRow, "homepage_carousel_bottom")}
         speed={40}
         direction="right"
         itemClassName="mx-3 h-[92px] w-[8.5rem] sm:mx-4 sm:h-[132px] sm:w-[12.5rem]"

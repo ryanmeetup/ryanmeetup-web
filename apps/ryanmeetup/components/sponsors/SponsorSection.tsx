@@ -1,7 +1,8 @@
 // Components
 import NextLink from "next/link";
 import { Sponsor } from "@/components/sponsors";
-import { Card, EmptyState, Heading, Kicker, Text } from "@ryanmeetup/ui";
+import { SponsorSection as SharedSponsorSection } from "@ryanmeetup/sponsors";
+import { Card, Heading, Kicker, Text } from "@ryanmeetup/ui";
 
 // Types
 import type { Sponsor as SponsorType } from "@/lib/types";
@@ -54,82 +55,68 @@ const SponsorSection = (props: SponsorSectionProps) => {
     : 0;
 
   return (
-    <section className="space-y-6" id={id}>
-      <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-        <Heading className="text-3xl title sm:text-4xl lg:text-5xl" size="h2">
-          {title}
-        </Heading>
-        {kicker !== false && (
-          <Kicker>{kicker ?? `${sorted.length} partners`}</Kicker>
-        )}
-      </div>
-
-      <Text className="text-base text-black/70 dark:text-white/70">
-        {description}
-      </Text>
-
-      {sorted.length > 0 ? (
-        <div
-          className={`grid gap-4 ${
-            isDefaultSponsorGrid
-              ? defaultGridClass
-              : sponsorSize === "featured"
-                ? "grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                : "grid-cols-2 md:grid-cols-3 xl:grid-cols-5"
-          }`}
-        >
-          {sorted.map((sponsor) => (
-            <Sponsor
-              key={sponsor.name as string}
-              sponsor={sponsor as SponsorType}
-              className="w-full"
-              imageWrapperClassName={
-                shouldFeatureRecurringSponsors
-                  ? sponsor.backerDescription
-                    ? "h-36 overflow-hidden sm:h-40"
-                    : "h-48 overflow-hidden sm:h-56"
-                  : undefined
-              }
-              imageClassName={
-                shouldFeatureRecurringSponsors ? "object-center" : undefined
-              }
-              size={sponsorSize}
-              placement={id}
-            />
-          ))}
-          {Array.from({ length: monthlyBackerOpenings }, (_, index) => (
-            <NextLink
-              key={`monthly-backer-opening-${index + 1}`}
-              href={contactHrefs.monthlyBacker}
-              className="group flex w-full"
-              aria-label="Become a Monthly Backer"
-            >
-              <Card
-                variant="outline"
-                size="lg"
-                hover
-                className="flex min-h-[240px] w-full items-center justify-center border-dashed text-center md:min-h-[280px]"
-              >
-                <div className="space-y-3">
-                  <Kicker>Monthly Backer opening</Kicker>
-                  <Heading className="text-3xl title" size="h3">
-                    Your brand here
-                  </Heading>
-                  <Text className="text-sm text-black/70 dark:text-white/70">
-                    Pick a tier and join the grid.
-                  </Text>
-                </div>
-              </Card>
-            </NextLink>
-          ))}
-        </div>
-      ) : (
-        <EmptyState
-          message={emptyMessage ?? "Nothing to show here yet."}
-          className="text-left"
+    <SharedSponsorSection
+      id={id}
+      title={title}
+      description={description}
+      meta={kicker}
+      emptyMessage={emptyMessage}
+      count={sorted.length}
+      headerAlign="left"
+      headingClassName="text-3xl title sm:text-4xl lg:text-5xl"
+      gridClassName={
+        isDefaultSponsorGrid
+          ? defaultGridClass
+          : sponsorSize === "featured"
+            ? "grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            : "grid-cols-2 md:grid-cols-3 xl:grid-cols-5"
+      }
+    >
+      {sorted.map((sponsor) => (
+        <Sponsor
+          key={sponsor.name}
+          sponsor={sponsor}
+          className="w-full"
+          imageWrapperClassName={
+            shouldFeatureRecurringSponsors
+              ? sponsor.backerDescription
+                ? "h-36 overflow-hidden sm:h-40"
+                : "h-48 overflow-hidden sm:h-56"
+              : undefined
+          }
+          imageClassName={
+            shouldFeatureRecurringSponsors ? "object-center" : undefined
+          }
+          size={sponsorSize}
+          placement={id}
         />
-      )}
-    </section>
+      ))}
+      {Array.from({ length: monthlyBackerOpenings }, (_, index) => (
+        <NextLink
+          key={`monthly-backer-opening-${index + 1}`}
+          href={contactHrefs.monthlyBacker}
+          className="group flex w-full"
+          aria-label="Become a Monthly Backer"
+        >
+          <Card
+            variant="outline"
+            size="lg"
+            hover
+            className="flex min-h-[240px] w-full items-center justify-center border-dashed text-center md:min-h-[280px]"
+          >
+            <div className="space-y-3">
+              <Kicker>Monthly Backer opening</Kicker>
+              <Heading className="text-3xl title" size="h3">
+                Your brand here
+              </Heading>
+              <Text className="text-sm text-black/70 dark:text-white/70">
+                Pick a tier and join the grid.
+              </Text>
+            </div>
+          </Card>
+        </NextLink>
+      ))}
+    </SharedSponsorSection>
   );
 };
 
