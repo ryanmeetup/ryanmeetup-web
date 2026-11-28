@@ -104,7 +104,7 @@ export function RecentEmailTable({
           <span
             role="status"
             aria-label="Loading email activity results"
-            className="absolute bottom-3 right-3 text-black/45 dark:text-white/45"
+            className="absolute bottom-3 right-3 text-black/70 dark:text-white/70"
           >
             <FiLoader className="animate-spin motion-reduce:animate-none" />
           </span>
@@ -118,7 +118,7 @@ export function RecentEmailTable({
       >
         <Card variant="solid" size="none" className="overflow-hidden">
           <div className="border-b border-black/10 px-4 py-3 dark:border-white/10 xl:hidden">
-            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/50 dark:text-white/50">
+            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
               Recent email activity
             </p>
           </div>
@@ -147,7 +147,7 @@ export function RecentEmailTable({
                     <EmailStatusBadge status={email.lastEvent} />
                   </span>
                 </div>
-                <div className="flex flex-wrap justify-between gap-2 text-xs text-black/55 dark:text-white/55">
+                <div className="flex flex-wrap justify-between gap-2 text-xs text-black/70 dark:text-white/70">
                   <time dateTime={emailTiming(email).dateTime}>
                     {emailTiming(email).label}
                   </time>
@@ -178,7 +178,7 @@ export function RecentEmailTable({
                 <col className="w-[26%]" />
                 <col className="w-[18%]" />
               </colgroup>
-              <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/50 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/50">
+              <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/70">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Subject</th>
                   <th className="px-4 py-3 font-semibold">Status</th>
@@ -216,12 +216,12 @@ export function RecentEmailTable({
                     <td className="px-4 py-3">
                       <EmailStatusBadge status={email.lastEvent} />
                     </td>
-                    <td className="px-4 py-3 text-black/65 dark:text-white/65">
+                    <td className="px-4 py-3 text-black/70 dark:text-white/70">
                       <span className="block break-all">
                         {email.recipients.join(", ") || "Unavailable"}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-black/55 dark:text-white/55">
+                    <td className="px-4 py-3 text-black/70 dark:text-white/70">
                       <time dateTime={emailTiming(email).dateTime}>
                         {emailTiming(email).label}
                       </time>

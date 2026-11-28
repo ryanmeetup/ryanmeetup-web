@@ -75,12 +75,12 @@ function SettingsCard({
           <Heading size="h2" className="flex items-center gap-3 text-xl">
             {title}
             {customized > 0 && (
-              <span className="rounded-full bg-black/10 px-2.5 py-1 font-sans text-2xs font-semibold leading-none tracking-normal text-black/60 dark:bg-white/10 dark:text-white/60">
+              <span className="rounded-full bg-black/10 px-2.5 py-1 font-sans text-2xs font-semibold leading-none tracking-normal text-black/70 dark:bg-white/10 dark:text-white/70">
                 {customized} customized
               </span>
             )}
           </Heading>
-          <p className="mt-2 max-w-prose text-sm text-black/65 dark:text-white/65">
+          <p className="mt-2 max-w-prose text-sm text-black/70 dark:text-white/70">
             {description}
           </p>
         </div>
@@ -174,7 +174,7 @@ export function AdminSettingsPageClient({
           editLabel="Edit identity"
         >
           <dl className="grid max-w-3xl gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-            <dt className="text-xs font-semibold uppercase tracking-caps text-black/55 dark:text-white/55">
+            <dt className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
               Wordmark
             </dt>
             <dd>
@@ -192,7 +192,7 @@ export function AdminSettingsPageClient({
               )}
             </dd>
 
-            <dt className="text-xs font-semibold uppercase tracking-caps text-black/55 dark:text-white/55">
+            <dt className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
               Description
             </dt>
             <dd className="text-sm text-black/70 dark:text-white/70">
@@ -244,7 +244,7 @@ export function AdminSettingsPageClient({
           editLabel="Edit features"
         >
           <dl className="grid max-w-3xl gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-            <dt className="text-xs font-semibold uppercase tracking-caps text-black/55 dark:text-white/55">
+            <dt className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
               RY-D Verification
             </dt>
             <dd className="text-sm text-black/70 dark:text-white/70">
@@ -257,7 +257,7 @@ export function AdminSettingsPageClient({
           <Heading size="h2" className="text-xl">
             Fixed at build time
           </Heading>
-          <p className="mt-2 max-w-prose text-sm text-black/65 dark:text-white/65">
+          <p className="mt-2 max-w-prose text-sm text-black/70 dark:text-white/70">
             These compose task URLs and changelog versions, so they cannot
             change without breaking existing links. Set them in the hosting
             environment and redeploy.
@@ -274,10 +274,10 @@ export function AdminSettingsPageClient({
                     {item.value}
                   </code>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-black/55 dark:text-white/55">
+                <p className="mt-1 text-xs leading-relaxed text-black/70 dark:text-white/70">
                   {item.note}
                 </p>
-                <code className="mt-2 inline-block rounded bg-black/[0.05] px-2 py-1 text-xs text-black/60 dark:bg-white/10 dark:text-white/60">
+                <code className="mt-2 inline-block rounded bg-black/[0.05] px-2 py-1 text-xs text-black/70 dark:bg-white/10 dark:text-white/70">
                   {item.variable}
                 </code>
               </li>
@@ -291,7 +291,7 @@ export function AdminSettingsPageClient({
         >
           <span className="min-w-0">
             <span className="block text-sm font-semibold">Integrations</span>
-            <span className="mt-1 block text-xs leading-relaxed text-black/55 dark:text-white/55">
+            <span className="mt-1 block text-xs leading-relaxed text-black/70 dark:text-white/70">
               Credentials live in the hosting environment and are reported on
               the admin overview.
             </span>

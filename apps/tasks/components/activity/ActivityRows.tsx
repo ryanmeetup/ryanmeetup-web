@@ -41,7 +41,7 @@ function activityDescription(
       <div className={compact ? "space-y-0.5" : "space-y-1"}>
         <ActivityStatusChange from={description.from} to={description.to} />
         {description.detail && (
-          <p className="text-xs text-black/55 dark:text-white/55">
+          <p className="text-xs text-black/70 dark:text-white/70">
             {description.detail}
           </p>
         )}
@@ -54,7 +54,7 @@ function activityDescription(
   return description.detail ? (
     <span>
       {description.label}
-      <span className="text-black/55 dark:text-white/55">
+      <span className="text-black/70 dark:text-white/70">
         {" \u2014 "}
         {description.detail}
       </span>
@@ -109,7 +109,7 @@ export function ActivityRows({
       <div className="@min-[64rem]:hidden" aria-busy={loading}>
         {showMobileHeader && (
           <div className="border-b border-black/10 bg-black/[0.025] px-4 py-3 dark:border-white/10 dark:bg-white/[0.025]">
-            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/50 dark:text-white/50">
+            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
               Activity
             </p>
           </div>
@@ -127,7 +127,7 @@ export function ActivityRows({
                   </span>
                   <time
                     dateTime={item.created_at}
-                    className="shrink-0 text-right text-xs text-black/55 dark:text-white/55"
+                    className="shrink-0 text-right text-xs text-black/70 dark:text-white/70"
                   >
                     {formatTimestamp(item.created_at)}
                   </time>
@@ -158,12 +158,12 @@ export function ActivityRows({
                       </span>
                     )
                   ) : (
-                    <span className="text-black/45 dark:text-white/45">
+                    <span className="text-black/70 dark:text-white/70">
                       Item unavailable
                     </span>
                   )}
                   {showProject && project && !projectNameRepeatsItem(row) && (
-                    <span className="inline-flex min-w-0 items-center gap-1.5 text-black/60 dark:text-white/60">
+                    <span className="inline-flex min-w-0 items-center gap-1.5 text-black/70 dark:text-white/70">
                       <FiFolder aria-hidden className="shrink-0" />
                       <span className="min-w-0 break-words">
                         {project.name}
@@ -209,7 +209,7 @@ export function ActivityRows({
             <col className={showProject ? "w-[23%] xl:w-[30%]" : "w-[30%]"} />
             {showProject && <col className="w-[14%] xl:w-[15%]" />}
           </colgroup>
-          <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/50 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/50">
+          <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/70">
             <tr>
               <th className="px-4 py-3 font-semibold">When</th>
               <th className="px-4 py-3 font-semibold">Who</th>
@@ -230,7 +230,7 @@ export function ActivityRows({
                   key={item.id}
                   className="group relative align-middle transition hover:bg-black/[0.025] focus-within:bg-black/[0.025] dark:hover:bg-white/[0.025] dark:focus-within:bg-white/[0.025]"
                 >
-                  <td className="whitespace-nowrap px-4 py-3 text-black/55 dark:text-white/55">
+                  <td className="whitespace-nowrap px-4 py-3 text-black/70 dark:text-white/70">
                     {href && (
                       <Link
                         href={href}
@@ -273,13 +273,13 @@ export function ActivityRows({
                         </span>
                       )
                     ) : (
-                      <span className="text-black/45 dark:text-white/45">
+                      <span className="text-black/70 dark:text-white/70">
                         Item unavailable
                       </span>
                     )}
                   </td>
                   {showProject && (
-                    <td className="px-4 py-3 text-black/65 dark:text-white/65">
+                    <td className="px-4 py-3 text-black/70 dark:text-white/70">
                       {project && !projectNameRepeatsItem(row) ? (
                         <span className="inline-flex items-center gap-1.5">
                           <FiFolder aria-hidden className="shrink-0" />

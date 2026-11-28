@@ -342,7 +342,7 @@ export function ProfileForm({
         onChange={(event) => setDisplayName(event.target.value)}
         placeholder="First and last name"
       />
-      <p className="-mt-3 text-xs text-black/55 dark:text-white/55">
+      <p className="-mt-3 text-xs text-black/70 dark:text-white/70">
         Use your first and last name. This is how you appear on tasks, comments,
         and projects.
       </p>
@@ -353,9 +353,9 @@ export function ProfileForm({
         value={email}
         readOnly
         onChange={() => undefined}
-        inputClassName="cursor-default bg-black/[0.035] text-black/65 dark:bg-white/[0.035] dark:text-white/65"
+        inputClassName="cursor-default bg-black/[0.035] text-black/70 dark:bg-white/[0.035] dark:text-white/70"
       />
-      <p className="-mt-3 text-xs text-black/55 dark:text-white/55">
+      <p className="-mt-3 text-xs text-black/70 dark:text-white/70">
         Your sign-in email cannot be changed here.
       </p>
       {onboardingRequired && (
@@ -408,7 +408,7 @@ export function ProfileForm({
         </Button>
       </div>
       {onboardingRequired && (
-        <p className="-mt-2 text-center text-xs text-black/55 dark:text-white/55">
+        <p className="-mt-2 text-center text-xs text-black/70 dark:text-white/70">
           This saves your password, name, and photo, then takes you into the
           workspace.
         </p>
@@ -432,7 +432,7 @@ export function ProfileForm({
             <Heading size="h2" className="text-2xl">
               Preferences
             </Heading>
-            <p className="mt-2 text-sm text-black/65 dark:text-white/65">
+            <p className="mt-2 text-sm text-black/70 dark:text-white/70">
               Choose how views and forms behave when you open them.
             </p>
           </div>
@@ -445,7 +445,7 @@ export function ProfileForm({
                 <span className="block text-sm font-semibold">
                   Open task details by default
                 </span>
-                <span className="mt-1 block text-xs leading-relaxed text-black/55 dark:text-white/55">
+                <span className="mt-1 block text-xs leading-relaxed text-black/70 dark:text-white/70">
                   Show checklists, attachments, comments, and activity whenever
                   you edit a task.
                 </span>
@@ -470,7 +470,7 @@ export function ProfileForm({
                 <span className="block text-sm font-semibold">
                   Assign new tasks to me
                 </span>
-                <span className="mt-1 block text-xs leading-relaxed text-black/55 dark:text-white/55">
+                <span className="mt-1 block text-xs leading-relaxed text-black/70 dark:text-white/70">
                   Start every task you create assigned to yourself. You can
                   still pick someone else before saving.
                 </span>
@@ -495,7 +495,7 @@ export function ProfileForm({
                 <span className="block text-sm font-semibold">
                   Expand filters by default
                 </span>
-                <span className="mt-1 block text-xs leading-relaxed text-black/55 dark:text-white/55">
+                <span className="mt-1 block text-xs leading-relaxed text-black/70 dark:text-white/70">
                   Show filtering controls automatically on boards, task lists,
                   and activity views.
                 </span>
@@ -523,7 +523,7 @@ export function ProfileForm({
                 <span className="block text-sm font-semibold">
                   Create and edit forms
                 </span>
-                <span className="mt-1 block text-xs leading-relaxed text-black/55 dark:text-white/55">
+                <span className="mt-1 block text-xs leading-relaxed text-black/70 dark:text-white/70">
                   {editorSurfaceDescription}
                 </span>
               </span>
@@ -552,7 +552,7 @@ export function ProfileForm({
                 <span className="block text-sm font-semibold">
                   Default calendar view
                 </span>
-                <span className="mt-1 block text-xs leading-relaxed text-black/55 dark:text-white/55">
+                <span className="mt-1 block text-xs leading-relaxed text-black/70 dark:text-white/70">
                   {calendarDefaultViewDescription(calendarDefaultView)}
                 </span>
               </span>
@@ -584,7 +584,7 @@ export function ProfileForm({
                 <span className="block text-sm font-semibold">
                   Default rows per page
                 </span>
-                <span className="mt-1 block text-xs leading-relaxed text-black/55 dark:text-white/55">
+                <span className="mt-1 block text-xs leading-relaxed text-black/70 dark:text-white/70">
                   Used when opening task lists and activity without a page-size
                   override.
                 </span>
@@ -608,7 +608,7 @@ export function ProfileForm({
               </div>
             </div>
           </div>
-          <p className="text-sm text-black/65 dark:text-white/65">
+          <p className="text-sm text-black/70 dark:text-white/70">
             Preferences sync automatically when changed.
           </p>
         </section>

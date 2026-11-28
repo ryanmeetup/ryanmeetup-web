@@ -113,7 +113,7 @@ function WorkspaceHeaderDetails({
           aria-controls={panelId}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-          className="flex w-full items-center gap-2 rounded-2xl p-4 text-left text-xs font-semibold uppercase tracking-widest text-black/50 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:text-white/50 dark:hover:text-white dark:focus-visible:ring-white/30"
+          className="flex w-full items-center gap-2 rounded-2xl p-4 text-left text-xs font-semibold uppercase tracking-widest text-black/70 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/30"
         >
           {icon}
           {label}
@@ -223,7 +223,7 @@ function WorkspaceSwitch({
     <div>
       <p
         aria-hidden="true"
-        className="mb-1 text-2xs font-semibold uppercase tracking-caps-tight text-black/45 dark:text-white/45"
+        className="mb-1 text-2xs font-semibold uppercase tracking-caps-tight text-black/50 dark:text-white/50"
       >
         {caption}
       </p>
@@ -382,7 +382,7 @@ export function TaskWorkspaceHeader({
   return (
     <div className="mb-6">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <p className="min-w-0 text-2xs font-semibold uppercase tracking-caps text-black/50 dark:text-white/50">
+        <p className="min-w-0 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
           {selectedProject
             ? "Project workspace"
             : selectedCategory
@@ -404,7 +404,7 @@ export function TaskWorkspaceHeader({
                 <DropdownMenuButton
                   unstyled
                   aria-label={scopeActionsLabel}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-black/50 transition hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 data-open:bg-black/5 data-open:text-black dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:data-open:bg-white/10 dark:data-open:text-white sm:hidden"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-black/70 transition hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 data-open:bg-black/5 data-open:text-black dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:data-open:bg-white/10 dark:data-open:text-white sm:hidden"
                 >
                   <FiChevronDown aria-hidden size={18} />
                 </DropdownMenuButton>
@@ -524,7 +524,7 @@ export function TaskWorkspaceHeader({
               >
                 <div className="min-w-0">
                   <div className="mb-1 flex min-h-8 items-center">
-                    <p className="text-2xs font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
+                    <p className="text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                       Owners
                     </p>
                   </div>
@@ -551,7 +551,7 @@ export function TaskWorkspaceHeader({
                       </div>
                     ) : (
                       <>
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-black/25 text-black/45 dark:border-white/25 dark:text-white/45">
+                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-black/25 text-black/50 dark:border-white/25 dark:text-white/50">
                           <FiUsers aria-hidden size={14} />
                         </span>
                         <p className="text-xs font-medium text-black/70 dark:text-white/70">
@@ -563,7 +563,7 @@ export function TaskWorkspaceHeader({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="mb-1 flex min-h-8 items-center gap-1">
-                    <p className="text-2xs font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
+                    <p className="text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                       Project context
                     </p>
                     <IconButton
@@ -579,7 +579,7 @@ export function TaskWorkspaceHeader({
                   <div className="flex flex-wrap items-start gap-x-5 gap-y-3">
                     {selectedProject.links.length > 0 && (
                       <div className="flex min-w-0 flex-col gap-1.5">
-                        <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/40 dark:text-white/40">
+                        <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                           Links
                         </p>
                         <ResourceLinks links={selectedProject.links} />
@@ -587,7 +587,7 @@ export function TaskWorkspaceHeader({
                     )}
                     {projectAttachmentsPending ? (
                       <div className="flex min-w-0 flex-col gap-1.5">
-                        <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/40 dark:text-white/40">
+                        <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                           Notes &amp; files
                         </p>
                         <ResourceChipsSkeleton
@@ -599,7 +599,7 @@ export function TaskWorkspaceHeader({
                       <>
                         {projectAttachments.notes.length > 0 && (
                           <div className="flex min-w-0 flex-col gap-1.5">
-                            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/40 dark:text-white/40">
+                            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                               Notes
                             </p>
                             <ResourceAttachmentsPreview
@@ -610,7 +610,7 @@ export function TaskWorkspaceHeader({
                         )}
                         {projectAttachments.files.length > 0 && (
                           <div className="flex min-w-0 flex-col gap-1.5">
-                            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/40 dark:text-white/40">
+                            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                               Files
                             </p>
                             <ResourceAttachmentsPreview
@@ -625,7 +625,7 @@ export function TaskWorkspaceHeader({
                       selectedProject.links.length === 0 &&
                       projectAttachments.notes.length === 0 &&
                       projectAttachments.files.length === 0 && (
-                        <p className="text-xs text-black/45 dark:text-white/45">
+                        <p className="text-xs text-black/70 dark:text-white/70">
                           No links, notes, or files yet.
                         </p>
                       )}
@@ -660,7 +660,7 @@ export function TaskWorkspaceHeader({
                 >
                   {(selectedCategory.links ?? []).length > 0 && (
                     <div className="min-w-0">
-                      <p className="mb-1 text-2xs font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
+                      <p className="mb-1 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                         Useful links
                       </p>
                       <ResourceLinks links={selectedCategory.links ?? []} />
@@ -670,7 +670,7 @@ export function TaskWorkspaceHeader({
                     categoryAttachments.notes.length > 0 ||
                     categoryAttachments.files.length > 0) && (
                     <div className="min-w-0">
-                      <p className="mb-1 text-2xs font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
+                      <p className="mb-1 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                         Attachments
                       </p>
                       {categoryAttachmentsPending ? (

@@ -167,7 +167,7 @@ export function NoteComments({
                       <div className="flex flex-wrap items-baseline gap-2">
                         <strong className="font-semibold">{author}</strong>
                         <time
-                          className="text-xs text-black/45 dark:text-white/45"
+                          className="text-xs text-black/70 dark:text-white/70"
                           dateTime={comment.created_at}
                         >
                           {formatTimestamp(comment.created_at)}
@@ -248,10 +248,10 @@ export function NoteComments({
           )}
           {comments.length === 0 && (
             <div className="rounded-lg border border-dashed border-black/15 px-4 py-5 text-center dark:border-white/15">
-              <p className="text-sm font-semibold text-black/75 dark:text-white/75">
+              <p className="text-sm font-semibold text-black/80 dark:text-white/80">
                 No comments yet
               </p>
-              <p className="mt-1 text-xs text-black/50 dark:text-white/50">
+              <p className="mt-1 text-xs text-black/70 dark:text-white/70">
                 Start the conversation with an update or question.
               </p>
             </div>
@@ -287,7 +287,7 @@ export function NoteComments({
               }}
             />
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-black/45 dark:text-white/45">
+              <p className="text-xs text-black/70 dark:text-white/70">
                 Press Ctrl/⌘ + Enter to post
               </p>
               <Button

@@ -24,7 +24,7 @@ export function ProjectFavoriteButton({
       className={`align-middle ${
         favorite
           ? "!text-amber-500 dark:!text-amber-300"
-          : "!text-black/25 hover:!text-amber-500 dark:!text-white/25 dark:hover:!text-amber-300"
+          : "!text-black/50 hover:!text-amber-500 dark:!text-white/50 dark:hover:!text-amber-300"
       }`}
     >
       <FiStar size={18} fill={favorite ? "currentColor" : "none"} />

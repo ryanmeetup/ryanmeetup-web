@@ -126,7 +126,7 @@ function Detail({
 }) {
   return (
     <div className="flex min-w-0 items-start gap-3">
-      <dt className="mt-0.5 shrink-0 text-black/55 dark:text-white/55">
+      <dt className="mt-0.5 shrink-0 text-black/70 dark:text-white/70">
         <Icon aria-hidden className="h-4 w-4" />
         <span className="sr-only">{label}</span>
       </dt>

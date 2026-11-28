@@ -48,7 +48,7 @@ type Props = {
 };
 
 const headingClass =
-  "border-y border-black/5 bg-black/[0.025] px-4 py-2 text-2xs font-semibold uppercase tracking-caps text-black/45 dark:border-white/5 dark:bg-white/[0.025] dark:text-white/45";
+  "border-y border-black/5 bg-black/[0.025] px-4 py-2 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:border-white/5 dark:bg-white/[0.025] dark:text-white/70";
 const linkClass =
   "block border-b border-black/5 px-4 py-3 text-sm hover:bg-black/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:border-white/5 dark:hover:bg-white/[0.04] dark:focus-visible:ring-white/40";
 
@@ -138,7 +138,7 @@ function TaskResultItem({
           <TaskKeyBadge task={task} className="mr-2 align-middle" />
           {task.title}
         </span>
-        <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-black/55 dark:text-white/55">
+        <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-black/70 dark:text-white/70">
           {projectName && (
             <span className="inline-flex min-w-0 items-center gap-1">
               <FiFolder aria-hidden className="shrink-0" />
@@ -191,7 +191,7 @@ function TaskResultItem({
       </span>
       <FiArrowUpRight
         aria-hidden
-        className="mt-1 text-black/35 dark:text-white/35"
+        className="mt-1 text-black/50 dark:text-white/50"
       />
     </button>
   );
@@ -242,7 +242,7 @@ export function TaskSearchResults(props: Props) {
       className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 max-h-[50dvh] overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl border border-black/10 bg-white shadow-xl shadow-black/10 dark:border-white/10 dark:bg-[#202020] dark:shadow-black/40"
     >
       {isTooShort ? (
-        <p className="px-4 py-5 text-center text-sm text-black/60 dark:text-white/60">
+        <p className="px-4 py-5 text-center text-sm text-black/70 dark:text-white/70">
           Type at least 3 characters to search.
         </p>
       ) : isPending ? (
@@ -251,7 +251,7 @@ export function TaskSearchResults(props: Props) {
         <div className="relative">
           <div className="flex flex-col">
             {!hasResults && (
-              <p className="px-4 py-5 text-center text-sm text-black/60 dark:text-white/60">
+              <p className="px-4 py-5 text-center text-sm text-black/70 dark:text-white/70">
                 No matching objects found.
               </p>
             )}
@@ -308,7 +308,7 @@ export function TaskSearchResults(props: Props) {
                         <span className="min-w-0 truncate font-semibold">
                           {item.name}
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight text-black/60 dark:border-white/10 dark:text-white/65">
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:text-white/70">
                           <span
                             aria-hidden
                             className="h-1.5 w-1.5 rounded-full"
@@ -318,7 +318,7 @@ export function TaskSearchResults(props: Props) {
                         </span>
                       </span>
                       {item.description && (
-                        <span className="mt-0.5 block truncate text-xs text-black/55 dark:text-white/55">
+                        <span className="mt-0.5 block truncate text-xs text-black/70 dark:text-white/70">
                           {item.description}
                         </span>
                       )}
@@ -442,7 +442,7 @@ export function TaskSearchResults(props: Props) {
               </section>
             )}
             {hasResults && (
-              <div className="sticky bottom-0 order-[999] flex items-center justify-between gap-3 border-t border-black/10 bg-white/95 px-4 py-2.5 text-xs text-black/60 backdrop-blur dark:border-white/10 dark:bg-[#202020]/95 dark:text-white/60">
+              <div className="sticky bottom-0 order-[999] flex items-center justify-between gap-3 border-t border-black/10 bg-white/95 px-4 py-2.5 text-xs text-black/70 backdrop-blur dark:border-white/10 dark:bg-[#202020]/95 dark:text-white/70">
                 <span>
                   Showing {results.length + relatedCount} of{" "}
                   {(remoteTotalCount ?? results.length) + relatedCount} matches

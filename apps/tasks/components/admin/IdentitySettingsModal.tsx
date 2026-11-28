@@ -113,7 +113,7 @@ export function IdentitySettingsModal({
           onUpload={(file) => void uploadLogo(file)}
           onClear={() => setLogo("")}
         />
-        <p className="text-xs leading-relaxed text-black/55 dark:text-white/55">
+        <p className="text-xs leading-relaxed text-black/70 dark:text-white/70">
           Without an image the instance name is drawn in the display face, which
           scales from the sidebar label to the footer and follows the light and
           dark themes — an uploaded image does neither. An image appears in the

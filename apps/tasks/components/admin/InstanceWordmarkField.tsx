@@ -93,7 +93,7 @@ export function InstanceWordmarkField({
             </Button>
           )}
         </div>
-        <p className="mt-2 text-xs text-black/55 dark:text-white/55">
+        <p className="mt-2 text-xs text-black/70 dark:text-white/70">
           Optional · PNG, JPG, SVG, or WebP · 2 MB maximum
         </p>
       </div>

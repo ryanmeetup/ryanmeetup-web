@@ -37,10 +37,10 @@ const MasonryGrid = () => {
             />
           </div>
           <figcaption className="flex items-center justify-between gap-3 px-3 py-2 text-xs text-black/70 dark:text-white/70">
-            <span className="font-semibold text-black/80 dark:text-white/85">
+            <span className="font-semibold text-black/80 dark:text-white">
               {item.title}
             </span>
-            <span className="text-xs uppercase tracking-caps-wide text-black/40 dark:text-white/40">
+            <span className="text-xs uppercase tracking-caps-wide text-black/70 dark:text-white/70">
               Photo
             </span>
           </figcaption>

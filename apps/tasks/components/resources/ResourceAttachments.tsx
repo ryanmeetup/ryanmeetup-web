@@ -50,7 +50,7 @@ export function ResourceAttachments({
                 <CountBadge>{controller.notes.length}</CountBadge>
               )}
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-black/55 dark:text-white/55">
+            <p className="mt-1 text-xs leading-relaxed text-black/70 dark:text-white/70">
               Keep useful context with the {resource.kind}.
             </p>
           </div>
@@ -146,7 +146,7 @@ export function ResourceAttachments({
                 <CountBadge>{controller.files.length}</CountBadge>
               )}
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-black/55 dark:text-white/55">
+            <p className="mt-1 text-xs leading-relaxed text-black/70 dark:text-white/70">
               Add photos, PDFs, or text files. 10 MB maximum per file.
             </p>
           </div>

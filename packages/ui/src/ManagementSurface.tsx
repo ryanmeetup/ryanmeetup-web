@@ -39,7 +39,7 @@ const ManagementSurface = ({
             )}
           </div>
           {description && (
-            <div className="mt-2 text-sm leading-relaxed text-black/65 dark:text-white/65">
+            <div className="mt-2 text-sm leading-relaxed text-black/70 dark:text-white/70">
               {description}
             </div>
           )}

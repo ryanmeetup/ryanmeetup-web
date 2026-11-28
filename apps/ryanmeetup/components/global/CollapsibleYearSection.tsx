@@ -42,7 +42,7 @@ const CollapsibleYearSection = (props: CollapsibleYearSectionProps) => {
       className={`w-full ${className}`}
       buttonClassName={`group relative flex w-full items-center justify-between gap-4 pb-3 text-left ${headerClassName}`}
       panelClassName={panelClassName}
-      iconClassName={`${iconClassName} text-black/55 timing dark:text-white/55`}
+      iconClassName={`${iconClassName} text-black/70 timing dark:text-white/70`}
       summary={
         <>
           {leadingMarker}

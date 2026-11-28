@@ -52,7 +52,7 @@ export function MetricLinkCard({
           : ""
       } ${active ? "ring-2 ring-black/70 dark:ring-white/75" : ""} ${toneClasses[tone]}`}
     >
-      <span className="relative z-10 flex items-center gap-1 whitespace-nowrap text-2xs font-semibold uppercase tracking-caps-tight text-black/50 dark:text-white/50 sm:gap-2 sm:text-xs sm:tracking-caps-tight">
+      <span className="relative z-10 flex items-center gap-1 whitespace-nowrap text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70 sm:gap-2 sm:text-xs sm:tracking-caps-tight">
         <span className="shrink-0">{icon}</span>
         <span className="shrink-0 md:hidden">{mobileLabel}</span>
         <span className="hidden shrink-0 md:inline">{label}</span>
@@ -60,13 +60,13 @@ export function MetricLinkCard({
           <FiArrowRight
             aria-hidden
             data-metric-link-arrow
-            className="ml-auto shrink-0 text-sm text-black/35 transition group-hover:translate-x-1 group-hover:text-black/70 motion-reduce:transform-none dark:text-white/35 dark:group-hover:text-white/75 sm:text-base"
+            className="ml-auto shrink-0 text-sm text-black/50 transition group-hover:translate-x-1 group-hover:text-black/70 motion-reduce:transform-none dark:text-white/50 dark:group-hover:text-white/80 sm:text-base"
           />
         )}
         {active && (
           <FiCheck
             aria-hidden
-            className="ml-auto shrink-0 text-sm text-black/70 dark:text-white/75 sm:text-base"
+            className="ml-auto shrink-0 text-sm text-black/70 dark:text-white/80 sm:text-base"
           />
         )}
       </span>
@@ -74,7 +74,7 @@ export function MetricLinkCard({
         {value}
       </p>
       {detail && (
-        <p className="mt-1 text-xs font-medium text-black/50 dark:text-white/50">
+        <p className="mt-1 text-xs font-medium text-black/70 dark:text-white/70">
           {detail}
         </p>
       )}

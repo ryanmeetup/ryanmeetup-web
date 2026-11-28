@@ -58,7 +58,7 @@ export function CopyButton({
       type="button"
       onClick={copy}
       aria-label={copied ? `${label} copied` : `Copy ${label}`}
-      className="shrink-0 rounded-md border border-black/10 bg-white/70 p-1.5 text-black/50 transition hover:border-black/30 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/50 dark:hover:border-white/40 dark:hover:text-white dark:focus-visible:ring-white/30"
+      className="shrink-0 rounded-md border border-black/10 bg-white/70 p-1.5 text-black/70 transition hover:border-black/30 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/70 dark:hover:border-white/40 dark:hover:text-white dark:focus-visible:ring-white/30"
     >
       {icon}
     </button>

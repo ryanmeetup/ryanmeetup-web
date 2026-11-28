@@ -184,13 +184,13 @@ export function EmailDetailModal({
         <div className="space-y-5">
           <dl className="grid gap-3 rounded-xl border border-black/10 bg-black/[0.025] p-4 text-sm dark:border-white/10 dark:bg-white/[0.025] sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
                 From
               </dt>
               <dd className="mt-1 break-all">{detail.from}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
                 To
               </dt>
               <dd className="mt-1 break-all">
@@ -198,7 +198,7 @@ export function EmailDetailModal({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
                 {detail.lastEvent === "scheduled"
                   ? "Scheduled for"
                   : detail.lastEvent === "canceled" && detail.scheduledAt
@@ -212,7 +212,7 @@ export function EmailDetailModal({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
                 Status
               </dt>
               <dd className="mt-1">

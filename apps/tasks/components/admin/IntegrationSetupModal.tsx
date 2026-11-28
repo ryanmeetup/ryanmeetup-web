@@ -24,11 +24,11 @@ function Step({ step, index }: { step: SetupStep; index: number }) {
     <li className="relative pl-10">
       <span
         aria-hidden
-        className="absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-full border border-black/10 bg-black/[0.04] text-xs font-semibold text-black/60 dark:border-white/15 dark:bg-white/[0.07] dark:text-white/60"
+        className="absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-full border border-black/10 bg-black/[0.04] text-xs font-semibold text-black/70 dark:border-white/15 dark:bg-white/[0.07] dark:text-white/70"
       >
         {index + 1}
       </span>
-      <p className="pt-1 text-sm leading-relaxed text-black/75 dark:text-white/75">
+      <p className="pt-1 text-sm leading-relaxed text-black/80 dark:text-white/80">
         {step.text}
       </p>
       {step.command ? (
@@ -56,18 +56,18 @@ function Variable({ variable }: { variable: SetupVariable }) {
   return (
     <li className="rounded-lg border border-black/10 p-3 dark:border-white/10">
       <div className="flex items-center gap-2">
-        <code className="min-w-0 break-all font-mono text-xs font-semibold text-black/85 dark:text-white/85">
+        <code className="min-w-0 break-all font-mono text-xs font-semibold text-black dark:text-white">
           {variable.name}
         </code>
         <span className="ml-auto">
           <CopyButton value={variable.name} label={variable.name} />
         </span>
       </div>
-      <p className="mt-1 break-all font-mono text-xs text-black/50 dark:text-white/50">
+      <p className="mt-1 break-all font-mono text-xs text-black/70 dark:text-white/70">
         {variable.example}
       </p>
       {variable.note ? (
-        <p className="mt-1 text-xs text-black/55 dark:text-white/55">
+        <p className="mt-1 text-xs text-black/70 dark:text-white/70">
           {variable.note}
         </p>
       ) : null}
@@ -106,7 +106,7 @@ export function IntegrationSetupModal({
     >
       <div className="space-y-6">
         {setup.variables.length ? (
-          <p className="rounded-xl border border-black/10 bg-black/[0.03] p-3 text-xs leading-relaxed text-black/60 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/60">
+          <p className="rounded-xl border border-black/10 bg-black/[0.03] p-3 text-xs leading-relaxed text-black/70 dark:border-white/10 dark:bg-white/[0.04] dark:text-white/70">
             {whereVariablesLive}
           </p>
         ) : null}
@@ -119,7 +119,7 @@ export function IntegrationSetupModal({
 
         {setup.variables.length ? (
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-caps-tight text-black/45 dark:text-white/45">
+            <h3 className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
               Variables to set
             </h3>
             <ul className="mt-2 grid gap-2">
@@ -132,7 +132,7 @@ export function IntegrationSetupModal({
 
         {setup.doc ? (
           <div className="flex items-center gap-2 border-t border-black/[0.07] pt-4 dark:border-white/[0.07]">
-            <span className="text-xs text-black/50 dark:text-white/50">
+            <span className="text-xs text-black/70 dark:text-white/70">
               Full reference
             </span>
             <code className="min-w-0 break-all font-mono text-xs text-black/70 dark:text-white/70">

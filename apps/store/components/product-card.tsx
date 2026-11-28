@@ -174,7 +174,7 @@ export function ProductCard({ product, eager = false, from, feature }: { product
           className={`${feature && !product.externalUrl ? "object-cover" : "object-contain"} ${product.externalUrl ? "p-5 sm:p-10" : ""}`}
         />
       ) : (
-        <div className="grid h-full place-items-center font-cooper text-5xl text-black/10 dark:text-white/10">R</div>
+        <div className="grid h-full place-items-center font-cooper text-5xl text-black/15 dark:text-white/15">R</div>
       )}
       badges={product.availableForSale ? (
         <div className={feature ? "absolute left-3 top-3 sm:left-4 sm:top-4" : "absolute left-1 top-1 sm:left-2 sm:top-2"}>

@@ -12,9 +12,9 @@ import {
 const outcomeStyles: Record<DigestRunOutcome, string> = {
   sent: "border-emerald-500/30 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200",
   empty:
-    "border-black/15 bg-black/[0.04] text-black/65 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/65",
+    "border-black/15 bg-black/[0.04] text-black/70 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/70",
   off_schedule:
-    "border-black/15 bg-black/[0.04] text-black/65 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/65",
+    "border-black/15 bg-black/[0.04] text-black/70 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/70",
   paused:
     "border-amber-500/30 bg-amber-500/15 text-amber-900 dark:text-amber-100",
   unconfigured:
@@ -50,7 +50,7 @@ const summarize = (run: DigestRun) => {
 export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
   return (
     <section aria-label="Recent digest runs" className="space-y-3">
-      <h3 className="text-2xs font-semibold uppercase tracking-caps-tight text-black/50 dark:text-white/50">
+      <h3 className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
         Recent digest runs
       </h3>
       <Card variant="solid" size="none" className="overflow-hidden">
@@ -73,7 +73,7 @@ export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
                     </time>
                     <OutcomeBadge outcome={run.outcome} />
                   </div>
-                  <p className="text-xs text-black/60 dark:text-white/60">
+                  <p className="text-xs text-black/70 dark:text-white/70">
                     {summarize(run)}
                   </p>
                 </article>
@@ -89,7 +89,7 @@ export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
                   <col className="w-[12%]" />
                   <col className="w-[46%]" />
                 </colgroup>
-                <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/50 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/50">
+                <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/70">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Ran</th>
                     <th className="px-4 py-3 font-semibold">Outcome</th>
@@ -111,10 +111,10 @@ export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
                       <td className="px-4 py-3">
                         <OutcomeBadge outcome={run.outcome} />
                       </td>
-                      <td className="px-4 py-3 text-black/65 dark:text-white/65">
+                      <td className="px-4 py-3 text-black/70 dark:text-white/70">
                         {run.source === "manual" ? "Manual" : "Schedule"}
                       </td>
-                      <td className="px-4 py-3 text-black/65 dark:text-white/65">
+                      <td className="px-4 py-3 text-black/70 dark:text-white/70">
                         {summarize(run)}
                       </td>
                     </tr>

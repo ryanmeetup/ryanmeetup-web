@@ -119,13 +119,13 @@ export function GoogleCalendarSettingsModal({
                   : "Setup needed"}
             </p>
             {connection.email && (
-              <p className="mt-0.5 truncate text-xs text-black/60 dark:text-white/60">
+              <p className="mt-0.5 truncate text-xs text-black/70 dark:text-white/70">
                 {connection.email}
               </p>
             )}
           </div>
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-black/65 dark:text-white/65">
+        <p className="mt-3 text-sm leading-relaxed text-black/70 dark:text-white/70">
           {connection.connected
             ? loading
               ? "Refreshing Google events for this month."
@@ -168,7 +168,7 @@ export function GoogleCalendarSettingsModal({
             </Button.Link>
           )
         ) : (
-          <p className="mt-3 text-xs text-black/50 dark:text-white/50">
+          <p className="mt-3 text-xs text-black/70 dark:text-white/70">
             A workspace owner manages this connection.
           </p>
         )}

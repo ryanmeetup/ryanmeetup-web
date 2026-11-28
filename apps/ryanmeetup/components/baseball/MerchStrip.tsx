@@ -80,7 +80,7 @@ const MerchStrip = ({
           : placeholders.slice(0, limit).map((placeholder) => (
               <li key={placeholder.id}>
                 <a href={placeholder.href} className={tileLinkClasses}>
-                  <div className="flex aspect-square items-center justify-center rounded-2xl border-2 border-dashed border-black/20 bg-black/[0.03] text-4xl text-black/30 transition-colors group-hover:border-black/40 dark:border-white/20 dark:bg-white/5 dark:text-white/30 dark:group-hover:border-white/40">
+                  <div className="flex aspect-square items-center justify-center rounded-2xl border-2 border-dashed border-black/20 bg-black/[0.03] text-4xl text-black/15 transition-colors group-hover:border-black/40 dark:border-white/20 dark:bg-white/5 dark:text-white/15 dark:group-hover:border-white/40">
                     <FaShirt aria-hidden />
                   </div>
                   <p className="mt-3 text-sm font-semibold text-black dark:text-white">

@@ -70,7 +70,7 @@ export function ReviewModerationQueue({ initial, staffNames }: { initial: Modera
     setPageSize(next);
   }
   return <ManagementSurface
-    title={<><FiMessageSquare aria-hidden className="mr-2 inline-block align-middle text-black/40 dark:text-white/40" />Store Reviews</>}
+    title={<><FiMessageSquare aria-hidden className="mr-2 inline-block align-middle text-black/50 dark:text-white/50" />Store Reviews</>}
     description="Review buyer submissions, photos, and public replies."
     actions={<Button size="sm" variant="secondary" className="w-full sm:w-auto" leftIcon={<FiRefreshCw aria-hidden />}
       disabled={locked} onClick={() => { setPage(1); void queue.load(); }}>Refresh queue</Button>}>

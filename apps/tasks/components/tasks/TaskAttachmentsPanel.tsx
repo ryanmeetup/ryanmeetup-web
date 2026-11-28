@@ -154,7 +154,7 @@ export function TaskAttachmentsPanel({
           ) : item.file_path === null && item.url !== "#" ? (
             <LinkPreviewThumbnail url={item.url} size="lg" />
           ) : (
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-black/5 text-black/55 dark:bg-white/5 dark:text-white/55">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-black/5 text-black/70 dark:bg-white/5 dark:text-white/70">
               <FiFile aria-hidden />
             </span>
           )}
@@ -232,12 +232,12 @@ export function TaskAttachmentsPanel({
           void onUploadFiles(Array.from(event.dataTransfer.files));
         }}
       >
-        <FiPaperclip className="mx-auto mb-1.5 h-5 w-5 text-black/45 dark:text-white/45 sm:mb-2" />
+        <FiPaperclip className="mx-auto mb-1.5 h-5 w-5 text-black/50 dark:text-white/50 sm:mb-2" />
         <p className="text-sm font-semibold">
           <span className="sm:hidden">Add files</span>
           <span className="hidden sm:inline">Drop files here</span>
         </p>
-        <p className="mt-1 text-xs text-black/50 dark:text-white/50">
+        <p className="mt-1 text-xs text-black/70 dark:text-white/70">
           <span className="sm:hidden">Choose files · 10 MB maximum each</span>
           <span className="hidden sm:inline">
             Paste, drop, or choose files · 10 MB maximum per file

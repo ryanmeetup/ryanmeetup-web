@@ -83,7 +83,7 @@ const RSVPPage = async ({
           displayMode="details"
           headerMeta={`${upcomingEvents.length} open`}
           headerAction={
-            <CalendarCheck className="h-5 w-5 text-black/60 dark:text-white/60" />
+            <CalendarCheck className="h-5 w-5 text-black/70 dark:text-white/70" />
           }
         />
       )}

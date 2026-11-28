@@ -691,7 +691,7 @@ export function ProjectsModal({
           project.description || (project.links ?? []).length ? (
             <div className="min-w-0">
               {project.description && (
-                <p className="break-words text-body text-black/60 dark:text-white/60">
+                <p className="break-words text-body text-black/70 dark:text-white/70">
                   {project.description}
                 </p>
               )}
@@ -741,22 +741,22 @@ export function ProjectsModal({
                 )}
               </div>
             ) : (
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-black/25 text-black/40 dark:border-white/25 dark:text-white/40">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-black/25 text-black/50 dark:border-white/25 dark:text-white/50">
                 <FiUsers aria-hidden size={14} />
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-2xs font-semibold uppercase tracking-caps text-black/40 dark:text-white/40">
+              <p className="text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                 Owners
               </p>
               {owners.length === 0 && (
-                <p className="truncate text-xs font-medium text-black/65 dark:text-white/65">
+                <p className="truncate text-xs font-medium text-black/70 dark:text-white/70">
                   Unassigned
                 </p>
               )}
               {showOwnerNames && owners.length > 0 && (
                 <p
-                  className="truncate text-xs font-medium text-black/65 dark:text-white/65"
+                  className="truncate text-xs font-medium text-black/70 dark:text-white/70"
                   title={owners.map((owner) => owner.full_name).join(", ")}
                 >
                   {owners
@@ -1003,7 +1003,7 @@ export function ProjectsModal({
           ) : (
             <>
               {!embedded && (
-                <p className="mb-5 text-sm text-black/60 dark:text-white/60">
+                <p className="mb-5 text-sm text-black/70 dark:text-white/70">
                   Projects collect related work across categories. Owners show
                   who is driving each work stream, and access groups control who
                   can view or change it.
@@ -1089,13 +1089,13 @@ export function ProjectsModal({
                             className="h-2 w-2 shrink-0 rounded-full"
                             style={{ backgroundColor: group.color }}
                           />
-                          <h3 className="text-xs font-semibold uppercase tracking-caps text-black/55 dark:text-white/55">
+                          <h3 className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                             {group.label}
                           </h3>
                           <CountBadge>{group.projects.length}</CountBadge>
                           <FiChevronDown
                             aria-hidden
-                            className="ml-auto shrink-0 text-black/40 transition-transform group-open:-rotate-180 motion-reduce:transition-none dark:text-white/40"
+                            className="ml-auto shrink-0 text-black/50 transition-transform group-open:-rotate-180 motion-reduce:transition-none dark:text-white/50"
                           />
                         </summary>
                         <div

@@ -17,7 +17,7 @@ export function BoardColumnSearch({
     <div className="relative">
       <FiSearch
         aria-hidden
-        className="absolute left-2.5 top-1/2 -translate-y-1/2 text-black/40 sm:left-3 dark:text-white/40"
+        className="absolute left-2.5 top-1/2 -translate-y-1/2 text-black/50 sm:left-3 dark:text-white/50"
       />
       <input
         type="search"
@@ -31,7 +31,7 @@ export function BoardColumnSearch({
       {isPending && (
         <FiLoader
           aria-label={`Filtering ${statusName} tasks`}
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 animate-spin text-black/45 motion-reduce:animate-none sm:right-3 dark:text-white/45"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 animate-spin text-black/50 motion-reduce:animate-none sm:right-3 dark:text-white/50"
         />
       )}
       {!isPending && query && (
@@ -39,7 +39,7 @@ export function BoardColumnSearch({
           type="button"
           aria-label={`Clear ${statusName} search`}
           onClick={() => setQuery("")}
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-sm text-black/55 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 sm:right-3 dark:text-white/55 dark:hover:text-white dark:focus-visible:ring-white/30"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-sm text-black/70 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 sm:right-3 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/30"
         >
           <FiX aria-hidden />
         </button>

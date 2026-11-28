@@ -137,7 +137,7 @@ function ConferenceRow({ entry }: { entry: GoogleCalendarConferenceEntry }) {
       {...(entry.kind === "phone" ? {} : { target: "_blank", rel: "noreferrer" })}
       className="flex items-center gap-3 rounded-xl border border-black/10 bg-black/[0.025] px-3 py-2 text-sm transition hover:bg-black/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
     >
-      <span aria-hidden className="text-black/45 dark:text-white/45">
+      <span aria-hidden className="text-black/50 dark:text-white/50">
         {entry.kind === "phone" ? <FiPhone /> : <FiLink />}
       </span>
       <span className="min-w-0 flex-1">
@@ -285,7 +285,7 @@ export function GoogleEventModal({
           <span
             className={`rounded-full border px-2 py-0.5 text-2xs font-semibold ${
               relative.past
-                ? "border-black/15 bg-black/[0.04] text-black/60 dark:border-white/15 dark:bg-white/[0.07] dark:text-white/60"
+                ? "border-black/15 bg-black/[0.04] text-black/70 dark:border-white/15 dark:bg-white/[0.07] dark:text-white/70"
                 : "border-blue-500/30 bg-blue-500/10 text-blue-800 dark:border-blue-400/30 dark:text-blue-200"
             }`}
           >

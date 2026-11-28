@@ -25,7 +25,7 @@ export function SwitchField({
       />
       <span>
         <span className="font-semibold">{label}</span>
-        <span className="mt-1 block text-black/60 dark:text-white/60">
+        <span className="mt-1 block text-black/70 dark:text-white/70">
           {description}
         </span>
       </span>

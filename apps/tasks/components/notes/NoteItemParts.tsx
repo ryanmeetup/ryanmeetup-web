@@ -185,7 +185,7 @@ export function NoteAuthor({
         </p>
         <time
           dateTime={note.updated_at}
-          className="mt-0.5 flex items-center gap-1 text-xs text-black/60 dark:text-white/60"
+          className="mt-0.5 flex items-center gap-1 text-xs text-black/70 dark:text-white/70"
         >
           <FiClock className="shrink-0" aria-hidden />
           Updated {formatShortTimestamp(note.updated_at)}

@@ -26,7 +26,7 @@ const badgeState = {
     icon: FiGlobe,
     label: "Open",
     className:
-      "border-black/10 bg-black/5 text-black/60 dark:border-white/10 dark:bg-white/5 dark:text-white/60",
+      "border-black/10 bg-black/5 text-black/70 dark:border-white/10 dark:bg-white/5 dark:text-white/70",
   },
   restricted: {
     icon: FiLock,
@@ -199,7 +199,7 @@ export function WorkspaceAreaAccessPanel({
                   {badge.label}
                 </span>
               </h3>
-              <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+              <p className="mt-1 text-sm text-black/70 dark:text-white/70">
                 {area.description}
               </p>
             </div>
@@ -237,7 +237,7 @@ export function WorkspaceAreaAccessPanel({
                   disabled={!enforced}
                 />
                 {entry.groupIds.length === 0 && (
-                  <p className="text-sm text-black/65 dark:text-white/65">
+                  <p className="text-sm text-black/70 dark:text-white/70">
                     With no group selected, only app owners can open{" "}
                     {area.label}.
                   </p>
@@ -248,7 +248,7 @@ export function WorkspaceAreaAccessPanel({
               <p
                 role="status"
                 aria-hidden={!saving[area.key] && !saved[area.key]}
-                className={`mt-auto flex h-4 items-center justify-end gap-1 text-xs font-semibold text-black/60 transition-opacity duration-300 motion-reduce:transition-none dark:text-white/60 ${saving[area.key] || saved[area.key] ? "opacity-100" : "opacity-0"}`}
+                className={`mt-auto flex h-4 items-center justify-end gap-1 text-xs font-semibold text-black/70 transition-opacity duration-300 motion-reduce:transition-none dark:text-white/70 ${saving[area.key] || saved[area.key] ? "opacity-100" : "opacity-0"}`}
               >
                 {saving[area.key] ? (
                   "Saving…"
@@ -269,7 +269,7 @@ export function WorkspaceAreaAccessPanel({
       {!enforced && (
         <p
           role="status"
-          className="text-sm text-black/65 md:col-span-2 xl:col-span-3 dark:text-white/65"
+          className="text-sm text-black/70 md:col-span-2 xl:col-span-3 dark:text-white/70"
         >
           Page access is not available yet on this workspace. Apply the pending
           database migrations and reload.

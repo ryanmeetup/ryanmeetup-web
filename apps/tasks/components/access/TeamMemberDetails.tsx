@@ -118,7 +118,7 @@ export function TeamTaskStats({
         </div>
       </dl>
       <dl
-        className={`${compact ? "mt-2" : "mt-1.5"} flex justify-center gap-4 text-2xs text-black/45 dark:text-white/45`}
+        className={`${compact ? "mt-2" : "mt-1.5"} flex justify-center gap-4 text-2xs text-black/70 dark:text-white/70`}
       >
         <div className="flex items-baseline gap-1">
           <dt>Assigned:</dt>
@@ -151,7 +151,7 @@ export function TeamAccessGroups({
       }
     >
       {labeled && (
-        <p className="text-2xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
+        <p className="text-2xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
           Access groups
         </p>
       )}
@@ -192,7 +192,7 @@ export function TeamAccessGroups({
         </ul>
       ) : (
         <p
-          className={`${labeled ? "mt-2" : ""} text-sm text-black/45 dark:text-white/45`}
+          className={`${labeled ? "mt-2" : ""} text-sm text-black/70 dark:text-white/70`}
         >
           No access assigned
         </p>

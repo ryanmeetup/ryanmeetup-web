@@ -61,7 +61,7 @@ function AccessSummary({ overview }: { overview: AccessGroupOverview }) {
               <span className="font-semibold">
                 {item.count} of {item.total}
               </span>{" "}
-              <span className="text-black/65 dark:text-white/65">
+              <span className="text-black/70 dark:text-white/70">
                 {item.label}
               </span>
             </span>
@@ -71,7 +71,7 @@ function AccessSummary({ overview }: { overview: AccessGroupOverview }) {
       {overview.calendarReason && (
         <li className="flex items-center gap-1.5">
           <FiCalendar aria-hidden className="shrink-0 opacity-55" />
-          <span className="text-black/65 dark:text-white/65">
+          <span className="text-black/70 dark:text-white/70">
             Calendar feed
           </span>
         </li>
@@ -143,7 +143,7 @@ export function AccessGroupGrid({
                       </span>
                     )}
                   </h3>
-                  <p className="mt-1 pb-4 text-sm text-black/65 dark:text-white/65">
+                  <p className="mt-1 pb-4 text-sm text-black/70 dark:text-white/70">
                     {group.description || "No description yet."}
                   </p>
                 </div>
@@ -158,7 +158,7 @@ export function AccessGroupGrid({
               </div>
               <div className="mt-auto space-y-3 border-t border-black/10 pt-4 dark:border-white/10">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wider text-black/45 dark:text-white/45">
+                  <p className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
                     <FiUsers /> Members
                   </p>
                   <div className="flex items-center">
@@ -187,13 +187,13 @@ export function AccessGroupGrid({
                   </div>
                 </div>
                 <div>
-                  <p className="text-2xs font-semibold uppercase tracking-wider text-black/45 dark:text-white/45">
+                  <p className="text-2xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
                     Effective access
                   </p>
                   {overview ? (
                     <AccessSummary overview={overview} />
                   ) : (
-                    <p className="mt-2 text-sm text-black/55 dark:text-white/55">
+                    <p className="mt-2 text-sm text-black/70 dark:text-white/70">
                       Open the group to see what it reaches.
                     </p>
                   )}

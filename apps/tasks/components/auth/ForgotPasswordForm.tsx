@@ -30,7 +30,7 @@ export function ForgotPasswordForm() {
       <div className="fixed right-4 top-4 sm:right-6 sm:top-6"><ThemeToggle /></div>
       <Card className="w-full max-w-lg" size="lg">
         <Heading size="h1" className="text-3xl">Reset your password</Heading>
-        <p className="mt-3 text-sm text-black/65 dark:text-white/65">Enter your account email and we’ll send you a secure reset link.</p>
+        <p className="mt-3 text-sm text-black/70 dark:text-white/70">Enter your account email and we’ll send you a secure reset link.</p>
         {sent ? (
           <div className="mt-6 space-y-5">
             <SuccessCallout>If an account exists for that email, a reset link is on its way.</SuccessCallout>

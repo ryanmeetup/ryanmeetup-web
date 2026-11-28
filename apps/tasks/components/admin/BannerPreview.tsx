@@ -16,7 +16,7 @@ export function BannerPreview({ settings }: { settings: InstanceSettings }) {
 
   if (!segments)
     return (
-      <p className="rounded-xl border border-dashed border-black/15 p-4 text-sm text-black/55 dark:border-white/15 dark:text-white/55">
+      <p className="rounded-xl border border-dashed border-black/15 p-4 text-sm text-black/70 dark:border-white/15 dark:text-white/70">
         {settings.bannerEnabled
           ? "The banner has nothing to say. Members see the workspace with nothing above it."
           : "The banner is off. Members see the workspace with nothing above it."}

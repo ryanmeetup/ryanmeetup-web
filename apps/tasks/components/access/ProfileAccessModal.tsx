@@ -56,7 +56,7 @@ export function ProfileAccessModal({
         className="space-y-4"
         onSubmit={onSubmit}
       >
-        <p className="text-sm text-black/65 dark:text-white/65">
+        <p className="text-sm text-black/70 dark:text-white/70">
           App role controls workspace administration. Tier and teams control
           content access. These settings save together.
         </p>
@@ -69,7 +69,7 @@ export function ProfileAccessModal({
           setSelections={setSelections}
         />
         {groups.length === 0 && (
-          <p className="text-sm text-black/55 dark:text-white/55">
+          <p className="text-sm text-black/70 dark:text-white/70">
             Create an access group before assigning access here.
           </p>
         )}

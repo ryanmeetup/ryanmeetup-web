@@ -84,7 +84,7 @@ export function InviteTeammateModal({
           <h3 id="invite-access-heading" className="font-semibold">
             Access
           </h3>
-          <p className="text-sm text-black/65 dark:text-white/65">
+          <p className="text-sm text-black/70 dark:text-white/70">
             Set their access now, so they arrive with it. A partner goes in a
             guest tier plus the team for their work.
           </p>

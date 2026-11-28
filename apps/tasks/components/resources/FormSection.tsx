@@ -22,7 +22,7 @@ export function FormSection({
         {icon && (
           <span
             aria-hidden
-            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-black/[0.03] text-black/60 dark:border-white/15 dark:bg-white/[0.05] dark:text-white/60"
+            className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-black/[0.03] text-black/70 dark:border-white/15 dark:bg-white/[0.05] dark:text-white/70"
           >
             {icon}
           </span>
@@ -32,7 +32,7 @@ export function FormSection({
             {title}
           </Heading>
           {description && (
-            <p className="mt-1 text-body text-black/55 dark:text-white/55">
+            <p className="mt-1 text-body text-black/70 dark:text-white/70">
               {description}
             </p>
           )}

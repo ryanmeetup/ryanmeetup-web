@@ -47,7 +47,7 @@ export function ProfileAccessFields({
         disabled={pending}
         required
       />
-      <p className="text-sm text-black/65 dark:text-white/65">
+      <p className="text-sm text-black/70 dark:text-white/70">
         App owners manage people, groups, settings, and all content. The last
         app owner cannot be demoted or removed.
       </p>

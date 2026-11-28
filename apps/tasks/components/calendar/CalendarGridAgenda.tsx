@@ -216,7 +216,7 @@ export function CalendarGridAgenda({
             {weekdays.map((day) => (
               <div
                 key={day}
-                className="px-2 py-2 text-center text-2xs font-semibold uppercase tracking-caps text-black/55 dark:text-white/55"
+                className="px-2 py-2 text-center text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70"
               >
                 {day}
               </div>
@@ -231,7 +231,7 @@ export function CalendarGridAgenda({
               return (
                 <div
                   key={date}
-                  className={`min-h-28 border-b border-r border-black/10 p-1.5 last:border-r-0 dark:border-white/10 ${inMonth ? "bg-white/60 dark:bg-white/[0.015]" : "bg-black/[0.025] text-black/40 dark:bg-black/10 dark:text-white/35"}`}
+                  className={`min-h-28 border-b border-r border-black/10 p-1.5 last:border-r-0 dark:border-white/10 ${inMonth ? "bg-white/60 dark:bg-white/[0.015]" : "bg-black/[0.025] text-black/70 dark:bg-black/10 dark:text-white/70"}`}
                 >
                   <button
                     type="button"
@@ -260,7 +260,7 @@ export function CalendarGridAgenda({
                 key={date}
                 className="grid grid-cols-[5rem_minmax(0,1fr)] gap-3"
               >
-                <p className="pt-2 text-xs font-semibold text-black/60 dark:text-white/60">
+                <p className="pt-2 text-xs font-semibold text-black/70 dark:text-white/70">
                   {dayFormatter.format(new Date(`${date}T00:00:00Z`))}
                 </p>
                 <div className="space-y-2">
@@ -308,7 +308,7 @@ export function CalendarGridAgenda({
               >
                 {upcomingDates.slice(0, 6).map((date) => (
                   <div key={`upcoming:${date}`} className="space-y-1">
-                    <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/50 dark:text-white/50">
+                    <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                       {dayFormatter.format(new Date(`${date}T00:00:00Z`))}
                     </p>
                     {renderDayItems(date, itemsOnDate(monthItems, date), 2)}
@@ -318,7 +318,7 @@ export function CalendarGridAgenda({
                   <SyncingItems rows={upcomingDates.length ? 1 : 3} />
                 )}
                 {!upcomingDates.length && !googleSyncing && (
-                  <p className="text-sm text-black/60 dark:text-white/60">
+                  <p className="text-sm text-black/70 dark:text-white/70">
                     {monthItems.length
                       ? "Nothing left this month. Check a later month for what is next."
                       : "Nothing on the books this month."}

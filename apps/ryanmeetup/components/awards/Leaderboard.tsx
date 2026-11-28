@@ -63,7 +63,7 @@ const getRankStyles = (rank: number) => {
   if (rank === 3)
     return "border-amber-800/30 bg-amber-800/10 text-amber-900 dark:border-amber-600/40 dark:bg-amber-600/15 dark:text-amber-500";
 
-  return "border-black/10 bg-white/70 text-black/60 dark:border-white/10 dark:bg-white/5 dark:text-white/60";
+  return "border-black/10 bg-white/70 text-black/70 dark:border-white/10 dark:bg-white/5 dark:text-white/70";
 };
 
 const SortHeader = (props: SortHeaderProps) => {
@@ -254,7 +254,7 @@ const Leaderboard = (props: LeaderboardProps) => {
                       <Text className="text-xs font-semibold text-black dark:text-white md:text-sm lg:text-base">
                         {ryan.fullName}
                       </Text>
-                      <Text className="text-2xs text-black/60 dark:text-white/60 md:hidden">
+                      <Text className="text-2xs text-black/70 dark:text-white/70 md:hidden">
                         {ryan.basedIn}
                       </Text>
                     </td>
@@ -269,7 +269,7 @@ const Leaderboard = (props: LeaderboardProps) => {
                       >
                         {ryan.eventsAttended.length}
                       </span>
-                      <Text className="mt-1 text-2xs text-black/50 dark:text-white/50">
+                      <Text className="mt-1 text-2xs text-black/70 dark:text-white/70">
                         of {attendance.length}
                       </Text>
                     </td>
@@ -284,7 +284,7 @@ const Leaderboard = (props: LeaderboardProps) => {
                           caption and explains whether the number is the
                           board-wide record or this Ryan's personal best. */}
                       <Text
-                        className={`mt-1 text-2xs ${holdsTopStreak ? "font-semibold text-orange-700 dark:text-orange-300" : "text-black/50 dark:text-white/50"}`}
+                        className={`mt-1 text-2xs ${holdsTopStreak ? "font-semibold text-orange-700 dark:text-orange-300" : "text-black/70 dark:text-white/70"}`}
                       >
                         {holdsTopStreak ? (
                           <>
@@ -307,7 +307,7 @@ const Leaderboard = (props: LeaderboardProps) => {
                           onClick={() => toggleRoster(ryan.id)}
                           aria-expanded={isExpanded}
                           aria-controls={rosterId}
-                          className="mt-0.5 shrink-0 rounded-full border border-black/10 p-1.5 text-black/50 transition-colors hover:text-black dark:border-white/10 dark:text-white/50 dark:hover:text-white"
+                          className="mt-0.5 shrink-0 rounded-full border border-black/10 p-1.5 text-black/70 transition-colors hover:text-black dark:border-white/10 dark:text-white/70 dark:hover:text-white"
                         >
                           <FaChevron
                             aria-hidden

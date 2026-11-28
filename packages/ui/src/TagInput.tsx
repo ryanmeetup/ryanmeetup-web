@@ -62,13 +62,13 @@ function SortableTag({
       ref={setNodeRef}
       style={style}
       data-tag-value={tag}
-      className={`inline-flex max-w-full items-center rounded-full border border-black/15 bg-black/5 py-1 pr-1 text-xs font-semibold text-black/75 dark:border-white/15 dark:bg-white/10 dark:text-white/80 ${reorderable ? "pl-1" : "pl-2.5"} ${isDragging ? "relative z-10 border-blue-500/60 opacity-80 shadow-lg dark:border-blue-400/60" : ""}`}
+      className={`inline-flex max-w-full items-center rounded-full border border-black/15 bg-black/5 py-1 pr-1 text-xs font-semibold text-black/80 dark:border-white/15 dark:bg-white/10 dark:text-white/80 ${reorderable ? "pl-1" : "pl-2.5"} ${isDragging ? "relative z-10 border-blue-500/60 opacity-80 shadow-lg dark:border-blue-400/60" : ""}`}
     >
       {reorderable && (
         <button
           type="button"
           aria-label={`Drag to reorder “${tag}”`}
-          className="grid h-5 w-5 shrink-0 touch-none cursor-grab place-items-center rounded-full text-black/40 transition hover:bg-black/10 hover:text-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 active:cursor-grabbing dark:text-white/40 dark:hover:bg-white/15 dark:hover:text-white/75 dark:focus-visible:ring-white/30"
+          className="grid h-5 w-5 shrink-0 touch-none cursor-grab place-items-center rounded-full text-black/50 transition hover:bg-black/10 hover:text-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 active:cursor-grabbing dark:text-white/50 dark:hover:bg-white/15 dark:hover:text-white/80 dark:focus-visible:ring-white/30"
           {...attributes}
           {...listeners}
         >
@@ -174,10 +174,10 @@ export function TagInput({
           placeholder={value.length === 0 ? placeholder : "Add another…"}
           disabled={disabled || atLimit}
           maxLength={maxTagLength}
-          className="min-w-36 flex-1 bg-transparent px-1 py-1 text-sm text-black outline-none placeholder:text-black/45 disabled:cursor-not-allowed disabled:opacity-60 dark:text-white dark:placeholder:text-white/45"
+          className="min-w-36 flex-1 bg-transparent px-1 py-1 text-sm text-black outline-none placeholder:text-black/70 disabled:cursor-not-allowed disabled:opacity-60 dark:text-white dark:placeholder:text-white/70"
         />
       </div>
-      <p className="text-xs text-black/50 dark:text-white/50">
+      <p className="text-xs text-black/70 dark:text-white/70">
         {value.length > 1 && "Drag tags to reorder. "}Press Enter or Tab to add
         a tag.{maxTags !== undefined && ` ${value.length}/${maxTags}`}
       </p>

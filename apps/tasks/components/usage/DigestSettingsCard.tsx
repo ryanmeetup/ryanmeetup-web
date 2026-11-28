@@ -34,11 +34,11 @@ function Detail({
     <div
       className={`flex min-w-0 gap-3 rounded-xl border border-black/10 bg-black/[0.025] p-4 dark:border-white/10 dark:bg-white/[0.035] ${className ?? ""}`}
     >
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-black/[0.06] text-black/65 dark:bg-white/10 dark:text-white/70">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-black/[0.06] text-black/70 dark:bg-white/10 dark:text-white/70">
         <Icon aria-hidden />
       </span>
       <div className="min-w-0 pt-0.5">
-        <dt className="text-2xs font-semibold uppercase tracking-caps-tight text-black/50 dark:text-white/50">
+        <dt className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
           {label}
         </dt>
         <dd className="mt-1 text-sm font-semibold leading-relaxed">
@@ -110,7 +110,7 @@ export function DigestSettingsCard({
                 <Heading size="h3" className="mt-2 text-2xl sm:text-3xl">
                   {describeCadence(settings)}
                 </Heading>
-                <p className="mt-2 text-sm text-black/60 dark:text-white/60">
+                <p className="mt-2 text-sm text-black/70 dark:text-white/70">
                   A scheduled snapshot of the work that needs attention.
                 </p>
               </div>
@@ -209,7 +209,7 @@ export function DigestSettingsCard({
               Send now
             </Button>
           </div>
-          <p className="mt-4 flex items-start gap-2 text-left text-xs leading-relaxed text-black/55 dark:text-white/55">
+          <p className="mt-4 flex items-start gap-2 text-left text-xs leading-relaxed text-black/70 dark:text-white/70">
             <FiInfo aria-hidden className="mt-0.5 shrink-0 text-sm" />
             <span>
               Changes apply on the worker&apos;s next hourly check. Send now

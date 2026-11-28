@@ -87,7 +87,7 @@ export const RYD_FULFILLMENT_ICONS: Record<RydFulfillmentStage, IconType> = {
 
 const PRODUCTION_TINTS: Record<RydFulfillmentStage, string> = {
   "ready-to-send":
-    "border-black/15 bg-black/[0.04] text-black/75 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/75",
+    "border-black/15 bg-black/[0.04] text-black/80 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/80",
   "sent-to-fulfillment":
     "border-blue-500/30 bg-blue-500/10 text-blue-800 dark:border-blue-400/30 dark:bg-blue-500/15 dark:text-blue-200",
   "in-production":
@@ -159,7 +159,7 @@ export function RydContactedChip({
   const last = formatRydSubmittedAt(contact.lastContactedAt);
   return (
     <span
-      className={`${CHIP} border-black/15 bg-black/[0.04] text-black/75 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/75`}
+      className={`${CHIP} border-black/15 bg-black/[0.04] text-black/80 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/80`}
       title={`Last contacted ${last}`}
     >
       <FiSend aria-hidden className="h-3 w-3" />

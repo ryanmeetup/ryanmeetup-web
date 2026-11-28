@@ -71,7 +71,7 @@ export function EvidenceTile({
         aria-label={`Open uploaded file ${index + 1} in a new tab`}
         className={tileClassName}
       >
-        <span className="flex h-full flex-col items-center justify-center gap-2 text-xs font-semibold text-black/60 dark:text-white/60">
+        <span className="flex h-full flex-col items-center justify-center gap-2 text-xs font-semibold text-black/70 dark:text-white/70">
           <FiFile aria-hidden className="text-xl" />
           File {index + 1}
         </span>
@@ -87,7 +87,7 @@ export function EvidenceTile({
         className={`${tileClassName} cursor-zoom-in`}
       >
         {!loaded && (
-          <span className="absolute inset-0 flex items-center justify-center text-black/50 dark:text-white/55">
+          <span className="absolute inset-0 flex items-center justify-center text-black/70 dark:text-white/70">
             <Spinner size={22} label={`Loading uploaded file ${index + 1}`} />
           </span>
         )}
@@ -226,7 +226,7 @@ export function RydSubmissionCard({
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-black/10 px-3 py-1 text-xs font-semibold text-black/75 transition hover:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:text-white/75 dark:hover:border-white/30 dark:focus-visible:ring-white/40 [&_svg]:shrink-0"
+                className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-black/10 px-3 py-1 text-xs font-semibold text-black/80 transition hover:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:text-white/80 dark:hover:border-white/30 dark:focus-visible:ring-white/40 [&_svg]:shrink-0"
               >
                 {PLATFORM_ICONS[link.platform]}
                 <span className="min-w-0 wrap-anywhere">{link.label}</span>
@@ -248,7 +248,7 @@ export function RydSubmissionCard({
           {submission.otherAnswers.map((entry, index) => (
             // Question titles may repeat; these parsed answers have no question ID.
             <div key={`${index}:${entry.question}`}>
-              <dt className="wrap-anywhere text-xs font-semibold uppercase tracking-caps-tight text-black/60 dark:text-white/60">
+              <dt className="wrap-anywhere text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                 {entry.question}
               </dt>
               <dd className="mt-1 whitespace-pre-line wrap-anywhere text-sm">

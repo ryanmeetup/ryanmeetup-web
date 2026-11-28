@@ -75,7 +75,7 @@ function SaleTakeover({ promotion, backdrop, tiles }: { promotion: Promotion; ba
             })}
           </ul>
           <Countdown endsAt={promotion.endsAt} />
-          <Text className="max-w-md !text-white/85">
+          <Text className="max-w-md !text-white">
             Mix and match anything. The discount applies at checkout.
           </Text>
           <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">

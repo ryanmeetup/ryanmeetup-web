@@ -53,7 +53,7 @@ export function PageHeader({
           carry the whole header off the right edge. */}
       <div className="w-full min-w-0 flex-1">
         {kicker && (
-          <p className="text-meta font-semibold uppercase tracking-caps text-black/50 dark:text-white/50">
+          <p className="text-meta font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
             {kicker}
           </p>
         )}
@@ -74,7 +74,7 @@ export function PageHeader({
               aria-hidden
               className={clsx(
                 inlineWithTitle,
-                "mr-2 text-black/40 dark:text-white/40",
+                "mr-2 text-black/50 dark:text-white/50",
               )}
             />
           )}

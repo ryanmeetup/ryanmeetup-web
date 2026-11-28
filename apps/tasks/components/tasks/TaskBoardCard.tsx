@@ -140,7 +140,7 @@ export function TaskBoardCard({
             aria-label={`Go to ${task.title} details`}
             title="Open task details"
             draggable={false}
-            className="relative z-10 rounded p-0.5 text-black/40 transition hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/40 dark:hover:text-white dark:focus-visible:ring-white/40"
+            className="relative z-10 rounded p-0.5 text-black/50 transition hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/50 dark:hover:text-white dark:focus-visible:ring-white/40"
           >
             <FiExternalLink aria-hidden="true" />
           </Link>
@@ -155,12 +155,12 @@ export function TaskBoardCard({
           linkify
           maxLines={3}
           maxLength={120}
-          className="mt-1.5 break-words text-body text-black/60 sm:mt-2 dark:text-white/60"
+          className="mt-1.5 break-words text-body text-black/70 sm:mt-2 dark:text-white/70"
         />
       )}
       {subtasks.length > 0 && (
         <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:mt-3">
-          <span className="ml-auto text-2xs font-semibold text-black/50 dark:text-white/50">
+          <span className="ml-auto text-2xs font-semibold text-black/70 dark:text-white/70">
             ✓ {completedSubtasks}/{subtasks.length}
           </span>
         </div>
@@ -181,7 +181,7 @@ export function TaskBoardCard({
       >
         <div className="min-w-0 flex-1 space-y-2">
           {project && (
-            <span className="flex items-center gap-1.5 truncate text-meta font-semibold text-black/60 dark:text-white/60">
+            <span className="flex items-center gap-1.5 truncate text-meta font-semibold text-black/70 dark:text-white/70">
               <FiFolder className="shrink-0" />
               {project.name}
             </span>
@@ -213,7 +213,7 @@ export function TaskBoardCard({
         ) : (
           <span
             title="Unassigned"
-            className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-dashed border-black/30 text-black/40 dark:border-white/30 dark:text-white/40"
+            className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-dashed border-black/30 text-black/50 dark:border-white/30 dark:text-white/50"
           >
             <FiUsers size={12} />
           </span>

@@ -338,12 +338,12 @@ export function DashboardPageClient({
                                 {project.name}
                               </span>
                               {project.description && (
-                                <span className="mt-1 block truncate text-xs text-black/55 dark:text-white/55">
+                                <span className="mt-1 block truncate text-xs text-black/70 dark:text-white/70">
                                   {project.description}
                                 </span>
                               )}
                             </span>
-                            <FiArrowRight className="shrink-0 text-black/35 transition-transform group-hover:translate-x-0.5 dark:text-white/35" />
+                            <FiArrowRight className="shrink-0 text-black/50 transition-transform group-hover:translate-x-0.5 dark:text-white/50" />
                           </Link>
                         </li>
                       ))}
@@ -356,7 +356,7 @@ export function DashboardPageClient({
                     <p className="mt-4 text-sm font-semibold">
                       Your favorite projects will live here.
                     </p>
-                    <p className="mt-1 max-w-sm text-sm text-black/60 dark:text-white/60">
+                    <p className="mt-1 max-w-sm text-sm text-black/70 dark:text-white/70">
                       Favorite a few projects to keep your go-to work close at
                       hand.
                     </p>
@@ -401,7 +401,7 @@ export function DashboardPageClient({
                             <span className="block truncate text-sm font-semibold">
                               {item.draft.title.trim() || "Untitled task"}
                             </span>
-                            <span className="mt-1 block text-xs text-black/50 dark:text-white/50">
+                            <span className="mt-1 block text-xs text-black/70 dark:text-white/70">
                               Saved {new Date(item.updatedAt).toLocaleString()}
                             </span>
                           </span>
@@ -551,12 +551,12 @@ export function DashboardPageClient({
                                   <StatusBadge status={change.from} />
                                 )}
                                 <FiArrowRight
-                                  className="text-black/35 dark:text-white/35"
+                                  className="text-black/50 dark:text-white/50"
                                   aria-label="moved to"
                                 />
                                 <StatusBadge status={change.to} />
                               </span>
-                              <span className="mt-2 block text-xs text-black/50 dark:text-white/50">
+                              <span className="mt-2 block text-xs text-black/70 dark:text-white/70">
                                 {profileDisplayName(actor)} ·{" "}
                                 {formatShortTimestamp(
                                   new Date(item.created_at),

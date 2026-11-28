@@ -71,7 +71,7 @@ export function ChangelogPageClient({
           <Heading size="h1" bold className="text-4xl sm:text-5xl">
             Changelog
           </Heading>
-          <p className="mt-3 text-sm leading-6 text-black/65 dark:text-white/65 sm:text-base">
+          <p className="mt-3 text-sm leading-6 text-black/70 dark:text-white/70 sm:text-base">
             A build log, not a claim of stability. Feature milestones advance
             the 0.x.0 series, while contained fixes and polish advance 0.x.y.
             This app is in beta, and v1.0.0 is reserved for the deliberate
@@ -93,18 +93,18 @@ export function ChangelogPageClient({
                 </span>
                 <time
                   dateTime={release.date}
-                  className="mt-2 flex items-center gap-1.5 text-xs font-medium leading-5 text-black/55 dark:text-white/55"
+                  className="mt-2 flex items-center gap-1.5 text-xs font-medium leading-5 text-black/70 dark:text-white/70"
                 >
                   <FiCalendar
                     aria-hidden
-                    className="shrink-0 text-black/35 dark:text-white/35"
+                    className="shrink-0 text-black/50 dark:text-white/50"
                   />
                   {release.dateLabel}
                 </time>
-                <span className="mt-1 flex items-center gap-1.5 text-xs font-medium text-black/55 dark:text-white/55">
+                <span className="mt-1 flex items-center gap-1.5 text-xs font-medium text-black/70 dark:text-white/70">
                   <FiUser
                     aria-hidden
-                    className="shrink-0 text-black/35 dark:text-white/35"
+                    className="shrink-0 text-black/50 dark:text-white/50"
                   />
                   {release.author}
                 </span>
@@ -132,13 +132,13 @@ export function ChangelogPageClient({
                         <h2 className="text-xl font-semibold group-hover:underline sm:text-2xl">
                           {release.title}
                         </h2>
-                        <p className="mt-2 text-sm leading-6 text-black/65 dark:text-white/65">
+                        <p className="mt-2 text-sm leading-6 text-black/70 dark:text-white/70">
                           {release.summary}
                         </p>
                       </div>
                       <FiArrowRight
                         aria-hidden
-                        className="mt-1 shrink-0 text-black/35 transition-transform group-hover:translate-x-1 dark:text-white/35"
+                        className="mt-1 shrink-0 text-black/50 transition-transform group-hover:translate-x-1 dark:text-white/50"
                       />
                     </div>
                     <ul className="mt-5 grid gap-2 border-t border-black/10 pt-5 dark:border-white/10 sm:grid-cols-2">

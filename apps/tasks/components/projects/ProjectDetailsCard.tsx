@@ -49,7 +49,7 @@ const groupCaps = { members: 6, links: 6, notes: 3, files: 3 } as const;
 
 function Subheading({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-2 text-xs font-semibold uppercase tracking-caps-tight text-black/45 dark:text-white/45">
+    <p className="mb-2 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
       {children}
     </p>
   );
@@ -70,7 +70,7 @@ function MoreButton({
     <button
       type="button"
       onClick={onClick}
-      className="mt-2 cursor-pointer text-xs font-semibold text-black/55 underline decoration-black/25 underline-offset-2 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/55 dark:decoration-white/25 dark:hover:text-white dark:focus-visible:ring-white/40"
+      className="mt-2 cursor-pointer text-xs font-semibold text-black/70 underline decoration-black/25 underline-offset-2 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:decoration-white/25 dark:hover:text-white dark:focus-visible:ring-white/40"
     >
       {expanded ? "Show fewer" : `Show all ${total} ${noun}`}
     </button>
@@ -106,7 +106,7 @@ function DetailGroup<Item>({
       {items.length ? (
         render(visible)
       ) : (
-        <p className="text-xs text-black/45 dark:text-white/45">
+        <p className="text-xs text-black/70 dark:text-white/70">
           {emptyMessage}
         </p>
       )}
@@ -224,7 +224,7 @@ export function ProjectDetailsCard({
           ) : (
             <div>
               <Subheading>Team</Subheading>
-              <p className="text-xs text-black/45 dark:text-white/45">
+              <p className="text-xs text-black/70 dark:text-white/70">
                 No project team assigned yet.
               </p>
             </div>
@@ -289,7 +289,7 @@ export function ProjectDetailsCard({
                           <span className="block truncate font-semibold">
                             {file.name}
                           </span>
-                          <span className="block text-xs text-black/50 dark:text-white/50">
+                          <span className="block text-xs text-black/70 dark:text-white/70">
                             {formatFileSize(file.size_bytes) || "File"}
                           </span>
                         </span>

@@ -96,23 +96,23 @@ export function ChangelogEntryPageClient({
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <time
               dateTime={release.date}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-black/60 dark:text-white/60"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-black/70 dark:text-white/70"
             >
               <FiCalendar
                 aria-hidden
-                className="text-black/40 dark:text-white/40"
+                className="text-black/50 dark:text-white/50"
               />
               {release.dateLabel}
             </time>
-            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-black/60 dark:text-white/60">
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-black/70 dark:text-white/70">
               <FiUser
                 aria-hidden
-                className="text-black/40 dark:text-white/40"
+                className="text-black/50 dark:text-white/50"
               />
               {release.author}
             </span>
           </div>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-black/65 dark:text-white/65 sm:text-lg">
+          <p className="mt-4 max-w-3xl text-base leading-7 text-black/70 dark:text-white/70 sm:text-lg">
             {release.summary}
           </p>
         </header>
@@ -125,7 +125,7 @@ export function ChangelogEntryPageClient({
             {release.overview.map((development) => (
               <li
                 key={development}
-                className="flex items-start gap-3 rounded-xl border border-black/10 bg-white/60 p-4 text-sm text-black/75 dark:border-white/10 dark:bg-white/[0.035] dark:text-white/75"
+                className="flex items-start gap-3 rounded-xl border border-black/10 bg-white/60 p-4 text-sm text-black/80 dark:border-white/10 dark:bg-white/[0.035] dark:text-white/80"
               >
                 <FiCheck
                   aria-hidden
@@ -157,7 +157,7 @@ export function ChangelogEntryPageClient({
                     </h3>
                   ),
                   p: ({ children }) => (
-                    <p className="mt-1 text-sm leading-6 text-black/60 dark:text-white/60">
+                    <p className="mt-1 text-sm leading-6 text-black/70 dark:text-white/70">
                       {children}
                     </p>
                   ),
@@ -186,7 +186,7 @@ export function ChangelogEntryPageClient({
               )}
               className="group rounded-xl border border-black/10 bg-white/60 p-4 transition hover:border-black/25 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-white/25 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
             >
-              <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-caps-tight text-black/45 dark:text-white/45">
+              <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                 <FiArrowLeft aria-hidden /> Previous release
               </span>
               <span className="mt-2 block text-sm font-semibold group-hover:underline">
@@ -204,7 +204,7 @@ export function ChangelogEntryPageClient({
               )}
               className="group rounded-xl border border-black/10 bg-white/60 p-4 text-right transition hover:border-black/25 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-white/25 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
             >
-              <span className="flex items-center justify-end gap-2 text-xs font-semibold uppercase tracking-caps-tight text-black/45 dark:text-white/45">
+              <span className="flex items-center justify-end gap-2 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                 Next release <FiArrowRight aria-hidden />
               </span>
               <span className="mt-2 block text-sm font-semibold group-hover:underline">

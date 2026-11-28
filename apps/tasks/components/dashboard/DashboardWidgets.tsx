@@ -31,7 +31,7 @@ export const boundedWidgetPage = (page: number, total: number) =>
 
 export function StatusBadge({ status }: { status?: Status }) {
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-black/65 dark:text-white/65">
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-black/70 dark:text-white/70">
       <span
         aria-hidden
         className="h-2 w-2 rounded-full"
@@ -79,7 +79,7 @@ export function DashboardTaskList({
                 </span>
                 <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <StatusBadge status={statuses.get(task.status_id)} />
-                  <span className="inline-flex items-center gap-1.5 text-xs text-black/55 dark:text-white/55">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-black/70 dark:text-white/70">
                     <Avatar
                       name={
                         assignee ? profileDisplayName(assignee) : "Unassigned"
@@ -93,7 +93,7 @@ export function DashboardTaskList({
                   </span>
                 </span>
               </span>
-              <span className="flex items-center gap-2 text-xs font-medium text-black/50 dark:text-white/50">
+              <span className="flex items-center gap-2 text-xs font-medium text-black/70 dark:text-white/70">
                 {task.due_date
                   ? formatCalendarDay(task.due_date)
                   : "No due date"}
@@ -127,7 +127,7 @@ export function SectionCard({
     gold: "bg-amber-500/12 text-amber-700 dark:bg-amber-400/15 dark:text-amber-200",
     green:
       "bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-200",
-    neutral: "bg-black/5 text-black/55 dark:bg-white/10 dark:text-white/60",
+    neutral: "bg-black/5 text-black/70 dark:bg-white/10 dark:text-white/70",
     violet:
       "bg-violet-500/10 text-violet-700 dark:bg-violet-400/15 dark:text-violet-200",
   };
@@ -184,7 +184,7 @@ export function WidgetPagination({
   const end = Math.min(start + widgetPageSize - 1, total);
   return (
     <div className="flex items-center gap-3 border-t border-black/[0.07] px-4 py-3 dark:border-white/10">
-      <p className="mr-auto text-xs font-medium text-black/55 dark:text-white/55">
+      <p className="mr-auto text-xs font-medium text-black/70 dark:text-white/70">
         Showing {start}–{end} of {total}
       </p>
       <IconButton

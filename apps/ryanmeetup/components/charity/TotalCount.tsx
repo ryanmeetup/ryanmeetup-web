@@ -48,7 +48,7 @@ const TotalCount = (props: TotalCountProps) => {
           <div className="block xl:hidden text-lg xl:text-xl uppercase tracking-widest text-black/70 mb-4 text-center dark:text-white/80">
             HAS RAISED
           </div>
-          <div className="mt-2 text-6xl md:text-[10rem] font-black text-center leading-none text-black/90 dark:text-white">
+          <div className="mt-2 text-6xl md:text-[10rem] font-black text-center leading-none text-black dark:text-white">
             {fmt(animatedGrand)}
           </div>
           <div className="text-lg xl:text-xl uppercase tracking-widest text-black/70 mt-4 xl:mt-10 text-center dark:text-white/80">

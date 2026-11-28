@@ -31,7 +31,7 @@ const tagStyles: Record<CellState, string> = {
   streak:
     "border-orange-500/40 bg-orange-500/10 text-orange-700 dark:border-orange-400/40 dark:bg-orange-400/10 dark:text-orange-300",
   missed:
-    "border-black/10 bg-transparent text-black/40 dark:border-white/10 dark:text-white/40",
+    "border-black/10 bg-transparent text-black/70 dark:border-white/10 dark:text-white/70",
 };
 
 // The squares stretch to share the column between them, so a wide screen gets
@@ -122,7 +122,7 @@ const AttendanceStrip = (props: AttendanceStripProps) => {
           `w-0 min-w-full` keeps the names from contributing their own width, so
           they wrap inside the squares rather than widening the column. */}
       <div className="flex w-0 min-w-full flex-wrap items-center gap-1 text-2xs leading-none">
-        <span className="uppercase tracking-wider text-black/50 dark:text-white/50">
+        <span className="uppercase tracking-wider text-black/70 dark:text-white/70">
           Latest
         </span>
         {recent.map((cell) => (
@@ -134,7 +134,7 @@ const AttendanceStrip = (props: AttendanceStripProps) => {
           </span>
         ))}
         {olderCount > 0 && (
-          <span className="px-0.5 text-black/50 dark:text-white/50">
+          <span className="px-0.5 text-black/70 dark:text-white/70">
             + {olderCount} earlier
           </span>
         )}
@@ -170,7 +170,7 @@ const AttendanceRoster = (props: AttendanceRosterProps) => {
 };
 
 const AttendanceLegend = () => (
-  <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-2xs text-black/60 dark:text-white/60">
+  <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-2xs text-black/70 dark:text-white/70">
     {legendKeys.map(({ state, label }) => (
       <span key={state} className="inline-flex items-center gap-2">
         <span className={`h-3 w-3 rounded-sm border ${cellStyles[state]}`} />

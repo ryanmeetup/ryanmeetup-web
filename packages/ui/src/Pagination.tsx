@@ -62,7 +62,7 @@ export function Pagination({
         className,
       )}
     >
-      <p className="text-black/60 dark:text-white/60">
+      <p className="text-black/70 dark:text-white/70">
         Showing {start}–{end}{!hasMore && ` of ${totalCount}`} {countLabel}
       </p>
       <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-start">
@@ -76,7 +76,7 @@ export function Pagination({
             value: String(size),
           }))}
         />
-        <span className="whitespace-nowrap px-1 text-xs text-black/60 dark:text-white/60">
+        <span className="whitespace-nowrap px-1 text-xs text-black/70 dark:text-white/70">
           Page {currentPage}{!hasMore && ` of ${totalPages}`}
         </span>
         <IconButton

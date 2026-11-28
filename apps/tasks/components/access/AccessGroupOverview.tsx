@@ -47,7 +47,7 @@ function AccessItem({
         >
           {item.name}
         </p>
-        <p className="mt-0.5 text-xs text-black/55 dark:text-white/55">
+        <p className="mt-0.5 text-xs text-black/70 dark:text-white/70">
           {item.reason}
         </p>
       </div>
@@ -87,7 +87,7 @@ function AccessList({
   const row = { busy, groupName, onChange };
   if (items.length === 0 && unavailable.length === 0)
     return (
-      <p className="mt-4 text-sm text-black/55 dark:text-white/55">
+      <p className="mt-4 text-sm text-black/70 dark:text-white/70">
         Nothing to show yet.
       </p>
     );
@@ -103,13 +103,13 @@ function AccessList({
           ))}
         </ul>
       ) : (
-        <p className="px-1 text-sm text-black/55 dark:text-white/55">
+        <p className="px-1 text-sm text-black/70 dark:text-white/70">
           No access from this group.
         </p>
       )}
       {unavailable.length > 0 && (
         <>
-          <p className="px-1 pt-2 text-xs font-semibold uppercase tracking-wider text-black/55 dark:text-white/55">
+          <p className="px-1 pt-2 text-xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
             Not available · {unavailable.length}
           </p>
           <ul className="space-y-2">
@@ -151,7 +151,7 @@ function ResourceCard({
         <h3 className="flex items-center gap-2 font-semibold">
           {icon} {title}
         </h3>
-        <span className="text-xs font-semibold text-black/55 dark:text-white/55">
+        <span className="text-xs font-semibold text-black/70 dark:text-white/70">
           {items.length} of {total}
         </span>
       </div>
@@ -206,7 +206,7 @@ export function AccessGroupOverview({
         <h2 id="effective-access-heading" className="text-xl font-semibold">
           Effective access
         </h2>
-        <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+        <p className="mt-1 text-sm text-black/70 dark:text-white/70">
           What membership in this group currently opens, with the rule behind
           each. Add anything it cannot open, or remove what is selected for it
           directly. Open and inherited access change where that rule lives.
@@ -245,7 +245,7 @@ export function AccessGroupOverview({
         <FiCalendar aria-hidden className="mt-0.5 shrink-0" />
         <div>
           <p className="font-semibold">Google Calendar feed</p>
-          <p className="mt-1 text-black/65 dark:text-white/65">
+          <p className="mt-1 text-black/70 dark:text-white/70">
             {overview.calendarReason ??
               "Not available. The group must be able to open Calendar and have the feed permission directly or through tier inheritance."}
           </p>

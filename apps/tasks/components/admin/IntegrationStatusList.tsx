@@ -94,7 +94,7 @@ const stateStyle: Record<IntegrationState, string> = {
   configured:
     "border-blue-500/30 bg-blue-500/10 text-blue-800 dark:border-blue-400/30 dark:bg-blue-500/15 dark:text-blue-200",
   disabled:
-    "border-black/10 bg-black/5 text-black/60 dark:border-white/10 dark:bg-white/5 dark:text-white/60",
+    "border-black/10 bg-black/5 text-black/70 dark:border-white/10 dark:bg-white/5 dark:text-white/70",
   attention:
     "border-amber-500/35 bg-amber-500/15 text-amber-900 dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-100",
   missing:
@@ -117,7 +117,7 @@ const presentCard =
 
 /** The env var (or config file) a value comes from, as a code badge. */
 const sourceBadge =
-  "shrink-0 rounded-md border border-black/10 bg-black/[0.05] px-2 py-0.5 font-mono text-2xs text-black/60 dark:border-white/10 dark:bg-white/[0.07] dark:text-white/60";
+  "shrink-0 rounded-md border border-black/10 bg-black/[0.05] px-2 py-0.5 font-mono text-2xs text-black/70 dark:border-white/10 dark:bg-white/[0.07] dark:text-white/70";
 
 /**
  * Credential and integration state. Values are masked upstream in
@@ -213,7 +213,7 @@ export function IntegrationStatusList({
                       {stateLabel[integration.state]}
                     </span>
                   </span>
-                  <span className="mt-1 block text-sm text-black/55 dark:text-white/55">
+                  <span className="mt-1 block text-sm text-black/70 dark:text-white/70">
                     {integration.blurb}
                   </span>
                   {integration.consequence ? (
@@ -226,7 +226,7 @@ export function IntegrationStatusList({
                     </span>
                   ) : null}
                 </span>
-                <span className="flex shrink-0 items-center gap-2 pt-0.5 text-xs text-black/40 dark:text-white/40">
+                <span className="flex shrink-0 items-center gap-2 pt-0.5 text-xs text-black/70 dark:text-white/70">
                   <span className="hidden sm:inline">
                     {integration.facts.length} setting
                     {integration.facts.length === 1 ? "" : "s"}
@@ -254,7 +254,7 @@ export function IntegrationStatusList({
                     <FiBookOpen aria-hidden className="h-3.5 w-3.5" />
                     How to set this up
                   </button>
-                  <span className="text-xs text-black/50 dark:text-white/50">
+                  <span className="text-xs text-black/70 dark:text-white/70">
                     {integration.setup.steps.length} step
                     {integration.setup.steps.length === 1 ? "" : "s"}
                     {integration.setup.variables.length
@@ -275,9 +275,9 @@ export function IntegrationStatusList({
                       >
                         <FactIcon
                           aria-hidden
-                          className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-black/30 dark:text-white/30"
+                          className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-black/50 dark:text-white/50"
                         />
-                        <dt className="whitespace-nowrap text-xs uppercase tracking-caps-tight text-black/45 dark:text-white/45">
+                        <dt className="whitespace-nowrap text-xs uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                           {fact.label}
                         </dt>
                         <dd

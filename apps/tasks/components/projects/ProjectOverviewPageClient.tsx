@@ -84,7 +84,7 @@ const chipClassName =
 const dueChipToneClass = {
   danger: "text-red-700 dark:text-red-300",
   warning: "text-amber-700 dark:text-amber-300",
-  neutral: "text-black/65 dark:text-white/70",
+  neutral: "text-black/70 dark:text-white/70",
 } as const;
 
 function SectionHeading({
@@ -98,7 +98,7 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-center gap-3 border-b border-black/10 px-4 py-3.5 dark:border-white/10 sm:px-5">
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-black/5 text-black/55 dark:bg-white/10 dark:text-white/60">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-black/5 text-black/70 dark:bg-white/10 dark:text-white/70">
         {icon}
       </span>
       <h2 className="min-w-0 text-section-title font-semibold">{title}</h2>
@@ -127,7 +127,7 @@ function GroupHeading({
     <div
       className={`flex items-center gap-3 border-b border-black/10 bg-black/[0.02] px-4 py-2.5 dark:border-white/10 dark:bg-white/[0.025] sm:px-5 ${divider ? "border-t" : ""}`}
     >
-      <h3 className="min-w-0 text-xs font-semibold uppercase tracking-caps-tight text-black/50 dark:text-white/50">
+      <h3 className="min-w-0 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
         {label}
       </h3>
       {action && <div className="ml-auto shrink-0">{action}</div>}
@@ -274,7 +274,7 @@ export function ProjectOverviewPageClient({
             kicker={
               <span className="flex flex-wrap items-center gap-2">
                 <span
-                  className={`${chipClassName} text-black/65 dark:text-white/70`}
+                  className={`${chipClassName} text-black/70 dark:text-white/70`}
                 >
                   <span
                     aria-hidden
@@ -284,7 +284,7 @@ export function ProjectOverviewPageClient({
                   {status.label}
                 </span>
                 <span
-                  className={`${chipClassName} text-black/65 dark:text-white/70`}
+                  className={`${chipClassName} text-black/70 dark:text-white/70`}
                 >
                   <FiClock aria-hidden className="h-3 w-3" />
                   {/* A project with no start date of its own is dated by the
@@ -294,7 +294,7 @@ export function ProjectOverviewPageClient({
                   {formatCalendarDate(timeline.start.date)}
                 </span>
                 <span
-                  className={`${chipClassName} text-black/65 dark:text-white/70`}
+                  className={`${chipClassName} text-black/70 dark:text-white/70`}
                 >
                   {timeline.running.ended
                     ? `Ran ${timeline.running.label}`
@@ -464,7 +464,7 @@ export function ProjectOverviewPageClient({
                               {task.title}
                             </span>
                             <span
-                              className={`mt-1.5 block text-xs font-medium ${tone === "danger" ? "text-red-700 dark:text-red-300" : tone === "warning" ? "text-amber-700 dark:text-amber-300" : "text-black/55 dark:text-white/55"}`}
+                              className={`mt-1.5 block text-xs font-medium ${tone === "danger" ? "text-red-700 dark:text-red-300" : tone === "warning" ? "text-amber-700 dark:text-amber-300" : "text-black/70 dark:text-white/70"}`}
                             >
                               {reason}
                             </span>
@@ -478,7 +478,7 @@ export function ProjectOverviewPageClient({
                             />
                             <FiArrowRight
                               aria-hidden
-                              className="text-black/35 transition-transform group-hover:translate-x-0.5 dark:text-white/35"
+                              className="text-black/50 transition-transform group-hover:translate-x-0.5 dark:text-white/50"
                             />
                           </span>
                         </Link>
@@ -765,7 +765,7 @@ function UpcomingDate({
       />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold">{item.title}</span>
-        <span className="mt-0.5 block text-xs text-black/55 dark:text-white/55">
+        <span className="mt-0.5 block text-xs text-black/70 dark:text-white/70">
           {formatCalendarDate(item.start)}
           {item.meta ? ` · ${item.meta}` : ""}
         </span>

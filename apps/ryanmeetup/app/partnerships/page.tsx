@@ -182,7 +182,7 @@ const PartnershipsPage = () => (
                     <span className="text-3xl font-bold leading-none title">
                       ${lowestMonthlyBackerPrice}
                     </span>
-                    <span className="text-base font-semibold text-black/60 dark:text-white/60">
+                    <span className="text-base font-semibold text-black/70 dark:text-white/70">
                       /month
                     </span>
                   </p>
@@ -248,7 +248,7 @@ const PartnershipsPage = () => (
               >
                 Start the conversation
               </Button.Link>
-              <Text className="text-xs text-black/60 dark:text-white/60">
+              <Text className="text-xs text-black/70 dark:text-white/70">
                 Sponsoring an event is the usual route, but a strong idea can
                 become its own format. If you just want to support the Ryans,
                 Monthly Backers is the simpler path.
@@ -428,7 +428,7 @@ const PartnershipsPage = () => (
               ))}
             </div>
 
-            <Text className="text-sm text-black/60 dark:text-white/60">
+            <Text className="text-sm text-black/70 dark:text-white/70">
               Not sure which one fits? Pick &ldquo;Not sure yet&rdquo; in the{" "}
               <a
                 className="underline underline-offset-4"

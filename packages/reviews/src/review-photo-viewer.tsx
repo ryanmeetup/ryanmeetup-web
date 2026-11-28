@@ -45,7 +45,7 @@ function FittedReviewPhoto({ url, alt }: { url: string; alt: string }) {
   // the image loads eagerly, invisible, beside it.
   return <>
     {!loaded && <div className={`${placeholderBox} animate-pulse rounded-lg bg-black/5 motion-reduce:animate-none dark:bg-white/5`}>
-      <Spinner size={24} label="Loading photo" className="text-black/60 dark:text-white/60" />
+      <Spinner size={24} label="Loading photo" className="text-black/70 dark:text-white/70" />
     </div>}
     <Image key={attempt} src={url} alt={alt} unoptimized loading="eager" width={0} height={0} sizes="(max-width: 639px) 90vw, 1200px"
       className={`${loaded ? "block" : "pointer-events-none absolute opacity-0"} h-auto w-auto max-w-[calc(100vw-5rem)] rounded-lg ${photoMaxHeight}`}

@@ -79,7 +79,7 @@ function SortableLinkRow({
         <button
           type="button"
           aria-label={`Drag to reorder “${link.label || "link"}”`}
-          className="grid h-9 w-7 shrink-0 touch-none cursor-grab place-items-center rounded-lg text-black/35 transition hover:bg-black/5 hover:text-black/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 active:cursor-grabbing dark:text-white/35 dark:hover:bg-white/10 dark:hover:text-white/65 dark:focus-visible:ring-white/30"
+          className="grid h-9 w-7 shrink-0 touch-none cursor-grab place-items-center rounded-lg text-black/50 transition hover:bg-black/5 hover:text-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 active:cursor-grabbing dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white/70 dark:focus-visible:ring-white/30"
           {...attributes}
           {...listeners}
         >
@@ -97,13 +97,13 @@ function SortableLinkRow({
           <span className="block truncate text-sm font-semibold">
             {link.label}
           </span>
-          <span className="block truncate text-xs text-black/50 dark:text-white/50">
+          <span className="block truncate text-xs text-black/70 dark:text-white/70">
             {linkDestination(link.url)}
           </span>
         </span>
         <FiExternalLink
           aria-hidden
-          className="mr-1 shrink-0 text-black/45 dark:text-white/45"
+          className="mr-1 shrink-0 text-black/50 dark:text-white/50"
         />
       </a>
       <IconButton
@@ -212,7 +212,7 @@ export function ResourceLinksFields({
             </h3>
             {links.length > 0 && <CountBadge>{links.length}</CountBadge>}
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-black/55 dark:text-white/55">
+          <p className="mt-1 text-xs leading-relaxed text-black/70 dark:text-white/70">
             {hint}
           </p>
         </div>
@@ -334,7 +334,7 @@ export function ResourceLinksFields({
         </DndContext>
       ) : (
         editingIndex === null && (
-          <p className="mt-4 rounded-xl border border-dashed border-black/10 px-3 py-5 text-center text-xs text-black/45 dark:border-white/10 dark:text-white/45">
+          <p className="mt-4 rounded-xl border border-dashed border-black/10 px-3 py-5 text-center text-xs text-black/70 dark:border-white/10 dark:text-white/70">
             No links attached yet.
           </p>
         )

@@ -106,7 +106,7 @@ export function HomeHero({ bandFacts }: { bandFacts: string[] }) {
                 >
                   Merch with your name on it.
                 </Heading>
-                <Text className="mt-3 max-w-md text-balance text-base !text-white/85 sm:mt-4 sm:text-lg">
+                <Text className="mt-3 max-w-md text-balance text-base !text-white sm:mt-4 sm:text-lg">
                   Shirts, hats, and everyday goods for the world’s most organized first name.
                 </Text>
               </div>

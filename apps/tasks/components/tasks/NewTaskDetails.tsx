@@ -157,7 +157,7 @@ export function NewTaskDetails({
                     {item.completed && <FiCheck aria-hidden />}
                   </span>
                   <span
-                    className={`min-w-0 flex-1 text-sm ${item.completed ? "text-black/45 line-through dark:text-white/45" : ""}`}
+                    className={`min-w-0 flex-1 text-sm ${item.completed ? "text-black/70 line-through dark:text-white/70" : ""}`}
                   >
                     {item.title}
                   </span>
@@ -222,12 +222,12 @@ export function NewTaskDetails({
             key={`${file.name}-${file.size}-${index}`}
             className="flex items-center gap-3 rounded-xl border border-black/10 p-2 dark:border-white/10"
           >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-black/5 text-black/55 dark:bg-white/5 dark:text-white/55">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-black/5 text-black/70 dark:bg-white/5 dark:text-white/70">
               <FiFile aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">{file.name}</p>
-              <p className="text-xs text-black/50 dark:text-white/50">
+              <p className="text-xs text-black/70 dark:text-white/70">
                 {formatFileSize(file.size)}
               </p>
             </div>
@@ -315,9 +315,9 @@ export function NewTaskDetails({
             addFiles(Array.from(event.dataTransfer.files));
           }}
         >
-          <FiPaperclip className="mx-auto mb-2 h-5 w-5 text-black/45 dark:text-white/45" />
+          <FiPaperclip className="mx-auto mb-2 h-5 w-5 text-black/50 dark:text-white/50" />
           <p className="text-sm font-semibold">Drop files here</p>
-          <p className="mt-1 text-xs text-black/50 dark:text-white/50">
+          <p className="mt-1 text-xs text-black/70 dark:text-white/70">
             Paste, drop, or choose files · 10 MB maximum per file
           </p>
           <Button

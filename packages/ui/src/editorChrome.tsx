@@ -53,7 +53,7 @@ export function EditorHeader({
           {title}
         </Title>
         {description && (
-          <Description className="mt-3 text-sm leading-relaxed text-black/65 dark:text-white/65">
+          <Description className="mt-3 text-sm leading-relaxed text-black/70 dark:text-white/70">
             {description}
           </Description>
         )}

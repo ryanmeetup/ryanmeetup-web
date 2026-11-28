@@ -257,7 +257,7 @@ export function TaskChecklistPanel({
                           {item.is_completed && <FiCheck aria-hidden />}
                         </span>
                         <span
-                          className={`min-w-0 flex-1 text-sm ${item.is_completed ? "text-black/45 line-through dark:text-white/45" : ""}`}
+                          className={`min-w-0 flex-1 text-sm ${item.is_completed ? "text-black/70 line-through dark:text-white/70" : ""}`}
                         >
                           {item.title}
                         </span>
@@ -296,7 +296,7 @@ export function TaskChecklistPanel({
           onClick={toggleExpanded}
           aria-expanded={expanded}
           aria-controls="task-checklist-items"
-          className="cursor-pointer text-xs font-semibold text-black/55 lg:hidden underline decoration-black/25 underline-offset-2 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/55 dark:decoration-white/25 dark:hover:text-white dark:focus-visible:ring-white/40"
+          className="cursor-pointer text-xs font-semibold text-black/70 lg:hidden underline decoration-black/25 underline-offset-2 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:decoration-white/25 dark:hover:text-white dark:focus-visible:ring-white/40"
         >
           {expanded ? "Show fewer" : `Show all ${items.length} items`}
         </button>

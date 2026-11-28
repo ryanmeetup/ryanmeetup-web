@@ -11,7 +11,7 @@ export default function Loading() {
       <Spinner
         size={28}
         label="Loading page content"
-        className="text-black/45 dark:text-white/45"
+        className="text-black/70 dark:text-white/70"
       />
     </div>
   );

@@ -162,7 +162,7 @@ export function TaskCommentsPanel({
                   <strong className="font-semibold text-black dark:text-white">
                     {author}
                   </strong>
-                  <span className="flex flex-wrap items-center gap-1.5 text-xs text-black/45 dark:text-white/45">
+                  <span className="flex flex-wrap items-center gap-1.5 text-xs text-black/70 dark:text-white/70">
                     <time>{formatTimestamp(item.created_at)}</time>
                     {item.edited_at && (
                       <span
@@ -201,7 +201,7 @@ export function TaskCommentsPanel({
                   type="button"
                   variant="ghost"
                   size="xs"
-                  className="-ml-3 mt-1 text-black/55 dark:text-white/55"
+                  className="-ml-3 mt-1 text-black/70 dark:text-white/70"
                   leftIcon={<FiCornerUpLeft aria-hidden />}
                   onClick={() => onStartReply(item)}
                 >

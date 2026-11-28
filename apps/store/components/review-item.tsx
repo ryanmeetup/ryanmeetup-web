@@ -17,7 +17,7 @@ export function ReviewItemThumbnail({ href, image }: { href?: string | null; ima
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const picture = image && image.url !== failedUrl
     ? <Image src={image.url} alt="" width={112} height={112} sizes="(min-width: 640px) 112px, 80px" className="size-20 rounded-lg object-cover sm:size-28" onError={() => setFailedUrl(image.url)} />
-    : <span className="flex size-20 items-center justify-center rounded-lg bg-black/5 sm:size-28 dark:bg-white/10"><FiPackage className="size-5 text-black/60 dark:text-white/60" /></span>;
+    : <span className="flex size-20 items-center justify-center rounded-lg bg-black/5 sm:size-28 dark:bg-white/10"><FiPackage className="size-5 text-black/70 dark:text-white/70" /></span>;
   return href
     ? <Link href={href} className={`shrink-0 rounded-lg ${focusRing}`} tabIndex={-1} aria-hidden>{picture}</Link>
     : <span className="shrink-0" aria-hidden>{picture}</span>;
@@ -37,7 +37,7 @@ export function ReviewItemDetails({ rows }: { rows: ReviewItemRow[] }) {
     <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1">
       {rows.map((row) => (
         <div key={row.label} className="contents">
-          <dt className="text-xs font-semibold uppercase tracking-caps-tight text-black/60 dark:text-white/60">{row.label}</dt>
+          <dt className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">{row.label}</dt>
           <dd className="min-w-0 text-sm text-black/80 wrap-anywhere dark:text-white/80">{row.value}</dd>
         </div>
       ))}

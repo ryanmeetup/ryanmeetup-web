@@ -213,7 +213,7 @@ const DropdownSelect = ({
               if (event.key === "Enter" || event.key === " ")
                 event.stopPropagation();
             }}
-            className={`flex w-full cursor-pointer items-center gap-2 rounded-t-lg border-b border-black/10 px-3 pb-2 pt-2 text-left text-2xs font-semibold uppercase tracking-caps transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 disabled:cursor-default disabled:hover:opacity-100 dark:border-white/10 dark:focus-visible:ring-white/20 ${group.textClassName ?? "text-black/55 dark:text-white/55"}`}
+            className={`flex w-full cursor-pointer items-center gap-2 rounded-t-lg border-b border-black/10 px-3 pb-2 pt-2 text-left text-2xs font-semibold uppercase tracking-caps transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 disabled:cursor-default disabled:hover:opacity-100 dark:border-white/10 dark:focus-visible:ring-white/20 ${group.textClassName ?? "text-black/70 dark:text-white/70"}`}
           >
             {group.icon}
             <span className="min-w-0 flex-1 truncate">{group.label}</span>
@@ -260,7 +260,7 @@ const DropdownSelect = ({
       >
         {!field && (
           <span
-            className={`${stackLabelOnMobile ? "text-2xs font-semibold uppercase tracking-wider text-black/55 dark:text-white/55 lg:text-xs lg:normal-case lg:tracking-normal" : "text-black/50 dark:text-white/50"}`}
+            className={`${stackLabelOnMobile ? "text-2xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70 lg:text-xs lg:normal-case lg:tracking-normal" : "text-black/70 dark:text-white/70"}`}
           >
             {label}
           </span>
@@ -284,7 +284,7 @@ const DropdownSelect = ({
         </span>
         <FiChevronDown
           aria-hidden
-          className="ml-auto shrink-0 text-black/40 dark:text-white/40"
+          className="ml-auto shrink-0 text-black/50 dark:text-white/50"
         />
       </ListboxButton>
       <Transition
@@ -308,7 +308,7 @@ const DropdownSelect = ({
             <div className="flex items-center gap-2 rounded-lg border border-black/15 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-black/20 dark:border-white/15 dark:bg-white/10 dark:focus-within:ring-white/20">
               <FiSearch
                 aria-hidden
-                className="shrink-0 text-black/40 dark:text-white/40"
+                className="shrink-0 text-black/50 dark:text-white/50"
               />
               <input
                 id={searchId}
@@ -318,7 +318,7 @@ const DropdownSelect = ({
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={handleInputKeyDown}
                 placeholder={searchPlaceholder}
-                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-black/45 dark:placeholder:text-white/45"
+                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-black/70 dark:placeholder:text-white/70"
               />
             </div>
           </div>
@@ -329,7 +329,7 @@ const DropdownSelect = ({
             {renderOptions()}
           </div>
           {visibleOptions.length === 0 && (
-            <p className="px-3 py-4 text-center text-sm text-black/60 dark:text-white/60">
+            <p className="px-3 py-4 text-center text-sm text-black/70 dark:text-white/70">
               No matching options
             </p>
           )}

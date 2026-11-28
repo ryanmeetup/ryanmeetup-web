@@ -51,7 +51,7 @@ export default function ErrorPage({
           <Spinner
             size={20}
             label="Loading your workspace"
-            className="text-black/45 dark:text-white/45"
+            className="text-black/70 dark:text-white/70"
           />
           Loading your workspace…
         </div>

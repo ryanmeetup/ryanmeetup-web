@@ -123,7 +123,7 @@ export function TaskActivityPanel({
                     : item.action}
                 </p>
                 {statusChange && (
-                  <div className="mt-1 text-xs text-black/60 dark:text-white/60">
+                  <div className="mt-1 text-xs text-black/70 dark:text-white/70">
                     <ActivityStatusChange
                       from={statusChange.from}
                       to={statusChange.to}
@@ -131,10 +131,10 @@ export function TaskActivityPanel({
                   </div>
                 )}
                 <ActivityChangeList changes={changes} className="mt-1" />
-                <p className="mt-1 flex items-center gap-2 text-xs text-black/45 dark:text-white/45">
+                <p className="mt-1 flex items-center gap-2 text-xs text-black/70 dark:text-white/70">
                   <FiClock
                     aria-hidden
-                    className="h-3.5 w-3.5 shrink-0 text-black/30 dark:text-white/30"
+                    className="h-3.5 w-3.5 shrink-0 text-black/50 dark:text-white/50"
                   />
                   <time dateTime={item.created_at}>
                     {formatTimestamp(item.created_at)}

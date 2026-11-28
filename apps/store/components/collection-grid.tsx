@@ -144,7 +144,7 @@ function CollapsibleCollection({ from, collection, grouping = false, products, e
           <span id={`${id}-count`} className="whitespace-nowrap font-sans text-xs font-semibold tracking-normal text-black/70 dark:text-white/70">
             {products.length} item{products.length === 1 ? "" : "s"}
           </span>
-          <FiChevronDown aria-hidden className={`h-5 w-5 shrink-0 text-black/55 transition-transform duration-200 motion-reduce:transition-none dark:text-white/55 ${open ? "-rotate-180" : ""}`} />
+          <FiChevronDown aria-hidden className={`h-5 w-5 shrink-0 text-black/70 transition-transform duration-200 motion-reduce:transition-none dark:text-white/70 ${open ? "-rotate-180" : ""}`} />
         </button>
       </Heading>
       {/* Keep spacing inside the clipped content so closed panels occupy no height. */}

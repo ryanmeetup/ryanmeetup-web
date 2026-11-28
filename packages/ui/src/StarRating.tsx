@@ -123,7 +123,7 @@ function RatingBurst({ rating }: { rating: number }) {
 function RatingStar({ fill }: { fill: number }) {
   return (
     <span className="relative block size-full" aria-hidden="true">
-      <FiStar className="size-full text-black/30 dark:text-white/30" />
+      <FiStar className="size-full text-black/50 dark:text-white/50" />
       <FiStar
         className="absolute inset-0 size-full fill-amber-400 text-amber-400"
         style={{ clipPath: `inset(0 ${(1 - fill) * 100}% 0 0)` }}

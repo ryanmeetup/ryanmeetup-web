@@ -22,7 +22,7 @@ const Pill = (props: PillProps) => {
     "inline-flex items-center justify-center rounded-full border uppercase";
   const variantStyles = {
     default:
-      "border-black/20 bg-white/90 px-4 py-1 font-semibold text-black/80 shadow-sm dark:border-white/25 dark:bg-white/15 dark:text-white/85",
+      "border-black/20 bg-white/90 px-4 py-1 font-semibold text-black/80 shadow-sm dark:border-white/25 dark:bg-white/15 dark:text-white",
     subtle:
       "border-black/10 bg-white/80 px-3 py-1 font-normal text-black/70 shadow-none dark:border-white/15 dark:bg-white/5 dark:text-white/70",
     overlay: "border-white/30 bg-black/60 text-white",
@@ -31,7 +31,7 @@ const Pill = (props: PillProps) => {
     // Green for a status that just went right, like a cart's newest line.
     success:
       "gap-1.5 border-emerald-600 bg-emerald-50 font-semibold text-emerald-800 shadow-sm dark:border-emerald-400 dark:bg-emerald-400/15 dark:text-emerald-200",
-    code: "rounded-md border-black/10 bg-black/[0.045] font-mono font-medium !normal-case text-black/75 shadow-none dark:border-white/10 dark:bg-white/[0.07] dark:text-white/75",
+    code: "rounded-md border-black/10 bg-black/[0.045] font-mono font-medium !normal-case text-black/80 shadow-none dark:border-white/10 dark:bg-white/[0.07] dark:text-white/80",
   };
   // Letter-spacing has exactly one source. When both the variant and the size
   // set it, which one wins depends on stylesheet order rather than intent.

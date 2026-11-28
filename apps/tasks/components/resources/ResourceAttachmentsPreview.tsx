@@ -62,7 +62,7 @@ export function ResourceAttachmentsPreview({
         {openNote?.body && (
           <FormattedText
             text={openNote.body}
-            className="text-sm leading-relaxed text-black/75 dark:text-white/75"
+            className="text-sm leading-relaxed text-black/80 dark:text-white/80"
           />
         )}
       </Modal>

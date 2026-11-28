@@ -47,7 +47,7 @@ function ReviewCell({ review }: { review: ModerationReview }) {
   return <div className="space-y-3 @min-[54rem]:max-w-md">
     {versions.map(({ revision, label }, index) => <section key={revision.id} aria-label={label}
       className={`min-w-0 space-y-1 ${index > 0 ? "border-t border-black/10 pt-3 dark:border-white/10" : ""}`}>
-      {labelled && <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/60 dark:text-white/60">{label}</p>}
+      {labelled && <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">{label}</p>}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <RatingStars rating={revision.rating} />
         {index === 0 && <ReviewVerificationBadge kind={moderationVerification(review)} />}
@@ -56,9 +56,9 @@ function ReviewCell({ review }: { review: ModerationReview }) {
       <p className="whitespace-pre-wrap text-black/70 wrap-anywhere dark:text-white/70">{revision.body}</p>
     </section>)}
     {review.reply && <section aria-label="Reply from Ryan Meetup" className="space-y-1 border-l-2 border-black/15 pl-3 text-xs dark:border-white/20">
-      <p className="font-semibold">Reply from Ryan Meetup <span className="font-normal text-black/60 dark:text-white/60">· <time dateTime={review.reply.updatedAt}>{formatTimestamp(review.reply.updatedAt)}</time></span></p>
+      <p className="font-semibold">Reply from Ryan Meetup <span className="font-normal text-black/70 dark:text-white/70">· <time dateTime={review.reply.updatedAt}>{formatTimestamp(review.reply.updatedAt)}</time></span></p>
       <p className="whitespace-pre-wrap text-black/70 wrap-anywhere dark:text-white/70">{review.reply.body}</p>
-      {review.state !== "active" && <p className="text-black/60 dark:text-white/60">Not public while the review is {review.state}.</p>}
+      {review.state !== "active" && <p className="text-black/70 dark:text-white/70">Not public while the review is {review.state}.</p>}
     </section>}
   </div>;
 }

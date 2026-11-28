@@ -128,7 +128,7 @@ export function LoginForm({ notice = "" }: { notice?: string }) {
           <div className="-mt-2 flex justify-end">
             <Link
               href="/forgot-password"
-              className="text-sm font-semibold text-black/65 underline-offset-4 hover:text-black hover:underline focus:outline-none focus:ring-2 focus:ring-black/30 dark:text-white/65 dark:hover:text-white dark:focus:ring-white/30"
+              className="text-sm font-semibold text-black/70 underline-offset-4 hover:text-black hover:underline focus:outline-none focus:ring-2 focus:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus:ring-white/30"
             >
               Forgot password?
             </Link>

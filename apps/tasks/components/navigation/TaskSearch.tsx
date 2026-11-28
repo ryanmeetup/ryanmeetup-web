@@ -226,7 +226,7 @@ export function TaskSearch({
     >
       <FiSearch
         aria-hidden
-        className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-black/40 sm:left-3 sm:text-base dark:text-white/40"
+        className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-black/50 sm:left-3 sm:text-base dark:text-white/50"
       />
       {/* Search values and placeholders use the same compact text scale. */}
       <input
@@ -269,7 +269,7 @@ export function TaskSearch({
             clear();
             inputRef.current?.focus();
           }}
-          className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-md text-black/55 hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40"
+          className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-md text-black/70 hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40"
         >
           <FiX aria-hidden />
         </button>
@@ -278,7 +278,7 @@ export function TaskSearch({
         <span
           role="status"
           aria-label="Finding tasks"
-          className="absolute right-11 top-1/2 -translate-y-1/2 text-black/45 dark:text-white/45"
+          className="absolute right-11 top-1/2 -translate-y-1/2 text-black/70 dark:text-white/70"
         >
           <FiLoader className="animate-spin motion-reduce:animate-none" />
         </span>

@@ -125,7 +125,7 @@ const MonthlyBackerTiers = () => (
         </div>
       </div>
 
-      <Text className="border-t border-black/10 pt-4 text-xs leading-5 text-black/60 dark:border-white/10 dark:text-white/60">
+      <Text className="border-t border-black/10 pt-4 text-xs leading-5 text-black/70 dark:border-white/10 dark:text-white/70">
         Newsletter benefits begin when the monthly newsletter is actively
         publishing. Monthly Backers receive visibility, not dedicated email
         blasts or access to private community spaces.

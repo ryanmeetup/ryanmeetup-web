@@ -77,7 +77,7 @@ export function AttachmentNoteEditor({
           disabled={saving}
           onChange={(event) => setBody(event.target.value)}
         />
-        <p className="text-xs text-black/55 dark:text-white/55">
+        <p className="text-xs text-black/70 dark:text-white/70">
           Format with headings, lists, links, and other Markdown.
         </p>
       </div>

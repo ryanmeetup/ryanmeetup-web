@@ -173,7 +173,7 @@ const TeamMapView = ({ teams, className, onExpand }: TeamMapViewProps) => {
               ) : (
                 <span
                   aria-disabled="true"
-                  className="cursor-not-allowed text-sm font-semibold text-black/50"
+                  className="cursor-not-allowed text-sm font-semibold text-black/70"
                 >
                   Tickets soon
                   <span className="sr-only"> for {selected.name}: not on sale yet</span>

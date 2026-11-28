@@ -329,7 +329,7 @@ export function ContactsPageClient({
                                         <span
                                           role="img"
                                           aria-label={`${contact.display_name} image`}
-                                          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-black/10 bg-black/5 bg-cover bg-center text-sm font-semibold text-black/50 dark:border-white/10 dark:bg-white/10 dark:text-white/50"
+                                          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-black/10 bg-black/5 bg-cover bg-center text-sm font-semibold text-black/70 dark:border-white/10 dark:bg-white/10 dark:text-white/70"
                                           style={
                                             contact.image_url
                                               ? {
@@ -371,7 +371,7 @@ export function ContactsPageClient({
                                     </div>
                                   </div>
                                   {contact.notes && (
-                                    <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-black/65 dark:text-white/65">
+                                    <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-black/70 dark:text-white/70">
                                       {contact.notes}
                                     </p>
                                   )}
@@ -383,7 +383,7 @@ export function ContactsPageClient({
                                       )}
                                       aria-controls={`contact-people-${contact.id}`}
                                       onClick={() => togglePeople(contact.id)}
-                                      className="flex w-full items-center gap-2 rounded-lg py-3 text-xs font-semibold uppercase tracking-caps text-black/65 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/65 dark:hover:text-white dark:focus-visible:ring-white/30"
+                                      className="flex w-full items-center gap-2 rounded-lg py-3 text-xs font-semibold uppercase tracking-caps text-black/70 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/30"
                                     >
                                       <span>People</span>
                                       <span className="rounded-full bg-black/[0.06] px-2 py-0.5 text-2xs tracking-normal dark:bg-white/10">
@@ -400,7 +400,7 @@ export function ContactsPageClient({
                                     >
                                       <div className="grid divide-y divide-black/10 border-t border-black/10 md:grid-cols-2 md:gap-x-8 md:divide-y-0 dark:divide-white/10 dark:border-white/10">
                                         {contact.people.length === 0 ? (
-                                          <p className="py-4 text-sm text-black/50 dark:text-white/50">
+                                          <p className="py-4 text-sm text-black/70 dark:text-white/70">
                                             No people added yet.
                                           </p>
                                         ) : (
@@ -413,7 +413,7 @@ export function ContactsPageClient({
                                                 {person.full_name}
                                               </p>
                                               {person.title && (
-                                                <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-sm text-black/55 dark:text-white/55">
+                                                <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-sm text-black/70 dark:text-white/70">
                                                   <FiBriefcase
                                                     aria-hidden
                                                     className="shrink-0"
@@ -423,7 +423,7 @@ export function ContactsPageClient({
                                                   </span>
                                                 </p>
                                               )}
-                                              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-black/65 dark:text-white/65">
+                                              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-black/70 dark:text-white/70">
                                                 {person.emails.map((email) => (
                                                   <a
                                                     key={`${email.label ?? ""}-${email.value}`}
@@ -433,7 +433,7 @@ export function ContactsPageClient({
                                                     <FiMail aria-hidden />
                                                     <span>
                                                       {email.label && (
-                                                        <span className="mr-1 text-black/45 dark:text-white/45">
+                                                        <span className="mr-1 text-black/70 dark:text-white/70">
                                                           {email.label}:
                                                         </span>
                                                       )}
@@ -450,7 +450,7 @@ export function ContactsPageClient({
                                                     <FiPhone aria-hidden />
                                                     <span>
                                                       {phone.label && (
-                                                        <span className="mr-1 text-black/45 dark:text-white/45">
+                                                        <span className="mr-1 text-black/70 dark:text-white/70">
                                                           {phone.label}:
                                                         </span>
                                                       )}

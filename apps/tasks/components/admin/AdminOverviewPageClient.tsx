@@ -75,13 +75,13 @@ export function AdminOverviewPageClient({
                 <Heading size="h3" className="flex items-center gap-2 text-xl">
                   <section.icon
                     aria-hidden
-                    className="shrink-0 text-black/40 dark:text-white/40"
+                    className="shrink-0 text-black/50 dark:text-white/50"
                   />
                   {section.label}
                 </Heading>
                 <FiArrowRight
                   aria-hidden
-                  className="shrink-0 text-black/35 transition group-hover:translate-x-1 motion-reduce:transform-none dark:text-white/35"
+                  className="shrink-0 text-black/50 transition group-hover:translate-x-1 motion-reduce:transform-none dark:text-white/50"
                 />
               </div>
               <Text className="mt-2 text-sm">{section.description}</Text>

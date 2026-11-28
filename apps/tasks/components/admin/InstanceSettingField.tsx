@@ -83,7 +83,7 @@ export function InstanceSettingField({
           {error}
         </p>
       ) : (
-        <p className="text-xs leading-relaxed text-black/55 dark:text-white/55">
+        <p className="text-xs leading-relaxed text-black/70 dark:text-white/70">
           {spec.hint && <span>{spec.hint} </span>}
           {overridden ? (
             <button

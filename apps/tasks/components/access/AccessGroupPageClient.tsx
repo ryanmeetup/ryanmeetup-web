@@ -231,7 +231,7 @@ export function AccessGroupPageClient({
                     disabled={saving}
                     required
                   />
-                  <p className="text-sm text-black/65 dark:text-white/65">
+                  <p className="text-sm text-black/70 dark:text-white/70">
                     Higher ranks inherit project and category grants from every
                     lower tier.
                   </p>
@@ -261,7 +261,7 @@ export function AccessGroupPageClient({
                     />
                     <span>
                       Guest tier
-                      <span className="mt-1 block text-black/60 dark:text-white/60">
+                      <span className="mt-1 block text-black/70 dark:text-white/70">
                         For people outside the organization. Members reach only
                         what is granted to this tier or their teams, never work
                         or pages open to the workspace, and inherit nothing from
@@ -295,7 +295,7 @@ export function AccessGroupPageClient({
                 />
                 <span>
                   View the workspace Google Calendar
-                  <span className="mt-1 block text-black/60 dark:text-white/60">
+                  <span className="mt-1 block text-black/70 dark:text-white/70">
                     Members of this group can see events synced from Google.
                   </span>
                 </span>
@@ -347,7 +347,7 @@ export function AccessGroupPageClient({
         <Card className="flex flex-col items-start gap-4 border-red-500/25 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-semibold">Delete access group</h2>
-            <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+            <p className="mt-1 text-sm text-black/70 dark:text-white/70">
               Members relying on this group may immediately lose project access.
             </p>
           </div>

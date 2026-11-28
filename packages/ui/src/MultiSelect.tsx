@@ -172,14 +172,14 @@ const MultiSelect = ({
             </span>
           )}
           <span
-            className={`truncate ${selectedLabels.length === 0 ? "font-normal text-black/50 dark:text-white/50" : ""}`}
+            className={`truncate ${selectedLabels.length === 0 ? "font-normal text-black/70 dark:text-white/70" : ""}`}
           >
             {summary}
           </span>
         </span>
         <FiChevronDown
           aria-hidden
-          className="shrink-0 text-black/40 dark:text-white/40"
+          className="shrink-0 text-black/50 dark:text-white/50"
         />
       </ListboxButton>
       <Transition
@@ -204,7 +204,7 @@ const MultiSelect = ({
               <div className="flex items-center gap-2 rounded-lg border border-black/15 bg-white px-3 py-2 focus-within:ring-2 focus-within:ring-black/20 dark:border-white/15 dark:bg-white/10 dark:focus-within:ring-white/20">
                 <FiSearch
                   aria-hidden
-                  className="shrink-0 text-black/40 dark:text-white/40"
+                  className="shrink-0 text-black/50 dark:text-white/50"
                 />
                 <input
                   id={searchId}
@@ -214,7 +214,7 @@ const MultiSelect = ({
                   onChange={(event) => setQuery(event.target.value)}
                   onKeyDown={handleInputKeyDown}
                   placeholder={searchPlaceholder}
-                  className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-black/45 dark:placeholder:text-white/45"
+                  className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-black/70 dark:placeholder:text-white/70"
                 />
               </div>
             </div>
@@ -242,7 +242,7 @@ const MultiSelect = ({
                     if (event.key === "Enter" || event.key === " ")
                       event.stopPropagation();
                   }}
-                  className="flex w-full shrink-0 cursor-pointer items-center gap-2 rounded-t-lg border-b border-black/10 px-3 pb-2 pt-2 text-left text-2xs font-semibold uppercase tracking-caps text-black/55 transition first:pt-1 hover:text-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 disabled:cursor-default disabled:hover:text-black/55 dark:border-white/10 dark:text-white/55 dark:hover:text-white/80 dark:focus-visible:ring-white/20 dark:disabled:hover:text-white/55"
+                  className="flex w-full shrink-0 cursor-pointer items-center gap-2 rounded-t-lg border-b border-black/10 px-3 pb-2 pt-2 text-left text-2xs font-semibold uppercase tracking-caps text-black/70 transition first:pt-1 hover:text-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 disabled:cursor-default disabled:hover:text-black/70 dark:border-white/10 dark:text-white/70 dark:hover:text-white/80 dark:focus-visible:ring-white/20 dark:disabled:hover:text-white/70"
                 >
                   {group.color && (
                     <i
@@ -277,7 +277,7 @@ const MultiSelect = ({
             );
           })}
           {visibleOptions.length === 0 && (
-            <p className="px-3 py-4 text-center text-sm text-black/60 dark:text-white/60">
+            <p className="px-3 py-4 text-center text-sm text-black/70 dark:text-white/70">
               No matching options
             </p>
           )}

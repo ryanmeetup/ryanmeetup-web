@@ -538,13 +538,13 @@ export function TaskEditor(props: TaskEditorProps) {
                 <span className="block text-sm font-semibold">
                   Task details
                 </span>
-                <span className="mt-1 block text-xs text-black/55 dark:text-white/55">
+                <span className="mt-1 block text-xs text-black/70 dark:text-white/70">
                   {editing
                     ? "Checklist, attachments, comments, and activity"
                     : "Checklist and attachments"}
                 </span>
               </span>
-              <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-black/55 dark:text-white/55">
+              <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-black/70 dark:text-white/70">
                 Show
                 <FiChevronDown className="transition-transform group-hover:translate-y-0.5 motion-reduce:transform-none" />
               </span>
@@ -561,7 +561,7 @@ export function TaskEditor(props: TaskEditorProps) {
             <div className="mb-5 flex flex-col items-stretch gap-3 border-b border-black/10 pb-3 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
               <div className="w-full min-w-0">
                 <p className="text-sm font-semibold">Task details</p>
-                <p className="text-xs text-black/55 dark:text-white/55">
+                <p className="text-xs text-black/70 dark:text-white/70">
                   {editing
                     ? "Checklist, files, conversation, and history"
                     : "Checklist and files"}

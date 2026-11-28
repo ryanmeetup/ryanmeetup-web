@@ -201,7 +201,7 @@ export function ProductDetail({ product, title = product.title, breadcrumbs, des
         {breadcrumbs}
         <div data-analytics-section="product_gallery" ref={galleryRef} role="region" aria-label="Product gallery" aria-describedby={hasMultipleImages ? galleryHintId : undefined} className="mx-auto w-full min-w-0 max-w-xl space-y-4">
           <div className={`relative mx-auto aspect-square w-full overflow-hidden rounded-3xl border border-black/10 bg-white/60 dark:border-white/10 dark:bg-white/5 ${breadcrumbs ? "lg:max-w-[max(12rem,calc(100svh-24rem))]" : "lg:max-w-[max(12rem,calc(100svh-20rem))]"}`}>
-            {activeImage ? <Image src={activeImage.url} alt={activeImage.altText || product.title} fill preload sizes="(min-width: 1152px) 528px, (min-width: 1024px) calc(50vw - 48px), (min-width: 608px) 576px, calc(100vw - 32px)" className="object-contain" /> : <div className="grid h-full place-items-center font-cooper text-8xl text-black/10 dark:text-white/10">R</div>}
+            {activeImage ? <Image src={activeImage.url} alt={activeImage.altText || product.title} fill preload sizes="(min-width: 1152px) 528px, (min-width: 1024px) calc(50vw - 48px), (min-width: 608px) 576px, calc(100vw - 32px)" className="object-contain" /> : <div className="grid h-full place-items-center font-cooper text-8xl text-black/15 dark:text-white/15">R</div>}
             {hasMultipleImages && (
               <>
                 <div className="absolute left-3 top-1/2 -translate-y-1/2">

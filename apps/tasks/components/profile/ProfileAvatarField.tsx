@@ -51,7 +51,7 @@ export function ProfileAvatarField({
             onChange={onChange}
           />
         </label>
-        <p className="mt-2 text-xs text-black/55 dark:text-white/55">
+        <p className="mt-2 text-xs text-black/70 dark:text-white/70">
           Optional · JPG, PNG, or WebP · 5 MB maximum
         </p>
       </div>

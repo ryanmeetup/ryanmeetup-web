@@ -45,7 +45,7 @@ const ConfirmationDialog = ({
     }
   >
     {description && (
-      <p className="text-sm leading-relaxed text-black/65 dark:text-white/65">
+      <p className="text-sm leading-relaxed text-black/70 dark:text-white/70">
         {description}
       </p>
     )}

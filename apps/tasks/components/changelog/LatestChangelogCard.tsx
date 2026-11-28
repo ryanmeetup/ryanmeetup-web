@@ -75,22 +75,22 @@ export function LatestChangelogCard({
           </h2>
           <AnimatedCollapse id={contentId} open={!collapsed}>
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-black/55 dark:text-white/55">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-black/70 dark:text-white/70">
                 <FiCalendar
                   aria-hidden
-                  className="text-black/35 dark:text-white/35"
+                  className="text-black/50 dark:text-white/50"
                 />
                 {formatCalendarDate(release.date)}
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-black/55 dark:text-white/55">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-black/70 dark:text-white/70">
                 <FiUser
                   aria-hidden
-                  className="text-black/35 dark:text-white/35"
+                  className="text-black/50 dark:text-white/50"
                 />
                 {release.author}
               </span>
             </div>
-            <p className="mt-2 max-w-4xl text-sm leading-6 text-black/65 dark:text-white/65">
+            <p className="mt-2 max-w-4xl text-sm leading-6 text-black/70 dark:text-white/70">
               {release.summary}
             </p>
           </AnimatedCollapse>

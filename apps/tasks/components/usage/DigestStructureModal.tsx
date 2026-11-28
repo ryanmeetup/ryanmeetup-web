@@ -164,7 +164,7 @@ export function DigestStructureModal({
                   <span className="font-semibold">
                     <span aria-hidden>{meta.emoji}</span> {meta.label}
                   </span>
-                  <span className="mt-1 block text-black/60 dark:text-white/60">
+                  <span className="mt-1 block text-black/70 dark:text-white/70">
                     {meta.description}
                   </span>
                 </label>
@@ -218,7 +218,7 @@ export function DigestStructureModal({
               numberField("upcomingDays", event.target.value)
             }
           />
-          <p className="mt-1.5 text-xs text-black/55 dark:text-white/55">
+          <p className="mt-1.5 text-xs text-black/70 dark:text-white/70">
             How far ahead a due date has to be before it drops out of the digest
             entirely.
           </p>
@@ -236,7 +236,7 @@ export function DigestStructureModal({
             error={outOfRange("recentDays")}
             onChange={(event) => numberField("recentDays", event.target.value)}
           />
-          <p className="mt-1.5 text-xs text-black/55 dark:text-white/55">
+          <p className="mt-1.5 text-xs text-black/70 dark:text-white/70">
             How far back the digest looks for changes to assigned work.
           </p>
         </div>

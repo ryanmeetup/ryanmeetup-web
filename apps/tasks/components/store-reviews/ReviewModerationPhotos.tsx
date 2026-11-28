@@ -38,7 +38,7 @@ function PhotoThumb({ review, revisionId, photo, index, disabled, onSelect }: {
       <DropdownMenuButton unstyled className="relative block size-12 overflow-hidden rounded-md border border-black/10 bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:border-white/10 dark:bg-white/5 dark:focus-visible:ring-white/50">
         {!failed && <Image key={attempt} src={src} alt="" fill sizes="48px" unoptimized className="object-cover"
           onLoad={() => setLoaded(true)} onError={() => { setLoaded(false); setFailed(true); }} />}
-        {failed && <FiAlertTriangle aria-hidden className="absolute inset-0 m-auto text-black/60 dark:text-white/60" />}
+        {failed && <FiAlertTriangle aria-hidden className="absolute inset-0 m-auto text-black/70 dark:text-white/70" />}
         <span aria-hidden className={`absolute bottom-0.5 right-0.5 grid size-4 place-items-center rounded-full ${markTone}`}><Mark className="size-3" /></span>
         {/* The name carries the state and any reason, so the mark never speaks by colour alone. */}
         <span className="sr-only">Photo {index + 1}: {status}.{failed && " Photo could not load."}{photo.rejectionReason && ` Reason shown to the buyer: ${photo.rejectionReason}`}</span>
@@ -60,7 +60,7 @@ function PhotoThumb({ review, revisionId, photo, index, disabled, onSelect }: {
 export function ReviewModerationPhotos({ review, revision, disabled, onSelect }: {
   review: ModerationReview; revision: ModerationRevision; disabled: boolean; onSelect: PhotoChoice;
 }) {
-  if (!revision.photos?.length) return <span className="text-black/50 dark:text-white/50" aria-label="No photos">—</span>;
+  if (!revision.photos?.length) return <span className="text-black/70 dark:text-white/70" aria-label="No photos">—</span>;
   return <ul aria-label="Review photos" className="flex flex-wrap gap-1.5">
     {revision.photos.map((photo, index) => <PhotoThumb key={photo.id} review={review} revisionId={revision.id} photo={photo} index={index} disabled={disabled} onSelect={onSelect} />)}
   </ul>;

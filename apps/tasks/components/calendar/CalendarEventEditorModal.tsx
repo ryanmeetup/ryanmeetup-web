@@ -267,7 +267,7 @@ export function CalendarEventEditorModal(props: CalendarEventEditorProps) {
                   }
                 />
               </div>
-              <p className="text-xs text-black/55 dark:text-white/55">
+              <p className="text-xs text-black/70 dark:text-white/70">
                 Saved in {workspaceTimeZoneLabel(draft.startDate, "long")}, and
                 shown that way to every teammate.
               </p>
@@ -282,7 +282,7 @@ export function CalendarEventEditorModal(props: CalendarEventEditorProps) {
             onChange={(recurrence) => updateDraft("recurrence", recurrence)}
           />
           {Boolean(draft.id) && Boolean(draft.recurrence) && (
-            <p className="text-xs text-black/60 dark:text-white/60">
+            <p className="text-xs text-black/70 dark:text-white/70">
               Every date in this series shares one entry, so an edit here
               changes all of them.
             </p>

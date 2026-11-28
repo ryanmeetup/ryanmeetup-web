@@ -208,7 +208,7 @@ const FormattedText = ({
               )}
               <span
                 className={`min-w-0 break-words ${
-                  checked ? "text-black/50 line-through dark:text-white/50" : ""
+                  checked ? "text-black/70 line-through dark:text-white/70" : ""
                 }`}
               >
                 {inline(listItem.text)}

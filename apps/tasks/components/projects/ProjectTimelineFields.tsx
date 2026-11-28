@@ -53,7 +53,7 @@ export function ProjectTimelineFields({
             />
           </label>
           {inheriting && (
-            <p className="text-xs leading-relaxed text-black/55 dark:text-white/55">
+            <p className="text-xs leading-relaxed text-black/70 dark:text-white/70">
               Using {formatCalendarDate(inheriting)}, the day it was added here.
             </p>
           )}

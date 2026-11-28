@@ -26,7 +26,7 @@ export function TaskDueDate({
           ? "font-semibold text-red-700 dark:text-red-300"
           : size === "list"
             ? "text-black/80 dark:text-white/80"
-            : "text-black/55 dark:text-white/55"
+            : "text-black/70 dark:text-white/70"
       }`}
     >
       {showIcon && <FiCalendar className="shrink-0" aria-hidden="true" />}

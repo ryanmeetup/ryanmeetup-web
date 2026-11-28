@@ -170,7 +170,7 @@ export function DigestCadenceModal({
           />
           <span>
             <span className="font-semibold">Send workload digests</span>
-            <span className="mt-1 block text-black/60 dark:text-white/60">
+            <span className="mt-1 block text-black/70 dark:text-white/70">
               Turn this off to pause every digest without losing the schedule.
             </span>
           </span>
@@ -228,7 +228,7 @@ export function DigestCadenceModal({
               numberField("reviewMinutes", event.target.value)
             }
           />
-          <p className="mt-1.5 text-xs text-black/55 dark:text-white/55">
+          <p className="mt-1.5 text-xs text-black/70 dark:text-white/70">
             How long a created message waits in Resend before delivery, so it
             can be previewed, delayed, or cancelled from the activity table.
           </p>
@@ -251,7 +251,7 @@ export function DigestCadenceModal({
               numberField("maxRecipients", event.target.value)
             }
           />
-          <p className="mt-1.5 text-xs text-black/55 dark:text-white/55">
+          <p className="mt-1.5 text-xs text-black/70 dark:text-white/70">
             A ceiling on messages created per run. 90 keeps a full run inside
             the Resend free tier&rsquo;s 100-a-day limit.
           </p>

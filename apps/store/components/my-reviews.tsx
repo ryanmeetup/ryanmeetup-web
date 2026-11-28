@@ -143,7 +143,7 @@ export function MyReviews({ initial, suggestions, client, submitReview, changeSu
     <div aria-busy={mine.pending} className={mine.pending ? "opacity-60" : ""}>
       {mine.view?.page.reviews.length===0 && hasSuggestions && <Text className="text-sm">Reviews you write show up here, ready to edit.</Text>}
       {mine.view?.page.reviews.length===0 && !hasSuggestions && <div className="rounded-2xl border border-dashed border-black/20 p-8 text-center dark:border-white/20 sm:p-10">
-        <FiMessageSquare aria-hidden className="mx-auto size-6 text-black/60 dark:text-white/60" />
+        <FiMessageSquare aria-hidden className="mx-auto size-6 text-black/70 dark:text-white/70" />
         <Heading size="h2" className="mt-3 text-xl">No reviews yet</Heading>
         <Text className="mx-auto mt-2 max-w-md">Got some Ryan gear? Write a review on its product page and it&apos;ll show up here, ready to edit.</Text>
         <Button.Link href="/" size="md" className="mt-6 w-full sm:w-auto">Browse the shop</Button.Link>

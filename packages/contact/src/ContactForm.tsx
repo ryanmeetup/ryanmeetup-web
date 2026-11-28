@@ -269,7 +269,7 @@ const ContactForm = ({
           />
           <FieldError>{errors.topic?.message}</FieldError>
           {selectedTopic?.description && (
-            <Text className="mt-2 text-sm text-black/60 dark:text-white/60">
+            <Text className="mt-2 text-sm text-black/70 dark:text-white/70">
               {selectedTopic.description}
             </Text>
           )}

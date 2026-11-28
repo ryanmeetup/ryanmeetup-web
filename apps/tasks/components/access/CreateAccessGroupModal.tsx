@@ -149,7 +149,7 @@ export function CreateAccessGroupModal({
             disabled={saving}
             required
           />
-          <p className="text-sm text-black/65 dark:text-white/65">
+          <p className="text-sm text-black/70 dark:text-white/70">
             Higher numbers inherit access granted to lower ranks.
           </p>
           <label className="flex items-start gap-3 text-sm">
@@ -172,7 +172,7 @@ export function CreateAccessGroupModal({
             />
             <span>
               Guest tier
-              <span className="mt-1 block text-black/60 dark:text-white/60">
+              <span className="mt-1 block text-black/70 dark:text-white/70">
                 For people outside the organization. Members reach only what is
                 granted to this tier or their teams, never work or pages open to
                 the workspace, and inherit nothing from other tiers.
@@ -191,7 +191,7 @@ export function CreateAccessGroupModal({
         />
         <span>
           View the workspace Google Calendar
-          <span className="mt-1 block text-black/60 dark:text-white/60">
+          <span className="mt-1 block text-black/70 dark:text-white/70">
             Members of this group can see events synced from Google.
           </span>
         </span>

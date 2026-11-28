@@ -38,7 +38,7 @@ export function AccentEmailPreview({
           </div>
         </div>
       </div>
-      <figcaption className="mt-2 text-xs text-black/55 dark:text-white/55">
+      <figcaption className="mt-2 text-xs text-black/70 dark:text-white/70">
         The digest email header — the one place this colour appears.
       </figcaption>
     </figure>

@@ -91,7 +91,7 @@ export function BoardColumn({
             <h2 className="shrink-0 whitespace-nowrap text-meta font-semibold uppercase tracking-caps-tight">
               {status.name}
             </h2>
-            <span className="text-meta text-black/40 dark:text-white/40">
+            <span className="text-meta text-black/70 dark:text-white/70">
               {tasks.length}
             </span>
             <IconButton
@@ -112,7 +112,7 @@ export function BoardColumn({
               />
             </IconButton>
           </div>
-          <p className="mt-1 line-clamp-2 h-10 text-body text-black/60 dark:text-white/60">
+          <p className="mt-1 line-clamp-2 h-10 text-body text-black/70 dark:text-white/70">
             {status.description}
           </p>
           <div className="mt-3 sm:mt-4">
@@ -146,7 +146,7 @@ export function BoardColumn({
       </AnimatedCollapse>
       {collapsed && dragActive && (
         <div
-          className={`mx-3 mb-3 mt-3 flex min-h-40 flex-1 items-center justify-center rounded-xl border border-dashed px-3 text-center text-xs font-semibold transition-colors sm:mx-4 sm:mb-4 ${isDropTarget ? "border-black/35 text-black/70 dark:border-white/40 dark:text-white/75" : "border-black/15 text-black/40 dark:border-white/15 dark:text-white/40"}`}
+          className={`mx-3 mb-3 mt-3 flex min-h-40 flex-1 items-center justify-center rounded-xl border border-dashed px-3 text-center text-xs font-semibold transition-colors sm:mx-4 sm:mb-4 ${isDropTarget ? "border-black/35 text-black/70 dark:border-white/40 dark:text-white/80" : "border-black/15 text-black/70 dark:border-white/15 dark:text-white/70"}`}
         >
           {isDropTarget
             ? `Release in ${status.name}`

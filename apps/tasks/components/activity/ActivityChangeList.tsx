@@ -50,7 +50,7 @@ export function ActivityStatusChange({
         <StatusLabel status={fromStatus} />
         <FiArrowRight
           aria-label="moved to"
-          className="shrink-0 text-black/40 dark:text-white/40"
+          className="shrink-0 text-black/50 dark:text-white/50"
         />
         <StatusLabel status={toStatus} />
       </span>
@@ -59,7 +59,7 @@ export function ActivityStatusChange({
   if (toStatus) {
     return (
       <span className="flex flex-wrap items-center gap-2">
-        <span className="text-black/55 dark:text-white/55">Moved to</span>
+        <span className="text-black/70 dark:text-white/70">Moved to</span>
         <StatusLabel status={toStatus} />
       </span>
     );
@@ -101,11 +101,11 @@ export function ActivityChangeList({
         return (
           <li
             key={detail.field}
-            className="flex items-start gap-2 text-xs text-black/60 dark:text-white/60"
+            className="flex items-start gap-2 text-xs text-black/70 dark:text-white/70"
           >
             <Icon
               aria-hidden
-              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-black/40 dark:text-white/40"
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-black/50 dark:text-white/50"
             />
             <span className="min-w-0">{taskChangeSentence(detail)}</span>
           </li>

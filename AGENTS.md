@@ -240,6 +240,13 @@ new styling conventions.
 - Secondary text should remain readable, normally around
   `text-black/70 dark:text-white/70`; do not reduce contrast merely for visual
   subtlety.
+- Text color opacity uses a fixed scale, the same step for black and white:
+  full for primary text, `/80` for emphasized secondary text, and `/70` for
+  secondary text, meaningful icons, and placeholders. Idle or decorative
+  glyphs (trailing arrows, drag handles, empty stars, dashed "no owner"
+  placeholders) use `/50`, the lowest step that still clears 3:1 for non-text
+  UI. Placeholder artwork that stands in for a missing image uses `/15`. A
+  hover state moves toward full, or dims a full-strength control to `/70`.
 - Prefer shared `Card`, `Button`, `Pill`, and field variants over
   repeating long class strings.
 - Reserve vivid colors for status, validation, or a deliberate campaign

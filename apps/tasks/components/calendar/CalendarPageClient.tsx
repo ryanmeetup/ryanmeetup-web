@@ -106,7 +106,7 @@ function Item({
     <span className="block w-full min-w-0">
       <span className="block truncate font-semibold">{item.title}</span>
       {item.meta && (
-        <span className="mt-0.5 block truncate text-2xs text-black/55 dark:text-white/55">
+        <span className="mt-0.5 block truncate text-2xs text-black/70 dark:text-white/70">
           {item.meta}
         </span>
       )}
@@ -184,7 +184,7 @@ function TaskSummary({
       <span className="block truncate font-semibold">
         {items.length} {items.length === 1 ? "task" : "tasks"} due
       </span>
-      <span className="mt-0.5 block truncate text-2xs text-black/55 dark:text-white/55">
+      <span className="mt-0.5 block truncate text-2xs text-black/70 dark:text-white/70">
         View the day&apos;s deadlines
       </span>
     </button>
@@ -366,7 +366,7 @@ export function CalendarPageClient({
         {layout.hiddenCount > 0 && (
           <button
             type="button"
-            className="flex w-full items-center gap-1 rounded-md px-2 py-1 text-left text-2xs font-semibold text-black/65 transition hover:bg-black/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/65 dark:hover:bg-white/[0.08] dark:focus-visible:ring-white/40"
+            className="flex w-full items-center gap-1 rounded-md px-2 py-1 text-left text-2xs font-semibold text-black/70 transition hover:bg-black/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:bg-white/[0.08] dark:focus-visible:ring-white/40"
             onClick={() => setDayAgenda({ date, items: layout.orderedItems })}
           >
             <FiMoreHorizontal aria-hidden />
@@ -609,16 +609,16 @@ export function CalendarPageClient({
                       )}
                       <FiExternalLink
                         aria-hidden
-                        className="text-black/35 transition group-hover:text-black/70 dark:text-white/35 dark:group-hover:text-white/75"
+                        className="text-black/50 transition group-hover:text-black/70 dark:text-white/50 dark:group-hover:text-white/80"
                       />
                     </span>
                   </div>
                   <h3 className="mt-3 font-semibold leading-snug">
                     {item.title}
                   </h3>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-black/60 dark:text-white/60">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-black/70 dark:text-white/70">
                     {status && (
-                      <span className="inline-flex items-center gap-1.5 font-medium text-black/75 dark:text-white/75">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-black/80 dark:text-white/80">
                         <i
                           className="h-2 w-2 shrink-0 rounded-full"
                           style={{ backgroundColor: status.color }}
@@ -668,7 +668,7 @@ export function CalendarPageClient({
                       </span>
                     )}
                     {subtasks.length > 0 && (
-                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-black/55 dark:text-white/55">
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-black/70 dark:text-white/70">
                         <span aria-hidden>✓</span>
                         {completedSubtasks}/{subtasks.length}
                         <span className="sr-only">

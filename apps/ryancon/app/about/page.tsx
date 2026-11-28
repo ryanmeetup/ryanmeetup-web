@@ -35,7 +35,7 @@ const AboutPage = () => {
             Welcome to the Ryan Meetup.
           </Heading>
 
-          <Text className="max-w-3xl text-lg sm:text-xl text-white/90">
+          <Text className="max-w-3xl text-lg sm:text-xl text-white">
             A non-profit organization dedicated to one goal: gathering as many
             Ryans as possible.
           </Text>

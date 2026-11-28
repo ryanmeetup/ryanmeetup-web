@@ -36,7 +36,7 @@ const SearchInput = ({
       inputClassName={`pr-10 ${inputClassName ?? ""}`}
     />
     {pending && (
-      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-black/45 dark:text-white/45">
+      <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-black/70 dark:text-white/70">
         <Spinner size={16} label={pendingLabel} />
       </span>
     )}

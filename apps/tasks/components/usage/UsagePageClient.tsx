@@ -101,7 +101,7 @@ function QuotaCard({
           style={{ width: `${percent}%` }}
         />
       </div>
-      <p className="mt-2 text-xs text-black/60 dark:text-white/60">
+      <p className="mt-2 text-xs text-black/70 dark:text-white/70">
         {quota.used.toLocaleString()} used
         {quota.estimated ? " from outbound history" : ""}
       </p>
@@ -190,7 +190,7 @@ export function UsagePageClient({
             >
               Resend
             </Heading>
-            <p className="text-sm text-black/60 dark:text-white/60">
+            <p className="text-sm text-black/70 dark:text-white/70">
               Transactional email
             </p>
           </div>
@@ -229,7 +229,7 @@ export function UsagePageClient({
         <DigestRunLedger runs={digestRuns} />
 
         <RecentEmailTable emails={usage.recentEmails} triggers={triggers} />
-        <p className="text-xs text-black/50 dark:text-white/50">
+        <p className="text-xs text-black/70 dark:text-white/70">
           Last checked {formatTimestamp(usage.checkedAt)}. Resend counts every
           To, CC, and BCC recipient toward email quota.
         </p>

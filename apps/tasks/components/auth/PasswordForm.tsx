@@ -146,7 +146,7 @@ export function PasswordForm({
         }}
         trailingAction={passwordAction}
       />
-      <p className="-mt-3 text-xs text-black/55 dark:text-white/55">
+      <p className="-mt-3 text-xs text-black/70 dark:text-white/70">
         Use at least 8 characters.
       </p>
       <Input

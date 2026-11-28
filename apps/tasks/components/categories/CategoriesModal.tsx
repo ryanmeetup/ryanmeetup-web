@@ -808,7 +808,7 @@ export function CategoriesModal({
           ) : (
             <>
               {!embedded && (
-                <p className="mb-5 text-sm text-black/60 dark:text-white/60">
+                <p className="mb-5 text-sm text-black/70 dark:text-white/70">
                   Categories make work easier to scan and filter across
                   projects.
                 </p>
@@ -916,13 +916,13 @@ export function CategoriesModal({
                           category.tags.length ? (
                             <div className="min-w-0">
                               {category.description && (
-                                <p className="text-body text-black/60 dark:text-white/60">
+                                <p className="text-body text-black/70 dark:text-white/70">
                                   {category.description}
                                 </p>
                               )}
                               {(category.links ?? []).length > 0 && (
                                 <div className="mt-3">
-                                  <p className="mb-1.5 text-2xs font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
+                                  <p className="mb-1.5 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                                     Useful links
                                   </p>
                                   <ResourceLinks links={category.links} />
@@ -930,14 +930,14 @@ export function CategoriesModal({
                               )}
                               {category.tags.length > 0 && (
                                 <div className="mb-3 mt-3">
-                                  <p className="mb-1.5 text-2xs font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
+                                  <p className="mb-1.5 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                                     Available tags
                                   </p>
                                   <div className="flex flex-wrap gap-1.5">
                                     {category.tags.slice(0, 4).map((tag) => (
                                       <span
                                         key={tag}
-                                        className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-2xs font-semibold text-black/70 dark:text-white/75"
+                                        className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-2xs font-semibold text-black/70 dark:text-white/80"
                                         style={{
                                           borderColor: `${category.color}55`,
                                           backgroundColor: `${category.color}18`,
@@ -958,7 +958,7 @@ export function CategoriesModal({
                                         placement="top"
                                       >
                                         <span
-                                          className="inline-flex items-center rounded-md border px-2 py-1 text-2xs font-semibold text-black/60 dark:text-white/65"
+                                          className="inline-flex items-center rounded-md border px-2 py-1 text-2xs font-semibold text-black/70 dark:text-white/70"
                                           style={{
                                             borderColor: `${category.color}55`,
                                             backgroundColor: `${category.color}18`,
@@ -1011,16 +1011,16 @@ export function CategoriesModal({
                                 )}
                               </div>
                             ) : (
-                              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-black/25 text-black/40 dark:border-white/25 dark:text-white/40">
+                              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-black/25 text-black/50 dark:border-white/25 dark:text-white/50">
                                 <FiUsers aria-hidden size={14} />
                               </span>
                             )}
                             <div className="min-w-0 flex-1">
-                              <p className="text-2xs font-semibold uppercase tracking-caps text-black/40 dark:text-white/40">
+                              <p className="text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                                 Owners
                               </p>
                               <p
-                                className="truncate text-xs font-medium text-black/65 dark:text-white/65"
+                                className="truncate text-xs font-medium text-black/70 dark:text-white/70"
                                 title={owners
                                   .map((owner) => owner.full_name)
                                   .join(", ")}
@@ -1062,7 +1062,7 @@ export function CategoriesModal({
                             <ManagementCardTitle
                               className={
                                 category.archived_at
-                                  ? "text-black/60 dark:text-white/60"
+                                  ? "text-black/70 dark:text-white/70"
                                   : undefined
                               }
                             >

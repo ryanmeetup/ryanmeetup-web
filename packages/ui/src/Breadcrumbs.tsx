@@ -67,7 +67,7 @@ const Breadcrumbs = ({
                   aria-current={current ? "page" : undefined}
                   className={
                     compact
-                      ? "group inline-flex min-w-0 items-center gap-1.5 rounded text-sm font-semibold text-black/60 hover:text-black hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/60 dark:hover:text-white dark:focus-visible:ring-white/40"
+                      ? "group inline-flex min-w-0 items-center gap-1.5 rounded text-sm font-semibold text-black/70 hover:text-black hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
                       : "group flex min-w-0 items-center timing hover:scale-102 hover:underline"
                   }
                 >

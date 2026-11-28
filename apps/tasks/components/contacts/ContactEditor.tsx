@@ -93,7 +93,7 @@ function ContactMethodsEditor({
             aria-hidden
             className="shrink-0 text-black/50 dark:text-white/50"
           />
-          <span className="text-xs font-semibold uppercase tracking-caps-tight text-black/60 dark:text-white/60">
+          <span className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
             {heading}
           </span>
           <CountBadge>{methods.length}</CountBadge>
@@ -116,7 +116,7 @@ function ContactMethodsEditor({
         </Button>
       </div>
       {methods.length === 0 && (
-        <p className="rounded-lg border border-dashed border-black/15 px-3 py-4 text-center text-xs text-black/50 dark:border-white/15 dark:text-white/50">
+        <p className="rounded-lg border border-dashed border-black/15 px-3 py-4 text-center text-xs text-black/70 dark:border-white/15 dark:text-white/70">
           No {heading.toLowerCase()} added.
         </p>
       )}
@@ -407,7 +407,7 @@ export function ContactEditor(props: ContactEditorProps) {
               <div
                 role="img"
                 aria-label="Contact image preview"
-                className="grid aspect-square w-20 shrink-0 place-items-center rounded-2xl border border-black/10 bg-white bg-cover bg-center text-xl font-semibold text-black/50 shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-white/50 sm:w-32"
+                className="grid aspect-square w-20 shrink-0 place-items-center rounded-2xl border border-black/10 bg-white bg-cover bg-center text-xl font-semibold text-black/70 shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-white/70 sm:w-32"
                 style={
                   imagePreview
                     ? {
@@ -435,7 +435,7 @@ export function ContactEditor(props: ContactEditorProps) {
                     onChange={selectImage}
                   />
                 </label>
-                <p className="max-w-48 text-xs leading-relaxed text-black/50 dark:text-white/50 sm:max-w-32">
+                <p className="max-w-48 text-xs leading-relaxed text-black/70 dark:text-white/70 sm:max-w-32">
                   JPG, PNG, or WebP. 5 MB max.
                 </p>
               </div>
@@ -576,7 +576,7 @@ export function ContactEditor(props: ContactEditorProps) {
               <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-caps">
                 People <CountBadge>{draft.people.length}</CountBadge>
               </h2>
-              <p className="mt-1 text-xs text-black/55 dark:text-white/55">
+              <p className="mt-1 text-xs text-black/70 dark:text-white/70">
                 Add the individual people associated with this contact.
               </p>
             </div>
@@ -602,7 +602,7 @@ export function ContactEditor(props: ContactEditorProps) {
             </Button>
           </div>
           {draft.people.length === 0 && (
-            <p className="rounded-xl border border-dashed border-black/15 px-4 py-6 text-center text-sm text-black/55 dark:border-white/15 dark:text-white/55">
+            <p className="rounded-xl border border-dashed border-black/15 px-4 py-6 text-center text-sm text-black/70 dark:border-white/15 dark:text-white/70">
               {contact
                 ? "No people added yet. Add anyone you know here, then save your changes."
                 : "No people added yet. Add the people you know here before creating the contact."}
@@ -699,7 +699,7 @@ export function ContactEditor(props: ContactEditorProps) {
               <div className="mt-5 rounded-xl border border-black/10 bg-white/50 p-3 dark:border-white/10 dark:bg-black/10 sm:p-4">
                 <div className="mb-4">
                   <h3 className="text-sm font-semibold">Contact details</h3>
-                  <p className="mt-1 text-xs text-black/55 dark:text-white/55">
+                  <p className="mt-1 text-xs text-black/70 dark:text-white/70">
                     Add as many ways to reach this person as you need.
                   </p>
                 </div>
@@ -757,12 +757,12 @@ export function ContactEditor(props: ContactEditorProps) {
                         {person.full_name.trim() || "New person"}
                       </p>
                       {person.title && (
-                        <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-black/55 dark:text-white/55">
+                        <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-black/70 dark:text-white/70">
                           <FiBriefcase aria-hidden className="shrink-0" />
                           <span className="truncate">{person.title}</span>
                         </p>
                       )}
-                      <div className="mt-1 flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-xs text-black/60 dark:text-white/60">
+                      <div className="mt-1 flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-xs text-black/70 dark:text-white/70">
                         {person.emails[0] && (
                           <span className="flex min-w-0 items-center gap-1.5">
                             <FiMail aria-hidden className="shrink-0" />
@@ -842,7 +842,7 @@ export function ContactEditor(props: ContactEditorProps) {
             displayedPeople.filter(({ index }) => index !== activePersonIndex)
               .length === 0 &&
             !activePerson && (
-              <p className="rounded-xl border border-dashed border-black/15 px-4 py-6 text-center text-sm text-black/55 dark:border-white/15 dark:text-white/55">
+              <p className="rounded-xl border border-dashed border-black/15 px-4 py-6 text-center text-sm text-black/70 dark:border-white/15 dark:text-white/70">
                 No people match that search.
               </p>
             )}

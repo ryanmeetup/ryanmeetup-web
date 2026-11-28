@@ -184,7 +184,7 @@ export function ProfilePageClient({
             />
           }
         >
-          <p className="mb-6 text-sm text-black/65 dark:text-white/65">
+          <p className="mb-6 text-sm text-black/70 dark:text-white/70">
             Choose a new password for your account.
           </p>
           <PasswordForm

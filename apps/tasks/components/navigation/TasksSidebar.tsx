@@ -361,7 +361,7 @@ export function TasksSidebar({
               className={`inline-flex h-8 w-8 items-center justify-center rounded-md transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset ${
                 selected
                   ? "text-black hover:bg-black/10 focus-visible:ring-black/30"
-                  : "text-black/45 hover:bg-black/10 hover:text-black focus-visible:ring-black/30 dark:text-white/45 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40"
+                  : "text-black/70 hover:bg-black/10 hover:text-black focus-visible:ring-black/30 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40"
               }`}
             >
               <FiInfo aria-hidden />
@@ -422,7 +422,7 @@ export function TasksSidebar({
             aria-label="Close navigation"
             data-preview-allow
             onClick={closeSidebar}
-            className="absolute right-0 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-xl text-black/60 transition hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40"
+            className="absolute right-0 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-xl text-black/70 transition hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40"
           >
             <FiX aria-hidden />
           </button>
@@ -435,7 +435,7 @@ export function TasksSidebar({
             aria-expanded={desktopOpen}
             data-preview-allow
             onClick={() => setDesktopOpen(false)}
-            className="text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white"
+            className="text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
           >
             <FiSidebar aria-hidden />
           </IconButton>
@@ -502,7 +502,7 @@ export function TasksSidebar({
                   aria-expanded={favoritesExpanded}
                   data-preview-allow
                   onClick={() => setFavoritesExpanded((current) => !current)}
-                  className="-ml-1 inline-flex items-center gap-1 rounded px-1 py-1 text-2xs font-semibold uppercase tracking-caps text-black/45 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/45 dark:hover:text-white dark:focus-visible:ring-white/40"
+                  className="-ml-1 inline-flex items-center gap-1 rounded px-1 py-1 text-2xs font-semibold uppercase tracking-caps text-black/70 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
                 >
                   <FiChevronDown
                     className={`transition-transform duration-200 motion-reduce:transition-none ${favoritesExpanded ? "" : "-rotate-90"}`}
@@ -512,7 +512,7 @@ export function TasksSidebar({
                 <Link
                   href={withAccessPreview("/projects", data.accessPreview)}
                   onClick={closeSidebar}
-                  className="text-2xs font-semibold text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white"
+                  className="text-2xs font-semibold text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
                 >
                   Manage
                 </Link>
@@ -538,7 +538,7 @@ export function TasksSidebar({
                 aria-expanded={categoriesExpanded}
                 data-preview-allow
                 onClick={() => setCategoriesExpanded((current) => !current)}
-                className="-ml-1 inline-flex items-center gap-1 rounded px-1 py-1 text-2xs font-semibold uppercase tracking-caps text-black/45 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/45 dark:hover:text-white dark:focus-visible:ring-white/40"
+                className="-ml-1 inline-flex items-center gap-1 rounded px-1 py-1 text-2xs font-semibold uppercase tracking-caps text-black/70 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
               >
                 <FiChevronDown
                   className={`transition-transform duration-200 motion-reduce:transition-none ${categoriesExpanded ? "" : "-rotate-90"}`}
@@ -548,7 +548,7 @@ export function TasksSidebar({
               <Link
                 href={withAccessPreview("/categories", data.accessPreview)}
                 onClick={closeSidebar}
-                className="text-2xs font-semibold text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white"
+                className="text-2xs font-semibold text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
               >
                 {canManageCategories ? "Manage" : "View all"}
               </Link>
@@ -560,7 +560,7 @@ export function TasksSidebar({
               contentClassName="space-y-1"
             >
               {activeCategories.length === 0 && (
-                <p className="px-3 py-2 text-xs text-black/50 dark:text-white/50">
+                <p className="px-3 py-2 text-xs text-black/70 dark:text-white/70">
                   No categories yet.
                 </p>
               )}
@@ -624,7 +624,7 @@ export function TasksSidebar({
                 aria-expanded={projectsExpanded}
                 data-preview-allow
                 onClick={() => setProjectsExpanded((current) => !current)}
-                className="-ml-1 inline-flex items-center gap-1 rounded px-1 py-1 text-2xs font-semibold uppercase tracking-caps text-black/45 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/45 dark:hover:text-white dark:focus-visible:ring-white/40"
+                className="-ml-1 inline-flex items-center gap-1 rounded px-1 py-1 text-2xs font-semibold uppercase tracking-caps text-black/70 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
               >
                 <FiChevronDown
                   className={`transition-transform duration-200 motion-reduce:transition-none ${projectsExpanded ? "" : "-rotate-90"}`}
@@ -634,7 +634,7 @@ export function TasksSidebar({
               <Link
                 href={withAccessPreview("/projects", data.accessPreview)}
                 onClick={closeSidebar}
-                className="text-2xs font-semibold text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white"
+                className="text-2xs font-semibold text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
               >
                 Manage
               </Link>
@@ -646,7 +646,7 @@ export function TasksSidebar({
               contentClassName="space-y-1"
             >
               {otherProjects.length === 0 && (
-                <p className="px-3 py-2 text-xs text-black/50 dark:text-white/50">
+                <p className="px-3 py-2 text-xs text-black/70 dark:text-white/70">
                   {favoriteProjects.length > 0
                     ? "All projects are favorited."
                     : "No projects yet."}

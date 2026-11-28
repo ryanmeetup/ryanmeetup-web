@@ -147,7 +147,7 @@ export function TaskFields({
               onChange={(event) => patch({ status_reason: event.target.value })}
               placeholder="What made this the right call?"
             />
-            <p className="mt-2 text-xs text-black/60 dark:text-white/60">
+            <p className="mt-2 text-xs text-black/70 dark:text-white/70">
               Saved as a comment on the task so the decision stays with it.
             </p>
           </div>

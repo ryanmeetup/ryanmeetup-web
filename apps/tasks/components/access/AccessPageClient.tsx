@@ -441,7 +441,7 @@ export function AccessPageClient({
             <h2 id="access-model-heading" className="text-xl font-semibold">
               How access works
             </h2>
-            <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+            <p className="mt-1 text-sm text-black/70 dark:text-white/70">
               One setting answers each access question, so owners know where to
               make a change.
             </p>
@@ -449,28 +449,28 @@ export function AccessPageClient({
           <Card className="grid gap-5 p-5 md:grid-cols-2 xl:grid-cols-4">
             <div>
               <h3 className="font-semibold">App role</h3>
-              <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+              <p className="mt-1 text-sm text-black/70 dark:text-white/70">
                 App owners administer people, groups, settings, and all content.
                 Manage this on a person.
               </p>
             </div>
             <div>
               <h3 className="font-semibold">Organizational tier</h3>
-              <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+              <p className="mt-1 text-sm text-black/70 dark:text-white/70">
                 Every person has exactly one. Higher ranks inherit lower-tier
                 grants.
               </p>
             </div>
             <div>
               <h3 className="font-semibold">Teams</h3>
-              <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+              <p className="mt-1 text-sm text-black/70 dark:text-white/70">
                 Optional, additive groups for work that cuts across the tier
                 hierarchy.
               </p>
             </div>
             <div>
               <h3 className="font-semibold">Resource visibility</h3>
-              <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+              <p className="mt-1 text-sm text-black/70 dark:text-white/70">
                 Set on each project or category, and in Page access below. A
                 group page explains the effective result.
               </p>
@@ -484,7 +484,7 @@ export function AccessPageClient({
               <h2 id="tiers-heading" className="text-xl font-semibold">
                 Organizational tiers
               </h2>
-              <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+              <p className="mt-1 text-sm text-black/70 dark:text-white/70">
                 Who someone is in the organization. Everyone has exactly one,
                 and higher ranks inherit what lower ranks are granted. A guest
                 tier reaches nothing open to the workspace.
@@ -529,7 +529,7 @@ export function AccessPageClient({
               <h2 id="teams-heading" className="text-xl font-semibold">
                 Teams
               </h2>
-              <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+              <p className="mt-1 text-sm text-black/70 dark:text-white/70">
                 What someone works on. Teams are optional and only ever add
                 access, whatever a person&apos;s tier, and nothing is inherited
                 between them.
@@ -577,7 +577,7 @@ export function AccessPageClient({
               >
                 Preview a combination
               </h2>
-              <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+              <p className="mt-1 text-sm text-black/70 dark:text-white/70">
                 See the workspace as someone holding one tier and any teams,
                 before anyone actually does. A guest tier with a team reaches
                 only what that tier and team are granted.
@@ -595,7 +595,7 @@ export function AccessPageClient({
             <h2 id="pages-heading" className="text-xl font-semibold">
               Page access
             </h2>
-            <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+            <p className="mt-1 text-sm text-black/70 dark:text-white/70">
               Lock a whole page behind access groups. A restricted page leaves
               the sidebar for everyone who cannot open it.
             </p>
@@ -623,7 +623,7 @@ export function AccessPageClient({
               <h2 id="team-heading" className="text-xl font-semibold">
                 Team
               </h2>
-              <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+              <p className="mt-1 text-sm text-black/70 dark:text-white/70">
                 Manage the people who can sign in to this workspace.
               </p>
             </div>
@@ -648,7 +648,7 @@ export function AccessPageClient({
           <Card size="none" className="overflow-hidden">
             <PendingResults pending={teamSearchPending} label="Loading team">
               {searchedProfiles.length === 0 && (
-                <p className="p-10 text-center text-sm text-black/55 dark:text-white/55">
+                <p className="p-10 text-center text-sm text-black/70 dark:text-white/70">
                   No people match this search.
                 </p>
               )}
@@ -674,7 +674,7 @@ export function AccessPageClient({
                               {profile.full_name}
                             </h3>
                             {metadata?.email && (
-                              <p className="truncate text-xs text-black/55 dark:text-white/55">
+                              <p className="truncate text-xs text-black/70 dark:text-white/70">
                                 {metadata.email}
                               </p>
                             )}
@@ -729,7 +729,7 @@ export function AccessPageClient({
               </ul>
               <div className="hidden min-w-0 overflow-x-auto 2xl:block">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/50 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/50">
+                  <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/70">
                     <tr>
                       <th className="px-4 py-3 font-semibold">Person</th>
                       <th className="px-4 py-3 font-semibold">Account</th>
@@ -752,7 +752,7 @@ export function AccessPageClient({
                             anchor={{ to: "bottom start", padding: 16 }}
                             className="z-50 mt-2 w-64 rounded-xl border border-black/10 bg-white/95 p-2 text-black shadow-xl backdrop-blur focus:outline-none dark:border-white/10 dark:bg-[#181818]/95 dark:text-white"
                           >
-                            <p className="px-2 pb-2 text-2xs font-semibold uppercase tracking-widest text-black/45 dark:text-white/45">
+                            <p className="px-2 pb-2 text-2xs font-semibold uppercase tracking-widest text-black/70 dark:text-white/70">
                               Sort by task count
                             </p>
                             <div className="space-y-0.5">
@@ -826,14 +826,14 @@ export function AccessPageClient({
                                   {profile.full_name}
                                 </span>
                                 {metadata?.email && (
-                                  <span className="block truncate text-xs font-normal text-black/55 dark:text-white/55">
+                                  <span className="block truncate text-xs font-normal text-black/70 dark:text-white/70">
                                     {metadata.email}
                                   </span>
                                 )}
                               </span>
                             </span>
                           </td>
-                          <td className="w-28 whitespace-nowrap px-4 py-3 text-xs text-black/65 dark:text-white/65">
+                          <td className="w-28 whitespace-nowrap px-4 py-3 text-xs text-black/70 dark:text-white/70">
                             <TeamAccountStatus
                               appRole={profile.app_role}
                               metadata={metadata}

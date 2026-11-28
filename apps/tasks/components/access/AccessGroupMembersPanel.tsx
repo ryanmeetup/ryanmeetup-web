@@ -74,13 +74,13 @@ export function AccessGroupMembersPanel({
             ]}
           />
         ) : (
-          <div className="rounded-xl border border-dashed border-black/15 px-4 py-3 text-sm text-black/65 dark:border-white/15 dark:text-white/65">
+          <div className="rounded-xl border border-dashed border-black/15 px-4 py-3 text-sm text-black/70 dark:border-white/15 dark:text-white/70">
             Everyone is already a member of this group.
           </div>
         )}
       </div>
       {members.length > 5 && (
-        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-black/60 dark:text-white/60">
+        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
           <FiArrowDown aria-hidden /> Scroll to see all {members.length} members
         </p>
       )}

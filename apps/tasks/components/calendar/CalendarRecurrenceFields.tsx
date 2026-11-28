@@ -326,7 +326,7 @@ export function CalendarRecurrenceFields({
         </div>
       </AnimatedCollapse>
       <p
-        className={`text-xs ${conflict ? "text-red-600 dark:text-red-400" : "text-black/55 dark:text-white/55"}`}
+        className={`text-xs ${conflict ? "text-red-600 dark:text-red-400" : "text-black/70 dark:text-white/70"}`}
       >
         {conflict ?? recurrenceSummary(value, startDate)}
       </p>

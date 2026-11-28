@@ -62,7 +62,7 @@ function Reason({ reason }: { reason: string }) {
   const Icon =
     /match/i.test(reason) && !/differ/i.test(reason) ? FiCheck : FiInfo;
   return (
-    <li className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-2.5 py-0.5 text-xs text-black/75 dark:border-white/10 dark:text-white/75">
+    <li className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-2.5 py-0.5 text-xs text-black/80 dark:border-white/10 dark:text-white/80">
       <Icon aria-hidden className="h-3 w-3 shrink-0" />
       {reason}
     </li>

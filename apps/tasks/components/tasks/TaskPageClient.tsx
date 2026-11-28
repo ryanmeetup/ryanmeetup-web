@@ -390,24 +390,24 @@ export function TaskPageClient({
           <div className="contents min-w-0 xl:block xl:space-y-6">
             <Card className="order-1 min-w-0 space-y-5">
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-caps text-black/55 dark:text-white/55">
+                <h2 className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                   Description
                 </h2>
                 {task.description ? (
                   <FormattedText
                     text={task.description}
                     linkify
-                    className="mt-3 min-w-0 break-words text-sm leading-7 text-black/75 dark:text-white/75"
+                    className="mt-3 min-w-0 break-words text-sm leading-7 text-black/80 dark:text-white/80"
                   />
                 ) : (
-                  <p className="mt-3 text-sm text-black/50 dark:text-white/50">
+                  <p className="mt-3 text-sm text-black/70 dark:text-white/70">
                     No description yet.
                   </p>
                 )}
               </div>
               {categories.length > 0 && (
                 <div>
-                  <p className="mb-1 text-2xs font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
+                  <p className="mb-1 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                     Categories
                   </p>
                   <div className="space-y-3">
@@ -417,7 +417,7 @@ export function TaskPageClient({
                       return (
                         <div key={category.id} className="min-w-0">
                           <span
-                            className="inline-flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs font-semibold text-black/75 dark:text-white/80"
+                            className="inline-flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs font-semibold text-black/80 dark:text-white/80"
                             style={{
                               borderColor: `${category.color}99`,
                               backgroundColor: `${category.color}12`,
@@ -438,7 +438,7 @@ export function TaskPageClient({
                               {categoryTags.map((tag) => (
                                 <li
                                   key={tag}
-                                  className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-2xs font-medium leading-none text-black/65 dark:text-white/70"
+                                  className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-2xs font-medium leading-none text-black/70 dark:text-white/70"
                                   style={{
                                     borderColor: `${category.color}55`,
                                     backgroundColor: `${category.color}14`,
@@ -490,12 +490,12 @@ export function TaskPageClient({
 
           <div className="contents min-w-0 xl:sticky xl:top-24 xl:block xl:space-y-6">
             <Card className="order-2 min-w-0 space-y-5">
-              <h2 className="text-xs font-semibold uppercase tracking-caps text-black/55 dark:text-white/55">
+              <h2 className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
                 Task details
               </h2>
               <dl className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-4 text-sm sm:gap-x-6">
                 <div>
-                  <dt className="flex items-center gap-1.5 text-black/50 dark:text-white/50">
+                  <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiCalendar aria-hidden /> Created
                   </dt>
                   <dd className="mt-1 font-semibold">
@@ -503,7 +503,7 @@ export function TaskPageClient({
                   </dd>
                 </div>
                 <div>
-                  <dt className="flex items-center gap-1.5 text-black/50 dark:text-white/50">
+                  <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiClock aria-hidden /> Due
                   </dt>
                   <dd className="mt-1 font-semibold">
@@ -519,7 +519,7 @@ export function TaskPageClient({
                   </dd>
                 </div>
                 <div>
-                  <dt className="flex items-center gap-1.5 text-black/50 dark:text-white/50">
+                  <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiActivity aria-hidden /> Status
                   </dt>
                   <dd className="mt-1 flex min-w-0 items-center gap-2 break-words font-semibold">
@@ -533,7 +533,7 @@ export function TaskPageClient({
                   </dd>
                 </div>
                 <div>
-                  <dt className="flex items-center gap-1.5 text-black/50 dark:text-white/50">
+                  <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiFlag aria-hidden /> Priority
                   </dt>
                   <dd className="mt-1">
@@ -541,7 +541,7 @@ export function TaskPageClient({
                   </dd>
                 </div>
                 <div>
-                  <dt className="flex items-center gap-1.5 text-black/50 dark:text-white/50">
+                  <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiUser aria-hidden /> Reported by
                   </dt>
                   <dd className="mt-1 flex min-w-0 items-center gap-2 break-words font-semibold">
@@ -554,7 +554,7 @@ export function TaskPageClient({
                   </dd>
                 </div>
                 <div>
-                  <dt className="flex items-center gap-1.5 text-black/50 dark:text-white/50">
+                  <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiUserCheck aria-hidden /> Assignees
                   </dt>
                   <dd
@@ -611,7 +611,7 @@ export function TaskPageClient({
                   </dd>
                 </div>
                 <div className="col-span-2 min-w-0">
-                  <dt className="flex items-center gap-1.5 text-black/50 dark:text-white/50">
+                  <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiFolder aria-hidden /> Project
                   </dt>
                   <dd className="mt-1 break-words font-semibold">

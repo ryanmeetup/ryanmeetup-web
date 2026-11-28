@@ -27,7 +27,7 @@ const wide = {
   table: "block w-full text-left text-sm @min-[54rem]:table",
   // Fixed honours each column's width; auto lets columns size to their content.
   fixed: "@min-[54rem]:table-fixed",
-  head: "sr-only bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/60 dark:bg-white/[0.025] dark:text-white/60 @min-[54rem]:not-sr-only @min-[54rem]:table-header-group",
+  head: "sr-only bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:bg-white/[0.025] dark:text-white/70 @min-[54rem]:not-sr-only @min-[54rem]:table-header-group",
   body: "block @min-[54rem]:table-row-group",
   row: "grid gap-3 border-t border-black/10 p-4 first:border-t-0 dark:border-white/10 @min-[54rem]:table-row @min-[54rem]:p-0 @min-[54rem]:first:border-t",
   cell: "min-w-0 @min-[54rem]:px-3 @min-[54rem]:py-3 @min-[54rem]:align-middle @min-[54rem]:first:pl-4 @min-[54rem]:last:pr-4",

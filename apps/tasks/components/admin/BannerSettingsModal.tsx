@@ -135,7 +135,7 @@ export function BannerSettingsModal({
             onChange={(event) => setUrl(event.target.value)}
           />
           <p
-            className="text-xs leading-relaxed text-black/55 dark:text-white/55"
+            className="text-xs leading-relaxed text-black/70 dark:text-white/70"
             role={invalidUrl ? "alert" : undefined}
           >
             {invalidUrl
