@@ -2,8 +2,9 @@ import { Suspense } from "react";
 
 // Components
 import { Layout } from "@/components/navigation";
+import { ContactForm } from "@ryanmeetup/contact";
 import { Card, Heading, NameTagSticker, Text } from "@ryanmeetup/ui";
-import { ContactForm, FollowUs } from "@/components/contact";
+import { FollowUs } from "@/components/contact";
 
 // Utilities
 import { contactTopics, DEFAULT_INBOX } from "@/utils/contact";

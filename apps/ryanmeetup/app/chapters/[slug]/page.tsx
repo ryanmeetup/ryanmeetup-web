@@ -1,6 +1,7 @@
 // Components
 import { Layout } from "@/components/navigation";
-import { Breadcrumbs, PageNotFound } from "@/components/global";
+import { Breadcrumbs } from "@ryanmeetup/ui";
+import { PageNotFound } from "@/components/global";
 import { ChapterInfo } from "@/components/chapters";
 import { EventsContainer } from "@/components/events";
 import { FaCity as City } from "react-icons/fa";

@@ -1,7 +1,6 @@
 // Components
 import { Layout } from "@/components/navigation";
-import { Breadcrumbs } from "@/components/global";
-import { Blurb, Divider, Text } from "@ryanmeetup/ui";
+import { Blurb, Breadcrumbs, Divider, Text } from "@ryanmeetup/ui";
 import { EventsListPager } from "@/components/events/EventsListPager";
 import { FaListUl as List } from "react-icons/fa";
 

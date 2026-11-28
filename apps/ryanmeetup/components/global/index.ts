@@ -4,7 +4,6 @@ export * from "./BryanChecker";
 export * from "./BryanModal";
 export * from "./Note";
 export * from "./List";
-export * from "./Breadcrumbs";
 export * from "./Backdrop";
 export * from "./HeroCard";
 export * from "./CollapsibleYearSection";
