@@ -8,6 +8,9 @@
     "./server": "./src/server.ts",
     "./ui": "./src/ui.ts"
   },
+  "scripts": {
+    "lint": "eslint ."
+  },
   "dependencies": {
     "@ryanmeetup/ui": "*",
     "react-icons": "^5.7.0"
