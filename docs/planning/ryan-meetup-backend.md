@@ -137,6 +137,159 @@ exists:
   (`teamryan`).
 - **First mobile client.**
 
+## Running it unattended
+
+The phases above are meant to be run by an agent over a working day, with Ryan
+pulled in only for the stop conditions below. Any session picks up from the
+run log at the end of this section.
+
+### Before Ryan steps away
+
+- **This plan is committed to `main`.** The scratch worktree branches from
+  `main`, so an uncommitted plan isn't in it.
+- **Docker Desktop is running.** The isolated migration profiles need it, and
+  without it every verification step stops.
+- **For Phase 2:** `brew install gh git-filter-repo`, then `gh auth login`.
+  Ryan has to run the login interactively.
+- **The run decisions below are answered.**
+- **Permissions:** auto mode, or an allowlist covering `git`, `node`,
+  `npm run`, `npx eslint`, and the read-only Supabase commands
+  (`supabase link`, `migration list`, `db diff --linked`, `start`, `stop`).
+
+### Rules for the run
+
+1. **Work in a scratch worktree, never in the shared one.** Run
+   `git worktree add <scratchpad>/backend-split main --detach` and do all
+   moves and tests there. Never stash or amend,
+   because peers commit between turns and the stash list holds their entries.
+2. **Capture a baseline before moving anything.** From the untouched base
+   commit, save:
+   - catch-up SQL for `--target prd` and `--target rmt`;
+   - `supabase migration list` against RMT;
+   - `supabase db diff --linked --schema public`;
+   - pass or fail results for both isolated profiles and the planner tests.
+
+   Every later check is compared against this baseline.
+3. **Carry peers' work over before landing.** Run
+   `git diff <base>..main -- apps/tasks/supabase apps/tasks/tests/database apps/tasks/scripts`.
+   Replay anything new into the moved paths, then rebase onto `main`.
+4. **Land with `git -C <main worktree> merge --ff-only <sha>`.** Git refuses
+   rather than overwrites if a peer's uncommitted file would be touched. If it
+   refuses, rebase and retry. Don't force it.
+5. **Commit series for Phase 1, in this order:**
+   1. `refactor(backend): move the RMT database into a backend workspace`
+      covers files, script paths, workspace scripts and CI together, so no
+      intermediate commit is broken.
+   2. `docs(backend): move database docs and update references`.
+   3. `ci(backend): fail if migrations reappear under apps/tasks`.
+6. **No remote writes.** Neither phase needs `db push`, PRD SQL, Vercel or
+   environment changes. Any step that seems to need one is a stop.
+7. **Log every finished step** in the run log below with the commit SHA, so
+   context compaction or a new session loses nothing. Edit this plan **only in
+   the main worktree**, never in the scratch one, so the move commits never
+   touch it and the fast-forward can't conflict with the log. Commit log
+   updates separately as `docs(backend): log split progress`. The first entry
+   records the scratch worktree path, the base SHA and the baseline
+   directory, so a resumed session can find them.
+8. **When stopped,** write the question into the run log, send a push
+   notification, and keep working on anything not blocked by it.
+
+### Exact checks
+
+Write the baseline to `<scratchpad>/backend-baseline/` and the post-move
+results to `<scratchpad>/backend-after/`. Run from `apps/tasks` before the
+move and from `backend` after it.
+
+- **Applied versions:** `supabase migration list --linked` against RMT. Save
+  the remote column as a comma-separated list in `rmt-versions.txt`.
+- **Catch-up SQL:** feed the same `rmt-versions.txt` to both targets, before
+  and after, so only the code under test changes:
+  - `node scripts/build-catchup-sql.mjs "$(cat rmt-versions.txt)" prd.sql`
+  - `node scripts/build-catchup-sql.mjs "$(cat rmt-versions.txt)" rmt.sql --target rmt`
+  - repeat both with an empty version list, which gives the full profile from
+    empty.
+
+  The outputs must be byte-identical before and after.
+- **Schema drift:** `supabase db diff --linked --schema public` gives the same
+  output before and after. It needs Docker.
+- **Isolated profiles:** `node scripts/test-store-customer-auth.mjs` and
+  `--target prd` pass after the move, wherever they passed in the baseline.
+- **Planner tests:**
+  `node --test scripts/migration-plan.test.mjs scripts/build-catchup-sql.test.mjs`.
+- **Before pushing:** ESLint on changed TS/TSX files, `git diff --check`,
+  `npm run build:tasks`, and `npm ci` succeeding against the updated
+  lockfile.
+
+### Couplings the move must fix
+
+- **The profile runner's store suite.** `test-store-customer-auth.mjs` runs
+  the store's `tests/customer-account-storage.spec.ts` with
+  `cwd: ../../store/`. From `backend/scripts` that becomes `../../apps/store/`.
+  In Phase 2 it becomes a dependency across repositories. Decide then whether
+  that spec moves to the backend or the integration step becomes optional
+  when the store checkout is absent.
+- **The runner's other paths.** It resolves migrations and SQL suites relative
+  to `appRoot` (`../supabase/...`, `tests/database/...`). Re-point them all at
+  the new layout and grep for any left behind.
+- **Workspaces and lockfile.** Add `backend` to the root `workspaces` and
+  regenerate `package-lock.json` with `npm install`. Don't hand-edit it.
+- **CI path filters.** `tasks-tests.yml` triggers on `apps/tasks/**` and
+  `store-review-tests.yml` names `apps/tasks/supabase/**`, `scripts/**` and
+  `tests/database/**`. Both need `backend/**`, and the planner tests move to
+  the backend's own job.
+- **The local link.** `apps/tasks/supabase/.temp/` is gitignored, so `git mv`
+  leaves it behind. Run `supabase link --project-ref lvfaartgcpphuokoswcm`
+  from `backend` before the after-checks.
+
+### Stop and ask Ryan
+
+- A verification differs from the baseline in a way that changed paths alone
+  don't explain. That covers a non-empty `db diff`, a migration list mismatch,
+  PRD catch-up SQL that differs beyond path strings, or a test that passed on
+  the baseline and fails after the move.
+- A peer's in-flight change conflicts with the move and can't be replayed
+  mechanically.
+- Anything outward-facing that isn't pre-authorized below: pushing to
+  `origin`, creating the GitHub repository, pushing to it, or deleting
+  `backend/` from the monorepo.
+- Any remote write, secret or deployment change.
+- Anything that would change app behavior, schema or API, which is out of
+  scope for the split.
+
+### Defaults, so nobody needs to ask
+
+- **Layout:** `backend/supabase`, `backend/tests` (the database suites),
+  `backend/scripts` and `backend/docs`. The workspace is
+  `@ryanmeetup/backend`, private, with no runtime dependencies because the
+  scripts use Node built-ins only.
+- **Docs:** all 16 `PRD_*_SQL.md` handoffs and `DATABASE.md` move. The
+  database sections of `MULTI_INSTANCE.md` move to
+  `backend/docs/MULTI_INSTANCE.md`, and each half links to the other.
+- **Tooling:** the Supabase CLI stays pinned at 2.115.0, matching CI, with no
+  upgrade during the split. After the move, re-link RMT from
+  `backend/supabase` for read-only checks.
+- **After Phase 2,** the backend checkout lives beside this one at
+  `../ryanmeetup-backend`, and both `AGENTS.md` files say so.
+- **The deploy gates stay with Tasks.** `check-database-contract.mjs` and
+  `check-ryd-contract.mjs` remain in `apps/tasks/scripts`.
+
+### Run decisions
+
+Decided by Ryan on November 28, 2026:
+
+- **Scope:** Phase 1 only. Phase 2 waits until Phase 1 has been lived with.
+- **Push:** once the verification in Phase 1 step 8 passes, along with ESLint
+  on changed files, `git diff --check` and `npm run build:tasks`, push `main`
+  to `origin` without asking. Pushing triggers Vercel deploys, and the move
+  changes no runtime code.
+- **New repository:** to be decided later. Not needed for Phase 1.
+- **Escalation:** log the question here, send a push notification, and keep
+  going on anything not blocked by it.
+
+### Run log
+
+_Empty._
+
 ## Risks
 
 - **Two histories by accident.** Any migration added under

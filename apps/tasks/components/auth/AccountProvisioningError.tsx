@@ -1,9 +1,15 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Button, Card, ErrorCallout, Heading } from "@ryanmeetup/ui";
+import {
+  Button,
+  Card,
+  ErrorCallout,
+  Heading,
+  ThemeToggle,
+} from "@ryanmeetup/ui";
 import { FiLogOut, FiRefreshCw } from "react-icons/fi";
-import { InstanceWordmark, ThemeToggle } from "@/components/global";
+import { InstanceWordmark } from "@/components/global";
 import { createClient } from "@/lib/supabase/client";
 
 export function AccountProvisioningError() {

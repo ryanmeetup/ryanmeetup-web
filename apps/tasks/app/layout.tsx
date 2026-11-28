@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { InstanceProvider, ThemeProvider } from "@/components/global";
+import { ThemeProvider } from "next-themes";
+import { InstanceProvider } from "@/components/global";
 import { TasksFooter } from "@/components/navigation";
 import { ToastHost } from "@ryanmeetup/ui";
 import { getInstanceSettings } from "@/lib/server/instance-settings";
@@ -14,17 +15,6 @@ const inter = localFont({
   weight: "100 900",
   variable: "--font-inter",
 });
-
-const themeBootstrapScript = `
-try {
-  const theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  document.documentElement.style.colorScheme = theme;
-} catch (_) {
-  document.documentElement.classList.add("dark");
-  document.documentElement.style.colorScheme = "dark";
-}
-`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const instance = await getInstanceSettings();
@@ -92,15 +82,16 @@ export default async function RootLayout({
       className={`dark ${inter.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: themeBootstrapScript }}
-        />
-      </head>
       <body className={inter.className}>
         <InstanceProvider settings={instance}>
-          <ThemeProvider>
+          {/* Dark unless the viewer chose light. next-themes applies the
+              stored choice before paint with the CSP nonce. */}
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem={false}
+            nonce={nonce}
+          >
             {children}
             <TasksFooter />
             <ToastHost />
