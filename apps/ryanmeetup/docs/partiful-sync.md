@@ -19,10 +19,14 @@ New drafts appear in Contentful's entry list as Draft. Before publishing:
   keeps the opening prose and stops before lists.
 - **City and venue.** These are empty when the Partiful listing has no
   location yet.
-- **Time.** `date` and `dateTime` use the venue's timezone, taken from its
-  state or province. Partiful stores the *host's* timezone, so when the two
-  disagree the run reports it. That usually means the time was entered on
-  Partiful in the wrong zone.
+- **Time.** Every event is shown in its own local time, labeled with the
+  venue's zone (taken from its state or province). Partiful saves the time in
+  the zone of the account that created the event, often Eastern. Hosts type
+  the venue's local time, so the sync keeps the clock time as typed and swaps
+  in the venue's zone: "4:30" entered on an Eastern account for St. Paul shows
+  as "4:30 PM CST". When the zones differ, the run warns that Partiful shows
+  local guests a different start time. Fix the event's timezone on Partiful
+  so the two match.
 
 The cover image is uploaded from Partiful and published as an asset, so it's
 ready when the entry is.

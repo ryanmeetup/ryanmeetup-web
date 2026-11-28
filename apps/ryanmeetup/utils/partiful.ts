@@ -165,21 +165,31 @@ const partsIn = (instant: Date, timeZone: string) => {
 };
 
 /**
- * Contentful's `date` (venue-local calendar day) and `dateTime` label,
- * matching the site's existing "Sat, Oct 24, 2026 @ 12:00 PM PDT" format.
+ * Contentful's `date` and `dateTime` label, matching the site's existing
+ * "Sat, Oct 24, 2026 @ 12:00 PM PDT" format.
+ *
+ * The calendar day and clock time are read in `clockZone`; the zone label
+ * comes from `labelZone` (defaulting to the same zone). Passing Partiful's
+ * timezone as the clock and the venue's as the label keeps the time a host
+ * typed ("4:30") while naming the venue's zone ("CST").
  */
-const formatEventSchedule = (instant: Date, timeZone: string) => {
-  const local = partsIn(instant, timeZone);
+const formatEventSchedule = (
+  instant: Date,
+  clockZone: string,
+  labelZone: string = clockZone,
+) => {
+  const clock = partsIn(instant, clockZone);
+  const zone = partsIn(instant, labelZone).zone;
   const isoDay = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
+    timeZone: clockZone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
   }).format(instant);
   return {
     date: isoDay,
-    dateTime: `${local.weekday}, ${local.month} ${local.day}, ${local.year} @ ${local.time} ${local.zone}`,
-    localTime: `${local.time} ${local.zone}`,
+    dateTime: `${clock.weekday}, ${clock.month} ${clock.day}, ${clock.year} @ ${clock.time} ${zone}`,
+    localTime: `${clock.time} ${zone}`,
   };
 };
 
@@ -290,18 +300,22 @@ const buildEventDraft = (
     warnings.push("Partiful listing has no venue or city yet; fill them in.");
   }
 
+  // Partiful saves the time in the creating account's zone, which is often
+  // Eastern even for a West Coast chapter. Hosts type the venue's local time,
+  // so keep that clock time and label it with the venue's zone.
   const regionZone = regionCode ? getRegionTimeZone(regionCode) : null;
-  const timeZone = regionZone ?? event.timezone ?? "America/New_York";
+  const clockZone = event.timezone ?? regionZone ?? "America/New_York";
+  const venueZone = regionZone ?? clockZone;
   const instant = new Date(event.startDate ?? "");
-  const schedule = formatEventSchedule(instant, timeZone);
-  if (regionZone && event.timezone && regionZone !== event.timezone) {
-    const hostView = formatEventSchedule(instant, event.timezone);
+  const schedule = formatEventSchedule(instant, clockZone, venueZone);
+  if (venueZone !== clockZone) {
+    const guestView = formatEventSchedule(instant, venueZone);
     warnings.push(
-      `Partiful's start is ${hostView.localTime} in the host's timezone, which is ${schedule.localTime} at the venue. Check the start time on Partiful.`,
+      `Partiful has this event in ${clockZone}, so local guests see it start at ${guestView.localTime}. The site shows ${schedule.localTime}; fix the timezone on Partiful if that's the real start.`,
     );
   }
   if (!regionZone) {
-    warnings.push(`Time shown in Partiful's timezone (${timeZone}); confirm it's the venue's.`);
+    warnings.push(`No venue yet, so the time is labeled with Partiful's timezone (${venueZone}); confirm it once the venue is set.`);
   }
 
   const match = inferChapter(

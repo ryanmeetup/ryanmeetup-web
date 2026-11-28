@@ -8,6 +8,7 @@ import {
   ErrorCallout,
   Modal,
   ModalActions,
+  ThemeToggle,
 } from "@ryanmeetup/ui";
 import { FiLock, FiLogOut, FiUser } from "react-icons/fi";
 import { ProfileForm } from "./ProfileForm";
@@ -17,7 +18,6 @@ import { categoryController } from "@/components/categories/category-workspace";
 import {
   InstanceWordmark,
   PageHeader,
-  ThemeToggle,
   WorkspacePageShell,
 } from "@/components/global";
 import { ProjectsModal } from "@/components/projects";

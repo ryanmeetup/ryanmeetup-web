@@ -137,6 +137,17 @@ test("formats the schedule in the venue's timezone with DST", () => {
   });
 });
 
+test("keeps the typed clock time and labels it with the venue's zone", () => {
+  // Noon typed on an Eastern account for a San Diego event.
+  expect(
+    formatEventSchedule(new Date("2026-10-24T16:00:00.000Z"), "America/New_York", "America/Los_Angeles"),
+  ).toMatchObject({ date: "2026-10-24", dateTime: "Sat, Oct 24, 2026 @ 12:00 PM PDT" });
+  // The calendar day follows the typed time too: 11 PM stays on the 24th.
+  expect(
+    formatEventSchedule(new Date("2026-10-25T03:00:00.000Z"), "America/New_York", "America/Los_Angeles"),
+  ).toMatchObject({ date: "2026-10-24", dateTime: "Sat, Oct 24, 2026 @ 11:00 PM PDT" });
+});
+
 test("infers chapters from the listing, title, then city", () => {
   const infer = (title: string, description: string, city: string) =>
     inferChapter({ title, description, city }, chapters, cityChapters)?.chapter ?? null;
@@ -159,7 +170,7 @@ test("builds a draft and flags what needs review", () => {
     description: "Ryan, let's get Wild. Join the Ryan Meetup Twin Cities Chapter for the inaugural Ryan Hockey Classic at Grand Casino Arena in St. Paul.",
     href: "https://partiful.com/e/P5vBoqdijeznyyCOVfTp",
     date: "2027-02-15",
-    dateTime: "Mon, Feb 15, 2027 @ 3:30 PM CST",
+    dateTime: "Mon, Feb 15, 2027 @ 4:30 PM CST",
     city: "Saint Paul, MN",
     venue: "Grand Casino Arena",
     chapter: ["Minneapolis"],
@@ -169,7 +180,7 @@ test("builds a draft and flags what needs review", () => {
     contentType: "image/jpeg",
     fileName: "partiful-P5vBoqdijeznyyCOVfTp.jpg",
   });
-  expect(draft.warnings.join("\n")).toContain("4:30 PM EST in the host's timezone");
+  expect(draft.warnings.join("\n")).toContain("local guests see it start at 3:30 PM CST");
 
   const hop = buildEventDraft(barHop, { chapters, cityChapters });
   expect(hop.fields).toMatchObject({ city: "", venue: "", chapter: ["Phoenix"] });

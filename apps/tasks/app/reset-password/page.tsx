@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Card, Heading } from "@ryanmeetup/ui";
+import { Card, Heading, ThemeToggle } from "@ryanmeetup/ui";
 import { PasswordForm } from "@/components/auth";
-import { ThemeToggle } from "@/components/global";
 import { createClient } from "@/lib/supabase/server";
 import { pageTitle } from "@/lib/server/instance-settings";
 
