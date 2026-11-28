@@ -1,7 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { startTransition, useEffect } from "react";
+import { useEffect } from "react";
 import { Button, ErrorCallout, Heading, Spinner } from "@ryanmeetup/ui";
 import { RECOVERY_DELAY_MS, reloadPolicy } from "@/lib/page-recovery";
 
@@ -13,12 +12,12 @@ const mayReload = reloadPolicy();
 
 export default function ErrorPage({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  /** Refetches the route's server data, then clears the error. */
+  retry: () => void;
 }) {
-  const router = useRouter();
   // Decided as the page renders, so a failure worth reloading is never
   // announced as one. The error is a new object per failure, so a reload that
   // fails again asks the budget a second time and is refused.
@@ -26,16 +25,9 @@ export default function ErrorPage({
 
   useEffect(() => {
     if (!recovering) return;
-    const timer = setTimeout(() => {
-      // `reset` alone re-renders what the server already sent; the refresh is
-      // what asks for the page again.
-      startTransition(() => {
-        router.refresh();
-        reset();
-      });
-    }, RECOVERY_DELAY_MS);
+    const timer = setTimeout(retry, RECOVERY_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [recovering, reset, router]);
+  }, [recovering, retry]);
 
   return (
     <main
@@ -71,12 +63,7 @@ export default function ErrorPage({
           <Button
             type="button"
             size="md"
-            onClick={() => {
-              startTransition(() => {
-                router.refresh();
-                reset();
-              });
-            }}
+            onClick={retry}
           >
             Try again
           </Button>

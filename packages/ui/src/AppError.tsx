@@ -6,10 +6,14 @@ import { Heading } from "./Heading";
 
 export type AppErrorProps = {
   error: Error & { digest?: string };
-  reset: () => void;
+  /**
+   * Next's retry: refetches the route's server data, then clears the error.
+   * `reset` alone would re-render the payload that already failed.
+   */
+  retry: () => void;
 };
 
-export function AppError({ error, reset }: AppErrorProps) {
+export function AppError({ error, retry }: AppErrorProps) {
   return (
     <main className="grid min-h-[60vh] place-items-center px-4 py-12 text-black dark:text-white">
       <div className="w-full max-w-xl space-y-5">
@@ -17,7 +21,7 @@ export function AppError({ error, reset }: AppErrorProps) {
         <ErrorCallout>
           {error.message || "An unexpected error occurred."}
         </ErrorCallout>
-        <Button type="button" size="md" onClick={reset}>
+        <Button type="button" size="md" onClick={retry}>
           Try again
         </Button>
       </div>

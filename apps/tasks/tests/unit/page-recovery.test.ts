@@ -60,7 +60,7 @@ describe("workspace error boundary", () => {
         error: Object.assign(new Error("JWT issued at future"), {
           digest: "3241893484",
         }),
-        reset: () => undefined,
+        retry: () => undefined,
       }),
     );
 
