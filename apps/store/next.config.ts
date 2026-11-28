@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: tunnelHost(),
   // libheif's WebAssembly bundle is several megabytes; load it from node_modules rather than bundling it.
   serverExternalPackages: ["heic-decode", "libheif-js"],
-  transpilePackages: ["@ryanmeetup/contact", "@ryanmeetup/hooks", "@ryanmeetup/metadata", "@ryanmeetup/reviews", "@ryanmeetup/ui", "@ryanmeetup/utils"],
+  transpilePackages: ["@ryanmeetup/brand", "@ryanmeetup/contact", "@ryanmeetup/hooks", "@ryanmeetup/metadata", "@ryanmeetup/reviews", "@ryanmeetup/ui", "@ryanmeetup/utils"],
   // Garment collections retired in Shopify now live as garment pages under their
   // department, and the departments moved from /collections to the top level.
   async redirects() {

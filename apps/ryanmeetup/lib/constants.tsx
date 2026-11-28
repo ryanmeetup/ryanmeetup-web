@@ -2,9 +2,6 @@ import { STORE_URL } from "@/lib/store";
 
 // Components
 import {
-  FaFacebook as Facebook,
-  FaInstagram as Instagram,
-  FaYoutube as YouTube,
   FaHandsHelping as Help,
   FaPhotoVideo as Gallery,
   FaTrophy as Trophy,
@@ -12,7 +9,6 @@ import {
   FaMapMarkedAlt as Map,
   FaDollarSign as Dollar,
   FaScroll as Scroll,
-  FaTiktok as TikTok,
   FaHome as Home,
   FaAddressCard as MembershipCard,
 } from "react-icons/fa";
@@ -20,7 +16,6 @@ import {
   FaPeopleGroup as Community,
   FaHandshakeSimple as Handshake,
   FaShirt as Shirt,
-  FaThreads as Threads,
   FaPiggyBank as Charity,
   FaRegFileLines as FileLines,
 } from "react-icons/fa6";
@@ -35,64 +30,10 @@ import {
   MdHowToVote as Suggestion,
 } from "react-icons/md";
 import { GoSponsorTiers as Sponsor } from "react-icons/go";
-import { PiLetterCirclePBold as Party } from "react-icons/pi";
 
 // Keep the content within 90rem while full-width section backgrounds span the page.
 export const layoutPaddingX =
   "px-4 lg:px-32 2xl:px-56 3xl:px-[max(20rem,calc((100%-90rem)/2))]";
-
-export const socialProfileUrls = {
-  instagram: "https://www.instagram.com/ryanmeetup/",
-  facebook: "https://www.facebook.com/ryanmeetup/",
-  partiful: "https://partiful.com/u/sJG4HpH0wS3ZA3YkzaL5",
-  youtube: "https://www.youtube.com/@ryanmeetup",
-  tiktok: "https://www.tiktok.com/@ryanmeetup/",
-  threads: "https://www.threads.net/@ryanmeetup",
-};
-
-export const socials = [
-  {
-    href: socialProfileUrls.instagram,
-    icon: <Instagram className="title" />,
-    text: "Instagram",
-    ctaVerb: "Follow",
-  },
-  {
-    href: socialProfileUrls.facebook,
-    icon: <Facebook className="title" />,
-    text: "Facebook",
-    ctaVerb: "Follow",
-  },
-  {
-    href: socialProfileUrls.partiful,
-    icon: <Party className="title" />,
-    text: 'Partiful',
-    ctaVerb: "Follow",
-  },
-  {
-    href: socialProfileUrls.youtube,
-    icon: <YouTube className="title" />,
-    text: "YouTube",
-    ctaVerb: "Subscribe to",
-  },
-  {
-    icon: <TikTok className="title" />,
-    text: "TikTok",
-    href: socialProfileUrls.tiktok,
-    ctaVerb: "Follow",
-  },
-  {
-    icon: <Threads className="title" />,
-    text: "Threads",
-    href: socialProfileUrls.threads,
-    ctaVerb: "Follow",
-  },
-  // {
-  //   icon: <Whatsapp className="title" />,
-  //   text: "WhatsApp",
-  //   href: "/whatsapp",
-  // },
-];
 
 export const routes = [
   {

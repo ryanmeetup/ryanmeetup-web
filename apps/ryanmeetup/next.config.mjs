@@ -3,7 +3,7 @@ const nextConfig = {
   // Playwright builds into its own directory so an e2e run never disturbs the
   // `.next` a dev server is using.
   distDir: process.env.NEXT_DIST_DIR || ".next",
-  transpilePackages: ["@ryanmeetup/hooks", "@ryanmeetup/metadata", "@ryanmeetup/ui"],
+  transpilePackages: ["@ryanmeetup/brand", "@ryanmeetup/hooks", "@ryanmeetup/metadata", "@ryanmeetup/ui"],
   // Membership cards moved to /ryd, and merch moved from Etsy to the store;
   // keep printed and shared links working.
   async redirects() {

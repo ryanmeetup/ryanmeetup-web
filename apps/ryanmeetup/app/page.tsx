@@ -15,7 +15,8 @@ import {
 } from "react-icons/md";
 import { Button } from "@ryanmeetup/ui";
 import { GoSponsorTiers as SponsorIcon } from "react-icons/go";
-import { layoutPaddingX, socialProfileUrls } from "@/lib/constants";
+import { ryanMeetupSameAs } from "@ryanmeetup/brand/socials";
+import { layoutPaddingX } from "@/lib/constants";
 
 // Types
 import type {
@@ -131,11 +132,7 @@ const HomePage = async () => {
         name: "Ryan Meetup",
         url: "https://ryanmeetup.com",
         logo: "https://ryanmeetup.com/meta/sponsors.jpg",
-        sameAs: [
-          socialProfileUrls.instagram,
-          socialProfileUrls.facebook,
-          socialProfileUrls.youtube,
-        ],
+        sameAs: ryanMeetupSameAs,
       },
       {
         "@type": "WebSite",

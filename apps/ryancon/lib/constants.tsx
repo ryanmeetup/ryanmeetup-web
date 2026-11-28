@@ -1,13 +1,7 @@
 // Components
-import { FaCircleInfo as About, FaThreads as Threads } from "react-icons/fa6";
-import {
-  FaQuestion as FAQ,
-  FaInstagram as Instagram,
-  FaYoutube as YouTube,
-  FaTiktok as TikTok,
-} from "react-icons/fa";
+import { FaCircleInfo as About } from "react-icons/fa6";
+import { FaQuestion as FAQ } from "react-icons/fa";
 import { HiOutlineMail as Email } from "react-icons/hi";
-import { PiLetterCirclePBold as Party } from "react-icons/pi";
 import { GoSponsorTiers as Sponsor } from "react-icons/go";
 import { SiGithubsponsors as BecomeSponsor } from "react-icons/si";
 
@@ -44,39 +38,6 @@ export const rightRoutes = [
     text: "Contact",
     href: "/contact",
   },
-];
-
-export const socials = [
-  {
-    href: "https://www.instagram.com/ryanmeetup/",
-    icon: <Instagram className="title" />,
-    text: "Instagram",
-  },
-  {
-    href: "https://partiful.com/u/sJG4HpH0wS3ZA3YkzaL5",
-    icon: <Party className="title" />,
-    text: "Partiful",
-  },
-  {
-    href: "https://www.youtube.com/@ryanmeetup",
-    icon: <YouTube className="title" />,
-    text: "YouTube",
-  },
-  {
-    icon: <TikTok className="title" />,
-    text: "TikTok",
-    href: "https://www.tiktok.com/@ryanmeetup/",
-  },
-  {
-    icon: <Threads className="title" />,
-    text: "Threads",
-    href: "https://www.threads.net/@ryanmeetup",
-  },
-  // {
-  //   icon: <Whatsapp className="title" />,
-  //   text: "WhatsApp",
-  //   href: "/whatsapp",
-  // },
 ];
 
 export const gallery = [

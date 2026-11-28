@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./theme.css": "./theme.css"
+    "./theme.css": "./theme.css",
+    "./socials": "./socials.ts"
+  },
+  "scripts": {
+    "lint": "eslint ."
   }
 }

@@ -1,11 +1,4 @@
-import {
-  FaFacebook as Facebook,
-  FaInstagram as Instagram,
-  FaTiktok as TikTok,
-  FaYoutube as YouTube,
-} from "react-icons/fa";
-import { FaThreads as Threads } from "react-icons/fa6";
-import { PiLetterCirclePBold as Partiful } from "react-icons/pi";
+import { ryanMeetupSocialLinks } from "./ryanMeetupSocialLinks";
 import {
   SiteFooter,
   type SiteFooterLink,
@@ -23,39 +16,6 @@ export type RyanMeetupFooterProps = {
   builtWith: SiteFooterLink[];
 };
 
-const socialLinks = [
-  {
-    href: "https://www.instagram.com/ryanmeetup/",
-    icon: <Instagram className="title" />,
-    label: "Instagram",
-  },
-  {
-    href: "https://www.facebook.com/ryanmeetup/",
-    icon: <Facebook className="title" />,
-    label: "Facebook",
-  },
-  {
-    href: "https://partiful.com/u/sJG4HpH0wS3ZA3YkzaL5",
-    icon: <Partiful className="title" />,
-    label: "Partiful",
-  },
-  {
-    href: "https://www.youtube.com/@ryanmeetup",
-    icon: <YouTube className="title" />,
-    label: "YouTube",
-  },
-  {
-    href: "https://www.tiktok.com/@ryanmeetup/",
-    icon: <TikTok className="title" />,
-    label: "TikTok",
-  },
-  {
-    href: "https://www.threads.net/@ryanmeetup",
-    icon: <Threads className="title" />,
-    label: "Threads",
-  },
-];
-
 export function RyanMeetupFooter({
   className,
   homeHref = "/",
@@ -72,7 +32,7 @@ export function RyanMeetupFooter({
       sections={[
         ...sections,
         ...(followColumn
-          ? [{ title: "Follow us", links: socialLinks.map(({ href, label }) => ({ href, label })) }]
+          ? [{ title: "Follow us", links: ryanMeetupSocialLinks.map(({ href, label }) => ({ href, label })) }]
           : []),
         {
           title: "Built with",
@@ -80,7 +40,7 @@ export function RyanMeetupFooter({
           links: builtWith,
         },
       ]}
-      socialLinks={socialLinks}
+      socialLinks={ryanMeetupSocialLinks}
       socialLabel="Follow us"
       credit={{ href: "https://ryanle.dev/", label: "Ryan Le" }}
     />

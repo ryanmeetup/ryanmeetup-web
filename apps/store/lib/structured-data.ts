@@ -1,3 +1,4 @@
+import { ryanMeetupSameAs as sameAs } from "@ryanmeetup/brand/socials";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./metadata";
 
 /** schema.org JSON-LD, safe to place inside a `<script>`: a `<` can't close the tag early. */
@@ -13,14 +14,6 @@ export const SELLER = { "@type": "OnlineStore", "@id": STORE_ID, name: SITE_NAME
 /** The parent organization, described in full on RyanMeetup.com. */
 const ryanMeetup = { "@type": "Organization", name: "Ryan Meetup", url: "https://ryanmeetup.com" };
 
-// The same profiles as the shared footer's follow links.
-const sameAs = [
-  "https://www.instagram.com/ryanmeetup/",
-  "https://www.facebook.com/ryanmeetup/",
-  "https://www.youtube.com/@ryanmeetup",
-  "https://www.tiktok.com/@ryanmeetup/",
-  "https://www.threads.net/@ryanmeetup",
-];
 
 /** Google reads at most this many countries in one return policy. */
 const maxPolicyCountries = 50;

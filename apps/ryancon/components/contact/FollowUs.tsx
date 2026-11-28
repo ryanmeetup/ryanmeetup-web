@@ -1,17 +1,16 @@
-import { Button, Divider, Kicker, SocialLinkGrid } from "@ryanmeetup/ui";
+import {
+  Button,
+  Divider,
+  Kicker,
+  ryanMeetupSocialLinks,
+  SocialLinkGrid,
+} from "@ryanmeetup/ui";
 import { FaRegNewspaper as News } from "react-icons/fa";
-import { socials } from "@/lib/constants";
 
 const FollowUs = () => (
   <div className="col-span-2 text-black dark:text-white md:col-span-1">
     <Kicker className="mb-3 hidden xl:block">Follow RyanCon updates</Kicker>
-    <SocialLinkGrid
-      links={socials.map((outlet) => ({
-        href: outlet.href,
-        label: outlet.text,
-        icon: outlet.icon,
-      }))}
-    />
+    <SocialLinkGrid links={ryanMeetupSocialLinks} />
     <Divider margins="lg" />
     <Button.Link
       href="https://ryanmeetup.com/newsletter"

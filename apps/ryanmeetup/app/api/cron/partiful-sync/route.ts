@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import type { NextRequest } from "next/server";
-import { socialProfileUrls } from "@/lib/constants";
+import { ryanMeetupSocialProfileUrls } from "@ryanmeetup/brand/socials";
 import { syncPartifulEvents } from "@/lib/partiful-sync";
 import { PartifulShapeError } from "@/lib/partiful-sync/partiful";
 
@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const result = await syncPartifulEvents({
-      profileUrl: socialProfileUrls.partiful,
+      profileUrl: ryanMeetupSocialProfileUrls.partiful,
       dryRun,
     });
     console.info(

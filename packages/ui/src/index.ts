@@ -60,6 +60,7 @@ export * from "./SearchInput";
 export * from "./SectionHeader";
 export * from "./SiteFooter";
 export * from "./RyanMeetupFooter";
+export * from "./ryanMeetupSocialLinks";
 export * from "./SocialLinkGrid";
 export * from "./SkeletonBar";
 export * from "./Spinner";

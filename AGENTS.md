@@ -16,7 +16,8 @@ business logic into a generic package.
 - `apps/ryanmeetup`: the primary Ryan Meetup site.
 - `apps/ryancon`: the RyanCon site.
 - `apps/tasks`: task-management app and workspace.
-- `packages/brand`: shared fonts and brand theme CSS.
+- `packages/brand`: shared fonts, brand theme CSS, and brand data such as
+  Ryan Meetup's social profiles (`@ryanmeetup/brand/socials`).
 - `packages/ui`: reusable visual primitives and generic compositions.
 - `packages/contact`: shared contact-form behavior and integrations.
 - `packages/hooks`: reusable client-side state and query hooks.
