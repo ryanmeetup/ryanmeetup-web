@@ -13,9 +13,10 @@ export default defineConfig([
       "react-hooks/set-state-in-effect": "off",
     },
   },
+  // Playwright and preview builds each use their own .next-* directory.
   globalIgnores([
     ".next/**",
-    ".next-e2e/**",
+    ".next-*/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
