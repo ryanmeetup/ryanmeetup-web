@@ -7,7 +7,7 @@ import {
   EmptyState,
   SectionHeader,
 } from "@ryanmeetup/ui";
-import { buildContactHref } from "@ryanmeetup/contact";
+import { buildContactHref } from "@ryanmeetup/contact/topics";
 import { FaBaseballBall } from "react-icons/fa";
 import { FaShirt } from "react-icons/fa6";
 import { FiGift, FiHelpCircle, FiMap } from "react-icons/fi";

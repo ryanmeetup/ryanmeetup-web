@@ -1,4 +1,6 @@
-import { buildContactHref, type ContactTopic } from "@ryanmeetup/contact";
+// The topics entry carries no React, so these helpers stay importable from
+// plain tests and server code without loading the contact form and UI kit.
+import { buildContactHref, type ContactTopic } from "@ryanmeetup/contact/topics";
 
 const DEFAULT_INBOX = "ryan@ryanmeetup.com";
 
