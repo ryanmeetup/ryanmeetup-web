@@ -17,6 +17,7 @@ import type { ResendEmailSummary } from "@/lib/usage/resend-usage-types";
 import { EmailDetailModal } from "./EmailDetailModal";
 import { EmailStatusBadge, emailStatusLabel } from "./EmailStatusBadge";
 import { formatTimestamp } from "@/lib/date-format";
+import { tableHeadClassName } from "@/components/global";
 
 const emailSearchText = (email: ResendEmailSummary) =>
   [
@@ -179,7 +180,7 @@ export function RecentEmailTable({
                 <col className="w-[26%]" />
                 <col className="w-[18%]" />
               </colgroup>
-              <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/70">
+              <thead className={tableHeadClassName}>
                 <tr>
                   <th className="px-4 py-3 font-semibold">Subject</th>
                   <th className="px-4 py-3 font-semibold">Status</th>

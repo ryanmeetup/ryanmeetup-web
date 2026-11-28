@@ -8,6 +8,7 @@ import {
   type DigestRun,
   type DigestRunOutcome,
 } from "@/lib/usage/digest-run-types";
+import { tableHeadClassName } from "@/components/global";
 
 const outcomeStyles: Record<DigestRunOutcome, string> = {
   sent: "border-emerald-500/30 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200",
@@ -89,7 +90,7 @@ export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
                   <col className="w-[12%]" />
                   <col className="w-[46%]" />
                 </colgroup>
-                <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/70">
+                <thead className={tableHeadClassName}>
                   <tr>
                     <th className="px-4 py-3 font-semibold">Ran</th>
                     <th className="px-4 py-3 font-semibold">Outcome</th>

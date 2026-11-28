@@ -10,6 +10,7 @@ import {
   TaskListRows,
 } from "./TaskListItems";
 import { TaskListCardSkeletons, TaskListRowSkeletons } from "./TaskListSkeleton";
+import { tableHeadClassName } from "@/components/global";
 
 export type TaskListData = {
   assigneesByTask: Map<string, Set<string>>;
@@ -128,7 +129,7 @@ export function TaskListView({
             <col className="w-[7%]" />
             <col className="w-[8%]" />
           </colgroup>
-          <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/70">
+          <thead className={tableHeadClassName}>
             <tr>
               <th className="px-4 py-3">Task</th>
               <th className="px-3 py-3">Status</th>

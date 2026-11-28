@@ -21,6 +21,7 @@ import {
   ActivityCardSkeletons,
   ActivityRowSkeletons,
 } from "./ActivitySkeleton";
+import { tableHeadClassName } from "@/components/global";
 
 function activityDescription(
   description: ActivityDescription,
@@ -209,7 +210,7 @@ export function ActivityRows({
             <col className={showProject ? "w-[23%] xl:w-[30%]" : "w-[30%]"} />
             {showProject && <col className="w-[14%] xl:w-[15%]" />}
           </colgroup>
-          <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/70">
+          <thead className={tableHeadClassName}>
             <tr>
               <th className="px-4 py-3 font-semibold">When</th>
               <th className="px-4 py-3 font-semibold">Who</th>

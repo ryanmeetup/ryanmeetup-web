@@ -48,6 +48,7 @@ import {
   CountBadge,
   editorTriggers,
   PageHeader,
+  tableHeadClassName,
   useInstance,
 } from "@/components/global";
 import { AdminPageShell } from "@/components/admin";
@@ -730,7 +731,7 @@ export function AccessPageClient({
               </ul>
               <div className="hidden min-w-0 overflow-x-auto 2xl:block">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/70">
+                  <thead className={tableHeadClassName}>
                     <tr>
                       <th className="px-4 py-3 font-semibold">Person</th>
                       <th className="px-4 py-3 font-semibold">Account</th>

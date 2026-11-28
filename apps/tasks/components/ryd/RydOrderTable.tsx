@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SortHeader, sortBoth } from "@/components/global";
+import { sortBoth, SortHeader, tableHeadClassName } from "@/components/global";
 import type { SortChoice } from "@/components/global";
 import { FiAlertTriangle, FiCalendar, FiMail } from "react-icons/fi";
 import {
@@ -337,7 +337,7 @@ export function RydOrderTable({
               <col key={index} className={width} />
             ))}
           </colgroup>
-          <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/70">
+          <thead className={tableHeadClassName}>
             <tr>
               {selection && (
                 <th className="py-3 pl-4">
