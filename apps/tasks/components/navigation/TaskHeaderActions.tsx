@@ -10,7 +10,6 @@ import {
   DropdownMenuItems,
   DropdownMenuSeparator,
   MetaLabel,
-  ThemeToggle,
 } from "@ryanmeetup/ui";
 import {
   FiCheckSquare,
@@ -26,8 +25,7 @@ import {
   FiUser,
 } from "react-icons/fi";
 import type { Profile } from "@/lib/workspace/workspace-types";
-import { useTheme } from "next-themes";
-import { editorTriggers } from "@/components/global";
+import { editorTriggers, ThemeToggle, useTheme } from "@/components/global";
 import { ADMIN_ROOT } from "@/lib/admin/admin-routes";
 import { HeaderProfileControls } from "./HeaderProfileControls";
 import { createClient } from "@/lib/supabase/client";
@@ -70,7 +68,7 @@ export function TaskHeaderActions({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { resolvedTheme: theme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   // Demo builds hide /admin entirely, so the entry points go with it.
   const isOwner = !demoMode && profile.app_role === "owner";
   const profileName = profileDisplayName(profile);

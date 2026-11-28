@@ -50,5 +50,7 @@ export {
   WorkspacePageShell,
   WorkspaceShellSkeleton,
 } from "./WorkspacePageShell";
+export { ThemeProvider, useTheme } from "./ThemeProvider";
+export { ThemeToggle } from "./ThemeToggle";
 export { useEditorReturnPath } from "./useEditorReturnPath";
 export { tableHeadClassName, tableHeadTone } from "./table-styles";
