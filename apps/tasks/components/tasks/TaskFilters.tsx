@@ -5,7 +5,7 @@ import type { Priority, Status } from "@/lib/tasks/task-types";
 import type { Profile } from "@/lib/workspace/workspace-types";
 import { filterPanelsExpandedPreferenceKey } from "@/lib/user-preferences";
 import { CategoryFilterMenu } from "./CategoryFilterMenu";
-import { InclusionFilterMenu } from "./InclusionFilterMenu";
+import { InclusionFilterMenu } from "@/components/global";
 import { profileDisplayName } from "@/lib/presentation";
 import {
   currentFavoriteProjectIds,
@@ -91,7 +91,7 @@ export function TaskFilters({
       <InclusionFilterMenu
         label="Assignee"
         proximityValue={currentProfileId}
-        anyLabel="Anyone"
+        emptyLabel="Anyone"
         options={[
           { label: "Unassigned", value: "unassigned" },
           ...profiles.map((profile) => ({
@@ -123,7 +123,7 @@ export function TaskFilters({
       />
       <InclusionFilterMenu
         label="Tags"
-        anyLabel="All tags"
+        emptyLabel="All tags"
         options={categories.flatMap((category) =>
           category.tags.map((tag) => ({
             group: { color: category.color, label: category.name },
@@ -140,7 +140,7 @@ export function TaskFilters({
       <InclusionFilterMenu
         label="Reported by"
         proximityValue={currentProfileId}
-        anyLabel="Anyone"
+        emptyLabel="Anyone"
         options={profiles.map((profile) => ({
           avatar: {
             name: profileDisplayName(profile),
@@ -161,7 +161,7 @@ export function TaskFilters({
       />
       <InclusionFilterMenu
         label="Project"
-        anyLabel="All projects"
+        emptyLabel="All projects"
         proximityGroup={favoriteProjectsGroupLabel}
         options={[
           {
@@ -189,10 +189,10 @@ export function TaskFilters({
       />
       <InclusionFilterMenu
         label="Status"
-        anyLabel="All statuses"
+        emptyLabel="All statuses"
         options={statuses.map((item) => ({
           label: item.name,
-          markerColor: item.color,
+          color: item.color,
           value: item.id,
         }))}
         includedValues={selections.status.included}
@@ -207,7 +207,7 @@ export function TaskFilters({
       />
       <InclusionFilterMenu
         label="Priority"
-        anyLabel="All priorities"
+        emptyLabel="All priorities"
         options={priorities.map((item) => ({
           label: item[0].toUpperCase() + item.slice(1),
           value: item,
@@ -224,7 +224,7 @@ export function TaskFilters({
       />
       <InclusionFilterMenu
         label="Due date"
-        anyLabel="Any time"
+        emptyLabel="Any time"
         options={[
           { label: "Overdue", value: "overdue" },
           { label: "Next 7 days", value: "7" },

@@ -14,15 +14,20 @@ import {
 
 export type InclusionFilterOption = {
   avatar?: AvatarProps;
+  /** Swatch for options that carry one of their own, such as a status. */
+  color?: string | null;
   group?: { color?: string | null; icon?: ReactNode; label: string };
   label: string;
   value: string;
-  markerColor?: string | null;
 };
 
+/**
+ * A filter whose options can each be included or excluded, shared by the task
+ * board and the activity log.
+ */
 export function InclusionFilterMenu({
   label,
-  anyLabel,
+  emptyLabel,
   options,
   includedValues,
   excludedValues,
@@ -33,7 +38,8 @@ export function InclusionFilterMenu({
   stackLabelOnMobile = false,
 }: {
   label: string;
-  anyLabel: string;
+  /** Summary shown while nothing is picked. Defaults to "Any <label>". */
+  emptyLabel?: string;
   options: InclusionFilterOption[];
   includedValues: string[];
   excludedValues: string[];
@@ -55,7 +61,7 @@ export function InclusionFilterMenu({
       ]
         .filter(Boolean)
         .join(" · ")
-    : anyLabel;
+    : (emptyLabel ?? `Any ${label.toLowerCase()}`);
 
   function include(value: string) {
     onIncludedChange(
@@ -129,11 +135,11 @@ export function InclusionFilterMenu({
                 )}
                 <div className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-black/5 dark:hover:bg-white/10">
                   {option.avatar && <Avatar {...option.avatar} size="sm" />}
-                  {option.markerColor && (
+                  {option.color && (
                     <i
                       aria-hidden
                       className="h-2.5 w-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: option.markerColor }}
+                      style={{ backgroundColor: option.color }}
                     />
                   )}
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">

@@ -1,5 +1,5 @@
 import type { Category } from "@/lib/resources/resource-types";
-import { InclusionFilterMenu } from "./InclusionFilterMenu";
+import { InclusionFilterMenu } from "@/components/global";
 
 export function CategoryFilterMenu({
   categories,
@@ -19,11 +19,11 @@ export function CategoryFilterMenu({
   return (
     <InclusionFilterMenu
       label="Category"
-      anyLabel="Any category"
+      emptyLabel="Any category"
       options={categories.map((category) => ({
         label: `${category.name}${category.archived_at ? " (archived)" : ""}`,
         value: category.id,
-        markerColor: category.color,
+        color: category.color,
       }))}
       includedValues={includedIds}
       excludedValues={excludedIds}

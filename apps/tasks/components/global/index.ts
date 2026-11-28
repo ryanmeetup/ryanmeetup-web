@@ -13,6 +13,10 @@ export {
   type EditorPageSurfaceProps,
 } from "./EditorPageSurface";
 export { EditorSurface, type EditorSurfaceProps } from "./EditorSurface";
+export {
+  InclusionFilterMenu,
+  type InclusionFilterOption,
+} from "./InclusionFilterMenu";
 export { InstanceBanner } from "./InstanceBanner";
 export {
   InstanceProvider,

@@ -28,7 +28,7 @@ import {
 } from "@/lib/resources/project-sort";
 import { usePagination, useQueryParamState } from "@ryanmeetup/hooks";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
-import { ActivityFilterMenu } from "./ActivityFilterMenu";
+import { InclusionFilterMenu } from "@/components/global";
 import { ActivityRows } from "./ActivityRows";
 import {
   errorMessage,
@@ -355,7 +355,7 @@ export function ActivityPageClient({
             onClear={clearFilters}
             preferenceStorageKey={filterPanelsExpandedPreferenceKey}
           >
-            <ActivityFilterMenu
+            <InclusionFilterMenu
               label="Project"
               includedValues={includedProjectValues}
               excludedValues={excludedProjectValues}
@@ -385,7 +385,7 @@ export function ActivityPageClient({
               ]}
               stackLabelOnMobile
             />
-            <ActivityFilterMenu
+            <InclusionFilterMenu
               label="Person"
               proximityValue={profileDisplayName(data.currentProfile)}
               includedValues={includedPersonValues}
@@ -409,7 +409,7 @@ export function ActivityPageClient({
               ]}
               stackLabelOnMobile
             />
-            <ActivityFilterMenu
+            <InclusionFilterMenu
               label="Event"
               includedValues={includedEventValues}
               excludedValues={excludedEventValues}
@@ -422,7 +422,7 @@ export function ActivityPageClient({
               options={[...ACTIVITY_EVENT_OPTIONS]}
               stackLabelOnMobile
             />
-            <ActivityFilterMenu
+            <InclusionFilterMenu
               label="Status"
               emptyLabel="Any status change"
               includedValues={includedMoveValues}
