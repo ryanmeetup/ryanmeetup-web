@@ -10,9 +10,11 @@ const wide = { 1: "xl:grid-cols-1", 2: "xl:grid-cols-2", 3: "xl:grid-cols-3", 4:
 /**
  * The fewest columns that still fit `count` cards in the minimum number of rows `max` allows,
  * so rows come out as even as possible: 6 → 3+3 rather than 4+2, 5 → 3+2, 4 or 8 → full rows of 4.
+ * A shelf that fits in one row keeps all `max` columns, so one or two cards stay card-sized
+ * instead of stretching across the page.
  */
 export function balancedColumns(count: number, max: number) {
-  if (count <= 1) return 1;
+  if (count <= max) return max;
   const rows = Math.ceil(count / max);
   return Math.ceil(count / rows);
 }
