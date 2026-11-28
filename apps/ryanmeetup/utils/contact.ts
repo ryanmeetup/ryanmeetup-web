@@ -215,9 +215,59 @@ const contactTopics: ContactTopic[] = [
     value: "map",
     label: "Ryan Map Update",
     subject: "Map Update Request",
-    description: "Add or correct a city on the Ryan map.",
-    message: `${greeting}I'd like to request an update to the Ryan map and add or correct a city listing.\n`,
+    description: "Add your city or a Ryan business, or fix a pin.",
+    message: `${greeting}I'd like to request an update to the Ryan map.\n`,
     routeTo: DEFAULT_INBOX,
+    // Each option asks for exactly what a pin needs. The daily map-inbox
+    // agent turns these emails into Contentful drafts, and a request without
+    // a place in it can only bounce back as "which city?".
+    detail: {
+      label: "What should we update?",
+      options: [
+        {
+          value: "add-city",
+          label: "Add my city",
+          subject: "Add my city",
+          message: `${greeting}I'd like my city added to the Ryan map.\n`,
+          followUp: {
+            label: "Which city?",
+            placeholder: "City, state or country",
+          },
+        },
+        {
+          value: "add-business",
+          label: "Add a Ryan business",
+          subject: "Add a Ryan business",
+          message: `${greeting}I'd like a Ryan business added to the Ryan map.\n`,
+          messagePlaceholder:
+            "Is it owned by a Ryan, named after one, or both?",
+          followUp: {
+            label: "Business name and address",
+            placeholder: "Business name, street, city, state",
+          },
+        },
+        {
+          value: "correct-listing",
+          label: "Fix a pin",
+          subject: "Fix a pin",
+          message: `${greeting}A pin on the Ryan map needs fixing.\n`,
+          followUp: {
+            label: "Which pin, and what should it say?",
+            placeholder: "Moved from Austin, TX to Denver, CO",
+          },
+        },
+        {
+          value: "remove-listing",
+          label: "Remove a pin",
+          subject: "Remove a pin",
+          message: `${greeting}I'd like a pin taken off the Ryan map.\n`,
+          followUp: {
+            label: "Which pin should come off?",
+            placeholder: "City or business name",
+          },
+        },
+      ],
+    },
   },
   {
     value: "other",

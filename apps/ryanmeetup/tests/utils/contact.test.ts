@@ -89,6 +89,22 @@ test.describe("contact topics", () => {
     expect(options.filter((candidate) => candidate.followUp)).toHaveLength(1);
   });
 
+  test("every map request asks for the place it is about", () => {
+    const options = findTopic("map")?.detail?.options ?? [];
+
+    expect(options.map((option) => option.value)).toEqual([
+      "add-city",
+      "add-business",
+      "correct-listing",
+      "remove-listing",
+    ]);
+    // The follow-up is a required field, so no map request can be sent
+    // without a city, business, or pin named in it.
+    for (const option of options) {
+      expect(option.followUp?.label).toBeTruthy();
+    }
+  });
+
   test("Monthly Backer inquiries seed tier-specific form content", () => {
     const sponsorship = findTopic("sponsorship");
     const monthlyBacker = sponsorship?.detail?.options.find(
