@@ -1,4 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
+// Lets specs render components that import images; see the helper.
+import "../../scripts/playwright-asset-imports.cjs";
 
 const port = Number(process.env.PLAYWRIGHT_PORT ?? 3100);
 const origin = `http://127.0.0.1:${port}`;

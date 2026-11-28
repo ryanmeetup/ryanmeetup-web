@@ -1,4 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
+// Lets specs render components that import images; see the helper.
+import "../../scripts/playwright-asset-imports.cjs";
 
 // The e2e server runs on its own port, with its own build directory, so a run
 // never competes with the dev server on 3001. Next keeps its dev lock inside
