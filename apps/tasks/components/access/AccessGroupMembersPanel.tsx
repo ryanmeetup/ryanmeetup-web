@@ -80,7 +80,7 @@ export function AccessGroupMembersPanel({
         )}
       </div>
       {members.length > 5 && (
-        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
+        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
           <FiArrowDown aria-hidden /> Scroll to see all {members.length} members
         </p>
       )}

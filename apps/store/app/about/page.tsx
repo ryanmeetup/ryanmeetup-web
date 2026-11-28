@@ -219,7 +219,7 @@ export default async function AboutPage() {
                       <Icon aria-hidden />
                     </span>
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-widest text-black/70 dark:text-white/70">{term}</dt>
+                      <dt className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">{term}</dt>
                       <dd className="text-sm">{detail}</dd>
                     </div>
                   </div>

@@ -120,7 +120,7 @@ const Overview = (props: { stats: StatItem[] }) => {
           Established 2023
         </div>
       </div>
-      <Text className="mt-2 text-sm uppercase tracking-widest text-black/70 dark:text-white/70">
+      <Text className="mt-2 text-sm uppercase tracking-caps-tight text-black/70 dark:text-white/70">
         What this community has grown into
       </Text>
 
@@ -213,7 +213,7 @@ const Highlights = (props: HighlightsProps) => {
                   : "delay-300"
             }`}
           >
-            <div className="flex items-center justify-between gap-3 text-sm xl:text-base font-semibold uppercase tracking-wider">
+            <div className="flex items-center justify-between gap-3 text-sm xl:text-base font-semibold uppercase tracking-caps-tight">
               <span className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-black text-white dark:border-white/10 dark:bg-white dark:text-black">
                 {item.icon}
               </span>

@@ -20,12 +20,12 @@ export function TaskPriorityBadge({
 }) {
   const sizeClasses =
     size === "compact"
-      ? "px-1.5 py-0.5 tracking-caps-tight sm:px-2 sm:tracking-caps-tight"
-      : "px-2 py-1 tracking-widest";
+      ? "px-1.5 py-0.5 sm:px-2"
+      : "px-2 py-1";
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full border text-2xs font-bold uppercase ${sizeClasses} ${priorityStyles[priority]} ${className}`}
+      className={`inline-flex shrink-0 items-center rounded-full border text-2xs font-bold uppercase tracking-caps-tight ${sizeClasses} ${priorityStyles[priority]} ${className}`}
     >
       {priority}
     </span>

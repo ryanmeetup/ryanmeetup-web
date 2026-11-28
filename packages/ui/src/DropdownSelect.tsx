@@ -260,7 +260,7 @@ const DropdownSelect = ({
       >
         {!field && (
           <span
-            className={`${stackLabelOnMobile ? "text-2xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70 lg:text-xs lg:normal-case lg:tracking-normal" : "text-black/70 dark:text-white/70"}`}
+            className={`${stackLabelOnMobile ? "text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70 lg:text-xs lg:normal-case lg:tracking-normal" : "text-black/70 dark:text-white/70"}`}
           >
             {label}
           </span>

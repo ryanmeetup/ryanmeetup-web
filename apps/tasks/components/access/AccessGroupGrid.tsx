@@ -128,17 +128,17 @@ export function AccessGroupGrid({
                       <span className="truncate">{group.name}</span>
                     </span>
                     {group.guest && (
-                      <span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-2xs font-semibold uppercase tracking-wide text-amber-900 dark:text-amber-100">
+                      <span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight text-amber-900 dark:text-amber-100">
                         Guest
                       </span>
                     )}
                     {group.grants_global_content && (
-                      <span className="shrink-0 rounded-full bg-violet-500/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-200">
+                      <span className="shrink-0 rounded-full bg-violet-500/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight text-violet-700 dark:text-violet-200">
                         Workspace-wide
                       </span>
                     )}
                     {group.is_default && (
-                      <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-300">
+                      <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight text-emerald-700 dark:text-emerald-300">
                         New-member default
                       </span>
                     )}
@@ -158,7 +158,7 @@ export function AccessGroupGrid({
               </div>
               <div className="mt-auto space-y-3 border-t border-black/10 pt-4 dark:border-white/10">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
+                  <p className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                     <FiUsers /> Members
                   </p>
                   <div className="flex items-center">
@@ -187,7 +187,7 @@ export function AccessGroupGrid({
                   </div>
                 </div>
                 <div>
-                  <p className="text-2xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
+                  <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                     Effective access
                   </p>
                   {overview ? (

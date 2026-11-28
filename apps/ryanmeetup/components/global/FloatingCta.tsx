@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 // Componenets
 import NextLink from "next/link";
-import { Heading, Text } from "@ryanmeetup/ui";
+import { Heading } from "@ryanmeetup/ui";
 import { useCampaignActive } from "@/components/global/useCampaignActive";
 
 // Utilities
@@ -157,7 +157,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                         const content = (
                           <>
                             <p
-                              className={`whitespace-nowrap text-sm font-semibold uppercase leading-tight tracking-wide ${resolvedTheme.subtext}`}
+                              className={`whitespace-nowrap text-sm font-semibold uppercase leading-tight tracking-caps-tight ${resolvedTheme.subtext}`}
                             >
                               {detail.title}
                             </p>
@@ -175,7 +175,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                                     </span>
                                   )}
                                   <p
-                                    className={`truncate text-xs uppercase leading-tight tracking-wide sm:text-xs ${resolvedTheme.subtext}`}
+                                    className={`truncate text-xs uppercase leading-tight tracking-caps-tight sm:text-xs ${resolvedTheme.subtext}`}
                                   >
                                     {row.text}
                                   </p>
@@ -207,18 +207,18 @@ const FloatingCta = (props: FloatingCtaProps) => {
                     (sublabel || secondarySublabel) && (
                       <div className="space-y-0.5">
                         {sublabel && (
-                          <Text
-                            className={`text-xs md:text-sm uppercase ${resolvedTheme.subtext}`}
+                          <p
+                            className={`text-xs md:text-sm uppercase leading-relaxed tracking-caps-tight ${resolvedTheme.subtext}`}
                           >
                             {sublabel}
-                          </Text>
+                          </p>
                         )}
                         {secondarySublabel && (
-                          <Text
-                            className={`text-xs uppercase sm:whitespace-nowrap md:text-sm ${resolvedTheme.subtext}`}
+                          <p
+                            className={`text-xs uppercase sm:whitespace-nowrap md:text-sm leading-relaxed tracking-caps-tight ${resolvedTheme.subtext}`}
                           >
                             {secondarySublabel}
-                          </Text>
+                          </p>
                         )}
                       </div>
                     )
@@ -261,7 +261,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                           className="flex min-w-0 flex-col"
                         >
                           <p
-                            className={`whitespace-nowrap text-sm font-semibold uppercase leading-tight tracking-wide ${resolvedTheme.subtext}`}
+                            className={`whitespace-nowrap text-sm font-semibold uppercase leading-tight tracking-caps-tight ${resolvedTheme.subtext}`}
                           >
                             {detail.title}
                           </p>
@@ -279,7 +279,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                                   </span>
                                 )}
                                 <p
-                                  className={`truncate text-xs uppercase leading-tight tracking-wide sm:text-xs ${resolvedTheme.subtext}`}
+                                  className={`truncate text-xs uppercase leading-tight tracking-caps-tight sm:text-xs ${resolvedTheme.subtext}`}
                                 >
                                   {row.text}
                                 </p>
@@ -293,18 +293,18 @@ const FloatingCta = (props: FloatingCtaProps) => {
                     (sublabel || secondarySublabel) && (
                       <div className="space-y-0.5">
                         {sublabel && (
-                          <Text
-                            className={`text-xs md:text-sm uppercase ${resolvedTheme.subtext}`}
+                          <p
+                            className={`text-xs md:text-sm uppercase leading-relaxed tracking-caps-tight ${resolvedTheme.subtext}`}
                           >
                             {sublabel}
-                          </Text>
+                          </p>
                         )}
                         {secondarySublabel && (
-                          <Text
-                            className={`text-xs uppercase sm:whitespace-nowrap md:text-sm ${resolvedTheme.subtext}`}
+                          <p
+                            className={`text-xs uppercase sm:whitespace-nowrap md:text-sm leading-relaxed tracking-caps-tight ${resolvedTheme.subtext}`}
                           >
                             {secondarySublabel}
-                          </Text>
+                          </p>
                         )}
                       </div>
                     )

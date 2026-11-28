@@ -108,7 +108,7 @@ export function TaskHeaderActions({
                   <span className="block truncate text-sm font-semibold">
                     {profileName}
                   </span>
-                  <span className="block text-2xs uppercase tracking-widest text-black/70 dark:text-white/70">
+                  <span className="block text-2xs uppercase tracking-caps-tight text-black/70 dark:text-white/70">
                     {profile.app_role === "owner" ? "Owner" : "Team member"}
                     {demoMode ? " · Demo" : ""}
                   </span>
@@ -119,7 +119,7 @@ export function TaskHeaderActions({
                 <>
                   <div
                     id="mobile-account-menu-account"
-                    className="px-3 pb-1 pt-1 text-2xs font-semibold uppercase tracking-widest text-black/70 dark:text-white/70"
+                    className="px-3 pb-1 pt-1 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70"
                   >
                     Account
                   </div>
@@ -147,7 +147,7 @@ export function TaskHeaderActions({
                   <DropdownMenuSeparator />
                   <div
                     id="mobile-account-menu-admin"
-                    className="px-3 pb-1 pt-1 text-2xs font-semibold uppercase tracking-widest text-black/70 dark:text-white/70"
+                    className="px-3 pb-1 pt-1 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70"
                   >
                     Admin
                   </div>
@@ -161,7 +161,7 @@ export function TaskHeaderActions({
               <DropdownMenuSeparator />
               <div
                 id="mobile-account-menu-preferences"
-                className="px-3 pb-1 pt-1 text-2xs font-semibold uppercase tracking-widest text-black/70 dark:text-white/70"
+                className="px-3 pb-1 pt-1 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70"
               >
                 Preferences
               </div>

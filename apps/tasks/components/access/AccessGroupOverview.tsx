@@ -109,7 +109,7 @@ function AccessList({
       )}
       {unavailable.length > 0 && (
         <>
-          <p className="px-1 pt-2 text-xs font-semibold uppercase tracking-wider text-black/70 dark:text-white/70">
+          <p className="px-1 pt-2 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
             Not available · {unavailable.length}
           </p>
           <ul className="space-y-2">

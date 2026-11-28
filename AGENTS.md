@@ -208,7 +208,11 @@ new styling conventions.
   brand letter-spacing steps: `tracking-caps-tight` (0.12em) for dense chips
   and table labels, `tracking-caps` (0.2em) for metadata, and
   `tracking-caps-wide` (0.3em, the `Kicker` default). Do not add arbitrary
-  `tracking-[…em]` values.
+  `tracking-[…em]` values, and do not use Tailwind's `tracking-wide`,
+  `tracking-wider`, or `tracking-widest` on uppercase text; pick the nearest
+  caps step. `tracking-wide` remains the body-copy spacing in `Text`, and
+  `tracking-wider` belongs to the Cooper display treatments in `Heading`,
+  `Wordmark`, and `NameTag`.
 - The type scale runs through Tailwind's steps plus the brand `text-2xs`
   (10px) for dense chips, badges, table labels, and calendar cells. Do not
   use arbitrary `text-[…px]` or `text-[…rem]` sizes for UI text, and never go

@@ -24,7 +24,7 @@ const FAQItem = (props: FAQItemProps) => {
   if (!toggleable) {
     return (
       <Card variant="soft" size="md">
-        <div className="text-base font-semibold tracking-wider text-black dark:text-white sm:text-lg">
+        <div className="text-base font-semibold tracking-wide text-black dark:text-white sm:text-lg">
           {item.question}
         </div>
         <div className="mt-2 text-sm text-black/70 dark:text-white/70 sm:text-base">
@@ -37,7 +37,7 @@ const FAQItem = (props: FAQItemProps) => {
   return (
     <DisclosureCard
       className="rounded-2xl border border-black/10 bg-white/80 p-4 shadow-sm dark:border-white/10 dark:bg-white/5"
-      buttonClassName="flex w-full items-center justify-between gap-4 text-left text-lg font-semibold tracking-wider text-black transition hover:opacity-80 dark:text-white"
+      buttonClassName="flex w-full items-center justify-between gap-4 text-left text-lg font-semibold tracking-wide text-black transition hover:opacity-80 dark:text-white"
       panelClassName="pt-3"
       summary={item.question}
     >

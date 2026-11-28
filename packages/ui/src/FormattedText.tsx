@@ -35,7 +35,7 @@ const headingClasses = [
   "text-base font-semibold",
   "text-sm font-semibold",
   "text-sm font-semibold",
-  "text-xs font-semibold uppercase tracking-wider",
+  "text-xs font-semibold uppercase tracking-caps-tight",
 ];
 const headingTags = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
 
