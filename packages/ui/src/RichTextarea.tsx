@@ -7,6 +7,7 @@ import StarterKit from "@tiptap/starter-kit";
 import {
   forwardRef,
   useEffect,
+  useEffectEvent,
   useImperativeHandle,
   useRef,
   useState,
@@ -155,8 +156,12 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
       });
     };
 
+    // The effects read the latest editor and value without re-subscribing
+    // whenever this render's syncEditor closure is replaced.
+    const syncEditorFromEffect = useEffectEvent(syncEditor);
+
     useEffect(() => {
-      if (controlled) syncEditor(value);
+      if (controlled) syncEditorFromEffect(value);
     }, [controlled, value]);
 
     useEffect(() => {
@@ -166,7 +171,9 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
     useEffect(() => {
       if (!editor) return;
       const checkExternalValue = () =>
-        syncEditor(controlled ? value : (hiddenTextarea.current?.value ?? ""));
+        syncEditorFromEffect(
+          controlled ? value : (hiddenTextarea.current?.value ?? ""),
+        );
       const animationFrame = window.requestAnimationFrame(checkExternalValue);
       const interval = window.setInterval(checkExternalValue, 250);
       return () => {

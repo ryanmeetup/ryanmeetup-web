@@ -99,9 +99,13 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
 
   const animationStyle = animationVariants.slide;
 
-  useEffect(() => {
+  // A different number of slides starts the rotation over, decided during
+  // render so an out-of-range index is never painted.
+  const [slideCount, setSlideCount] = useState(items.length);
+  if (slideCount !== items.length) {
+    setSlideCount(items.length);
     setActiveSlide(0);
-  }, [items.length]);
+  }
 
   useEffect(() => {
     if (items.length <= 1 || paused || prefersReducedMotion()) {

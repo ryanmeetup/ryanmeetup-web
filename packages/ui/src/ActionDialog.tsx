@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Input } from "./Input";
 import { Modal } from "./Modal";
 import { ModalActions } from "./ModalActions";
@@ -77,10 +77,13 @@ const PromptDialog = ({
 }: PromptDialogProps) => {
   const formId = "prompt-dialog-form";
   const [value, setValue] = useState(initialValue);
-
-  useEffect(() => {
+  // Reopening, or a new starting value while open, restarts the draft. Done
+  // during render so the dialog never paints the stale draft first.
+  const [draftSource, setDraftSource] = useState({ open, initialValue });
+  if (draftSource.open !== open || draftSource.initialValue !== initialValue) {
+    setDraftSource({ open, initialValue });
     if (open) setValue(initialValue);
-  }, [initialValue, open]);
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

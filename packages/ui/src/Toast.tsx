@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import {
   ToastBar,
@@ -80,13 +80,17 @@ function CustomToastFrame({
   );
 }
 
+/** Nothing to subscribe to: the client-only snapshot never changes. */
+const subscribeToNothing = () => () => {};
+
 function ToastHost({ duration = 4000 }: ToastHostProps) {
   // Portalled to the end of <body> so it is a sibling of the app tree, not a
   // descendant. That keeps it above any stacking context the page creates and
   // lets a Headless UI dialog treat it as its own root container, so tapping
   // a toast's dismiss button does not close the dialog behind it.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // False on the server and through hydration, true once the client owns the
+  // tree; document.body is only safe to portal into after that.
+  const mounted = useSyncExternalStore(subscribeToNothing, () => true, () => false);
   if (!mounted) return null;
   return createPortal(
     <Toaster
