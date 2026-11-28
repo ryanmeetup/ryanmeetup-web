@@ -4,7 +4,8 @@ import Image from "next/image";
 import { trackStoreEvent } from "@/lib/analytics";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { RatingStars, Tooltip } from "@ryanmeetup/ui";
+import { FiPackage, FiPenTool, FiTrendingUp } from "react-icons/fi";
+import { Kicker, RatingStars, Text, Tooltip } from "@ryanmeetup/ui";
 import { getListingSale } from "@/lib/money";
 import { getListingColorPreviews, getListingStyleCount } from "@/lib/product-colors";
 import { withProductOrigin } from "@/lib/product-origin";
@@ -56,8 +57,31 @@ function CardNoReviews() {
   );
 }
 
-/** `from` is the collection the card is listed on, named in the product page's breadcrumb. */
-export function ProductCard({ product, eager = false, from }: { product: ProductListing; eager?: boolean; from?: string }) {
+/** What a feature card says beyond the shelf card: why it is featured, and the item's own story. */
+export type ProductFeature = {
+  /**
+   * Why this listing has the spot, such as "New arrival" or the spotlight collection's title.
+   * Leave it out when a section heading above already says so.
+   */
+  label?: string;
+  /** The title's level: `h2` when the card stands alone, `h3` under a section heading. */
+  heading?: "h2" | "h3";
+  /** The listing's intro or the spotlight collection's copy. */
+  description?: string;
+  designer?: string | null;
+  /** A rounded sales figure, such as "50+ sold this month". */
+  milestone?: string | null;
+  /** The production window, such as "2–5 business days". */
+  productionTime?: string | null;
+  action: string;
+};
+
+/**
+ * `from` is the collection the card is listed on, named in the product page's breadcrumb.
+ * Pass `feature` to give one listing a page-wide row with the same photo, overlays,
+ * label, rating, and swatches as its shelf card, plus its story and facts.
+ */
+export function ProductCard({ product, eager = false, from, feature }: { product: ProductListing; eager?: boolean; from?: string; feature?: ProductFeature }) {
   const colors = getListingColorPreviews(product);
   const styleCount = getListingStyleCount(product);
   const swatchRow = useRef<HTMLDivElement>(null);
@@ -80,9 +104,59 @@ export function ProductCard({ product, eager = false, from }: { product: Product
   const hiddenColors = colors.length - swatches.length;
   const sale = getListingSale(product);
   const priceId = useId();
+  // The new-arrival spot already says so; a "New" label beneath it would only repeat it.
+  const highlight = feature && product.highlight === "new" ? undefined : product.highlight;
+  const rating = product.rating ? <CardRating rating={product.rating} />
+    : product.unreviewed ? <CardNoReviews /> : null;
+
+  // One row only; padding inside the clip keeps focus and pressed rings visible.
+  // Styles are counted apart from colors, so "+N" only ever means more colors.
+  const swatchBlock = (colors.length > 0 || styleCount > 0) && (
+    <div className="flex items-center gap-2">
+      {colors.length > 0 && <div ref={swatchRow} role="group" aria-label={`${product.title} colors`} className="flex min-w-0 flex-1 flex-nowrap items-center gap-1 overflow-hidden p-0.5">
+        {swatches.map((preview) => {
+          const pressed = preview.href === color?.href;
+          return (
+            <Tooltip key={preview.href} content={preview.value} placement="bottom">
+              <button
+                type="button"
+                aria-label={`Preview ${preview.value}`}
+                aria-pressed={pressed}
+                onClick={() => { setSelectedColor(pressed ? null : preview.href); trackStoreEvent("card_color_previewed", { product: product.handle, color: pressed ? "default" : preview.value }); }}
+                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:hover:bg-white/10 dark:focus-visible:ring-white/40 ${pressed ? "ring-2 ring-black dark:ring-white" : ""}`}
+              >
+                <span
+                  aria-hidden
+                  style={{ backgroundColor: preview.swatch ?? undefined }}
+                  className="block h-5 w-5 rounded-full border border-black/20 dark:border-white/40"
+                />
+              </button>
+            </Tooltip>
+          );
+        })}
+        {hiddenColors > 0 && (
+          <Link href={withProductOrigin(`/products/${product.handle}`, from)} className="shrink-0 rounded-sm px-1 text-xs font-semibold text-black/70 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40">
+            +{hiddenColors}<span className="sr-only"> more colors</span>
+          </Link>
+        )}
+        <span className="sr-only" aria-live="polite">{color ? `Showing ${color.value}` : ""}</span>
+      </div>}
+      {styleCount > 0 && <p className="ml-auto shrink-0 text-xs text-black/70 dark:text-white/70">{styleCount} styles</p>}
+    </div>
+  );
+  // Keyed by the preview, so choosing a swatch resets its picks.
+  const quickAdd = product.availableForSale && !product.externalUrl && <QuickAdd key={href} product={product} href={href} />;
+  const facts = feature ? [
+    feature.milestone && { key: "milestone", icon: FiTrendingUp, content: feature.milestone },
+    feature.designer && { key: "designer", icon: FiPenTool, content: <>Designed by <span className="font-semibold text-black dark:text-white">{feature.designer}</span></> },
+    !product.externalUrl && { key: "production", icon: FiPackage, content: feature.productionTime ? `Made to order in ${feature.productionTime}` : "Made to order" },
+  ].filter((fact) => !!fact) : [];
 
   return (
     <MediaCard
+      layout={feature ? "feature" : "grid"}
+      action={feature?.action}
+      heading={feature?.heading}
       href={href}
       linkProps={{ "aria-describedby": priceId, ...{ "data-analytics-product": product.handle }, ...(product.externalUrl && { target: "_blank", rel: "noopener noreferrer" }) }}
       media={image ? (
@@ -91,80 +165,68 @@ export function ProductCard({ product, eager = false, from }: { product: Product
           alt={color ? `${product.title} in ${color.value}` : image.altText || product.title}
           fill
           loading={eager ? "eager" : "lazy"}
-          sizes="(max-width: 1024px) 50vw, 33vw"
+          sizes={feature ? "(min-width: 1536px) 512px, (min-width: 1024px) 40vw, 100vw" : "(max-width: 1024px) 50vw, 33vw"}
           // Off-Shopify images are cutouts rather than framed mockups, so give them room.
-          className={`object-contain ${product.externalUrl ? "p-5 sm:p-10" : ""}`}
+          // A feature frame outgrows the square on desktop, so its mockup fills it rather than letterboxing.
+          className={`${feature && !product.externalUrl ? "object-cover" : "object-contain"} ${product.externalUrl ? "p-5 sm:p-10" : ""}`}
         />
       ) : (
         <div className="grid h-full place-items-center font-cooper text-5xl text-black/10 dark:text-white/10">R</div>
       )}
       badges={product.availableForSale ? (
-        <div className="absolute left-1 top-1 sm:left-2 sm:top-2">
-          <SaleBadge markedDown={sale.onSale} promotable={!product.externalUrl} />
+        <div className={feature ? "absolute left-3 top-3 sm:left-4 sm:top-4" : "absolute left-1 top-1 sm:left-2 sm:top-2"}>
+          <SaleBadge markedDown={sale.onSale} promotable={!product.externalUrl} size={feature ? "lg" : undefined} />
         </div>
       ) : <span className="absolute left-3 top-3 rounded-full bg-black px-3 py-1 text-[10px] font-bold uppercase tracking-caps-tight text-white">Sold out</span>}
       // The currency action is a sibling of the link, so switching never opens the product.
-      mediaOverlay={
+      mediaOverlay={<>
         <PriceBadge
           id={priceId}
           price={product.priceRange.minVariantPrice}
           compareAt={sale.compareAt}
           promotable={!product.externalUrl}
           from={product.priceVaries}
+          size={feature ? "lg" : "sm"}
           // Phones hug the corner so the badge covers less of the design.
-          className="absolute bottom-2 left-2 max-w-[calc(100%-1rem)] sm:bottom-3 sm:left-3 sm:max-w-[calc(100%-1.5rem)]"
+          className={feature
+            ? "absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] sm:bottom-4 sm:left-4 sm:max-w-[calc(100%-2rem)]"
+            : "absolute bottom-2 left-2 max-w-[calc(100%-1rem)] sm:bottom-3 sm:left-3 sm:max-w-[calc(100%-1.5rem)]"}
         />
-      }
+        {/* A feature card's body sits beside the photo on desktop, so quick add rides the frame. */}
+        {feature && quickAdd && <div className="pointer-events-auto absolute right-3 top-3 sm:right-4 sm:top-4">{quickAdd}</div>}
+      </>}
       // The earned label reads above the title, leaving the photo to its sticker, quick add and price.
-      kicker={product.highlight && <HighlightLabel highlight={product.highlight} />}
+      // A feature card's kicker says why it has the spot; its earned label joins the rating instead.
+      kicker={feature ? feature.label && <Kicker>{feature.label}</Kicker> : product.highlight && <HighlightLabel highlight={product.highlight} />}
       title={<>{product.title}{product.externalUrl && <span className="sr-only"> (opens in a new tab)</span>}</>}
-      after={<>
-      {/* One row only; padding inside the clip keeps focus and pressed rings visible.
-          Styles are counted apart from colors, so "+N" only ever means more colors. */}
-      {(colors.length > 0 || styleCount > 0) && (
-        <div className="mx-2.5 -mt-2.5 mb-2.5 flex items-center gap-2 sm:mx-3.5 sm:-mt-3.5 sm:mb-3.5">
-        {colors.length > 0 && <div ref={swatchRow} role="group" aria-label={`${product.title} colors`} className="flex min-w-0 flex-1 flex-nowrap items-center gap-1 overflow-hidden p-0.5">
-          {swatches.map((preview) => {
-            const pressed = preview.href === color?.href;
-            return (
-              <Tooltip key={preview.href} content={preview.value} placement="bottom">
-                <button
-                  type="button"
-                  aria-label={`Preview ${preview.value}`}
-                  aria-pressed={pressed}
-                  onClick={() => { setSelectedColor(pressed ? null : preview.href); trackStoreEvent("card_color_previewed", { product: product.handle, color: pressed ? "default" : preview.value }); }}
-                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:hover:bg-white/10 dark:focus-visible:ring-white/40 ${pressed ? "ring-2 ring-black dark:ring-white" : ""}`}
-                >
-                  <span
-                    aria-hidden
-                    style={{ backgroundColor: preview.swatch ?? undefined }}
-                    className="block h-5 w-5 rounded-full border border-black/20 dark:border-white/40"
-                  />
-                </button>
-              </Tooltip>
-            );
-          })}
-          {hiddenColors > 0 && (
-            <Link href={withProductOrigin(`/products/${product.handle}`, from)} className="shrink-0 rounded-sm px-1 text-xs font-semibold text-black/70 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40">
-              +{hiddenColors}<span className="sr-only"> more colors</span>
-            </Link>
-          )}
-          <span className="sr-only" aria-live="polite">{color ? `Showing ${color.value}` : ""}</span>
-        </div>}
-        {styleCount > 0 && <p className="ml-auto shrink-0 text-xs text-black/70 dark:text-white/70">{styleCount} styles</p>}
-        </div>
-      )}
-      {product.availableForSale && !product.externalUrl && (
+      after={!feature && <>
+      {swatchBlock && <div className="mx-2.5 -mt-2.5 mb-2.5 sm:mx-3.5 sm:-mt-3.5 sm:mb-3.5">{swatchBlock}</div>}
+      {quickAdd && (
         // A sibling of the card link, not inside it, so it stays its own control.
-        <div className="absolute right-2 top-2 sm:right-3 sm:top-3">
-          {/* Keyed by the preview, so choosing a swatch resets its picks. */}
-          <QuickAdd key={href} product={product} href={href} />
-        </div>
+        <div className="absolute right-2 top-2 sm:right-3 sm:top-3">{quickAdd}</div>
       )}
       </>}
     >
-      {product.rating ? <CardRating rating={product.rating} />
-        : product.unreviewed ? <CardNoReviews /> : null}
+      {feature ? <>
+        {(highlight || rating) && (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {highlight && <HighlightLabel highlight={highlight} />}
+            {rating}
+          </div>
+        )}
+        {feature.description && <Text className="text-lg text-black/70 dark:text-white/70">{feature.description}</Text>}
+        {facts.length > 0 && (
+          <ul className="space-y-2 text-sm text-black/70 dark:text-white/70">
+            {facts.map(({ key, icon: Icon, content }) => (
+              <li key={key} className="flex items-center gap-2">
+                <Icon aria-hidden className="shrink-0 text-nametag" />
+                <span>{content}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {swatchBlock && <div className="max-w-md">{swatchBlock}</div>}
+      </> : rating}
     </MediaCard>
   );
 }

@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FiArrowRight } from "react-icons/fi";
 import { JsonLd } from "@/components/json-ld";
+import { ListingFeature } from "@/components/listing-feature";
 import { HomeCollectionTiles } from "@/components/home-collection-tiles";
 import { HomeHero } from "@/components/home-hero";
-import { HomeSpotlight } from "@/components/home-spotlight";
 import { HomeReviews } from "@/components/home-reviews";
 import { ProductGrid } from "@/components/product-grid";
 import { ShippingExpectations } from "@/components/shipping-expectations";
@@ -15,7 +15,7 @@ import { toCardCatalog } from "@/lib/listing-card";
 import { withListingRatings } from "@/lib/listing-ratings";
 import { withListingHighlights } from "@/lib/product-activity";
 import { buildPageMetadata, DEFAULT_IMAGE, SITE_DESCRIPTION, SITE_NAME } from "@/lib/metadata";
-import { getShippingExpectations } from "@/lib/product-guidance";
+import { getProductionTime, getShippingExpectations } from "@/lib/product-guidance";
 import { getReviewBackend } from "@/lib/review-backend";
 import { getShopReviewSummary } from "@/lib/review-feed";
 import { favoritesPhoneLimit, getHomeCatalog, getPolicies, getShippingCountries } from "@/lib/shopify";
@@ -48,6 +48,11 @@ export default async function HomePage() {
     getShopReviewSummary(getReviewBackend()),
   ]);
   const shipping = getShippingExpectations(policies, shippingCountries);
+  const productionTime = getProductionTime(policies);
+  // A lone best seller gets the feature card rather than one card beside an empty row.
+  const [loneFavorite] = shelf.products.length === 1 ? shelf.products : [];
+  // The spotlight would only repeat a lone best seller that is also its pick.
+  const showSpotlight = spotlight && spotlight.listing.handle !== loneFavorite?.handle;
   const [favorites, newArrivals] = await Promise.all(
     [shelf, arrivals].map(async (section) => toCardCatalog(await withListingHighlights(await withListingRatings(section)))),
   );
@@ -69,7 +74,11 @@ export default async function HomePage() {
               </Button.Link>
             )}
           />
-          <ProductGrid products={favorites.products} eagerCount={0} evenRows phoneLimit={favoritesPhoneLimit} className="mt-8" />
+          {loneFavorite ? (
+            <div className="mt-8"><ListingFeature listing={loneFavorite} heading="h3" productionTime={productionTime} action="Take a closer look" /></div>
+          ) : (
+            <ProductGrid products={favorites.products} eagerCount={0} evenRows phoneLimit={favoritesPhoneLimit} className="mt-8" />
+          )}
         </section>
       )}
 
@@ -93,9 +102,15 @@ export default async function HomePage() {
         <SupportNote />
       </section>
 
-      {spotlight && (
+      {showSpotlight && (
         <section data-analytics-placement="home_spotlight" data-analytics-section="home_spotlight" aria-label={spotlight.label} className="store-container">
-          <HomeSpotlight spotlight={spotlight} />
+          <ListingFeature
+            listing={spotlight.listing}
+            label={spotlight.label}
+            description={spotlight.description}
+            productionTime={productionTime}
+            action={spotlight.curated ? "Shop the drop" : "Take a closer look"}
+          />
         </section>
       )}
 
