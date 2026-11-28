@@ -65,8 +65,8 @@ Start with the [documentation index](docs/README.md):
 - [Roadmap and feature planning](docs/planning/roadmap.md) tracks unfinished
   implementation, Admin setup, live verification and optional features.
 
-The store already accepts orders; Etsy stays alongside it until Ryan chooses
-otherwise. Keep procedures and current behavior in the guides/reference, and
+The store replaces the Etsy shop, which is closing; Etsy reviews were imported
+as "Verified Etsy purchase". Keep procedures and current behavior in the guides/reference, and
 update the roadmap when work is completed or reprioritized.
 
 ## Storefront listings

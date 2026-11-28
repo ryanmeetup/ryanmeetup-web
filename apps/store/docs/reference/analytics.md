@@ -76,7 +76,7 @@ To measure a new area, add its name to `analyticsPlacements` and set
 | `page_scrolled` | `depth`, `page` | Scroll passes 25, 50, 75 and 100% of the page; once per threshold per page view. | Whether long pages lose people before the content that matters. |
 | `product_card_viewed` | `product`, `placement` | Half a product card is visible for 1s; once per product and placement per page view. | Impressions: the denominator for card click-through. |
 | `product_clicked` | `product`, `placement` | A link to `/products/<handle>` is clicked. | Which placements send people to products. |
-| `external_product_clicked` | `product`, `placement` | A product card links off-site (for example to Etsy). | Demand for listings sold elsewhere. |
+| `external_product_clicked` | `product`, `placement` | A product card links off-site (for example, RY-Ds to the membership card page). | Demand for listings sold elsewhere. |
 | `collection_clicked` | `collection`, `placement` | A link to a collection, `/apparel` or `/accessories` is clicked. | Which category entry points get used. |
 | `navigation_clicked` | `destination`, `placement` | Another internal link is clicked, including `/#collections` and `/#reviews`. | Which nav and footer links earn their space. |
 | `external_link_clicked` | `host`, `placement` | Any other off-site link is clicked. | Outbound traffic to social and partner sites. |

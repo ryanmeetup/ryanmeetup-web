@@ -104,7 +104,7 @@ After the sale ends at 11:59 p.m. ET on Monday, November 30, 2026:
 - Basic, conservative custom shipping tiers stay; don't change the plan, prices
   or variant weights as routine setup.
 - Sales are final: no refunds offered, though exceptions remain possible.
-- Etsy stays live until Ryan retires it. Favorites, a gift-options feature and
+- The store replaces Etsy, which is closing. Favorites, a gift-options feature and
   storefront product search were dropped.
 - Display currency estimates never change cart amounts; the International
   market checks out in local currency.
