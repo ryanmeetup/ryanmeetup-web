@@ -216,9 +216,9 @@ new styling conventions.
 - Render a plain uppercase label with `MetaLabel` rather than repeating its
   classes: `size="xs"` (the default) for section labels, field captions, and
   `dt` terms, and `size="2xs"` for menu group headings, chips, and dense
-  table labels. Pass `as` for the right element. When the label is one branch
-  of a conditional class string or a table header row, use
-  `metaLabelClassName(size)` instead.
+  table labels. Pass `as` for the right element. A label inside a control,
+  such as a filter button's stacked label, is part of the control and stays
+  sentence case.
 - The type scale runs through Tailwind's steps plus the brand `text-2xs`
   (10px) for dense chips, badges, table labels, and calendar cells. Do not
   use arbitrary `text-[…px]` or `text-[…rem]` sizes for UI text, and never go

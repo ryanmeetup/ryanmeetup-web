@@ -8,4 +8,12 @@ const getFilterControlClasses = (active = false) =>
       : "border-black/10 dark:border-white/10"
   }`;
 
-export { getFilterControlClasses };
+/**
+ * Below lg a filter control can stack into a full-width row: its label in a
+ * fixed column, the value, then the chevron. From lg it is inline again.
+ * Pair with getFilterControlClasses; the label stays in sentence case.
+ */
+const stackedFilterControlClasses =
+  "!grid grid-cols-[7rem_minmax(0,1fr)_auto] justify-stretch gap-3 px-3 py-2.5 text-left lg:!inline-flex lg:w-auto lg:justify-center lg:gap-2 lg:px-3 lg:py-1.5";
+
+export { getFilterControlClasses, stackedFilterControlClasses };

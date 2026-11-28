@@ -12,10 +12,12 @@ import { FiCheck, FiChevronDown, FiSearch } from "react-icons/fi";
 import { AnimatedCollapse } from "./AnimatedCollapse";
 import { Avatar, type AvatarProps } from "./Avatar";
 import { fieldSelectButtonClasses, getFieldLabelClasses } from "./fieldStyles";
-import { getFilterControlClasses } from "./filterStyles";
+import {
+  getFilterControlClasses,
+  stackedFilterControlClasses,
+} from "./filterStyles";
 import { useDropdownSearch } from "./useDropdownSearch";
 import { useProximityOptions } from "./useProximityOptions";
-import { metaLabelClassName } from "./MetaLabel";
 
 export type DropdownSelectOption = {
   avatar?: AvatarProps;
@@ -257,14 +259,10 @@ const DropdownSelect = ({
         id={buttonId}
         aria-required={required || undefined}
         onClick={() => setQuery("")}
-        className={`${field ? fieldSelectButtonClasses : `${getFilterControlClasses(active)} shrink-0 ${stackLabelOnMobile ? "!grid grid-cols-[7rem_minmax(0,1fr)_auto] justify-stretch gap-3 px-3 py-2.5 text-left lg:!inline-flex lg:w-auto lg:justify-center lg:gap-2 lg:px-3 lg:py-1.5" : ""} disabled:cursor-not-allowed disabled:opacity-40`} ${className ?? ""}`}
+        className={`${field ? fieldSelectButtonClasses : `${getFilterControlClasses(active)} shrink-0 ${stackLabelOnMobile ? stackedFilterControlClasses : ""} disabled:cursor-not-allowed disabled:opacity-40`} ${className ?? ""}`}
       >
         {!field && (
-          <span
-            className={`${stackLabelOnMobile ? `${metaLabelClassName("2xs")} lg:text-xs lg:normal-case lg:tracking-normal` : "text-black/70 dark:text-white/70"}`}
-          >
-            {label}
-          </span>
+          <span className="text-black/70 dark:text-white/70">{label}</span>
         )}
         <span className="inline-flex min-w-0 items-center gap-2">
           {selected?.avatar && (

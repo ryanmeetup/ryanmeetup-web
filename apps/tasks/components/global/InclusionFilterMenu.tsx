@@ -8,7 +8,7 @@ import {
   type AvatarProps,
   getFilterControlClasses,
   MetaLabel,
-  metaLabelClassName,
+  stackedFilterControlClasses,
   useProximityOptions,
 } from "@ryanmeetup/ui";
 
@@ -86,13 +86,9 @@ export function InclusionFilterMenu({
   return (
     <Popover className="relative min-w-0 shrink-0">
       <PopoverButton
-        className={`${getFilterControlClasses(active)} ${stackLabelOnMobile ? "!grid w-full grid-cols-[7rem_minmax(0,1fr)_auto] justify-stretch gap-3 px-3 py-2.5 text-left lg:!inline-flex lg:w-auto lg:justify-center lg:gap-2 lg:px-3 lg:py-1.5" : ""}`}
+        className={`${getFilterControlClasses(active)} ${stackLabelOnMobile ? `w-full ${stackedFilterControlClasses}` : ""}`}
       >
-        <span
-          className={`${stackLabelOnMobile ? `${metaLabelClassName("2xs")} lg:text-xs lg:normal-case lg:tracking-normal` : "text-black/70 dark:text-white/70"}`}
-        >
-          {label}
-        </span>
+        <span className="text-black/70 dark:text-white/70">{label}</span>
         <span className="min-w-0 truncate">{summary}</span>
         <FiChevronDown
           aria-hidden

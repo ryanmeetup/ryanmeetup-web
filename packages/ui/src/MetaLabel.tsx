@@ -9,14 +9,6 @@ const sizeStyles: Record<MetaLabelSize, string> = {
   "2xs": "text-2xs tracking-caps-tight",
 };
 
-/**
- * The classes behind `MetaLabel`, for a label that cannot be its own element,
- * such as a table header row or one branch of a conditional class string.
- */
-export function metaLabelClassName(size: MetaLabelSize = "xs") {
-  return `${sizeStyles[size]} font-semibold uppercase text-black/70 dark:text-white/70`;
-}
-
 export type MetaLabelProps<T extends ElementType = "p"> = {
   /** The element to render; defaults to a paragraph. Use `dt` in a description list. */
   as?: T;
@@ -38,7 +30,11 @@ export function MetaLabel<T extends ElementType = "p">({
   return (
     <Component
       {...props}
-      className={clsx(metaLabelClassName(size), className)}
+      className={clsx(
+        sizeStyles[size],
+        "font-semibold uppercase text-black/70 dark:text-white/70",
+        className,
+      )}
     />
   );
 }
