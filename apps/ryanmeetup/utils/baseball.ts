@@ -1,6 +1,7 @@
 import { convertImageUrl } from "@ryanmeetup/utils";
 
 import type { BaseballTeam } from "@/lib/types";
+import { getRegionName, isProvince } from "@/utils/regions";
 
 type LatLon = { lat: number; lon: number };
 
@@ -27,29 +28,6 @@ const ZIP_SEARCH_RADIUS_MILES = 120;
 const NEAREST_FALLBACK_COUNT = 2;
 const EARTH_RADIUS_MILES = 3958.8;
 
-const STATE_NAMES: Record<string, string> = {
-  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
-  CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia",
-  FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois",
-  IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana",
-  ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan",
-  MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana",
-  NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey",
-  NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota",
-  OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania",
-  RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee",
-  TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington",
-  WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
-};
-
-// Teams north of the border store their province's postal code in `state`.
-const PROVINCE_NAMES: Record<string, string> = {
-  AB: "Alberta", BC: "British Columbia", MB: "Manitoba", NB: "New Brunswick",
-  NL: "Newfoundland and Labrador", NS: "Nova Scotia", NT: "Northwest Territories",
-  NU: "Nunavut", ON: "Ontario", PE: "Prince Edward Island", QC: "Quebec",
-  SK: "Saskatchewan", YT: "Yukon",
-};
-
 const normalize = (value: string) => value.trim().toLowerCase();
 
 /** Readable, shareable query value for a city: "St. Paul" → "st-paul". */
@@ -59,12 +37,7 @@ const toCitySlug = (city: string) =>
     .replace(/\s+/g, "-");
 
 /** Full name for a US state or Canadian province code; unknown codes pass through. */
-const getStateName = (code: string) => {
-  const key = code.trim().toUpperCase();
-  return STATE_NAMES[key] ?? PROVINCE_NAMES[key] ?? code;
-};
-
-const isProvince = (code: string) => code.trim().toUpperCase() in PROVINCE_NAMES;
+const getStateName = getRegionName;
 
 const matchesState = (team: BaseballTeam, state: string) => {
   const code = state.trim().toUpperCase();
