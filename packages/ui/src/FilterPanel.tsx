@@ -73,7 +73,7 @@ const FilterPanel = ({
       <FiFilter aria-hidden />
       Filters
       {count > 0 && (
-        <b className="grid h-5 min-w-5 place-items-center rounded-full bg-black px-1 text-[10px] text-white dark:bg-white dark:text-black">
+        <b className="grid h-5 min-w-5 place-items-center rounded-full bg-black px-1 text-2xs text-white dark:bg-white dark:text-black">
           {count}
         </b>
       )}

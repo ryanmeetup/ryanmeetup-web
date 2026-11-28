@@ -22,9 +22,9 @@ export type AnchorNavProps = {
 const anchorStyle =
   "flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/90 text-black shadow-sm transition hover:-translate-y-1 hover:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/15 dark:bg-black dark:text-white dark:hover:border-white/40 dark:focus-visible:ring-white/40";
 const childAnchorStyle =
-  "flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white/95 text-[10px] font-semibold text-black shadow-sm transition hover:-translate-y-1 hover:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/15 dark:bg-black dark:text-white dark:hover:border-white/40 dark:focus-visible:ring-white/40";
+  "flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white/95 text-2xs font-semibold text-black shadow-sm transition hover:-translate-y-1 hover:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/15 dark:bg-black dark:text-white dark:hover:border-white/40 dark:focus-visible:ring-white/40";
 const tooltipStyle =
-  "pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-black px-3 py-1 text-[10px] font-semibold uppercase tracking-caps-wide text-white opacity-0 transition dark:bg-white dark:text-black";
+  "pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-black px-3 py-1 text-2xs font-semibold uppercase tracking-caps-wide text-white opacity-0 transition dark:bg-white dark:text-black";
 
 /** A floating stack of icon links that jump to sections of a long page. */
 const AnchorNav = ({ items, className, label = "Jump to section" }: AnchorNavProps) => {

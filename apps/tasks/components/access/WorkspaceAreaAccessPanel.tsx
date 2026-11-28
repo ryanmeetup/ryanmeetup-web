@@ -188,7 +188,7 @@ export function WorkspaceAreaAccessPanel({
                 <Icon aria-hidden className="shrink-0" />
                 {area.label}
                 <span
-                  className={`ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${badge.className}`}
+                  className={`ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-2xs font-semibold uppercase tracking-wider ${badge.className}`}
                   aria-label={
                     restricted
                       ? `${area.label} is restricted`

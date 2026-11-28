@@ -121,7 +121,7 @@ const AttendanceStrip = (props: AttendanceStripProps) => {
           a long run of squares reads as though it should line up with them.
           `w-0 min-w-full` keeps the names from contributing their own width, so
           they wrap inside the squares rather than widening the column. */}
-      <div className="flex w-0 min-w-full flex-wrap items-center gap-1 text-[10px] leading-none">
+      <div className="flex w-0 min-w-full flex-wrap items-center gap-1 text-2xs leading-none">
         <span className="uppercase tracking-wider text-black/50 dark:text-white/50">
           Latest
         </span>
@@ -156,7 +156,7 @@ const AttendanceRoster = (props: AttendanceRosterProps) => {
         return (
           <span
             key={cell.event}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] ${tagStyles[state]}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-2xs ${tagStyles[state]}`}
           >
             <span
               className={`h-2 w-2 shrink-0 rounded-sm border ${cellStyles[state]}`}
@@ -170,7 +170,7 @@ const AttendanceRoster = (props: AttendanceRosterProps) => {
 };
 
 const AttendanceLegend = () => (
-  <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-black/60 dark:text-white/60">
+  <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-2xs text-black/60 dark:text-white/60">
     {legendKeys.map(({ state, label }) => (
       <span key={state} className="inline-flex items-center gap-2">
         <span className={`h-3 w-3 rounded-sm border ${cellStyles[state]}`} />

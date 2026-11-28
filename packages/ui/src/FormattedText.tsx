@@ -192,7 +192,7 @@ const FormattedText = ({
                 ) : (
                   <span
                     aria-hidden
-                    className={`mt-1 grid h-4 w-4 shrink-0 place-items-center rounded border text-[10px] ${
+                    className={`mt-1 grid h-4 w-4 shrink-0 place-items-center rounded border text-2xs ${
                       checked
                         ? "border-black bg-black text-white dark:border-white dark:bg-white dark:text-black"
                         : "border-black/50 dark:border-white/50"

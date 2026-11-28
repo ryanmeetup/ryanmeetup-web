@@ -324,7 +324,7 @@ export function StatusSettings({
                             <Pill
                               variant="neutral"
                               size="sm"
-                              className="!px-2 !py-0.5 !text-[10px] font-medium !tracking-caps-tight"
+                              className="!px-2 !py-0.5 !text-2xs font-medium !tracking-caps-tight"
                             >
                               Default
                             </Pill>

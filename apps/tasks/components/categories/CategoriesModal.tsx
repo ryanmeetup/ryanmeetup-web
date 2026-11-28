@@ -922,7 +922,7 @@ export function CategoriesModal({
                               )}
                               {(category.links ?? []).length > 0 && (
                                 <div className="mt-3">
-                                  <p className="mb-1.5 text-[9px] font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
+                                  <p className="mb-1.5 text-2xs font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
                                     Useful links
                                   </p>
                                   <ResourceLinks links={category.links} />
@@ -930,14 +930,14 @@ export function CategoriesModal({
                               )}
                               {category.tags.length > 0 && (
                                 <div className="mb-3 mt-3">
-                                  <p className="mb-1.5 text-[9px] font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
+                                  <p className="mb-1.5 text-2xs font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
                                     Available tags
                                   </p>
                                   <div className="flex flex-wrap gap-1.5">
                                     {category.tags.slice(0, 4).map((tag) => (
                                       <span
                                         key={tag}
-                                        className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-semibold text-black/70 dark:text-white/75"
+                                        className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-2xs font-semibold text-black/70 dark:text-white/75"
                                         style={{
                                           borderColor: `${category.color}55`,
                                           backgroundColor: `${category.color}18`,
@@ -958,7 +958,7 @@ export function CategoriesModal({
                                         placement="top"
                                       >
                                         <span
-                                          className="inline-flex items-center rounded-md border px-2 py-1 text-[10px] font-semibold text-black/60 dark:text-white/65"
+                                          className="inline-flex items-center rounded-md border px-2 py-1 text-2xs font-semibold text-black/60 dark:text-white/65"
                                           style={{
                                             borderColor: `${category.color}55`,
                                             backgroundColor: `${category.color}18`,
@@ -1004,7 +1004,7 @@ export function CategoriesModal({
                                       .join(", ")}
                                     placement="top"
                                   >
-                                    <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-white bg-black text-[10px] font-bold text-white dark:border-[#181818] dark:bg-white dark:text-black">
+                                    <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-white bg-black text-2xs font-bold text-white dark:border-[#181818] dark:bg-white dark:text-black">
                                       +{owners.length - 3}
                                     </span>
                                   </Tooltip>
@@ -1016,7 +1016,7 @@ export function CategoriesModal({
                               </span>
                             )}
                             <div className="min-w-0 flex-1">
-                              <p className="text-[9px] font-semibold uppercase tracking-caps text-black/40 dark:text-white/40">
+                              <p className="text-2xs font-semibold uppercase tracking-caps text-black/40 dark:text-white/40">
                                 Owners
                               </p>
                               <p

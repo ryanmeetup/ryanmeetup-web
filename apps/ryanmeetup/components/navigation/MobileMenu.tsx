@@ -117,7 +117,7 @@ const MobileMenu = (props: MobileMenuProps) => {
                                 {row.icon} {row.text}
                               </span>
                               {row.description && (
-                                <span className="text-[12px] font-normal leading-relaxed text-black/70 dark:text-white/70">
+                                <span className="text-xs font-normal leading-relaxed text-black/70 dark:text-white/70">
                                   {row.description}
                                 </span>
                               )}
@@ -136,7 +136,7 @@ const MobileMenu = (props: MobileMenuProps) => {
                                       {row.icon} {row.text}
                                     </span>
                                     {row.description && (
-                                      <span className="text-[12px] font-normal leading-relaxed text-black/70 dark:text-white/70">
+                                      <span className="text-xs font-normal leading-relaxed text-black/70 dark:text-white/70">
                                         {row.description}
                                       </span>
                                     )}
@@ -153,7 +153,7 @@ const MobileMenu = (props: MobileMenuProps) => {
                                     row.subroutes.map((route) => (
                                       <NextLink
                                         key={route.text}
-                                        className={`group inline-flex flex-col gap-1 rounded-full border px-3 py-2 text-[13px] font-semibold tracking-wide shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] ${
+                                        className={`group inline-flex flex-col gap-1 rounded-full border px-3 py-2 text-xs font-semibold tracking-wide shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] ${
                                           pathname === route.href
                                             ? "border-black/30 bg-black/5 text-black dark:border-white/40 dark:bg-white/10 dark:text-white"
                                             : "border-black/10 bg-white text-black hover:border-black/20 hover:bg-black/5 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white/30 dark:hover:bg-white/10"

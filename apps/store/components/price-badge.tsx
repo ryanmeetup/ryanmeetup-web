@@ -25,12 +25,12 @@ const sizeClasses = {
   // Cards sit two-up on phones, so the badge stays compact until there is room.
   sm: {
     // Phones drop the chevron; the code alone is still the menu button and keeps its name.
-    currency: "px-1.5 py-1 text-[10px] sm:min-w-12 sm:px-2",
+    currency: "px-1.5 py-1 text-2xs sm:min-w-12 sm:px-2",
     chevron: "hidden sm:block",
     price: "px-2 pt-1.5 text-xs/none sm:px-3 sm:pt-2 sm:text-base/none",
     bottom: "pb-1.5 sm:pb-2",
     saleGap: "pb-1 sm:pb-1.5",
-    original: "px-2 pb-1.5 text-[10px]/none sm:px-3 sm:pb-2 sm:text-xs/none",
+    original: "px-2 pb-1.5 text-2xs/none sm:px-3 sm:pb-2 sm:text-xs/none",
     info: "ml-1 size-5 [&>svg]:size-3.5",
   },
   lg: {

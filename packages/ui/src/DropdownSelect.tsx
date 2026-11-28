@@ -213,7 +213,7 @@ const DropdownSelect = ({
               if (event.key === "Enter" || event.key === " ")
                 event.stopPropagation();
             }}
-            className={`flex w-full cursor-pointer items-center gap-2 rounded-t-lg border-b border-black/10 px-3 pb-2 pt-2 text-left text-[0.65rem] font-semibold uppercase tracking-caps transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 disabled:cursor-default disabled:hover:opacity-100 dark:border-white/10 dark:focus-visible:ring-white/20 ${group.textClassName ?? "text-black/55 dark:text-white/55"}`}
+            className={`flex w-full cursor-pointer items-center gap-2 rounded-t-lg border-b border-black/10 px-3 pb-2 pt-2 text-left text-2xs font-semibold uppercase tracking-caps transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 disabled:cursor-default disabled:hover:opacity-100 dark:border-white/10 dark:focus-visible:ring-white/20 ${group.textClassName ?? "text-black/55 dark:text-white/55"}`}
           >
             {group.icon}
             <span className="min-w-0 flex-1 truncate">{group.label}</span>
@@ -260,7 +260,7 @@ const DropdownSelect = ({
       >
         {!field && (
           <span
-            className={`${stackLabelOnMobile ? "text-[10px] font-semibold uppercase tracking-wider text-black/55 dark:text-white/55 lg:text-xs lg:normal-case lg:tracking-normal" : "text-black/50 dark:text-white/50"}`}
+            className={`${stackLabelOnMobile ? "text-2xs font-semibold uppercase tracking-wider text-black/55 dark:text-white/55 lg:text-xs lg:normal-case lg:tracking-normal" : "text-black/50 dark:text-white/50"}`}
           >
             {label}
           </span>

@@ -17,7 +17,7 @@ const whereVariablesLive =
   "Every variable below is set on the hosting project — on Vercel, Settings → Environment Variables — and locally in apps/tasks/.env.local. None of them take effect until a fresh deployment is built.";
 
 const codeBlock =
-  "overflow-x-auto rounded-lg border border-black/10 bg-black/[0.04] px-3 py-2 font-mono text-[12px] leading-relaxed whitespace-pre text-black/80 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/80";
+  "overflow-x-auto rounded-lg border border-black/10 bg-black/[0.04] px-3 py-2 font-mono text-xs leading-relaxed whitespace-pre text-black/80 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/80";
 
 function Step({ step, index }: { step: SetupStep; index: number }) {
   return (
@@ -56,14 +56,14 @@ function Variable({ variable }: { variable: SetupVariable }) {
   return (
     <li className="rounded-lg border border-black/10 p-3 dark:border-white/10">
       <div className="flex items-center gap-2">
-        <code className="min-w-0 break-all font-mono text-[13px] font-semibold text-black/85 dark:text-white/85">
+        <code className="min-w-0 break-all font-mono text-xs font-semibold text-black/85 dark:text-white/85">
           {variable.name}
         </code>
         <span className="ml-auto">
           <CopyButton value={variable.name} label={variable.name} />
         </span>
       </div>
-      <p className="mt-1 break-all font-mono text-[12px] text-black/50 dark:text-white/50">
+      <p className="mt-1 break-all font-mono text-xs text-black/50 dark:text-white/50">
         {variable.example}
       </p>
       {variable.note ? (
@@ -135,7 +135,7 @@ export function IntegrationSetupModal({
             <span className="text-xs text-black/50 dark:text-white/50">
               Full reference
             </span>
-            <code className="min-w-0 break-all font-mono text-[12px] text-black/70 dark:text-white/70">
+            <code className="min-w-0 break-all font-mono text-xs text-black/70 dark:text-white/70">
               {setup.doc}
             </code>
             <span className="ml-auto">

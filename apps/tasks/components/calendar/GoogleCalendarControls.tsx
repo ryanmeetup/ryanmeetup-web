@@ -53,7 +53,7 @@ export function GoogleCalendarStatusButton({
             ? "Google Calendar is ready to connect. Open connection settings."
             : "Google Calendar needs setup. Open connection settings."
       }
-      className={`inline-flex shrink-0 items-center gap-2 border font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/30 ${compact ? "h-6 rounded-full px-2 font-sans text-[10px] normal-case tracking-normal" : "h-[34px] rounded-lg px-3 text-xs"} ${tone}`}
+      className={`inline-flex shrink-0 items-center gap-2 border font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/30 ${compact ? "h-6 rounded-full px-2 font-sans text-2xs normal-case tracking-normal" : "h-[34px] rounded-lg px-3 text-xs"} ${tone}`}
     >
       <span
         aria-hidden

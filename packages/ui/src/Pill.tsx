@@ -44,7 +44,7 @@ const Pill = (props: PillProps) => {
     code: "tracking-normal",
   };
   const sizeStyles = {
-    sm: "px-3 py-1 text-[10px]",
+    sm: "px-3 py-1 text-2xs",
     md: "px-3 py-1 text-xs font-semibold",
   };
 

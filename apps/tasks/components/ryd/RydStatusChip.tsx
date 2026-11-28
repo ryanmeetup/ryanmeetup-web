@@ -62,7 +62,7 @@ export const RYD_STATUS_TEXT: Record<RydOrderStatus, string> = {
 };
 
 const CHIP =
-  "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-sans text-[11px] font-semibold normal-case tracking-normal";
+  "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-sans text-2xs font-semibold normal-case tracking-normal";
 
 /**
  * Where an order stands. A chip, not a button: the label and icon carry the

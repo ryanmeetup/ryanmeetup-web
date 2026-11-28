@@ -372,7 +372,7 @@ function UnmatchedTable({
             <col className="w-[21%]" />
             <col className="w-[24%]" />
           </colgroup>
-          <thead className="border-b border-black/10 bg-black/[0.025] text-[10px] uppercase tracking-caps-tight text-black/60 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/60">
+          <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/60 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/60">
             <tr>
               <th className="py-3 pl-4">
                 <span className="sr-only">Selected</span>

@@ -180,7 +180,7 @@ export function ProductCard({ product, eager = false, from, feature }: { product
         <div className={feature ? "absolute left-3 top-3 sm:left-4 sm:top-4" : "absolute left-1 top-1 sm:left-2 sm:top-2"}>
           <SaleBadge markedDown={sale.onSale} promotable={!product.externalUrl} size={feature ? "lg" : undefined} />
         </div>
-      ) : <span className="absolute left-3 top-3 rounded-full bg-black px-3 py-1 text-[10px] font-bold uppercase tracking-caps-tight text-white">Sold out</span>}
+      ) : <span className="absolute left-3 top-3 rounded-full bg-black px-3 py-1 text-2xs font-bold uppercase tracking-caps-tight text-white">Sold out</span>}
       // The currency action is a sibling of the link, so switching never opens the product.
       mediaOverlay={<>
         <PriceBadge

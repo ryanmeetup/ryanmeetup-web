@@ -209,6 +209,13 @@ new styling conventions.
   and table labels, `tracking-caps` (0.2em) for metadata, and
   `tracking-caps-wide` (0.3em, the `Kicker` default). Do not add arbitrary
   `tracking-[…em]` values.
+- The type scale runs through Tailwind's steps plus the brand `text-2xs`
+  (10px) for dense chips, badges, table labels, and calendar cells. Do not
+  use arbitrary `text-[…px]` or `text-[…rem]` sizes for UI text, and never go
+  below `text-2xs`. Exceptions: display or decorative sizes larger than
+  `text-6xl`, `em` sizes that deliberately scale with adjacent display type,
+  the name-tag graphic, the `xs` `Avatar`'s initials, and email previews that
+  mirror an email client's styles.
 - Uppercase is for labels you read, never for controls you click. Kickers,
   section labels, table column headers, and metadata may be uppercase.
   Buttons, links styled as buttons or calls to action, segmented switches,

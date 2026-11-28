@@ -13,6 +13,11 @@
   --text-display2: calc(2.25rem + ((1vw - 7.68px) * 1.0417));
   --text-display3: calc(1.5rem + ((1vw - 7.68px) * 1.0417));
   --text-display4: calc(1rem + ((1vw - 7.68px) * 0.6944));
+  /* The one step below text-xs, for dense chips, badges, table labels and
+     calendar cells. It replaces text-[9px] through text-[11px]; never go
+     smaller. No line-height is set, so it inherits like the arbitrary values
+     it replaced and leaves chip heights alone. */
+  --text-2xs: 0.625rem;
   /* Match Tailwind's rem units so custom and default breakpoints sort together. */
   --breakpoint-1xl: 85rem;
   --breakpoint-3xl: 112.5rem;

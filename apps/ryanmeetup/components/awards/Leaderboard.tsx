@@ -110,7 +110,7 @@ const SortHeader = (props: SortHeaderProps) => {
 // The headings are the widest thing in the count columns, so one tracking at
 // every width is what pays for the gutter between them.
 const TableHeader = (props: TableHeaderProps) => (
-  <thead className="uppercase tracking-caps-tight text-[10px] text-black/70 dark:text-white/70">
+  <thead className="uppercase tracking-caps-tight text-2xs text-black/70 dark:text-white/70">
     <tr className="border-b border-black/10 dark:border-white/10">
       <th scope="col" className="w-10 pb-3 pl-3 md:w-16 md:pl-4">
         Rank
@@ -254,7 +254,7 @@ const Leaderboard = (props: LeaderboardProps) => {
                       <Text className="text-xs font-semibold text-black dark:text-white md:text-sm lg:text-base">
                         {ryan.fullName}
                       </Text>
-                      <Text className="text-[11px] text-black/60 dark:text-white/60 md:hidden">
+                      <Text className="text-2xs text-black/60 dark:text-white/60 md:hidden">
                         {ryan.basedIn}
                       </Text>
                     </td>
@@ -269,7 +269,7 @@ const Leaderboard = (props: LeaderboardProps) => {
                       >
                         {ryan.eventsAttended.length}
                       </span>
-                      <Text className="mt-1 text-[10px] text-black/50 dark:text-white/50">
+                      <Text className="mt-1 text-2xs text-black/50 dark:text-white/50">
                         of {attendance.length}
                       </Text>
                     </td>
@@ -284,7 +284,7 @@ const Leaderboard = (props: LeaderboardProps) => {
                           caption and explains whether the number is the
                           board-wide record or this Ryan's personal best. */}
                       <Text
-                        className={`mt-1 text-[10px] ${holdsTopStreak ? "font-semibold text-orange-700 dark:text-orange-300" : "text-black/50 dark:text-white/50"}`}
+                        className={`mt-1 text-2xs ${holdsTopStreak ? "font-semibold text-orange-700 dark:text-orange-300" : "text-black/50 dark:text-white/50"}`}
                       >
                         {holdsTopStreak ? (
                           <>

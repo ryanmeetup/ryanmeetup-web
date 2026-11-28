@@ -113,7 +113,7 @@ export function Header({ collections, garments, accountUrl }: { collections: Sto
               <FiShoppingBag aria-hidden className="text-base" />
               <span className="hidden sm:inline xl:hidden 3xl:inline">Cart</span>
               {(cart?.totalQuantity ?? 0) > 0 && (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-nametag px-1 text-[10px] font-bold text-white">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-nametag px-1 text-2xs font-bold text-white">
                   {cart?.totalQuantity}
                 </span>
               )}
@@ -181,7 +181,7 @@ export function Header({ collections, garments, accountUrl }: { collections: Sto
                         href={route.href}
                         aria-current={activeMenu === item.menu && currentPath === route.href ? "page" : undefined}
                         onClick={closeNavigation}
-                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-[13px] font-semibold tracking-wide shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40 ${activeMenu === item.menu && currentPath === route.href ? "border-black/30 bg-black/5 dark:border-white/40 dark:bg-white/10" : "border-black/10 bg-white hover:border-black/20 hover:bg-black/5 dark:border-white/15 dark:bg-white/5 dark:hover:border-white/30 dark:hover:bg-white/10"}`}
+                        className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold tracking-wide shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40 ${activeMenu === item.menu && currentPath === route.href ? "border-black/30 bg-black/5 dark:border-white/40 dark:bg-white/10" : "border-black/10 bg-white hover:border-black/20 hover:bg-black/5 dark:border-white/15 dark:bg-white/5 dark:hover:border-white/30 dark:hover:bg-white/10"}`}
                       >
                         {route.icon}
                         {route.text}

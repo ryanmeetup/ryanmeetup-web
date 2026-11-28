@@ -79,7 +79,7 @@ import { statusOutcomeLabel } from "@/lib/tasks/status-outcome";
  * so they share the status chip's shape rather than the neighbouring buttons'.
  */
 const chipClassName =
-  "inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.035] px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-caps-tight dark:border-white/10 dark:bg-white/[0.07]";
+  "inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.035] px-2.5 py-1 font-sans text-2xs font-semibold uppercase tracking-caps-tight dark:border-white/10 dark:bg-white/[0.07]";
 
 const dueChipToneClass = {
   danger: "text-red-700 dark:text-red-300",

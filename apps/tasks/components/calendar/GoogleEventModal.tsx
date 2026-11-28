@@ -76,7 +76,7 @@ function Section({
       <h3 className="flex items-center gap-2.5">
         <span
           aria-hidden
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-black/[0.06] text-[13px] text-black/70 dark:bg-white/10 dark:text-white/70"
+          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-black/[0.06] text-xs text-black/70 dark:bg-white/10 dark:text-white/70"
         >
           {icon}
         </span>
@@ -126,7 +126,7 @@ function ConferenceRow({ entry }: { entry: GoogleCalendarConferenceEntry }) {
         <Button.Link href={entry.uri} newTab size="sm" fullWidth leftIcon={<FiVideo />}>
           Join {entry.label}
         </Button.Link>
-        <p className={`mt-2 truncate text-center text-[11px] ${quietText}`}>
+        <p className={`mt-2 truncate text-center text-2xs ${quietText}`}>
           {details.length ? details.join(" · ") : entry.uri.replace(/^https?:\/\//, "")}
         </p>
       </div>
@@ -143,7 +143,7 @@ function ConferenceRow({ entry }: { entry: GoogleCalendarConferenceEntry }) {
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">{entry.label}</span>
         {details.length > 0 && (
-          <span className={`block truncate text-[11px] ${quietText}`}>
+          <span className={`block truncate text-2xs ${quietText}`}>
             {details.join(" · ")}
           </span>
         )}
@@ -176,7 +176,7 @@ function AttendeeRow({ attendee }: { attendee: GoogleCalendarAttendee }) {
         )}
       </span>
       <span
-        className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-caps-tight ${responseStyles[attendee.response]}`}
+        className={`shrink-0 rounded-full border px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight ${responseStyles[attendee.response]}`}
       >
         {googleResponseLabel(attendee.response)}
       </span>
@@ -283,7 +283,7 @@ export function GoogleEventModal({
         <span>{googleEventWhen(event)}</span>
         {relative && (
           <span
-            className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
+            className={`rounded-full border px-2 py-0.5 text-2xs font-semibold ${
               relative.past
                 ? "border-black/15 bg-black/[0.04] text-black/60 dark:border-white/15 dark:bg-white/[0.07] dark:text-white/60"
                 : "border-blue-500/30 bg-blue-500/10 text-blue-800 dark:border-blue-400/30 dark:text-blue-200"

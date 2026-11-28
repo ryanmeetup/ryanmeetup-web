@@ -22,10 +22,12 @@ export type AvatarProps = {
   src?: string | null;
 };
 
+// xs is the one place text drops below text-2xs: two initials have to fit a
+// 16px circle, so the size follows the circle rather than the type scale.
 const sizeClasses = {
   xs: "h-4 w-4 text-[7px]",
-  sm: "h-6 w-6 text-[9px]",
-  md: "h-8 w-8 text-[9px]",
+  sm: "h-6 w-6 text-2xs",
+  md: "h-8 w-8 text-2xs",
   lg: "h-16 w-16 text-lg",
 };
 
@@ -35,7 +37,7 @@ const colorfulBackgrounds = ["#b91c1c", "#c2410c", "#a16207", "#15803d", "#0f766
 /** Colourful initials run a step larger so the heavier weight stays legible. */
 const colorfulSizeClasses = {
   xs: "h-4 w-4 text-[8px]",
-  sm: "h-6 w-6 text-[10px]",
+  sm: "h-6 w-6 text-xs",
   md: "h-8 w-8 text-xs",
   lg: "h-16 w-16 text-xl",
 };

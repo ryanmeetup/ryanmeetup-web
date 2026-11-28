@@ -47,7 +47,7 @@ function ReviewCell({ review }: { review: ModerationReview }) {
   return <div className="space-y-3 @min-[54rem]:max-w-md">
     {versions.map(({ revision, label }, index) => <section key={revision.id} aria-label={label}
       className={`min-w-0 space-y-1 ${index > 0 ? "border-t border-black/10 pt-3 dark:border-white/10" : ""}`}>
-      {labelled && <p className="text-[10px] font-semibold uppercase tracking-caps-tight text-black/60 dark:text-white/60">{label}</p>}
+      {labelled && <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/60 dark:text-white/60">{label}</p>}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <RatingStars rating={revision.rating} />
         {index === 0 && <ReviewVerificationBadge kind={moderationVerification(review)} />}

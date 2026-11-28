@@ -734,7 +734,7 @@ export function ProjectsModal({
                       .join(", ")}
                     placement="top"
                   >
-                    <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-white bg-black text-[10px] font-bold text-white dark:border-[#181818] dark:bg-white dark:text-black">
+                    <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-white bg-black text-2xs font-bold text-white dark:border-[#181818] dark:bg-white dark:text-black">
                       +{owners.length - 3}
                     </span>
                   </Tooltip>
@@ -746,7 +746,7 @@ export function ProjectsModal({
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-[9px] font-semibold uppercase tracking-caps text-black/40 dark:text-white/40">
+              <p className="text-2xs font-semibold uppercase tracking-caps text-black/40 dark:text-white/40">
                 Owners
               </p>
               {owners.length === 0 && (

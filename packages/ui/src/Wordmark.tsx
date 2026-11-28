@@ -39,7 +39,7 @@ const Wordmark = ({
       {name}
     </span>
     {tagline && (
-      <span className="whitespace-nowrap text-[10px] font-bold uppercase leading-none tracking-caps text-black/70 dark:text-white/70">
+      <span className="whitespace-nowrap text-2xs font-bold uppercase leading-none tracking-caps text-black/70 dark:text-white/70">
         {tagline}
       </span>
     )}

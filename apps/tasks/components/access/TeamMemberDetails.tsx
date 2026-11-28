@@ -91,7 +91,7 @@ export function TeamTaskStats({
         <div
           className={`flex flex-col rounded-lg bg-blue-500/[0.08] px-2 text-blue-700 dark:text-blue-300 ${compact ? "py-2" : "py-1.5"}`}
         >
-          <dt className="order-2 text-[9px] font-semibold uppercase tracking-wider opacity-75">
+          <dt className="order-2 text-2xs font-semibold uppercase tracking-wider opacity-75">
             Open
           </dt>
           <dd className="order-1 font-semibold">
@@ -101,7 +101,7 @@ export function TeamTaskStats({
         <div
           className={`flex flex-col rounded-lg bg-emerald-500/[0.08] px-2 text-emerald-700 dark:text-emerald-300 ${compact ? "py-2" : "py-1.5"}`}
         >
-          <dt className="order-2 text-[9px] font-semibold uppercase tracking-wider opacity-75">
+          <dt className="order-2 text-2xs font-semibold uppercase tracking-wider opacity-75">
             Done
           </dt>
           <dd className="order-1 font-semibold">
@@ -111,14 +111,14 @@ export function TeamTaskStats({
         <div
           className={`flex flex-col rounded-lg bg-amber-500/[0.08] px-2 text-amber-700 dark:text-amber-300 ${compact ? "py-2" : "py-1.5"}`}
         >
-          <dt className="order-2 text-[9px] font-semibold uppercase tracking-wider opacity-75">
+          <dt className="order-2 text-2xs font-semibold uppercase tracking-wider opacity-75">
             Reported
           </dt>
           <dd className="order-1 font-semibold">{metadata?.reported ?? 0}</dd>
         </div>
       </dl>
       <dl
-        className={`${compact ? "mt-2" : "mt-1.5"} flex justify-center gap-4 text-[10px] text-black/45 dark:text-white/45`}
+        className={`${compact ? "mt-2" : "mt-1.5"} flex justify-center gap-4 text-2xs text-black/45 dark:text-white/45`}
       >
         <div className="flex items-baseline gap-1">
           <dt>Assigned:</dt>
@@ -151,7 +151,7 @@ export function TeamAccessGroups({
       }
     >
       {labeled && (
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
+        <p className="text-2xs font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
           Access groups
         </p>
       )}

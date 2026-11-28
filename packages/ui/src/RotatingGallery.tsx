@@ -230,7 +230,7 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
             <Pill
               variant="overlay"
               size="sm"
-              className="max-sm:whitespace-nowrap max-sm:text-[9px] max-sm:tracking-caps-tight sm:text-[10px]"
+              className="text-2xs max-sm:whitespace-nowrap max-sm:tracking-caps-tight"
             >
               <span className="sm:hidden">
                 {items[activeSlide].mobileTitle ?? items[activeSlide].title}
@@ -242,7 +242,7 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
             <Pill
               variant="overlay"
               size="sm"
-              className="max-sm:whitespace-nowrap max-sm:text-[9px] max-sm:tracking-caps-tight sm:text-[10px]"
+              className="text-2xs max-sm:whitespace-nowrap max-sm:tracking-caps-tight"
             >
               📍 {items[activeSlide].city}
             </Pill>

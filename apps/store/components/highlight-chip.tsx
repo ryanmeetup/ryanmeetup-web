@@ -12,7 +12,7 @@ const icons: Record<ListingHighlight, IconType> = {
 
 const sizeClasses = {
   // Cards sit two-up on phones, so the chip stays small until there is room.
-  sm: "gap-1 px-2 py-1 text-[10px] sm:px-2.5 [&>svg]:size-3",
+  sm: "gap-1 px-2 py-1 text-2xs sm:px-2.5 [&>svg]:size-3",
   md: "gap-1.5 px-3 py-1.5 text-xs [&>svg]:size-3.5",
 };
 
@@ -51,7 +51,7 @@ export function HighlightLabel({ highlight, className = "" }: { highlight: Listi
   const Icon = icons[highlight];
   const tone = labelTones[highlight];
   return (
-    <p className={`flex items-center gap-1 text-[10px] font-bold uppercase leading-none tracking-caps-tight sm:text-xs ${tone.text} ${className}`}>
+    <p className={`flex items-center gap-1 text-2xs font-bold uppercase leading-none tracking-caps-tight sm:text-xs ${tone.text} ${className}`}>
       <Icon aria-hidden className={`size-3 shrink-0 sm:size-3.5 ${tone.icon}`} />
       {highlightLabels[highlight]}
     </p>

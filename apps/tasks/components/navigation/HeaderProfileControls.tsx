@@ -24,7 +24,7 @@ export function HeaderProfileControls({
         <span className="block max-w-36 truncate text-sm font-semibold">
           {name}
         </span>
-        <span className="block text-[10px] uppercase tracking-widest text-black/45 dark:text-white/45">
+        <span className="block text-2xs uppercase tracking-widest text-black/45 dark:text-white/45">
           {profile.app_role === "owner" ? "Owner" : "Team member"}
           {demoMode ? " · Demo" : ""}
         </span>

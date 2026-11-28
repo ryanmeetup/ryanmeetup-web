@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 const sizeStyles = {
   sm: {
-    base: "h-6 text-[11px] sm:h-7 sm:text-xs",
+    base: "h-6 text-2xs sm:h-7 sm:text-xs",
     bare: "min-w-6 px-1.5 sm:min-w-7 sm:px-2",
     labelled: "gap-1 px-2 sm:px-2.5",
   },

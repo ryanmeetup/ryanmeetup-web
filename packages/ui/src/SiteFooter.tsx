@@ -106,7 +106,7 @@ export function SiteFooter({
               {wordmark ?? title}
             </Link>
             {subtitle && (
-              <p className="text-[11px] font-semibold uppercase tracking-caps-wide">
+              <p className="text-2xs font-semibold uppercase tracking-caps-wide">
                 {subtitle}
               </p>
             )}
@@ -118,7 +118,7 @@ export function SiteFooter({
                 const headingId = `footer-section-${index}`;
                 return (
                   <div key={section.title} className="flex flex-col items-center gap-1 sm:items-start">
-                    <h2 id={headingId} className="text-[11px] font-semibold uppercase tracking-caps-wide">
+                    <h2 id={headingId} className="text-2xs font-semibold uppercase tracking-caps-wide">
                       {section.href ? (
                         <Link href={section.href} className={`rounded-sm hover:underline ${focusRing}`}>
                           {section.title}
@@ -150,7 +150,7 @@ export function SiteFooter({
           {socialLinks.length > 0 && (
             <div className="flex flex-col items-center gap-1 sm:items-end">
               {socialLabel && (
-                <h2 id="footer-social" className="text-[11px] font-semibold uppercase tracking-caps-wide">
+                <h2 id="footer-social" className="text-2xs font-semibold uppercase tracking-caps-wide">
                   {socialLabel}
                 </h2>
               )}

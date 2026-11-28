@@ -298,7 +298,7 @@ export function ContactsPageClient({
                         <span className="text-sm font-semibold uppercase tracking-caps">
                           {label}
                         </span>
-                        <span className="rounded-full bg-black/[0.06] px-2 py-0.5 text-[10px] font-semibold dark:bg-white/10">
+                        <span className="rounded-full bg-black/[0.06] px-2 py-0.5 text-2xs font-semibold dark:bg-white/10">
                           {count}
                         </span>
                         <FiChevronDown
@@ -386,7 +386,7 @@ export function ContactsPageClient({
                                       className="flex w-full items-center gap-2 rounded-lg py-3 text-xs font-semibold uppercase tracking-caps text-black/65 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/65 dark:hover:text-white dark:focus-visible:ring-white/30"
                                     >
                                       <span>People</span>
-                                      <span className="rounded-full bg-black/[0.06] px-2 py-0.5 text-[10px] tracking-normal dark:bg-white/10">
+                                      <span className="rounded-full bg-black/[0.06] px-2 py-0.5 text-2xs tracking-normal dark:bg-white/10">
                                         {contact.people.length}
                                       </span>
                                       <FiChevronDown

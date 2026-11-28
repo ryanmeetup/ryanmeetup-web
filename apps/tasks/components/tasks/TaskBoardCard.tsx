@@ -160,7 +160,7 @@ export function TaskBoardCard({
       )}
       {subtasks.length > 0 && (
         <div className="mt-2 flex flex-wrap items-center gap-1.5 sm:mt-3">
-          <span className="ml-auto text-[10px] font-semibold text-black/50 dark:text-white/50">
+          <span className="ml-auto text-2xs font-semibold text-black/50 dark:text-white/50">
             ✓ {completedSubtasks}/{subtasks.length}
           </span>
         </div>

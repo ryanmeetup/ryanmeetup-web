@@ -147,7 +147,7 @@ export function ChangelogEntryPageClient({
                 remarkPlugins={[remarkGfm]}
                 components={{
                   h2: ({ children }) => (
-                    <h2 className="mb-4 mt-8 w-fit rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-caps-tight text-emerald-800 first:mt-0 dark:text-emerald-200">
+                    <h2 className="mb-4 mt-8 w-fit rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-2xs font-semibold uppercase tracking-caps-tight text-emerald-800 first:mt-0 dark:text-emerald-200">
                       {children}
                     </h2>
                   ),

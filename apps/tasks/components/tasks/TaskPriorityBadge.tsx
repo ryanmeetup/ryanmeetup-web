@@ -25,7 +25,7 @@ export function TaskPriorityBadge({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center rounded-full border text-[9px] font-bold uppercase ${sizeClasses} ${priorityStyles[priority]} ${className}`}
+      className={`inline-flex shrink-0 items-center rounded-full border text-2xs font-bold uppercase ${sizeClasses} ${priorityStyles[priority]} ${className}`}
     >
       {priority}
     </span>

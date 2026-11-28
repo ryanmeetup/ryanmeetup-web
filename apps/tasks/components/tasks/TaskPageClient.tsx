@@ -407,7 +407,7 @@ export function TaskPageClient({
               </div>
               {categories.length > 0 && (
                 <div>
-                  <p className="mb-1 text-[9px] font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
+                  <p className="mb-1 text-2xs font-semibold uppercase tracking-caps text-black/45 dark:text-white/45">
                     Categories
                   </p>
                   <div className="space-y-3">
@@ -438,7 +438,7 @@ export function TaskPageClient({
                               {categoryTags.map((tag) => (
                                 <li
                                   key={tag}
-                                  className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium leading-none text-black/65 dark:text-white/70"
+                                  className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-2xs font-medium leading-none text-black/65 dark:text-white/70"
                                   style={{
                                     borderColor: `${category.color}55`,
                                     backgroundColor: `${category.color}14`,

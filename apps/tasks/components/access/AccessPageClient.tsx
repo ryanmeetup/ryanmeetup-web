@@ -729,7 +729,7 @@ export function AccessPageClient({
               </ul>
               <div className="hidden min-w-0 overflow-x-auto 2xl:block">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-black/10 bg-black/[0.025] text-[10px] uppercase tracking-caps-tight text-black/50 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/50">
+                  <thead className="border-b border-black/10 bg-black/[0.025] text-2xs uppercase tracking-caps-tight text-black/50 dark:border-white/10 dark:bg-white/[0.025] dark:text-white/50">
                     <tr>
                       <th className="px-4 py-3 font-semibold">Person</th>
                       <th className="px-4 py-3 font-semibold">Account</th>
@@ -752,7 +752,7 @@ export function AccessPageClient({
                             anchor={{ to: "bottom start", padding: 16 }}
                             className="z-50 mt-2 w-64 rounded-xl border border-black/10 bg-white/95 p-2 text-black shadow-xl backdrop-blur focus:outline-none dark:border-white/10 dark:bg-[#181818]/95 dark:text-white"
                           >
-                            <p className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-widest text-black/45 dark:text-white/45">
+                            <p className="px-2 pb-2 text-2xs font-semibold uppercase tracking-widest text-black/45 dark:text-white/45">
                               Sort by task count
                             </p>
                             <div className="space-y-0.5">

@@ -57,14 +57,14 @@ export function LatestChangelogCard({
           <div className="flex flex-wrap items-center gap-1.5">
             <Pill
               size="sm"
-              className="!border-emerald-500/30 !bg-emerald-500/10 !px-2 !py-0.5 !text-[9px] !tracking-caps !text-emerald-800 dark:!text-emerald-200"
+              className="!border-emerald-500/30 !bg-emerald-500/10 !px-2 !py-0.5 !text-2xs !tracking-caps !text-emerald-800 dark:!text-emerald-200"
             >
               {release.version}
             </Pill>
             {release.prerelease && (
               <Pill
                 size="sm"
-                className="!border-amber-500/30 !bg-amber-500/10 !px-2 !py-0.5 !text-[9px] !tracking-caps !text-amber-800 dark:!text-amber-200"
+                className="!border-amber-500/30 !bg-amber-500/10 !px-2 !py-0.5 !text-2xs !tracking-caps !text-amber-800 dark:!text-amber-200"
               >
                 Beta
               </Pill>

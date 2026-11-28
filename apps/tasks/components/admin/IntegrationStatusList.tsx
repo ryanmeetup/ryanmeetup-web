@@ -117,7 +117,7 @@ const presentCard =
 
 /** The env var (or config file) a value comes from, as a code badge. */
 const sourceBadge =
-  "shrink-0 rounded-md border border-black/10 bg-black/[0.05] px-2 py-0.5 font-mono text-[11px] text-black/60 dark:border-white/10 dark:bg-white/[0.07] dark:text-white/60";
+  "shrink-0 rounded-md border border-black/10 bg-black/[0.05] px-2 py-0.5 font-mono text-2xs text-black/60 dark:border-white/10 dark:bg-white/[0.07] dark:text-white/60";
 
 /**
  * Credential and integration state. Values are masked upstream in
@@ -204,7 +204,7 @@ export function IntegrationStatusList({
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold">{integration.label}</span>
                     <span
-                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-caps-tight ${stateStyle[integration.state]}`}
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-2xs font-semibold uppercase tracking-caps-tight ${stateStyle[integration.state]}`}
                     >
                       <span
                         aria-hidden
@@ -284,7 +284,7 @@ export function IntegrationStatusList({
                           className={
                             fact.value === null
                               ? "text-sm font-medium text-amber-700 dark:text-amber-300"
-                              : `min-w-0 break-all ${fact.mono === false ? "text-sm text-black/80 dark:text-white/80" : "font-mono text-[13px] tracking-tight text-black/80 dark:text-white/80"}`
+                              : `min-w-0 break-all ${fact.mono === false ? "text-sm text-black/80 dark:text-white/80" : "font-mono text-xs tracking-tight text-black/80 dark:text-white/80"}`
                           }
                         >
                           {fact.value ?? "Not set"}

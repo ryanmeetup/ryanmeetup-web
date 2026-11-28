@@ -325,7 +325,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
               // Ignore storage access errors.
             }
           }}
-          className={`absolute -top-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-semibold shadow-md transition group-hover:-translate-y-1 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 sm:-top-2 sm:-right-2 sm:h-8 sm:w-8 sm:text-xs ${resolvedTheme.dismissPanel} ${resolvedTheme.focusRing}`}
+          className={`absolute -top-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full border text-2xs font-semibold shadow-md transition group-hover:-translate-y-1 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 sm:-top-2 sm:-right-2 sm:h-8 sm:w-8 sm:text-xs ${resolvedTheme.dismissPanel} ${resolvedTheme.focusRing}`}
           aria-label="Dismiss"
         >
           ×

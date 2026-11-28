@@ -81,7 +81,7 @@ export function InclusionFilterMenu({
         className={`${getFilterControlClasses(active)} ${stackLabelOnMobile ? "!grid w-full grid-cols-[7rem_minmax(0,1fr)_auto] justify-stretch gap-3 px-3 py-2.5 text-left lg:!inline-flex lg:w-auto lg:justify-center lg:gap-2 lg:px-3 lg:py-1.5" : ""}`}
       >
         <span
-          className={`${stackLabelOnMobile ? "text-[10px] font-semibold uppercase tracking-wider text-black/55 dark:text-white/55 lg:text-xs lg:normal-case lg:tracking-normal" : "text-black/50 dark:text-white/50"}`}
+          className={`${stackLabelOnMobile ? "text-2xs font-semibold uppercase tracking-wider text-black/55 dark:text-white/55 lg:text-xs lg:normal-case lg:tracking-normal" : "text-black/50 dark:text-white/50"}`}
         >
           {label}
         </span>
@@ -96,7 +96,7 @@ export function InclusionFilterMenu({
         anchor={{ to: "bottom start", padding: 16 }}
         className={`z-50 mt-2 max-w-[calc(100vw-2rem)] rounded-xl border border-black/10 bg-white/95 p-2 text-black shadow-xl backdrop-blur dark:border-white/10 dark:bg-[#181818]/95 dark:text-white ${stackLabelOnMobile ? "w-[var(--button-width)] lg:w-80" : "w-80"}`}
       >
-        <div className="flex items-center px-2 pb-2 text-[10px] font-semibold uppercase tracking-widest text-black/45 dark:text-white/45">
+        <div className="flex items-center px-2 pb-2 text-2xs font-semibold uppercase tracking-widest text-black/45 dark:text-white/45">
           <span className="flex-1">{label}</span>
           <span className="w-16 text-center">Include</span>
           <span className="w-16 text-center">Exclude</span>
@@ -113,7 +113,7 @@ export function InclusionFilterMenu({
             return (
               <Fragment key={option.value}>
                 {showGroup && (
-                  <div className="mb-1 mt-2 flex items-center gap-2 border-b border-black/10 px-2 pb-2 text-[0.65rem] font-semibold uppercase tracking-caps text-black/55 first:mt-0 dark:border-white/10 dark:text-white/55">
+                  <div className="mb-1 mt-2 flex items-center gap-2 border-b border-black/10 px-2 pb-2 text-2xs font-semibold uppercase tracking-caps text-black/55 first:mt-0 dark:border-white/10 dark:text-white/55">
                     {option.group?.icon}
                     {option.group?.color && (
                       <i

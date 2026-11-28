@@ -135,7 +135,7 @@ function Countdown({ endsAt }: { endsAt: string }) {
           <span className="block font-cooper text-2xl leading-tight text-white">
             {value === null ? "–" : index === 0 ? value : String(value).padStart(2, "0")}
           </span>
-          <span className="text-[0.625rem] font-semibold uppercase tracking-caps text-white/70">{unit}</span>
+          <span className="text-2xs font-semibold uppercase tracking-caps text-white/70">{unit}</span>
         </div>
       ))}
     </div>
