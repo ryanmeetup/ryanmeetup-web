@@ -15,6 +15,7 @@ import {
   DropdownMenuItems,
   DropdownMenuSeparator,
   FormattedText,
+  MetaLabel,
   SkeletonBar,
   toast,
 } from "@ryanmeetup/ui";
@@ -390,9 +391,9 @@ export function TaskPageClient({
           <div className="contents min-w-0 xl:block xl:space-y-6">
             <Card className="order-1 min-w-0 space-y-5">
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                <MetaLabel as="h2">
                   Description
-                </h2>
+                </MetaLabel>
                 {task.description ? (
                   <FormattedText
                     text={task.description}
@@ -407,9 +408,9 @@ export function TaskPageClient({
               </div>
               {categories.length > 0 && (
                 <div>
-                  <p className="mb-1 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                  <MetaLabel size="2xs" className="mb-1">
                     Categories
-                  </p>
+                  </MetaLabel>
                   <div className="space-y-3">
                     {categories.map((category) => {
                       const categoryTags =
@@ -490,9 +491,9 @@ export function TaskPageClient({
 
           <div className="contents min-w-0 xl:sticky xl:top-24 xl:block xl:space-y-6">
             <Card className="order-2 min-w-0 space-y-5">
-              <h2 className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+              <MetaLabel as="h2">
                 Task details
-              </h2>
+              </MetaLabel>
               <dl className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-4 text-sm sm:gap-x-6">
                 <div>
                   <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">

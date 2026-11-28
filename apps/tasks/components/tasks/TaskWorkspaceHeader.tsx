@@ -10,6 +10,7 @@ import {
   DropdownMenuSeparator,
   Heading,
   IconButton,
+  MetaLabel,
   Pill,
   Tooltip,
 } from "@ryanmeetup/ui";
@@ -382,7 +383,7 @@ export function TaskWorkspaceHeader({
   return (
     <div className="mb-6">
       <div className="mb-2 flex items-center justify-between gap-3">
-        <p className="min-w-0 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+        <MetaLabel size="2xs" className="min-w-0">
           {selectedProject
             ? "Project workspace"
             : selectedCategory
@@ -390,7 +391,7 @@ export function TaskWorkspaceHeader({
               : isMyTasks
                 ? "Personal workspace"
                 : "Team workspace"}
-        </p>
+        </MetaLabel>
         <span className="shrink-0">{taskCountBadge}</span>
       </div>
       <div className="flex flex-col gap-4 xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:items-start xl:gap-x-8 xl:gap-y-0">
@@ -524,9 +525,9 @@ export function TaskWorkspaceHeader({
               >
                 <div className="min-w-0">
                   <div className="mb-1 flex min-h-8 items-center">
-                    <p className="text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                    <MetaLabel size="2xs">
                       Owners
-                    </p>
+                    </MetaLabel>
                   </div>
                   <div className="flex min-h-8 min-w-0 items-center gap-3">
                     {projectOwners.length > 0 ? (
@@ -563,9 +564,9 @@ export function TaskWorkspaceHeader({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="mb-1 flex min-h-8 items-center gap-1">
-                    <p className="text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                    <MetaLabel size="2xs">
                       Project context
-                    </p>
+                    </MetaLabel>
                     <IconButton
                       label="Manage project context"
                       size="sm"
@@ -579,17 +580,17 @@ export function TaskWorkspaceHeader({
                   <div className="flex flex-wrap items-start gap-x-5 gap-y-3">
                     {selectedProject.links.length > 0 && (
                       <div className="flex min-w-0 flex-col gap-1.5">
-                        <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                        <MetaLabel size="2xs">
                           Links
-                        </p>
+                        </MetaLabel>
                         <ResourceLinks links={selectedProject.links} />
                       </div>
                     )}
                     {projectAttachmentsPending ? (
                       <div className="flex min-w-0 flex-col gap-1.5">
-                        <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                        <MetaLabel size="2xs">
                           Notes &amp; files
-                        </p>
+                        </MetaLabel>
                         <ResourceChipsSkeleton
                           count={projectAttachmentCount}
                           label="Loading project attachments"
@@ -599,9 +600,9 @@ export function TaskWorkspaceHeader({
                       <>
                         {projectAttachments.notes.length > 0 && (
                           <div className="flex min-w-0 flex-col gap-1.5">
-                            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                            <MetaLabel size="2xs">
                               Notes
-                            </p>
+                            </MetaLabel>
                             <ResourceAttachmentsPreview
                               notes={projectAttachments.notes}
                               files={[]}
@@ -610,9 +611,9 @@ export function TaskWorkspaceHeader({
                         )}
                         {projectAttachments.files.length > 0 && (
                           <div className="flex min-w-0 flex-col gap-1.5">
-                            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                            <MetaLabel size="2xs">
                               Files
-                            </p>
+                            </MetaLabel>
                             <ResourceAttachmentsPreview
                               notes={[]}
                               files={projectAttachments.files}
@@ -660,9 +661,9 @@ export function TaskWorkspaceHeader({
                 >
                   {(selectedCategory.links ?? []).length > 0 && (
                     <div className="min-w-0">
-                      <p className="mb-1 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                      <MetaLabel size="2xs" className="mb-1">
                         Useful links
-                      </p>
+                      </MetaLabel>
                       <ResourceLinks links={selectedCategory.links ?? []} />
                     </div>
                   )}
@@ -670,9 +671,9 @@ export function TaskWorkspaceHeader({
                     categoryAttachments.notes.length > 0 ||
                     categoryAttachments.files.length > 0) && (
                     <div className="min-w-0">
-                      <p className="mb-1 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                      <MetaLabel size="2xs" className="mb-1">
                         Attachments
-                      </p>
+                      </MetaLabel>
                       {categoryAttachmentsPending ? (
                         <ResourceChipsSkeleton
                           count={categoryAttachmentCount}

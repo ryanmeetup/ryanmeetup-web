@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Avatar, SkeletonBar } from "@ryanmeetup/ui";
+import { Avatar, MetaLabel, SkeletonBar } from "@ryanmeetup/ui";
 import {
   FiArchive,
   FiArrowUpRight,
@@ -308,14 +308,14 @@ export function TaskSearchResults(props: Props) {
                         <span className="min-w-0 truncate font-semibold">
                           {item.name}
                         </span>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:border-white/10 dark:text-white/70">
+                        <MetaLabel as="span" size="2xs" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 px-2 py-0.5 dark:border-white/10">
                           <span
                             aria-hidden
                             className="h-1.5 w-1.5 rounded-full"
                             style={{ backgroundColor: status.color }}
                           />
                           {status.label}
-                        </span>
+                        </MetaLabel>
                       </span>
                       {item.description && (
                         <span className="mt-0.5 block truncate text-xs text-black/70 dark:text-white/70">

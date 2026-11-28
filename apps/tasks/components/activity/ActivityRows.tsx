@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EmptyState } from "@ryanmeetup/ui";
+import { EmptyState, MetaLabel } from "@ryanmeetup/ui";
 import { FiActivity, FiFolder } from "react-icons/fi";
 import { CategoryLabel } from "@/components/categories";
 import { TaskKeyBadge } from "@/components/tasks";
@@ -109,9 +109,9 @@ export function ActivityRows({
       <div className="@min-[64rem]:hidden" aria-busy={loading}>
         {showMobileHeader && (
           <div className="border-b border-black/10 bg-black/[0.025] px-4 py-3 dark:border-white/10 dark:bg-white/[0.025]">
-            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+            <MetaLabel size="2xs">
               Activity
-            </p>
+            </MetaLabel>
           </div>
         )}
         <div className="divide-y divide-black/10 dark:divide-white/10">

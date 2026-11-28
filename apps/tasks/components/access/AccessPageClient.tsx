@@ -8,6 +8,7 @@ import {
   Button,
   Card,
   IconButton,
+  MetaLabel,
   Pagination,
   PendingResults,
   SearchInput,
@@ -752,9 +753,9 @@ export function AccessPageClient({
                             anchor={{ to: "bottom start", padding: 16 }}
                             className="z-50 mt-2 w-64 rounded-xl border border-black/10 bg-white/95 p-2 text-black shadow-xl backdrop-blur focus:outline-none dark:border-white/10 dark:bg-[#181818]/95 dark:text-white"
                           >
-                            <p className="px-2 pb-2 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                            <MetaLabel size="2xs" className="px-2 pb-2">
                               Sort by task count
-                            </p>
+                            </MetaLabel>
                             <div className="space-y-0.5">
                               {taskSortOptions.map((option) => (
                                 <button

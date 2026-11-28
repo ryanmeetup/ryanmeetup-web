@@ -9,6 +9,7 @@ import {
   Card,
   CardAction,
   EmptyState,
+  MetaLabel,
   Tooltip,
 } from "@ryanmeetup/ui";
 import {
@@ -127,9 +128,9 @@ function GroupHeading({
     <div
       className={`flex items-center gap-3 border-b border-black/10 bg-black/[0.02] px-4 py-2.5 dark:border-white/10 dark:bg-white/[0.025] sm:px-5 ${divider ? "border-t" : ""}`}
     >
-      <h3 className="min-w-0 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+      <MetaLabel as="h3" className="min-w-0">
         {label}
-      </h3>
+      </MetaLabel>
       {action && <div className="ml-auto shrink-0">{action}</div>}
     </div>
   );

@@ -2,7 +2,7 @@
 
 import NextImage from "next/image";
 import NextLink from "next/link";
-import { Heading, Kicker } from "@ryanmeetup/ui";
+import { Heading, Kicker, MetaLabel } from "@ryanmeetup/ui";
 import { FaArrowRight as ArrowRight } from "react-icons/fa6";
 import { formatEventLocationLabel, formatMonthDay } from "@/utils/date";
 import { getEventCtaLabel } from "@/utils/events";
@@ -43,9 +43,9 @@ const EventRow = (props: EventRowProps) => {
     >
       <div className="flex items-start gap-3 sm:items-center sm:gap-4">
         <div className="mt-0.5 flex min-h-[44px] min-w-[44px] flex-col items-center justify-center rounded-xl border border-black/10 bg-black/5 px-2 py-1.5 text-black dark:border-white/10 dark:bg-white/10 dark:text-white sm:mt-0 sm:h-12 sm:w-12 sm:px-0 sm:py-0">
-          <span className="text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+          <MetaLabel as="span" size="2xs">
             {date.month}
-          </span>
+          </MetaLabel>
           <span className="text-lg font-semibold">{date.day}</span>
         </div>
         <div className="space-y-1">

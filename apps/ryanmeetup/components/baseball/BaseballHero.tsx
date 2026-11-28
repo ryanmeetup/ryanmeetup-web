@@ -9,6 +9,7 @@ import {
   Kicker,
   Text,
   getButtonClasses,
+  MetaLabel,
 } from "@ryanmeetup/ui";
 import { FiArrowUpRight, FiChevronDown } from "react-icons/fi";
 
@@ -52,12 +53,12 @@ const CLASSIC_TITLE = "The Ryan Baseball Classic";
 const ANTHEM_SINGER_FORM_URL = "https://forms.gle/1i7iNp52M7Dfzp966";
 
 const ClassicLogoPlaceholder = () => (
-  <div
+  <MetaLabel
     aria-hidden
-    className="hidden aspect-[2/1] w-64 items-center justify-center rounded-2xl border-2 border-dashed border-black/20 bg-black/[0.03] text-xs font-semibold uppercase tracking-caps text-black/70 sm:flex dark:border-white/20 dark:bg-white/5 dark:text-white/70"
+    as="div" className="hidden aspect-[2/1] w-64 items-center justify-center rounded-2xl border-2 border-dashed border-black/20 bg-black/[0.03] sm:flex dark:border-white/20 dark:bg-white/5"
   >
     Official logo
-  </div>
+  </MetaLabel>
 );
 
 type Point = [number, number];
@@ -200,9 +201,9 @@ const BaseballHero = ({
                 key={stat.label}
                 className="flex flex-col-reverse items-center gap-1"
               >
-                <dt className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                <MetaLabel as="dt">
                   {stat.label}
-                </dt>
+                </MetaLabel>
                 <dd className="font-cooper text-2xl leading-none text-black sm:text-3xl dark:text-white">
                   {stat.value}
                 </dd>

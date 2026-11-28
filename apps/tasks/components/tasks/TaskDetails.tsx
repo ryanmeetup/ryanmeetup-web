@@ -1,7 +1,7 @@
 "use client";
 
 import type { Dispatch, ReactNode, SetStateAction } from "react";
-import { Card, ConfirmationDialog } from "@ryanmeetup/ui";
+import { Card, ConfirmationDialog, MetaLabel } from "@ryanmeetup/ui";
 import type { Task } from "@/lib/tasks/task-types";
 import type { TaskActivity } from "@/lib/activity/activity-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
@@ -112,9 +112,9 @@ export function TaskDetails({
         <DetailGroup
           card={pageLayout}
           header={
-            <h2 className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+            <MetaLabel as="h2">
               Task work
-            </h2>
+            </MetaLabel>
           }
         >
           <TaskChecklistPanel

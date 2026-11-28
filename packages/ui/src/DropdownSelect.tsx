@@ -15,6 +15,7 @@ import { fieldSelectButtonClasses, getFieldLabelClasses } from "./fieldStyles";
 import { getFilterControlClasses } from "./filterStyles";
 import { useDropdownSearch } from "./useDropdownSearch";
 import { useProximityOptions } from "./useProximityOptions";
+import { metaLabelClassName } from "./MetaLabel";
 
 export type DropdownSelectOption = {
   avatar?: AvatarProps;
@@ -260,7 +261,7 @@ const DropdownSelect = ({
       >
         {!field && (
           <span
-            className={`${stackLabelOnMobile ? "text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70 lg:text-xs lg:normal-case lg:tracking-normal" : "text-black/70 dark:text-white/70"}`}
+            className={`${stackLabelOnMobile ? `${metaLabelClassName("2xs")} lg:text-xs lg:normal-case lg:tracking-normal` : "text-black/70 dark:text-white/70"}`}
           >
             {label}
           </span>

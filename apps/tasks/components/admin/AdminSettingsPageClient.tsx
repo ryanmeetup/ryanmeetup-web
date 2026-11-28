@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Button, Heading } from "@ryanmeetup/ui";
+import { Button, Heading, MetaLabel } from "@ryanmeetup/ui";
 import { FiArrowRight, FiEdit2, FiSettings } from "react-icons/fi";
 import { PageHeader } from "@/components/global";
 import { useWorkspaceData } from "@/hooks/useWorkspaceData";
@@ -174,9 +174,9 @@ export function AdminSettingsPageClient({
           editLabel="Edit identity"
         >
           <dl className="grid max-w-3xl gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-            <dt className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+            <MetaLabel as="dt">
               Wordmark
-            </dt>
+            </MetaLabel>
             <dd>
               {settings.logoPath ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -192,9 +192,9 @@ export function AdminSettingsPageClient({
               )}
             </dd>
 
-            <dt className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+            <MetaLabel as="dt">
               Description
-            </dt>
+            </MetaLabel>
             <dd className="text-sm text-black/70 dark:text-white/70">
               {settings.description}
             </dd>
@@ -244,9 +244,9 @@ export function AdminSettingsPageClient({
           editLabel="Edit features"
         >
           <dl className="grid max-w-3xl gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-            <dt className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+            <MetaLabel as="dt">
               RY-D Verification
-            </dt>
+            </MetaLabel>
             <dd className="text-sm text-black/70 dark:text-white/70">
               {settings.rydEnabled ? "On" : "Off"}
             </dd>

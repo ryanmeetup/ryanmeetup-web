@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Card } from "@ryanmeetup/ui";
+import { Card, MetaLabel } from "@ryanmeetup/ui";
 import { FiArrowRight, FiCheck } from "react-icons/fi";
 
 const toneClasses = {
@@ -52,7 +52,7 @@ export function MetricLinkCard({
           : ""
       } ${active ? "ring-2 ring-black/70 dark:ring-white/75" : ""} ${toneClasses[tone]}`}
     >
-      <span className="relative z-10 flex items-center gap-1 whitespace-nowrap text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70 sm:gap-2 sm:text-xs">
+      <MetaLabel as="span" size="2xs" className="relative z-10 flex items-center gap-1 whitespace-nowrap sm:gap-2 sm:text-xs">
         <span className="shrink-0">{icon}</span>
         <span className="shrink-0 md:hidden">{mobileLabel}</span>
         <span className="hidden shrink-0 md:inline">{label}</span>
@@ -69,7 +69,7 @@ export function MetricLinkCard({
             className="ml-auto shrink-0 text-sm text-black/70 dark:text-white/80 sm:text-base"
           />
         )}
-      </span>
+      </MetaLabel>
       <p className="relative z-10 mt-4 font-cooper text-3xl leading-none sm:mt-5 sm:text-5xl">
         {value}
       </p>

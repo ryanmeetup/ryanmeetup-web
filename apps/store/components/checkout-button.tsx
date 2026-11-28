@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { Button } from "@ryanmeetup/ui";
+import { Button, MetaLabel } from "@ryanmeetup/ui";
 import { FiArrowRight, FiLock } from "react-icons/fi";
 import { trackStoreEvent } from "@/lib/analytics";
 import { useCart } from "./cart-provider";
@@ -29,9 +29,9 @@ export function CheckoutButton({ className = "", placement }: { className?: stri
         }}>
         Checkout
       </Button.Link>
-      <p id={assuranceId} className="mt-2 flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+      <MetaLabel id={assuranceId} className="mt-2 flex items-center justify-center gap-1.5">
         <FiLock aria-hidden /> Secure checkout by Shopify
-      </p>
+      </MetaLabel>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuItems,
   DropdownMenuSeparator,
+  MetaLabel,
 } from "@ryanmeetup/ui";
 import {
   FiCheckSquare,
@@ -117,12 +118,12 @@ export function TaskHeaderActions({
               <DropdownMenuSeparator />
               {!demoMode && (
                 <>
-                  <div
+                  <MetaLabel
                     id="mobile-account-menu-account"
-                    className="px-3 pb-1 pt-1 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70"
+                    as="div" size="2xs" className="px-3 pb-1 pt-1"
                   >
                     Account
-                  </div>
+                  </MetaLabel>
                   <div
                     role="group"
                     aria-labelledby="mobile-account-menu-account"
@@ -145,12 +146,12 @@ export function TaskHeaderActions({
               {isOwner && (
                 <>
                   <DropdownMenuSeparator />
-                  <div
+                  <MetaLabel
                     id="mobile-account-menu-admin"
-                    className="px-3 pb-1 pt-1 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70"
+                    as="div" size="2xs" className="px-3 pb-1 pt-1"
                   >
                     Admin
-                  </div>
+                  </MetaLabel>
                   <div role="group" aria-labelledby="mobile-account-menu-admin">
                     <DropdownMenuItem onClick={() => router.push(ADMIN_ROOT)}>
                       <FiSliders aria-hidden /> Admin
@@ -159,12 +160,12 @@ export function TaskHeaderActions({
                 </>
               )}
               <DropdownMenuSeparator />
-              <div
+              <MetaLabel
                 id="mobile-account-menu-preferences"
-                className="px-3 pb-1 pt-1 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70"
+                as="div" size="2xs" className="px-3 pb-1 pt-1"
               >
                 Preferences
-              </div>
+              </MetaLabel>
               <div
                 role="group"
                 aria-labelledby="mobile-account-menu-preferences"

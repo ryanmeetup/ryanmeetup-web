@@ -15,6 +15,7 @@ import {
   DropdownSelect,
   IconButton,
   Input,
+  MetaLabel,
   Modal,
   ModalActions,
   SearchInput,
@@ -93,9 +94,9 @@ function ContactMethodsEditor({
             aria-hidden
             className="shrink-0 text-black/50 dark:text-white/50"
           />
-          <span className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+          <MetaLabel as="span">
             {heading}
-          </span>
+          </MetaLabel>
           <CountBadge>{methods.length}</CountBadge>
         </div>
         <Button

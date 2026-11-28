@@ -2,7 +2,14 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Card, Heading, Kicker, toast } from "@ryanmeetup/ui";
+import {
+  Button,
+  Card,
+  Heading,
+  Kicker,
+  MetaLabel,
+  toast,
+} from "@ryanmeetup/ui";
 import { FiCalendar, FiClock, FiInfo, FiLayers, FiSend } from "react-icons/fi";
 import type { IconType } from "react-icons";
 import {
@@ -38,9 +45,9 @@ function Detail({
         <Icon aria-hidden />
       </span>
       <div className="min-w-0 pt-0.5">
-        <dt className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+        <MetaLabel as="dt" size="2xs">
           {label}
-        </dt>
+        </MetaLabel>
         <dd className="mt-1 text-sm font-semibold leading-relaxed">
           {children}
         </dd>

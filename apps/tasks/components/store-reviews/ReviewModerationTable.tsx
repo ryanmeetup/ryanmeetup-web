@@ -2,7 +2,15 @@
 
 import { useState } from "react";
 import { FiClock } from "react-icons/fi";
-import { Button, DropdownMenu, DropdownMenuItem, DropdownMenuItems, DropdownMenuSeparator, RatingStars } from "@ryanmeetup/ui";
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuItem,
+  DropdownMenuItems,
+  DropdownMenuSeparator,
+  MetaLabel,
+  RatingStars,
+} from "@ryanmeetup/ui";
 import { ReviewVerificationBadge } from "@ryanmeetup/reviews/ui";
 import { ResponsiveTable, ResponsiveTableCell, ResponsiveTableMenuButton, ResponsiveTableRow, sortBoth } from "@/components/global";
 import type { ResponsiveTableColumn, SortChoice, TableSort } from "@/components/global";
@@ -47,7 +55,7 @@ function ReviewCell({ review }: { review: ModerationReview }) {
   return <div className="space-y-3 @min-[54rem]:max-w-md">
     {versions.map(({ revision, label }, index) => <section key={revision.id} aria-label={label}
       className={`min-w-0 space-y-1 ${index > 0 ? "border-t border-black/10 pt-3 dark:border-white/10" : ""}`}>
-      {labelled && <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">{label}</p>}
+      {labelled && <MetaLabel size="2xs">{label}</MetaLabel>}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <RatingStars rating={revision.rating} />
         {index === 0 && <ReviewVerificationBadge kind={moderationVerification(review)} />}

@@ -10,6 +10,7 @@ import {
   ConfirmationDialog,
   EmptyState,
   ErrorCallout,
+  MetaLabel,
   Modal,
   toast,
 } from "@ryanmeetup/ui";
@@ -184,27 +185,27 @@ export function EmailDetailModal({
         <div className="space-y-5">
           <dl className="grid gap-3 rounded-xl border border-black/10 bg-black/[0.025] p-4 text-sm dark:border-white/10 dark:bg-white/[0.025] sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+              <MetaLabel as="dt">
                 From
-              </dt>
+              </MetaLabel>
               <dd className="mt-1 break-all">{detail.from}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+              <MetaLabel as="dt">
                 To
-              </dt>
+              </MetaLabel>
               <dd className="mt-1 break-all">
                 {detail.recipients.join(", ") || "Unavailable"}
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+              <MetaLabel as="dt">
                 {detail.lastEvent === "scheduled"
                   ? "Scheduled for"
                   : detail.lastEvent === "canceled" && detail.scheduledAt
                     ? "Canceled before"
                     : "Sent"}
-              </dt>
+              </MetaLabel>
               <dd className="mt-1">
                 <time dateTime={detail.scheduledAt ?? detail.createdAt}>
                   {formatTimestamp(detail.scheduledAt ?? detail.createdAt)}
@@ -212,9 +213,9 @@ export function EmailDetailModal({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+              <MetaLabel as="dt">
                 Status
-              </dt>
+              </MetaLabel>
               <dd className="mt-1">
                 <EmailStatusBadge status={detail.lastEvent} />
               </dd>

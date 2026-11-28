@@ -16,6 +16,7 @@ import {
   EmptyState,
   FilterChip,
   ManagementSurface,
+  MetaLabel,
   ModalActions,
   PendingResults,
   SearchInput,
@@ -746,9 +747,9 @@ export function ProjectsModal({
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+              <MetaLabel size="2xs">
                 Owners
-              </p>
+              </MetaLabel>
               {owners.length === 0 && (
                 <p className="truncate text-xs font-medium text-black/70 dark:text-white/70">
                   Unassigned
@@ -1089,9 +1090,9 @@ export function ProjectsModal({
                             className="h-2 w-2 shrink-0 rounded-full"
                             style={{ backgroundColor: group.color }}
                           />
-                          <h3 className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                          <MetaLabel as="h3">
                             {group.label}
-                          </h3>
+                          </MetaLabel>
                           <CountBadge>{group.projects.length}</CountBadge>
                           <FiChevronDown
                             aria-hidden

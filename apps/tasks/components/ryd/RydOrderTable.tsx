@@ -2,7 +2,13 @@ import type { ReactNode } from "react";
 import { SortHeader, sortBoth } from "@/components/global";
 import type { SortChoice } from "@/components/global";
 import { FiAlertTriangle, FiCalendar, FiMail } from "react-icons/fi";
-import { Button, CopyText, DropdownSelect, Tooltip } from "@ryanmeetup/ui";
+import {
+  Button,
+  CopyText,
+  DropdownSelect,
+  MetaLabel,
+  Tooltip,
+} from "@ryanmeetup/ui";
 import { formatRydDay } from "@/lib/ryd/form-responses";
 import { rydCardComplete, rydCardProblems } from "@/lib/ryd/card";
 import {
@@ -305,9 +311,9 @@ export function RydOrderTable({
                       key={label}
                       className="grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-3"
                     >
-                      <dt className="pt-0.5 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                      <MetaLabel as="dt" className="pt-0.5">
                         {label}
-                      </dt>
+                      </MetaLabel>
                       <dd className="min-w-0">{content}</dd>
                     </div>
                   ))}

@@ -12,7 +12,7 @@ import {
   FiMail,
   FiTwitter,
 } from "react-icons/fi";
-import { Spinner } from "@ryanmeetup/ui";
+import { MetaLabel, Spinner } from "@ryanmeetup/ui";
 import type { RydSubmission } from "@/lib/ryd/matching";
 import type { SocialLink } from "@/lib/ryd/normalize";
 import { rydSubmissionFileIds } from "@/lib/ryd/submission-view";
@@ -248,9 +248,9 @@ export function RydSubmissionCard({
           {submission.otherAnswers.map((entry, index) => (
             // Question titles may repeat; these parsed answers have no question ID.
             <div key={`${index}:${entry.question}`}>
-              <dt className="wrap-anywhere text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+              <MetaLabel as="dt" className="wrap-anywhere">
                 {entry.question}
-              </dt>
+              </MetaLabel>
               <dd className="mt-1 whitespace-pre-line wrap-anywhere text-sm">
                 {entry.answer}
               </dd>

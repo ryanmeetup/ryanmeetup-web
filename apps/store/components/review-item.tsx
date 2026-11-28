@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { FiPackage } from "react-icons/fi";
 import { getKnownSwatch } from "@/lib/product-colors";
+import { MetaLabel } from "@ryanmeetup/ui";
 
 const focusRing = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40";
 
@@ -37,7 +38,7 @@ export function ReviewItemDetails({ rows }: { rows: ReviewItemRow[] }) {
     <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1">
       {rows.map((row) => (
         <div key={row.label} className="contents">
-          <dt className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">{row.label}</dt>
+          <MetaLabel as="dt">{row.label}</MetaLabel>
           <dd className="min-w-0 text-sm text-black/80 wrap-anywhere dark:text-white/80">{row.value}</dd>
         </div>
       ))}

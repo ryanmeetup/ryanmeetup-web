@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Card, IconButton, toast } from "@ryanmeetup/ui";
+import { Card, IconButton, MetaLabel, toast } from "@ryanmeetup/ui";
 import {
   FiCalendar,
   FiFolder,
@@ -109,9 +109,9 @@ function AccessList({
       )}
       {unavailable.length > 0 && (
         <>
-          <p className="px-1 pt-2 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+          <MetaLabel className="px-1 pt-2">
             Not available · {unavailable.length}
-          </p>
+          </MetaLabel>
           <ul className="space-y-2">
             {unavailable.map((item) => (
               <AccessItem

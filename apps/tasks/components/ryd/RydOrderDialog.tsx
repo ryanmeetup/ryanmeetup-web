@@ -1,7 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Button, DropdownSelect, Modal, toast } from "@ryanmeetup/ui";
+import {
+  Button,
+  DropdownSelect,
+  MetaLabel,
+  Modal,
+  toast,
+} from "@ryanmeetup/ui";
 import type { IconType } from "react-icons";
 import {
   FiAlertTriangle,
@@ -373,12 +379,12 @@ export function RydOrderDialog({
           className="min-h-0 min-w-0 space-y-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:focus-visible:ring-white/40 lg:overflow-y-auto lg:overscroll-contain lg:py-6 lg:pr-1 lg:[scrollbar-gutter:stable]"
         >
           <div className="flex flex-wrap items-center gap-3">
-            <h3
+            <MetaLabel
               id="ryd-submissions-heading"
-              className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70"
+              as="h3"
             >
               {shown.linked ? "Linked" : "From the form"}
-            </h3>
+            </MetaLabel>
             {!shown.linked && order.suggestion && (
               <RydConfidenceChip confidence={order.suggestion.confidence} />
             )}

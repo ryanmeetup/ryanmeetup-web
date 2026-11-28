@@ -1,6 +1,6 @@
 import NextImage from "next/image";
 import type { ReactNode } from "react";
-import { Button, Card, Heading } from "@ryanmeetup/ui";
+import { Button, Card, Heading, MetaLabel } from "@ryanmeetup/ui";
 import {
   FiArrowUpRight,
   FiCalendar,
@@ -62,13 +62,13 @@ const TeamCard = ({ team, distance, servesNote }: TeamCardProps) => {
           )}
         </div>
         <div className="min-w-0 space-y-1">
-          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+          <MetaLabel className="flex items-center gap-1.5">
             <FiCalendar
               aria-hidden
               className="shrink-0 text-black/50 dark:text-white/50"
             />
             {formatGameDate(team.gameDate)}
-          </p>
+          </MetaLabel>
           <Heading size="h3" className="text-lg leading-tight">
             {team.name}
           </Heading>

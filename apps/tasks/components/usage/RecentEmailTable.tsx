@@ -8,6 +8,7 @@ import {
   Card,
   EmptyState,
   Input,
+  MetaLabel,
   Pagination,
   PendingResults,
 } from "@ryanmeetup/ui";
@@ -118,9 +119,9 @@ export function RecentEmailTable({
       >
         <Card variant="solid" size="none" className="overflow-hidden">
           <div className="border-b border-black/10 px-4 py-3 dark:border-white/10 xl:hidden">
-            <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+            <MetaLabel size="2xs">
               Recent email activity
-            </p>
+            </MetaLabel>
           </div>
           <div className="divide-y divide-black/10 dark:divide-white/10 xl:hidden">
             {visibleEmails.map((email) => (

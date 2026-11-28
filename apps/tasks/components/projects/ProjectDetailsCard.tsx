@@ -9,6 +9,7 @@ import {
   CardAction,
   EmptyState,
   FormattedText,
+  MetaLabel,
   Modal,
   ModalActions,
   toast,
@@ -49,9 +50,9 @@ const groupCaps = { members: 6, links: 6, notes: 3, files: 3 } as const;
 
 function Subheading({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-2 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+    <MetaLabel className="mb-2">
       {children}
-    </p>
+    </MetaLabel>
   );
 }
 

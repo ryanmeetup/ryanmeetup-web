@@ -1,6 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Button, Card, DisclosureCard, Heading, Kicker, Text } from "@ryanmeetup/ui";
+import {
+  Button,
+  Card,
+  DisclosureCard,
+  Heading,
+  Kicker,
+  MetaLabel,
+  Text,
+} from "@ryanmeetup/ui";
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
 import { FiArrowRight, FiGlobe, FiHeart, FiHelpCircle, FiPenTool, FiTruck, FiUsers, FiXCircle } from "react-icons/fi";
@@ -219,7 +227,7 @@ export default async function AboutPage() {
                       <Icon aria-hidden />
                     </span>
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">{term}</dt>
+                      <MetaLabel as="dt">{term}</MetaLabel>
                       <dd className="text-sm">{detail}</dd>
                     </div>
                   </div>

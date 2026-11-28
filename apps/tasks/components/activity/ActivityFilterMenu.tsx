@@ -3,8 +3,10 @@
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import {
   Avatar,
-  getFilterControlClasses,
   type AvatarProps,
+  getFilterControlClasses,
+  MetaLabel,
+  metaLabelClassName,
   useProximityOptions,
 } from "@ryanmeetup/ui";
 import { FiCheck, FiChevronDown, FiMinus, FiPlus } from "react-icons/fi";
@@ -84,7 +86,7 @@ export function ActivityFilterMenu({
         className={`${getFilterControlClasses(active)} ${stackLabelOnMobile ? "!grid w-full grid-cols-[7rem_minmax(0,1fr)_auto] justify-stretch gap-3 px-3 py-2.5 text-left lg:!inline-flex lg:w-auto lg:justify-center lg:gap-2 lg:px-3 lg:py-1.5" : ""}`}
       >
         <span
-          className={`${stackLabelOnMobile ? "text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70 lg:text-xs lg:normal-case lg:tracking-normal" : "text-black/70 dark:text-white/70"}`}
+          className={`${stackLabelOnMobile ? `${metaLabelClassName("2xs")} lg:text-xs lg:normal-case lg:tracking-normal` : "text-black/70 dark:text-white/70"}`}
         >
           {label}
         </span>
@@ -99,11 +101,11 @@ export function ActivityFilterMenu({
         anchor={{ to: "bottom start", padding: 16 }}
         className={`z-50 mt-2 max-w-[calc(100vw-2rem)] rounded-xl border border-black/10 bg-white/95 p-2 text-black shadow-xl backdrop-blur dark:border-white/10 dark:bg-[#181818]/95 dark:text-white ${stackLabelOnMobile ? "w-[var(--button-width)] lg:w-80" : "w-80"}`}
       >
-        <div className="flex items-center px-2 pb-2 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+        <MetaLabel as="div" size="2xs" className="flex items-center px-2 pb-2">
           <span className="flex-1">{label}</span>
           <span className="w-16 text-center">Include</span>
           <span className="w-16 text-center">Exclude</span>
-        </div>
+        </MetaLabel>
         <div ref={setScrollElement} className="max-h-64 overflow-y-auto">
           {orderedOptions.map((option, index) => {
             const showGroup =
@@ -116,7 +118,7 @@ export function ActivityFilterMenu({
             return (
               <Fragment key={option.value}>
                 {showGroup && (
-                  <div className="mb-1 mt-2 flex items-center gap-2 border-b border-black/10 px-2 pb-2 text-2xs font-semibold uppercase tracking-caps text-black/70 first:mt-0 dark:border-white/10 dark:text-white/70">
+                  <MetaLabel as="div" size="2xs" className="mb-1 mt-2 flex items-center gap-2 border-b border-black/10 px-2 pb-2 first:mt-0 dark:border-white/10">
                     {option.group?.icon}
                     {option.group?.color && (
                       <i
@@ -126,7 +128,7 @@ export function ActivityFilterMenu({
                       />
                     )}
                     <span className="truncate">{option.group?.label}</span>
-                  </div>
+                  </MetaLabel>
                 )}
                 <div className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-black/5 dark:hover:bg-white/10">
                   {option.avatar && <Avatar {...option.avatar} size="sm" />}

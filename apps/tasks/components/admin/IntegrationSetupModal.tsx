@@ -1,6 +1,6 @@
 "use client";
 
-import { Modal, ModalActions } from "@ryanmeetup/ui";
+import { MetaLabel, Modal, ModalActions } from "@ryanmeetup/ui";
 import { FiExternalLink } from "react-icons/fi";
 import { CopyButton } from "@/components/global";
 import type {
@@ -119,9 +119,9 @@ export function IntegrationSetupModal({
 
         {setup.variables.length ? (
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+            <MetaLabel as="h3">
               Variables to set
-            </h3>
+            </MetaLabel>
             <ul className="mt-2 grid gap-2">
               {setup.variables.map((variable) => (
                 <Variable key={variable.name} variable={variable} />

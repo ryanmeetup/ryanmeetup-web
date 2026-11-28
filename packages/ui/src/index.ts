@@ -39,6 +39,7 @@ export * from "./IconBadge";
 export * from "./IconButton";
 export * from "./Input";
 export * from "./Kicker";
+export * from "./MetaLabel";
 export * from "./LogoCard";
 export * from "./LogoMarquee";
 export * from "./ManagementSurface";

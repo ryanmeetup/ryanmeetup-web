@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Avatar, Button, Card } from "@ryanmeetup/ui";
+import { Avatar, Button, Card, MetaLabel } from "@ryanmeetup/ui";
 import { FiCompass, FiKey, FiUser } from "react-icons/fi";
 import {
   PageHeader,
@@ -51,9 +51,9 @@ export function GuestWelcomePage({
         />
         <div className="grid gap-4 md:grid-cols-2">
           <Card className="space-y-2">
-            <h2 className="text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+            <MetaLabel as="h2">
               What happens next
-            </h2>
+            </MetaLabel>
             <p className="text-sm leading-6 text-black/70 dark:text-white/70">
               As pages are shared with you, they show up in the sidebar and
               you&apos;ll start there instead of here. Nothing to install,
@@ -61,9 +61,9 @@ export function GuestWelcomePage({
             </p>
           </Card>
           <Card className="space-y-3">
-            <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+            <MetaLabel as="h2" className="flex items-center gap-2">
               <FiKey aria-hidden /> Need access?
-            </h2>
+            </MetaLabel>
             <p className="text-sm leading-6 text-black/70 dark:text-white/70">
               {contact
                 ? `Reach out to ${contact} with what you're working on, and they'll share the pages you need.`

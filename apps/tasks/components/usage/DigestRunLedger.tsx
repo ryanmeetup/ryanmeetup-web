@@ -1,7 +1,7 @@
 "use client";
 
 import { FiClock } from "react-icons/fi";
-import { Card, EmptyState } from "@ryanmeetup/ui";
+import { Card, EmptyState, MetaLabel } from "@ryanmeetup/ui";
 import { formatTimestamp } from "@/lib/date-format";
 import {
   DIGEST_OUTCOME_LABEL,
@@ -50,9 +50,9 @@ const summarize = (run: DigestRun) => {
 export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
   return (
     <section aria-label="Recent digest runs" className="space-y-3">
-      <h3 className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+      <MetaLabel as="h3" size="2xs">
         Recent digest runs
-      </h3>
+      </MetaLabel>
       <Card variant="solid" size="none" className="overflow-hidden">
         {runs.length === 0 ? (
           <EmptyState icon={<FiClock />}

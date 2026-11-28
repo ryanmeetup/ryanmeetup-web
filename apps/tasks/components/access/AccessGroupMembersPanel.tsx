@@ -6,6 +6,7 @@ import {
   Card,
   DropdownSelect,
   IconButton,
+  MetaLabel,
   toast,
 } from "@ryanmeetup/ui";
 import { FiArrowDown, FiTrash2 } from "react-icons/fi";
@@ -80,9 +81,9 @@ export function AccessGroupMembersPanel({
         )}
       </div>
       {members.length > 5 && (
-        <p className="mt-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+        <MetaLabel className="mt-3 flex items-center gap-1.5">
           <FiArrowDown aria-hidden /> Scroll to see all {members.length} members
-        </p>
+        </MetaLabel>
       )}
       <ul className="-mb-5 mt-2 min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain pb-5">
         {members.map((member) => {

@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { Card, DropdownSelect, Pagination } from "@ryanmeetup/ui";
+import { Card, DropdownSelect, MetaLabel, Pagination } from "@ryanmeetup/ui";
 import { FiChevronDown } from "react-icons/fi";
 import type { Category, Project } from "@/lib/resources/resource-types";
 import type { Profile } from "@/lib/workspace/workspace-types";
@@ -83,9 +83,9 @@ export function TaskListView({
       )}
       <div className="md:hidden" aria-busy={loading}>
         <div className="flex items-center justify-between gap-3 border-b border-black/10 bg-black/[0.025] px-4 py-3 dark:border-white/10 dark:bg-white/[0.025]">
-          <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+          <MetaLabel size="2xs">
             {archived ? "Archive" : "Tasks"}
-          </p>
+          </MetaLabel>
           <DropdownSelect
             label="Sort"
             value={sort}

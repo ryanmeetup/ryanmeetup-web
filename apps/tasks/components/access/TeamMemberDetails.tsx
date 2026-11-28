@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Pill, Tooltip } from "@ryanmeetup/ui";
+import { MetaLabel, Pill, Tooltip } from "@ryanmeetup/ui";
 import { FiCheckCircle, FiClock, FiShield, FiUsers } from "react-icons/fi";
 import { accessGroupSlug } from "@/lib/access/access-groups";
 import type {
@@ -151,9 +151,9 @@ export function TeamAccessGroups({
       }
     >
       {labeled && (
-        <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+        <MetaLabel size="2xs">
           Access groups
-        </p>
+        </MetaLabel>
       )}
       {groups.length > 0 ? (
         <ul className={`flex flex-wrap gap-1.5 ${labeled ? "mt-2" : ""}`}>

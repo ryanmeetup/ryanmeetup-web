@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { Breadcrumbs, Card, EmptyState, Heading, Text } from "@ryanmeetup/ui";
+import {
+  Breadcrumbs,
+  Card,
+  EmptyState,
+  Heading,
+  MetaLabel,
+  Text,
+} from "@ryanmeetup/ui";
 import { FiArrowRight, FiBookOpen, FiCalendar } from "react-icons/fi";
 import { buildPageMetadata, DEFAULT_IMAGE, htmlToText, toMetaDescription } from "@/lib/metadata";
 import { StoreHomeIcon } from "@/lib/navigation";
@@ -42,12 +49,12 @@ export default async function PoliciesPage() {
                     >
                       {/* The date Shopify's copy opens with, pulled out as the card's header row. */}
                       {lastUpdated && (
-                        <p className="flex items-center gap-2 border-b border-black/10 pb-3 text-xs font-semibold uppercase tracking-caps text-black/70 dark:border-white/10 dark:text-white/70">
+                        <MetaLabel className="flex items-center gap-2 border-b border-black/10 pb-3 dark:border-white/10">
                           <FiCalendar aria-hidden className="h-3.5 w-3.5 shrink-0" />
                           <span>
                             Updated <time dateTime={toIsoDate(lastUpdated)}>{lastUpdated}</time>
                           </span>
-                        </p>
+                        </MetaLabel>
                       )}
                       <h2 className="font-cooper text-xl leading-tight tracking-wide text-black dark:text-white">{policy.title}</h2>
                       <Text className="flex-1 text-sm">{toMetaDescription(htmlToText(body), 140)}</Text>

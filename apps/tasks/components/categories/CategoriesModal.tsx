@@ -26,6 +26,7 @@ import {
   Textarea,
   toast,
   Tooltip,
+  MetaLabel,
 } from "@ryanmeetup/ui";
 import { useQueryParamState, useSearchFilter } from "@ryanmeetup/hooks";
 import {
@@ -922,17 +923,17 @@ export function CategoriesModal({
                               )}
                               {(category.links ?? []).length > 0 && (
                                 <div className="mt-3">
-                                  <p className="mb-1.5 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                                  <MetaLabel size="2xs" className="mb-1.5">
                                     Useful links
-                                  </p>
+                                  </MetaLabel>
                                   <ResourceLinks links={category.links} />
                                 </div>
                               )}
                               {category.tags.length > 0 && (
                                 <div className="mb-3 mt-3">
-                                  <p className="mb-1.5 text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                                  <MetaLabel size="2xs" className="mb-1.5">
                                     Available tags
-                                  </p>
+                                  </MetaLabel>
                                   <div className="flex flex-wrap gap-1.5">
                                     {category.tags.slice(0, 4).map((tag) => (
                                       <span
@@ -1016,9 +1017,9 @@ export function CategoriesModal({
                               </span>
                             )}
                             <div className="min-w-0 flex-1">
-                              <p className="text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                              <MetaLabel size="2xs">
                                 Owners
-                              </p>
+                              </MetaLabel>
                               <p
                                 className="truncate text-xs font-medium text-black/70 dark:text-white/70"
                                 title={owners

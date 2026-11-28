@@ -6,6 +6,7 @@ import {
   Button,
   Card,
   EmptyState,
+  MetaLabel,
   MultiSelect,
   Spinner,
 } from "@ryanmeetup/ui";
@@ -214,12 +215,12 @@ export function CalendarGridAgenda({
         >
           <div className="grid grid-cols-7 border-b border-black/10 bg-black/[0.03] dark:border-white/10 dark:bg-white/[0.04]">
             {weekdays.map((day) => (
-              <div
+              <MetaLabel
                 key={day}
-                className="px-2 py-2 text-center text-2xs font-semibold uppercase tracking-caps text-black/70 dark:text-white/70"
+                as="div" size="2xs" className="px-2 py-2 text-center"
               >
                 {day}
-              </div>
+              </MetaLabel>
             ))}
           </div>
           <div
@@ -308,9 +309,9 @@ export function CalendarGridAgenda({
               >
                 {upcomingDates.slice(0, 6).map((date) => (
                   <div key={`upcoming:${date}`} className="space-y-1">
-                    <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                    <MetaLabel size="2xs">
                       {dayFormatter.format(new Date(`${date}T00:00:00Z`))}
-                    </p>
+                    </MetaLabel>
                     {renderDayItems(date, itemsOnDate(monthItems, date), 2)}
                   </div>
                 ))}

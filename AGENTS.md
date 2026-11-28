@@ -213,6 +213,12 @@ new styling conventions.
   caps step. `tracking-wide` remains the body-copy spacing in `Text`, and
   `tracking-wider` belongs to the Cooper display treatments in `Heading`,
   `Wordmark`, and `NameTag`.
+- Render a plain uppercase label with `MetaLabel` rather than repeating its
+  classes: `size="xs"` (the default) for section labels, field captions, and
+  `dt` terms, and `size="2xs"` for menu group headings, chips, and dense
+  table labels. Pass `as` for the right element. When the label is one branch
+  of a conditional class string or a table header row, use
+  `metaLabelClassName(size)` instead.
 - The type scale runs through Tailwind's steps plus the brand `text-2xs`
   (10px) for dense chips, badges, table labels, and calendar cells. Do not
   use arbitrary `text-[…px]` or `text-[…rem]` sizes for UI text, and never go

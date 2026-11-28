@@ -1,4 +1,12 @@
-import { Avatar, Button, Card, EmptyState, IconButton, Tooltip } from "@ryanmeetup/ui";
+import {
+  Avatar,
+  Button,
+  Card,
+  EmptyState,
+  IconButton,
+  MetaLabel,
+  Tooltip,
+} from "@ryanmeetup/ui";
 import {
   FiCalendar,
   FiEdit2,
@@ -158,9 +166,9 @@ export function AccessGroupGrid({
               </div>
               <div className="mt-auto space-y-3 border-t border-black/10 pt-4 dark:border-white/10">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                  <MetaLabel size="2xs" className="flex items-center gap-1.5">
                     <FiUsers /> Members
-                  </p>
+                  </MetaLabel>
                   <div className="flex items-center">
                     <div className="flex -space-x-2">
                       {groupMembers.slice(0, 3).map((member) => {
@@ -187,9 +195,9 @@ export function AccessGroupGrid({
                   </div>
                 </div>
                 <div>
-                  <p className="text-2xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                  <MetaLabel size="2xs">
                     Effective access
-                  </p>
+                  </MetaLabel>
                   {overview ? (
                     <AccessSummary overview={overview} />
                   ) : (

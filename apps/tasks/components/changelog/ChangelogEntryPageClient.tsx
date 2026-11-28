@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Breadcrumbs, Card, Heading, Pill } from "@ryanmeetup/ui";
+import { Breadcrumbs, Card, Heading, MetaLabel, Pill } from "@ryanmeetup/ui";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -186,9 +186,9 @@ export function ChangelogEntryPageClient({
               )}
               className="group rounded-xl border border-black/10 bg-white/60 p-4 transition hover:border-black/25 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-white/25 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
             >
-              <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+              <MetaLabel as="span" className="flex items-center gap-2">
                 <FiArrowLeft aria-hidden /> Previous release
-              </span>
+              </MetaLabel>
               <span className="mt-2 block text-sm font-semibold group-hover:underline">
                 {olderRelease.version}: {olderRelease.title}
               </span>
@@ -204,9 +204,9 @@ export function ChangelogEntryPageClient({
               )}
               className="group rounded-xl border border-black/10 bg-white/60 p-4 text-right transition hover:border-black/25 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-white/25 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
             >
-              <span className="flex items-center justify-end gap-2 text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+              <MetaLabel as="span" className="flex items-center justify-end gap-2">
                 Next release <FiArrowRight aria-hidden />
-              </span>
+              </MetaLabel>
               <span className="mt-2 block text-sm font-semibold group-hover:underline">
                 {newerRelease.version}: {newerRelease.title}
               </span>

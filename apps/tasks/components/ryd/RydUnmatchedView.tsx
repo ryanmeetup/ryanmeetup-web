@@ -17,6 +17,7 @@ import {
   DropdownSelect,
   IconButton,
   type DropdownSelectOption,
+  MetaLabel,
 } from "@ryanmeetup/ui";
 import type { RydSubmission, RydSubmitter } from "@/lib/ryd/matching";
 import type { RydQueue } from "@/lib/ryd/queue-types";
@@ -320,9 +321,9 @@ function UnmatchedCards({
           >
             <div className="flex flex-wrap items-center justify-between gap-2 px-1">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-xs font-semibold uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                <MetaLabel>
                   {submitter.submissions.length} responses, same email
-                </p>
+                </MetaLabel>
                 <RydContactedChip contact={contacts[submitter.email]} />
               </div>
               {selectControl(submitter)}
