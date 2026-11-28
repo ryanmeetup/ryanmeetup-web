@@ -28,7 +28,7 @@ projects, categories, and dashboard cards share the same treatment.
 
 App owners can review buyer submissions from Store Reviews in the sidebar,
 below RY-D Verification, when the store integration is enabled. A red badge
-counts the reviews waiting for a decision and drops as you work through them. Compare a waiting edit with its approved version,
+counts the reviews waiting for a decision and drops as you work through them. RY-D Verification gets the same badge for form submitters no one has linked to an order or set aside yet. Compare a waiting edit with its approved version,
 publish or reject it, and hide or restore published reviews. Publishing saves in
 one click. Rejecting asks for a reason written to the buyer, who sees it on My
 reviews until they edit and resubmit. Hiding asks for a private reason that stays

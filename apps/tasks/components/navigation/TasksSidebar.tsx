@@ -39,6 +39,7 @@ import {
 import { projectPath } from "@/lib/resources/project-route";
 import { CountBadge, InstanceWordmark, useInstance } from "@/components/global";
 import { useStoreReviewPendingCount } from "@/hooks/useStoreReviewPendingCount";
+import { useRydPendingCount } from "@/hooks/useRydPendingCount";
 
 /**
  * A filled dot in this sidebar already means "category identity", so project
@@ -177,6 +178,10 @@ export function TasksSidebar({
   // rather than listing a page no previewed member could ever be granted.
   const storeReviews = Boolean(data.canModerateStoreReviews) && !previewing;
   const pendingReviews = useStoreReviewPendingCount(storeReviews);
+  // Not during a preview: the count is the owner's data, not the subject's.
+  const pendingRyd = useRydPendingCount(
+    rydEnabled && canView("ryd") && !previewing,
+  );
   const navItems: {
     href: string;
     label: string;
@@ -184,6 +189,8 @@ export function TasksSidebar({
     active: boolean;
     available: boolean;
     pending?: number | null;
+    /** What the badge counts, for screen readers. */
+    pendingLabel?: string;
   }[] = [
     {
       href: "/",
@@ -235,6 +242,8 @@ export function TasksSidebar({
             icon: FiCheckSquare,
             active: isRyd,
             available: canView("ryd"),
+            pending: pendingRyd,
+            pendingLabel: "new submitter",
           },
         ]
       : []),
@@ -247,6 +256,7 @@ export function TasksSidebar({
             active: pathname === "/store-reviews",
             available: true,
             pending: pendingReviews,
+            pendingLabel: "waiting review",
           },
         ]
       : []),
@@ -445,7 +455,7 @@ export function TasksSidebar({
               {item.pending ? (
                 <CountBadge
                   variant="alert"
-                  label="waiting review"
+                  label={item.pendingLabel}
                   hideLabel
                   className="ml-auto"
                 >

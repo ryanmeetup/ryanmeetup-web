@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { notifyRydChanged } from "@/hooks/useRydPendingCount";
 import { parseMutationResponse } from "@/lib/mutation-client";
 import type { RydQueue } from "@/lib/ryd/queue-types";
 import {
@@ -40,6 +41,13 @@ export function useRydQueueController(initialQueue: RydQueue) {
     };
   });
   useEffect(() => () => reloads.invalidate(), [reloads]);
+  // Linking or setting aside a response, or a refresh that brings in new
+  // ones, changes the sidebar badge; skip the first render, which the
+  // sidebar already counted on navigation.
+  const [initial] = useState(queue);
+  useEffect(() => {
+    if (queue !== initial) notifyRydChanged();
+  }, [initial, queue]);
   const reconcile = useCallback(
     (apply: (current: RydQueue) => RydQueue) => {
       reloads.invalidate();

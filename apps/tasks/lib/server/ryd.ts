@@ -7,7 +7,7 @@ import {
   type RydSettings,
   type RydSheetState,
 } from "@/lib/ryd/queue-types";
-import { type RydSubmission } from "@/lib/ryd/matching";
+import { groupSubmissions, type RydSubmission } from "@/lib/ryd/matching";
 import {
   rydUploadDueSince,
   rydUploadReminderFrom,
@@ -371,4 +371,35 @@ export async function loadRydQueue(
     ),
     olderDone: before ? { before, count: olderResult?.count ?? 0 } : null,
   });
+}
+
+/**
+ * Submitters with a form response nobody has handled yet: none of their
+ * responses is linked to an order and none was set aside. A suggested match
+ * still counts until someone confirms it. Null when the form cannot be read,
+ * so the sidebar shows no badge rather than a misleading zero.
+ *
+ * Reads no orders, and shares the queue's brief Google form cache.
+ */
+export async function countUnhandledRydSubmitters(
+  admin: SupabaseClient,
+  options: RydGoogleReadOptions = {},
+): Promise<number | null> {
+  const [settings, integration, linksResult, dismissedKeys] =
+    await Promise.all([
+      loadRydSettings(admin),
+      loadRydGoogleIntegration(),
+      readRydLinks(admin),
+      loadDismissedKeys(admin),
+    ]);
+  if (linksResult.error) throw linksResult.error;
+  const { sheet, submissions } = await loadSheet(integration, settings, options);
+  if (sheet.status !== "ok") return null;
+  const handled = new Set([
+    ...dismissedKeys,
+    ...linksResult.data.map((link) => link.submission_key),
+  ]);
+  return groupSubmissions(submissions).filter((submitter) =>
+    submitter.submissions.every((submission) => !handled.has(submission.key)),
+  ).length;
 }

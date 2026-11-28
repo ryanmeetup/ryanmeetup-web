@@ -15,6 +15,12 @@ Access setting, and every `/api/ryd` route answer as if they don't exist.
 Mutation routes check this switch and page access before reading the body, so
 even a malformed request returns 404 when RY-D is off.
 
+The sidebar entry carries a red badge counting form submitters with no response
+linked to an order or set aside, so a suggested match counts until someone
+confirms it. It reads `GET /api/ryd/pending-count`, which has the queue's access,
+reads no orders, and shares the queue's brief Google form cache. When the form
+is not connected or cannot be read, the count is `null` and no badge shows.
+
 ## Setting it up on an instance
 
 1. Apply every `supabase/migrations/2026102*_ryd_*.sql` migration, starting
