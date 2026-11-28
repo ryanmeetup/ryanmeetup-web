@@ -10,16 +10,23 @@ import {
   type ReactNode,
 } from "react";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 
-function getStoredTheme(): Theme {
+/** Where the viewer's choice lives. ThemeScript reads the same key before paint. */
+export const THEME_STORAGE_KEY = "theme";
+
+function storedTheme(): Theme {
   if (typeof window === "undefined") return "dark";
-
   try {
-    return localStorage.getItem("theme") === "light" ? "light" : "dark";
+    return localStorage.getItem(THEME_STORAGE_KEY) === "light" ? "light" : "dark";
   } catch {
     return "dark";
   }
+}
+
+function applyTheme(theme: Theme) {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  document.documentElement.style.colorScheme = theme;
 }
 
 const ThemeContext = createContext<{
@@ -27,19 +34,20 @@ const ThemeContext = createContext<{
   setTheme: (theme: Theme) => void;
 } | null>(null);
 
-function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle("dark", theme === "dark");
-  document.documentElement.style.colorScheme = theme;
-}
-
+/**
+ * Light or dark, dark unless the viewer chose light. Pair it with ThemeScript
+ * in the document head, which applies the stored choice before first paint;
+ * this keeps it in step afterwards, across tabs too. A site that is always
+ * dark needs neither: it sets the `dark` class on <html> itself.
+ */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(getStoredTheme);
+  const [theme, setThemeState] = useState<Theme>(storedTheme);
 
   const setTheme = useCallback((nextTheme: Theme) => {
     setThemeState(nextTheme);
     applyTheme(nextTheme);
     try {
-      localStorage.setItem("theme", nextTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {
       // The theme still works when browser storage is unavailable.
     }
@@ -48,7 +56,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     function syncTheme(event: StorageEvent) {
       if (
-        event.key === "theme" &&
+        event.key === THEME_STORAGE_KEY &&
         (event.newValue === "light" || event.newValue === "dark")
       ) {
         setThemeState(event.newValue);

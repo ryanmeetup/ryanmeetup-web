@@ -1,8 +1,8 @@
 "use client";
 
 // Components
-import { Wordmark } from "@ryanmeetup/ui";
-import { RouteMenu, ThemeToggle } from "@/components/navigation";
+import { ThemeToggle, Wordmark } from "@ryanmeetup/ui";
+import { RouteMenu } from "@/components/navigation";
 import NextLink from "next/link";
 import { MobileMenu } from "@/components/navigation";
 import { FaDollarSign as Dollar } from "react-icons/fa";

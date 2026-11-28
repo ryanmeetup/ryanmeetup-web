@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { RyanMeetupFooter, ToastHost } from "@ryanmeetup/ui";
-import { ThemeProvider } from "next-themes";
 import { BugReportBanner } from "@/components/bug-report-banner";
 import { CartDrawer } from "@/components/cart-drawer";
 import { CartProvider } from "@/components/cart-provider";
@@ -90,9 +89,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const commerceConfigured = isShopifyConfigured();
   const [collections, garments, policyLinks, accountUrl] = await Promise.all([getMenuCollections(), getMenuGarments(), getPolicyLinks(), getHeaderAccountUrl()]);
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+    // The store is always dark, so it sets the class itself rather than
+    // running a theme provider.
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }} data-scroll-behavior="smooth">
       <body className="antialiased">
-        <ThemeProvider attribute="class" forcedTheme="dark" enableSystem={false}>
           <CartProvider commerceConfigured={commerceConfigured}>
             <PromotionProvider live={isPromotionLiveNow()}>
               <CurrencyProvider>
@@ -119,7 +119,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <ToastHost />
             <StoreAnalytics />
           </CartProvider>
-        </ThemeProvider>
       </body>
     </html>
   );

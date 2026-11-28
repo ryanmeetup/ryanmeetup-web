@@ -10,6 +10,8 @@ import {
   DropdownMenuItems,
   DropdownMenuSeparator,
   MetaLabel,
+  ThemeToggle,
+  useTheme,
 } from "@ryanmeetup/ui";
 import {
   FiCheckSquare,
@@ -25,7 +27,7 @@ import {
   FiUser,
 } from "react-icons/fi";
 import type { Profile } from "@/lib/workspace/workspace-types";
-import { editorTriggers, ThemeToggle, useTheme } from "@/components/global";
+import { editorTriggers } from "@/components/global";
 import { ADMIN_ROOT } from "@/lib/admin/admin-routes";
 import { HeaderProfileControls } from "./HeaderProfileControls";
 import { createClient } from "@/lib/supabase/client";

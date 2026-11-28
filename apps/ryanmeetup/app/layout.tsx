@@ -1,7 +1,6 @@
 // Components
 import { BryanChecker } from "@/components/global";
-import { ThemeProvider } from "next-themes";
-import { ToastHost } from "@ryanmeetup/ui";
+import { ThemeProvider, ThemeScript, ToastHost } from "@ryanmeetup/ui";
 
 // Types
 import { buildPageMetadata, SITE_URL } from "@/utils/metadata";
@@ -75,9 +74,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="dark">
+        <ThemeProvider>
           <BryanChecker />
           {children}
           <Analytics />

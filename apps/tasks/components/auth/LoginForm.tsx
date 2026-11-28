@@ -8,12 +8,13 @@ import {
   Heading,
   IconButton,
   Input,
+  ThemeToggle,
   Tooltip,
 } from "@ryanmeetup/ui";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { InstanceWordmark, ThemeToggle } from "@/components/global";
+import { InstanceWordmark } from "@/components/global";
 
 export function LoginForm({ notice = "" }: { notice?: string }) {
   const [email, setEmail] = useState("");
