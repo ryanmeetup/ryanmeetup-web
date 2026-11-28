@@ -14,10 +14,13 @@ const useSearchFilter = <T,>(options: SearchFilterOptions<T>) => {
   const { data, buildHaystack, queryParam = "q", debounceMs = 300 } = options;
   const [urlQuery, setUrlQuery] = useQueryParamState(queryParam);
   const [query, setQuery] = useState(urlQuery);
-
-  useEffect(() => {
+  // Back/forward or a shared link moves the URL; the input follows it during
+  // render instead of painting the old text for a frame.
+  const [syncedUrlQuery, setSyncedUrlQuery] = useState(urlQuery);
+  if (syncedUrlQuery !== urlQuery) {
+    setSyncedUrlQuery(urlQuery);
     setQuery(urlQuery);
-  }, [urlQuery]);
+  }
 
   useEffect(() => {
     if (query === urlQuery) return;
