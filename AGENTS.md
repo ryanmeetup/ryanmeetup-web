@@ -157,9 +157,11 @@ depend on a feature package or an app.
 ### App-local code
 
 Keep code app-local when it depends on that app's routes, CMS shape, page
-composition, copy, analytics, or unique workflow. Navigation shells, page
-sections, Contentful adapters, and route-specific orchestration usually remain
-inside the app.
+composition, copy, analytics, or unique workflow. Page sections, Contentful
+adapters, and route-specific orchestration usually remain inside the app. The
+Ryan Meetup and RyanCon shells share `SiteHeader`, its mobile drawer,
+`sitePaddingX`, `RyanMeetupFooter`, and `RyanMeetupFollowPanel`; each app's
+`Layout` supplies its own routes, call to action, banners, and footer links.
 
 If two apps contain near-identical local implementations, consolidate the
 shared primitive or behavior first. Do not maintain copies that differ only by

@@ -1,9 +1,7 @@
-"use client";
-
 // Components
-import { Header } from "@/components/navigation";
-import { RyanMeetupFooter } from "@ryanmeetup/ui";
-import { layoutPaddingX } from "@/lib/constants";
+import { RyanMeetupFooter, SiteHeader, sitePaddingX } from "@ryanmeetup/ui";
+import { FaTicket as Ticket } from "react-icons/fa6";
+import { leftRoutes, rightRoutes } from "@/lib/constants";
 
 // Types
 import type { ReactNode } from "react";
@@ -20,17 +18,33 @@ const Layout = (props: LayoutProps) => {
 
   return (
     <main>
-      <Header className={headerClassName} />
+      <SiteHeader
+        wordmark="RYANCON"
+        routes={[...leftRoutes, ...rightRoutes]}
+        cta={{
+          href: "/register",
+          label: "Get tickets",
+          icon: <Ticket aria-hidden />,
+        }}
+        className={headerClassName}
+        decoration={
+          <div className="absolute top-16 -left-[305px] -rotate-45 z-10">
+            <div className="px-2 text-center rounded-lg font-semibold uppercase w-200 h-6 flex items-center justify-center bg-red-500 text-lg py-6">
+              UNDER CONSTRUCTION
+            </div>
+          </div>
+        }
+      />
       <section
-        className={`${className}
+        className={`${className ?? ""}
                     text-white h-full flex flex-col dark:bg-black dark:text-white
                     ${"bg-white from-white bg-gradient-to-b from-neutral-00 to-neutral-200 to-neutral-00 dark:from-neutral-900 dark:to-black"}
-                    ${fullscreen ? "bg-black" : `py-8 ${layoutPaddingX}`}`}
+                    ${fullscreen ? "bg-black" : `py-8 ${sitePaddingX}`}`}
       >
         {children}
       </section>
       <RyanMeetupFooter
-        className={layoutPaddingX}
+        className={sitePaddingX}
         builtWith={[
           { href: "https://vercel.com", label: "Vercel" },
           { href: "https://nextjs.org/", label: "Next.js" },

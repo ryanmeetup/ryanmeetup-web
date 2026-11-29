@@ -7,8 +7,6 @@ import { SiGithubsponsors as BecomeSponsor } from "react-icons/si";
 
 const iconStyle = "fill-white";
 
-export const layoutPaddingX = "px-4 lg:px-32 2xl:px-56 3xl:px-[320px]";
-
 export const leftRoutes = [
   {
     icon: <About className={iconStyle} />,

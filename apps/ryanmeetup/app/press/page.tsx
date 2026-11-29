@@ -1,8 +1,7 @@
 // Components
 import { Layout } from "@/components/navigation";
-import { Blurb, Button, Divider } from "@ryanmeetup/ui";
+import { Blurb, Button, Divider, sitePaddingX } from "@ryanmeetup/ui";
 import { FeaturedIn, PressFeed } from "@/components/press";
-import { layoutPaddingX } from "@/lib/constants";
 import {
   FaBookOpen as LearnMore,
   FaEnvelope as Email,
@@ -97,7 +96,7 @@ const PressPage = async () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <div className={`pt-8 ${layoutPaddingX}`}>
+      <div className={`pt-8 ${sitePaddingX}`}>
         <Blurb
           fullHeadline="RYAN MEETUP"
           smallHeadline="RYAN MEETUP"
@@ -110,7 +109,7 @@ const PressPage = async () => {
 
       <FeaturedIn outlets={outlets as Outlet[]} />
 
-      <div className={`pb-20 ${layoutPaddingX}`}>
+      <div className={`pb-20 ${sitePaddingX}`}>
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
           <Button.Link
             href="/about"

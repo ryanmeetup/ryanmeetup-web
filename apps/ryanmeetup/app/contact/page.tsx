@@ -3,8 +3,13 @@ import { Suspense } from "react";
 // Components
 import { Layout } from "@/components/navigation";
 import { ContactForm } from "@ryanmeetup/contact";
-import { Card, Heading, NameTagSticker, Text } from "@ryanmeetup/ui";
-import { FollowUs } from "@/components/contact";
+import {
+  Card,
+  Heading,
+  NameTagSticker,
+  RyanMeetupFollowPanel,
+  Text,
+} from "@ryanmeetup/ui";
 
 // Utilities
 import { contactTopics, DEFAULT_INBOX } from "@/utils/contact";
@@ -72,7 +77,13 @@ const ContactPage = async ({ searchParams }: ContactPageProps) => {
               </Text>
             </div>
 
-            <FollowUs />
+            <RyanMeetupFollowPanel
+
+              kicker="Find us online"
+
+              newsletterHref="/newsletter"
+
+            />
           </div>
 
           <Card

@@ -6,6 +6,7 @@ import {
   Divider,
   EmptyState,
   SectionHeader,
+  sitePaddingX,
 } from "@ryanmeetup/ui";
 import { buildContactHref } from "@ryanmeetup/contact/topics";
 import { FaBaseballBall } from "react-icons/fa";
@@ -33,7 +34,6 @@ import {
 } from "@/lib/test-fixtures/baseball";
 import { getSeasonRange } from "@/utils/baseball";
 import { buildPageMetadata, SITE_URL } from "@/utils/metadata";
-import { layoutPaddingX } from "@/lib/constants";
 import { STORE_URL } from "@/lib/store";
 
 const MERCH_COLLECTION_HANDLE = "baseball-classic";
@@ -129,7 +129,7 @@ const BaseballPage = async () => {
       <AnchorNav items={anchors} />
 
       <div className="space-y-8 pt-8">
-        <div className={layoutPaddingX}>
+        <div className={sitePaddingX}>
           <BaseballHero
             teams={teams}
             hasMap={teams.length > 0}
@@ -139,7 +139,7 @@ const BaseballPage = async () => {
         <TeamLogoMarquee teams={teams} />
       </div>
 
-      <div className={`space-y-12 pb-8 pt-12 ${layoutPaddingX}`}>
+      <div className={`space-y-12 pb-8 pt-12 ${sitePaddingX}`}>
         {teams.length > 0 ? (
           <TeamFinder teams={teams} />
         ) : (

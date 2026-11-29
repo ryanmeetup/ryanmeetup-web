@@ -1,6 +1,6 @@
 // Components
 import { Layout } from "@/components/navigation";
-import { AnchorNav, Divider } from "@ryanmeetup/ui";
+import { AnchorNav, Divider, sitePaddingX } from "@ryanmeetup/ui";
 import {
   NameChangeHero,
   RegionSection,
@@ -10,7 +10,6 @@ import {
   AVAILABLE_CANADA_FORMS_COUNT,
 } from "@/components/name-change";
 import { FaCanadianMapleLeaf, FaFlagUsa } from "react-icons/fa6";
-import { layoutPaddingX } from "@/lib/constants";
 
 // Types
 import { buildPageMetadata } from "@/utils/metadata";
@@ -50,7 +49,7 @@ const NameChangePage = () => {
     <Layout fullscreen>
       <div className="relative">
         <AnchorNav items={anchors} />
-        <section className={`pb-20 pt-8 ${layoutPaddingX}`}>
+        <section className={`pb-20 pt-8 ${sitePaddingX}`}>
           <NameChangeHero />
 
           <Divider margins="xl" />

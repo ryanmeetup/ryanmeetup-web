@@ -1,7 +1,7 @@
 // Components
 import { Layout } from "@/components/navigation";
 import { Landing, FAQ, TestimonyContainer } from "@/components/home";
-import { Divider, Heading } from "@ryanmeetup/ui";
+import { Divider, Heading, sitePaddingX } from "@ryanmeetup/ui";
 import { SponsorCarousel } from "@/components/sponsors";
 import { EventsPreview } from "@/components/events";
 import {
@@ -16,7 +16,6 @@ import {
 import { Button } from "@ryanmeetup/ui";
 import { GoSponsorTiers as SponsorIcon } from "react-icons/go";
 import { ryanMeetupSameAs } from "@ryanmeetup/brand/socials";
-import { layoutPaddingX } from "@/lib/constants";
 
 // Types
 import type {
@@ -165,7 +164,7 @@ const HomePage = async () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <section className="mb-12">
-        <div className={`py-8 ${layoutPaddingX}`}>
+        <div className={`py-8 ${sitePaddingX}`}>
           <Landing stats={stats} />
 
           <Divider margins="xl" />
@@ -180,7 +179,7 @@ const HomePage = async () => {
 
         <SponsorCarousel sponsors={sponsors} />
         <div
-          className={`flex flex-col items-center justify-center gap-3 sm:flex-row mt-12 ${layoutPaddingX}`}
+          className={`flex flex-col items-center justify-center gap-3 sm:flex-row mt-12 ${sitePaddingX}`}
         >
           <Button.Link
             href="/sponsors"
@@ -204,7 +203,7 @@ const HomePage = async () => {
           </Button.Link>
         </div>
 
-        <div className={`${layoutPaddingX}`}>
+        <div className={`${sitePaddingX}`}>
           <Divider margins="xl" />
 
           <TestimonyContainer testimonies={testimonies} />

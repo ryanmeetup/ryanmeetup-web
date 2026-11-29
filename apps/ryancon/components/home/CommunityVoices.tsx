@@ -1,8 +1,7 @@
 // Components
-import { Heading, TestimonialCard, Text } from "@ryanmeetup/ui";
+import { Heading, sitePaddingX, TestimonialCard, Text } from "@ryanmeetup/ui";
 
 // Utilities
-import { layoutPaddingX } from "@/lib/constants";
 
 const testimonials = [
   {
@@ -31,7 +30,7 @@ const testimonials = [
 
 const CommunityVoices = () => {
   return (
-    <section className={`py-12 sm:py-16 ${layoutPaddingX}`}>
+    <section className={`py-12 sm:py-16 ${sitePaddingX}`}>
       <div className="space-y-10">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
           <Heading className="text-4xl title sm:text-5xl lg:text-6xl" size="h2">

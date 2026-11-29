@@ -1,13 +1,19 @@
 // Components
-import { Banner, Header } from "@/components/navigation";
+import { Banner } from "@/components/navigation";
 import { FloatingCta } from "@/components/global";
-import { RyanMeetupFooter } from "@ryanmeetup/ui";
+import {
+  RyanMeetupFooter,
+  SiteHeader,
+  sitePaddingX,
+  ThemeToggle,
+} from "@ryanmeetup/ui";
+import { FaDollarSign as Dollar } from "react-icons/fa";
 import { FiSun } from "react-icons/fi";
 import {
   FaCalendarAlt as Calendar,
   FaMapMarkerAlt as MapPin,
 } from "react-icons/fa";
-import { layoutPaddingX } from "@/lib/constants";
+import { routes } from "@/lib/constants";
 import { siteBanners } from "@/lib/banners";
 
 // Types
@@ -38,13 +44,18 @@ const Layout = (props: LayoutProps) => {
 
   return (
     <main>
-      <Banner banners={siteBanners} className={layoutPaddingX} />
-      <Header />
+      <Banner banners={siteBanners} className={sitePaddingX} />
+      <SiteHeader
+        wordmark="RYAN"
+        routes={routes}
+        cta={{ href: "/donate", label: "Donate", icon: <Dollar aria-hidden /> }}
+        actions={<ThemeToggle />}
+      />
       <section
         // The paper texture is the light background and the gradient the
         // dark one. Both come from the theme class, so the first paint is
         // already right instead of waiting for the client to read the theme.
-        className={`${className ?? ""} flex h-full flex-col bg-white bg-[url('/crumbled.png')] bg-cover bg-repeat text-white dark:bg-black dark:bg-gradient-to-b dark:from-neutral-900 dark:to-black dark:text-white ${fullscreen ? "bg-black" : `py-8 ${layoutPaddingX}`}`}
+        className={`${className ?? ""} flex h-full flex-col bg-white bg-[url('/crumbled.png')] bg-cover bg-repeat text-white dark:bg-black dark:bg-gradient-to-b dark:from-neutral-900 dark:to-black dark:text-white ${fullscreen ? "bg-black" : `py-8 ${sitePaddingX}`}`}
       >
         {children}
       </section>
@@ -111,7 +122,7 @@ const Layout = (props: LayoutProps) => {
       />
 
       <RyanMeetupFooter
-        className={layoutPaddingX}
+        className={sitePaddingX}
         followColumn={false}
         builtWith={builtWith}
       />
