@@ -1,11 +1,9 @@
 import {
-  Avatar,
   Button,
   Card,
   EmptyState,
   IconButton,
   MetaLabel,
-  Tooltip,
 } from "@ryanmeetup/ui";
 import {
   FiCalendar,
@@ -22,6 +20,7 @@ import type { AccessGroupOverview } from "@/lib/access/access-overview";
 import type { AccessGroup, GroupMember } from "@/lib/access/access-types";
 import type { Profile } from "@/lib/workspace/workspace-types";
 import { adminAccessGroupPath } from "@/lib/admin/admin-routes";
+import { PeopleStack } from "@/components/global";
 
 /**
  * What a group reaches, as a list rather than a fixed field per capability.
@@ -170,25 +169,14 @@ export function AccessGroupGrid({
                     <FiUsers /> Members
                   </MetaLabel>
                   <div className="flex items-center">
-                    <div className="flex -space-x-2">
-                      {groupMembers.slice(0, 3).map((member) => {
+                    <PeopleStack
+                      people={groupMembers.flatMap((member) => {
                         const profile = profilesById.get(member.profile_id);
-                        return profile ? (
-                          <Tooltip
-                            key={profile.id}
-                            content={profile.full_name}
-                            placement="top"
-                          >
-                            <Avatar
-                              name={profile.full_name}
-                              src={profile.avatar_url}
-                              size="sm"
-                              className="ring-2 ring-white dark:ring-[#181818]"
-                            />
-                          </Tooltip>
-                        ) : null;
+                        return profile ? [profile] : [];
                       })}
-                    </div>
+                      label={`${groupMembers.length} ${groupMembers.length === 1 ? "member" : "members"}`}
+                      size="sm"
+                    />
                     <span className="ml-2 text-sm font-semibold">
                       {groupMembers.length}
                     </span>

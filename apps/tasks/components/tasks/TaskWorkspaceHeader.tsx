@@ -2,7 +2,6 @@
 
 import { Fragment, useEffect, useId, useState, type ReactNode } from "react";
 import {
-  Avatar,
   DropdownMenu,
   DropdownMenuButton,
   DropdownMenuItem,
@@ -24,9 +23,8 @@ import {
   FiList,
   FiStar,
   FiTag,
-  FiUsers,
 } from "react-icons/fi";
-import { CountBadge } from "@/components/global";
+import { CountBadge, PeopleStack } from "@/components/global";
 import { ProjectFavoriteButton } from "@/components/projects/ProjectFavoriteButton";
 import { ProjectContextDialog } from "@/components/projects/ProjectDetailsCard";
 import type {
@@ -530,35 +528,16 @@ export function TaskWorkspaceHeader({
                     </MetaLabel>
                   </div>
                   <div className="flex min-h-8 min-w-0 items-center gap-3">
-                    {projectOwners.length > 0 ? (
-                      <div
-                        className="flex shrink-0 -space-x-2"
-                        aria-label={`${projectOwners.length} ${projectOwners.length === 1 ? "project owner" : "project owners"}`}
-                      >
-                        {projectOwners.slice(0, 3).map((owner) => (
-                          <Tooltip
-                            key={owner.id}
-                            content={owner.full_name}
-                            placement="bottom"
-                          >
-                            <Avatar
-                              name={owner.full_name}
-                              src={owner.avatar_url}
-                              size="md"
-                              className="ring-2 ring-[#f1f2ef] dark:ring-[#101010]"
-                            />
-                          </Tooltip>
-                        ))}
-                      </div>
-                    ) : (
-                      <>
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-black/25 text-black/50 dark:border-white/25 dark:text-white/50">
-                          <FiUsers aria-hidden size={14} />
-                        </span>
-                        <p className="text-xs font-medium text-black/70 dark:text-white/70">
-                          Unassigned
-                        </p>
-                      </>
+                    <PeopleStack
+                      people={projectOwners}
+                      label={`${projectOwners.length} ${projectOwners.length === 1 ? "project owner" : "project owners"}`}
+                      ring="page"
+                      tooltipPlacement="bottom"
+                    />
+                    {projectOwners.length === 0 && (
+                      <p className="text-xs font-medium text-black/70 dark:text-white/70">
+                        Unassigned
+                      </p>
                     )}
                   </div>
                 </div>

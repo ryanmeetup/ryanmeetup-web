@@ -10,9 +10,7 @@ import {
   type SetStateAction,
 } from "react";
 import {
-  Avatar,
   Button,
-  ConfirmationDialog,
   EmptyState,
   FilterChip,
   ManagementSurface,
@@ -26,14 +24,11 @@ import {
 import {
   FiArrowRight,
   FiChevronDown,
-  FiEdit2,
   FiFolder,
   FiPlus,
   FiSearch,
   FiX,
   FiStar,
-  FiTrash2,
-  FiUsers,
 } from "react-icons/fi";
 import { useQueryParamState, useSearchFilter } from "@ryanmeetup/hooks";
 import { withAccessPreview } from "@/lib/access/access-preview";
@@ -46,6 +41,10 @@ import {
   ManagementCardTitle,
   type ManagementCardAction,
   useEditorReturnPath,
+  OwnerSummary,
+  resourceDeleteAction,
+  ResourceDeleteDialog,
+  resourceEditActions,
 } from "@/components/global";
 import { errorMessage } from "@/lib/presentation";
 import type { Project } from "@/lib/resources/resource-types";
@@ -646,38 +645,23 @@ export function ProjectsModal({
         buttonClassName: favoriteClassName,
       });
     if (!readOnly) {
-      /* Route or dialog, per the profile — see editor-routes.ts. */
-      if (triggers.route)
-        actions.push({
-          key: "edit-route",
-          label: "Edit",
-          description: `Edit \u201C${project.name}\u201D`,
-          icon: <FiEdit2 />,
-          href: `/projects/${project.id}/edit?from=${encodeURIComponent(listPath)}`,
-          iconVariant: "edit",
-          triggerClassName: triggers.routeClassName,
-        });
-      if (triggers.dialog)
-        actions.push({
-          key: "edit-dialog",
-          label: "Edit",
-          description: `Edit \u201C${project.name}\u201D`,
-          icon: <FiEdit2 />,
-          onClick: () => beginRename(project),
-          iconVariant: "edit",
-          triggerClassName: triggers.dialogClassName,
-        });
+      actions.push(
+        ...resourceEditActions({
+          name: project.name,
+          editHref: `/projects/${project.id}/edit?from=${encodeURIComponent(listPath)}`,
+          onEdit: () => beginRename(project),
+          triggers,
+        }),
+      );
       // The database refuses to delete a project that still has tasks; close
       // it instead by setting its status to Complete or Dropped.
       if (taskCount === 0)
-        actions.push({
-          key: "delete",
-          label: "Delete",
-          description: `Delete \u201C${project.name}\u201D`,
-          icon: <FiTrash2 />,
-          onClick: () => setDeleteTarget(project),
-          iconVariant: "danger",
-        });
+        actions.push(
+          resourceDeleteAction({
+            name: project.name,
+            onDelete: () => setDeleteTarget(project),
+          }),
+        );
     }
     return (
       <ManagementCard
@@ -708,66 +692,7 @@ export function ProjectsModal({
         footerClassName="flex-wrap justify-start"
         footer={
           <>
-            {owners.length > 0 ? (
-              <div
-                className="flex shrink-0 -space-x-2"
-                aria-label={`${owners.length} ${owners.length === 1 ? "owner" : "owners"}`}
-              >
-                {owners.slice(0, 3).map((owner) => (
-                  <Tooltip
-                    key={owner.id}
-                    content={owner.full_name}
-                    placement="top"
-                  >
-                    <Avatar
-                      name={owner.full_name}
-                      src={owner.avatar_url}
-                      size="md"
-                      className="ring-2 ring-white dark:ring-[#181818]"
-                    />
-                  </Tooltip>
-                ))}
-                {owners.length > 3 && (
-                  <Tooltip
-                    content={owners
-                      .slice(3)
-                      .map((owner) => owner.full_name)
-                      .join(", ")}
-                    placement="top"
-                  >
-                    <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-white bg-black text-2xs font-bold text-white dark:border-[#181818] dark:bg-white dark:text-black">
-                      +{owners.length - 3}
-                    </span>
-                  </Tooltip>
-                )}
-              </div>
-            ) : (
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-black/25 text-black/50 dark:border-white/25 dark:text-white/50">
-                <FiUsers aria-hidden size={14} />
-              </span>
-            )}
-            <div className="min-w-0 flex-1">
-              <MetaLabel size="2xs">
-                Owners
-              </MetaLabel>
-              {owners.length === 0 && (
-                <p className="truncate text-xs font-medium text-black/70 dark:text-white/70">
-                  Unassigned
-                </p>
-              )}
-              {showOwnerNames && owners.length > 0 && (
-                <p
-                  className="truncate text-xs font-medium text-black/70 dark:text-white/70"
-                  title={owners.map((owner) => owner.full_name).join(", ")}
-                >
-                  {owners
-                    .slice(0, 3)
-                    .map((owner) => owner.full_name)
-                    .join(", ")}
-                  {owners.length > 3 ? ` +${owners.length - 3}` : ""}
-                </p>
-              )}
-            </div>
+            <OwnerSummary owners={owners} showNames={showOwnerNames} />
             {embedded && (
               <Button.Link
                 href={withAccessPreview(
@@ -1232,17 +1157,12 @@ export function ProjectsModal({
             </EditorSurface>
           );
         })()}
-      <ConfirmationDialog
+      <ResourceDeleteDialog
+        noun="project"
+        name={deleteTarget?.name}
         open={Boolean(deleteTarget)}
-        setOpen={(nextOpen) =>
-          !nextOpen && !deletePending && setDeleteTarget(null)
-        }
-        title="Delete this project?"
-        description={`This permanently removes “${deleteTarget?.name ?? "this project"}”. This cannot be undone.`}
-        confirmLabel="Delete project"
-        pendingLabel="Deleting project..."
         pending={deletePending}
-        destructive
+        onClose={() => setDeleteTarget(null)}
         onConfirm={() => void deleteProject()}
       />
     </>

@@ -8,7 +8,6 @@ import {
   type ReactNode,
 } from "react";
 import {
-  Avatar,
   Button,
   ConfirmationDialog,
   EmptyState,
@@ -32,15 +31,12 @@ import { useQueryParamState, useSearchFilter } from "@ryanmeetup/hooks";
 import {
   FiArchive,
   FiArrowRight,
-  FiEdit2,
   FiPlus,
   FiSearch,
   FiX,
   FiRefreshCw,
   FiRotateCcw,
   FiTag,
-  FiTrash2,
-  FiUsers,
 } from "react-icons/fi";
 import { withAccessPreview } from "@/lib/access/access-preview";
 import {
@@ -52,6 +48,10 @@ import {
   type ManagementCardAction,
   ResourceOwnerSelect,
   useEditorReturnPath,
+  OwnerSummary,
+  resourceDeleteAction,
+  ResourceDeleteDialog,
+  resourceEditActions,
 } from "@/components/global";
 import type { Category } from "@/lib/resources/resource-types";
 import type { CategoryController } from "./category-workspace";
@@ -864,27 +864,14 @@ export function CategoriesModal({
                       });
                     const actions: ManagementCardAction[] = [];
                     if (!readOnly) {
-                      /* Route or dialog, per the profile. */
-                      if (triggers.route)
-                        actions.push({
-                          key: "edit-route",
-                          label: "Edit",
-                          description: `Edit \u201C${category.name}\u201D`,
-                          icon: <FiEdit2 />,
-                          href: `/categories/${category.id}/edit?from=${encodeURIComponent(listPath)}`,
-                          iconVariant: "edit",
-                          triggerClassName: triggers.routeClassName,
-                        });
-                      if (triggers.dialog)
-                        actions.push({
-                          key: "edit-dialog",
-                          label: "Edit",
-                          description: `Edit \u201C${category.name}\u201D`,
-                          icon: <FiEdit2 />,
-                          onClick: () => beginEdit(category),
-                          iconVariant: "edit",
-                          triggerClassName: triggers.dialogClassName,
-                        });
+                      actions.push(
+                        ...resourceEditActions({
+                          name: category.name,
+                          editHref: `/categories/${category.id}/edit?from=${encodeURIComponent(listPath)}`,
+                          onEdit: () => beginEdit(category),
+                          triggers,
+                        }),
+                      );
                       actions.push({
                         key: "archive",
                         label: category.archived_at ? "Restore" : "Archive",
@@ -898,14 +885,12 @@ export function CategoriesModal({
                         iconVariant: "archive",
                       });
                       if (taskCount === 0)
-                        actions.push({
-                          key: "delete",
-                          label: "Delete",
-                          description: `Delete \u201C${category.name}\u201D`,
-                          icon: <FiTrash2 />,
-                          onClick: () => setDeleteTarget(category),
-                          iconVariant: "danger",
-                        });
+                        actions.push(
+                          resourceDeleteAction({
+                            name: category.name,
+                            onDelete: () => setDeleteTarget(category),
+                          }),
+                        );
                     }
                     return (
                       <ManagementCard
@@ -978,64 +963,7 @@ export function CategoriesModal({
                         footerClassName="flex-wrap justify-start"
                         footer={
                           <>
-                            {owners.length > 0 ? (
-                              <div
-                                className="flex shrink-0 -space-x-2"
-                                aria-label={`${owners.length} ${owners.length === 1 ? "owner" : "owners"}`}
-                              >
-                                {owners.slice(0, 3).map((owner) => (
-                                  <Tooltip
-                                    key={owner.id}
-                                    content={owner.full_name}
-                                    placement="top"
-                                  >
-                                    <Avatar
-                                      name={owner.full_name}
-                                      src={owner.avatar_url}
-                                      size="md"
-                                      className="ring-2 ring-white dark:ring-[#181818]"
-                                    />
-                                  </Tooltip>
-                                ))}
-                                {owners.length > 3 && (
-                                  <Tooltip
-                                    content={owners
-                                      .slice(3)
-                                      .map((owner) => owner.full_name)
-                                      .join(", ")}
-                                    placement="top"
-                                  >
-                                    <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-white bg-black text-2xs font-bold text-white dark:border-[#181818] dark:bg-white dark:text-black">
-                                      +{owners.length - 3}
-                                    </span>
-                                  </Tooltip>
-                                )}
-                              </div>
-                            ) : (
-                              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-dashed border-black/25 text-black/50 dark:border-white/25 dark:text-white/50">
-                                <FiUsers aria-hidden size={14} />
-                              </span>
-                            )}
-                            <div className="min-w-0 flex-1">
-                              <MetaLabel size="2xs">
-                                Owners
-                              </MetaLabel>
-                              <p
-                                className="truncate text-xs font-medium text-black/70 dark:text-white/70"
-                                title={owners
-                                  .map((owner) => owner.full_name)
-                                  .join(", ")}
-                              >
-                                {owners.length > 0
-                                  ? `${owners
-                                      .slice(0, 3)
-                                      .map((owner) => owner.full_name)
-                                      .join(
-                                        ", ",
-                                      )}${owners.length > 3 ? ` +${owners.length - 3}` : ""}`
-                                  : "Unassigned"}
-                              </p>
-                            </div>
+                            <OwnerSummary owners={owners} />
                             {embedded && (
                               <Button.Link
                                 href={withAccessPreview(
@@ -1347,17 +1275,12 @@ export function CategoriesModal({
           void addCategory(undefined, true);
         }}
       />
-      <ConfirmationDialog
+      <ResourceDeleteDialog
+        noun="category"
+        name={deleteTarget?.name}
         open={Boolean(deleteTarget)}
-        setOpen={(nextOpen) =>
-          !nextOpen && !deletePending && setDeleteTarget(null)
-        }
-        title="Delete this category?"
-        description={`This permanently removes “${deleteTarget?.name ?? "this category"}”. This cannot be undone.`}
-        confirmLabel="Delete category"
-        pendingLabel="Deleting category..."
         pending={deletePending}
-        destructive
+        onClose={() => setDeleteTarget(null)}
         onConfirm={() => void deleteCategory()}
       />
     </>
