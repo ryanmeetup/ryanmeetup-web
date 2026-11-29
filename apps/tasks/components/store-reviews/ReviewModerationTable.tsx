@@ -4,6 +4,7 @@ import { useState } from "react";
 import { FiClock } from "react-icons/fi";
 import {
   Button,
+  Checkbox,
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuItems,
@@ -19,7 +20,6 @@ import { moderationActionLabel, moderationDisplayRevision, moderationVerificatio
 import type { ModerationReview, ModerationRevision, ModerationSort, ModerationSortKey, StaffReviewAction } from "@/lib/store-reviews/moderation";
 
 import { ReviewModerationPhotos } from "./ReviewModerationPhotos";
-import { ReviewSelectionCheckbox } from "./ReviewSelectionCheckbox";
 import type { PhotoChoice } from "./ReviewModerationPhotos";
 import { ReviewHistoryDialog, ReviewStatusChip, reviewDecisions, reviewSecondaryActions, reviewStatus } from "./ReviewModerationParts";
 
@@ -117,7 +117,7 @@ function ReviewRow({ review, disabled, selectedIds, onToggleReview, onSelect, on
     <ResponsiveTableCell>
       <div className="flex items-start gap-3">
         <span className="inline-flex h-5 items-center">
-          <ReviewSelectionCheckbox label={`Select review for ${review.item.productTitle}`} checked={selectedIds.has(review.id)}
+          <Checkbox aria-label={`Select review for ${review.item.productTitle}`} checked={selectedIds.has(review.id)}
             disabled={disabled} onChange={() => onToggleReview(review.id)} />
         </span>
         <div className="min-w-0 flex-1"><ReviewCell review={review} /></div>

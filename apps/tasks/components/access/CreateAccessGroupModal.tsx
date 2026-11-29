@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import {
+  Checkbox,
   DropdownSelect,
   ErrorCallout,
   Input,
@@ -153,9 +154,8 @@ export function CreateAccessGroupModal({
             Higher numbers inherit access granted to lower ranks.
           </p>
           <label className="flex items-start gap-3 text-sm">
-            <input
-              type="checkbox"
-              className="mt-0.5 h-4 w-4"
+            <Checkbox
+              className="mt-0.5"
               checked={grantsGlobalContent && !guest}
               onChange={(event) => setGrantsGlobalContent(event.target.checked)}
               disabled={saving || guest}
@@ -163,9 +163,8 @@ export function CreateAccessGroupModal({
             <span>Grant manager access to all current and future work</span>
           </label>
           <label className="flex items-start gap-3 text-sm">
-            <input
-              type="checkbox"
-              className="mt-0.5 h-4 w-4"
+            <Checkbox
+              className="mt-0.5"
               checked={guest}
               onChange={(event) => setGuest(event.target.checked)}
               disabled={saving}
@@ -182,9 +181,8 @@ export function CreateAccessGroupModal({
         </>
       )}
       <label className="flex items-start gap-3 text-sm">
-        <input
-          type="checkbox"
-          className="mt-0.5 h-4 w-4"
+        <Checkbox
+          className="mt-0.5"
           checked={calendarAccess}
           onChange={(event) => setCalendarAccess(event.target.checked)}
           disabled={saving}

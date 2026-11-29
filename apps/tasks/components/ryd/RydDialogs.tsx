@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   Button,
+  Checkbox,
   DropdownSelect,
   ErrorCallout,
   FileDropField,
@@ -320,8 +321,7 @@ export function RydSettingsDialog({
 
         <section className="space-y-4 border-t border-black/10 pt-6 dark:border-white/10">
           <label className="flex items-start gap-3 text-sm">
-            <input
-              type="checkbox"
+            <Checkbox
               checked={uploadReminder.enabled}
               disabled={busy}
               onChange={(event) =>
@@ -330,7 +330,7 @@ export function RydSettingsDialog({
                   enabled: event.target.checked,
                 })
               }
-              className="mt-0.5 h-4 w-4 rounded border-black/30 accent-black dark:border-white/30 dark:accent-white"
+              className="mt-0.5"
             />
             <span>
               <span className="font-semibold">Weekly upload reminder</span>

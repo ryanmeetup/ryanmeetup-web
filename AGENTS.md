@@ -374,6 +374,10 @@ Rules:
   one, in an app or in the package. Use `variant="field"` for a labelled form
   field and `variant="compact"` for a toolbar or filter control. Reach for
   `MultiSelect` when more than one value may be chosen.
+- Use the shared `Checkbox` for an on/off choice in a form or list and
+  `Switch` for a setting that takes effect immediately. Do not style a native
+  checkbox by hand; a visually hidden one is fine only behind a custom chip or
+  box that draws its own state.
 - Exception: star-review ratings use the shared `StarRating` control. Match its
   step to the review: the store's own reviews use half stars (0.5 to 5), and
   fractional averages remain supported. Keep other single-choice controls on

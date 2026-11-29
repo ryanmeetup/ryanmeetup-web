@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { DisclosureCard } from "@ryanmeetup/ui";
+import { Checkbox, DisclosureCard } from "@ryanmeetup/ui";
 import { FiCheckSquare } from "react-icons/fi";
 
 /** One row's or card's checkbox, named for what it selects. */
@@ -17,9 +17,8 @@ export function RydSelectCheckbox({
   onToggle: () => void;
 }) {
   return (
-    <input
-      type="checkbox"
-      className="h-4 w-4 align-middle"
+    <Checkbox
+      className="align-middle"
       aria-label={label}
       checked={checked}
       disabled={disabled}
@@ -70,9 +69,7 @@ export function RydSelectionBar({
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div>
           <label className="flex items-center gap-3 text-sm font-semibold">
-            <input
-              type="checkbox"
-              className="h-4 w-4"
+            <Checkbox
               checked={allSelected}
               ref={(input) => {
                 if (input)

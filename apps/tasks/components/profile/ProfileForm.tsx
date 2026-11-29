@@ -11,6 +11,7 @@ import {
   MultiSelect,
   Spinner,
   SuccessCallout,
+  Switch,
   toast,
 } from "@ryanmeetup/ui";
 import { FiLock, FiSave } from "react-icons/fi";
@@ -450,20 +451,13 @@ export function ProfileForm({
                   you edit a task.
                 </span>
               </span>
-              <span className="relative inline-flex shrink-0">
-                <input
-                  type="checkbox"
-                  role="switch"
-                  checked={taskDetailsOpenByDefault}
-                  disabled={saving || savingPreferences}
-                  onChange={(event) =>
-                    void changeTaskDetailsPreference(event.target.checked)
-                  }
-                  className="peer sr-only"
-                />
-                <span className="h-7 w-12 rounded-full bg-black/15 transition peer-checked:bg-black peer-focus-visible:ring-2 peer-focus-visible:ring-black/30 peer-focus-visible:ring-offset-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-50 dark:bg-white/20 dark:peer-checked:bg-white dark:peer-focus-visible:ring-white/40 dark:peer-focus-visible:ring-offset-[#181818]" />
-                <span className="pointer-events-none absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-5 dark:bg-black" />
-              </span>
+              <Switch
+                checked={taskDetailsOpenByDefault}
+                disabled={saving || savingPreferences}
+                onChange={(event) =>
+                  void changeTaskDetailsPreference(event.target.checked)
+                }
+              />
             </label>
             <label className="flex cursor-pointer items-center justify-between gap-5 rounded-xl border border-black/10 bg-black/[0.02] p-4 transition hover:border-black/20 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20">
               <span className="min-w-0">
@@ -475,20 +469,13 @@ export function ProfileForm({
                   still pick someone else before saving.
                 </span>
               </span>
-              <span className="relative inline-flex shrink-0">
-                <input
-                  type="checkbox"
-                  role="switch"
-                  checked={assignNewTasksToSelf}
-                  disabled={saving || savingPreferences}
-                  onChange={(event) =>
-                    void changeAssignToSelfPreference(event.target.checked)
-                  }
-                  className="peer sr-only"
-                />
-                <span className="h-7 w-12 rounded-full bg-black/15 transition peer-checked:bg-black peer-focus-visible:ring-2 peer-focus-visible:ring-black/30 peer-focus-visible:ring-offset-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-50 dark:bg-white/20 dark:peer-checked:bg-white dark:peer-focus-visible:ring-white/40 dark:peer-focus-visible:ring-offset-[#181818]" />
-                <span className="pointer-events-none absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-5 dark:bg-black" />
-              </span>
+              <Switch
+                checked={assignNewTasksToSelf}
+                disabled={saving || savingPreferences}
+                onChange={(event) =>
+                  void changeAssignToSelfPreference(event.target.checked)
+                }
+              />
             </label>
             <label className="flex cursor-pointer items-center justify-between gap-5 rounded-xl border border-black/10 bg-black/[0.02] p-4 transition hover:border-black/20 dark:border-white/10 dark:bg-white/[0.025] dark:hover:border-white/20">
               <span className="min-w-0">
@@ -500,20 +487,13 @@ export function ProfileForm({
                   and activity views.
                 </span>
               </span>
-              <span className="relative inline-flex shrink-0">
-                <input
-                  type="checkbox"
-                  role="switch"
-                  checked={filterPanelsExpanded}
-                  disabled={saving || savingPreferences}
-                  onChange={(event) =>
-                    changeFilterPanelsPreference(event.target.checked)
-                  }
-                  className="peer sr-only"
-                />
-                <span className="h-7 w-12 rounded-full bg-black/15 transition peer-checked:bg-black peer-focus-visible:ring-2 peer-focus-visible:ring-black/30 peer-focus-visible:ring-offset-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-50 dark:bg-white/20 dark:peer-checked:bg-white dark:peer-focus-visible:ring-white/40 dark:peer-focus-visible:ring-offset-[#181818]" />
-                <span className="pointer-events-none absolute left-1 top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-5 dark:bg-black" />
-              </span>
+              <Switch
+                checked={filterPanelsExpanded}
+                disabled={saving || savingPreferences}
+                onChange={(event) =>
+                  changeFilterPanelsPreference(event.target.checked)
+                }
+              />
             </label>
             <div
               data-profile-preference="editor-surface"

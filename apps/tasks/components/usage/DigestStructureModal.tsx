@@ -1,7 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { IconButton, Input, ModalActions, toast } from "@ryanmeetup/ui";
+import {
+  Checkbox,
+  IconButton,
+  Input,
+  ModalActions,
+  toast,
+} from "@ryanmeetup/ui";
 import { FiArrowDown, FiArrowUp } from "react-icons/fi";
 import {
   DIGEST_LIMITS,
@@ -149,13 +155,12 @@ export function DigestStructureModal({
             const position = draft.sections.indexOf(key);
             return (
               <li key={key} className="flex items-start gap-3 p-4">
-                <input
-                  type="checkbox"
+                <Checkbox
                   id={`digest-section-${key}`}
                   checked={enabled}
                   disabled={saving}
                   onChange={() => toggle(key)}
-                  className="mt-1 h-4 w-4 shrink-0 rounded border-black/30 accent-black dark:border-white/30 dark:accent-white"
+                  className="mt-1"
                 />
                 <label
                   htmlFor={`digest-section-${key}`}

@@ -1,5 +1,7 @@
 "use client";
 
+import { Checkbox } from "@ryanmeetup/ui";
+
 /** The checkbox card the settings dialogs use for a plain on/off choice. */
 export function SwitchField({
   label,
@@ -16,12 +18,11 @@ export function SwitchField({
 }) {
   return (
     <label className="flex items-start gap-3 rounded-xl border border-black/10 p-4 text-sm dark:border-white/10">
-      <input
-        type="checkbox"
+      <Checkbox
         checked={checked}
         disabled={disabled}
         onChange={(event) => onChange(event.target.checked)}
-        className="mt-0.5 h-4 w-4 rounded border-black/30 accent-black dark:border-white/30 dark:accent-white"
+        className="mt-0.5"
       />
       <span>
         <span className="font-semibold">{label}</span>

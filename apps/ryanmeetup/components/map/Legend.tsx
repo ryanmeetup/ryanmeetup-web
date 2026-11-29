@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
 // Components
-import { Heading, Text } from "@ryanmeetup/ui";
+import { Checkbox, Heading, Text } from "@ryanmeetup/ui";
 import NextImage from "next/image";
 
 type LegendProps = {
@@ -136,9 +136,8 @@ const Legend = (props: LegendProps) => {
                 key={option.text}
               >
                 <label className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    className="h-3.5 w-3.5 accent-black lg:h-4 lg:w-4"
+                  <Checkbox
+                    tone="light"
                     checked={option.checked}
                     aria-label={option.text}
                     onChange={option.handler}

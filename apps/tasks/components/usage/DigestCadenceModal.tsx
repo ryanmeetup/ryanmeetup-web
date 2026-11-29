@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  Checkbox,
   DropdownSelect,
   Input,
   ModalActions,
@@ -161,12 +162,11 @@ export function DigestCadenceModal({
     >
       <div className="settings-form space-y-5">
         <label className="flex items-start gap-3 rounded-xl border border-black/10 p-4 text-sm dark:border-white/10">
-          <input
-            type="checkbox"
+          <Checkbox
             checked={draft.enabled}
             disabled={saving}
             onChange={(event) => setField("enabled", event.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-black/30 accent-black dark:border-white/30 dark:accent-white"
+            className="mt-0.5"
           />
           <span>
             <span className="font-semibold">Send workload digests</span>

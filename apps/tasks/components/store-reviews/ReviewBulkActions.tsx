@@ -1,11 +1,10 @@
 "use client";
 
 import { Fragment } from "react";
-import { Button, DropdownMenu, DropdownMenuButton, DropdownMenuItem, DropdownMenuItems, DropdownMenuSeparator, Text } from "@ryanmeetup/ui";
+import { Button, Checkbox, DropdownMenu, DropdownMenuButton, DropdownMenuItem, DropdownMenuItems, DropdownMenuSeparator, Text } from "@ryanmeetup/ui";
 import { BULK_REVIEW_ACTIONS, bulkReviewActionLabels, bulkReviewTargets } from "@/lib/store-reviews/bulk-moderation";
 import type { BulkReviewAction } from "@/lib/store-reviews/bulk-moderation";
 import type { ModerationReview } from "@/lib/store-reviews/moderation";
-import { ReviewSelectionCheckbox } from "./ReviewSelectionCheckbox";
 
 export function ReviewBulkActions({ reviews, selectedIds, disabled, searching = false, onToggleAll, onClear, onAction }: {
   reviews: ModerationReview[]; selectedIds: ReadonlySet<string>; disabled: boolean;
@@ -21,7 +20,7 @@ export function ReviewBulkActions({ reviews, selectedIds, disabled, searching = 
   return <div className="space-y-2 rounded-xl border border-black/10 p-3 dark:border-white/10">
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
       <label className="flex items-center gap-2 text-sm font-semibold">
-        <ReviewSelectionCheckbox label={`Select all ${reviews.length} ${scope} reviews`} checked={allSelected}
+        <Checkbox aria-label={`Select all ${reviews.length} ${scope} reviews`} checked={allSelected}
           indeterminate={selected.length > 0 && !allSelected} disabled={disabled} onChange={onToggleAll} />
         {selected.length} of {reviews.length} {scope} reviews selected
       </label>

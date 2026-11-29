@@ -10,6 +10,7 @@ import {
   tokenizeLinks,
   type MarkdownPreviewOptions,
 } from "./richTextMarkdown";
+import { Checkbox } from "./Checkbox";
 
 export type FormattedTextProps = {
   text: string;
@@ -176,8 +177,7 @@ const FormattedText = ({
             >
               {task ? (
                 onChange ? (
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     checked={checked}
                     onChange={() => {
                       const next = [...lines];
@@ -187,7 +187,7 @@ const FormattedText = ({
                       );
                       onChange(next.join("\n"));
                     }}
-                    className="mt-1 h-4 w-4 accent-zinc-100"
+                    className="mt-1"
                   />
                 ) : (
                   <span

@@ -4,7 +4,15 @@ import { useId, useState } from "react";
 import type { ReactNode } from "react";
 import { FaChevronDown } from "react-icons/fa";
 import { FiExternalLink } from "react-icons/fi";
-import { AnimatedCollapse, DropdownSelect, Modal, ModalActions, Text, Textarea } from "@ryanmeetup/ui";
+import {
+  AnimatedCollapse,
+  Checkbox,
+  DropdownSelect,
+  Modal,
+  ModalActions,
+  Text,
+  Textarea,
+} from "@ryanmeetup/ui";
 import { isReviewDeletionReason, REVIEW_DELETION_REASONS, reviewDeletionReasonLabels, storefrontProductHref } from "@/lib/store-reviews/moderation";
 import type { ModerationReview, ReviewDeletionReason } from "@/lib/store-reviews/moderation";
 import { ModerationVersion } from "./ReviewModerationParts";
@@ -106,8 +114,8 @@ export function ReviewDeletionDialog({ reviews, saving, onClose, onSubmit }: {
           <Text id={`${id}-note-hint`} className="text-xs">Kept in the deletion log with the reason, rating, and your name. The review text is not kept.</Text>
         </div>
         <label className="flex items-start gap-3 rounded-xl border border-black/10 p-4 text-sm dark:border-white/10">
-          <input type="checkbox" required checked={affirmed} disabled={saving} onChange={(event) => setAffirmed(event.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-black/30 accent-black dark:border-white/30 dark:accent-white" />
+          <Checkbox required checked={affirmed} disabled={saving} onChange={(event) => setAffirmed(event.target.checked)}
+            className="mt-0.5" />
           <span>
             {bulk ? "I'm deleting every listed review for the reason above. Their ratings, and whether they are positive or negative, played no part."
               : "I'm deleting this for the reason above. Its rating, and whether it is positive or negative, played no part."}

@@ -4,6 +4,7 @@ import type { Dispatch, FormEvent, ReactNode, SetStateAction } from "react";
 import {
   AnimatedCollapse,
   Button,
+  Checkbox,
   DropdownSelect,
   ErrorCallout,
   getFieldLabelClasses,
@@ -234,12 +235,10 @@ export function TaskEditor(props: TaskEditorProps) {
       )}
       {mode.kind === "create" && (
         <label className="flex w-fit cursor-pointer items-center gap-3 text-sm font-medium text-black/70 dark:text-white/70">
-          <input
-            type="checkbox"
+          <Checkbox
             checked={mode.createAnother}
             onChange={(event) => mode.setCreateAnother(event.target.checked)}
             disabled={saving}
-            className="h-4 w-4 rounded border-black/20 accent-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/20 dark:accent-white dark:focus-visible:ring-white/40"
           />
           Create another
         </label>

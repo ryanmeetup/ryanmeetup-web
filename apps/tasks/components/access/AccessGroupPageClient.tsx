@@ -13,6 +13,7 @@ import {
   Textarea,
   Tooltip,
   toast,
+  Checkbox,
 } from "@ryanmeetup/ui";
 import { FiShield, FiTrash2, FiUsers } from "react-icons/fi";
 import {
@@ -252,9 +253,8 @@ export function AccessGroupPageClient({
                     </Button>
                   )}
                   <label className="flex items-start gap-3 text-sm">
-                    <input
-                      type="checkbox"
-                      className="mt-0.5 h-4 w-4"
+                    <Checkbox
+                      className="mt-0.5"
                       checked={guest}
                       onChange={(event) => setGuest(event.target.checked)}
                       disabled={saving || group.is_default}
@@ -270,9 +270,8 @@ export function AccessGroupPageClient({
                     </span>
                   </label>
                   <label className="flex items-start gap-3 text-sm">
-                    <input
-                      type="checkbox"
-                      className="mt-0.5 h-4 w-4"
+                    <Checkbox
+                      className="mt-0.5"
                       checked={grantsGlobalContent && !guest}
                       onChange={(event) =>
                         setGrantsGlobalContent(event.target.checked)
@@ -286,9 +285,8 @@ export function AccessGroupPageClient({
                 </>
               )}
               <label className="flex items-start gap-3 text-sm">
-                <input
-                  type="checkbox"
-                  className="mt-0.5 h-4 w-4"
+                <Checkbox
+                  className="mt-0.5"
                   checked={calendarAccess}
                   onChange={(event) => setCalendarAccess(event.target.checked)}
                   disabled={saving}

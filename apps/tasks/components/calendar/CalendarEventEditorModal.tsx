@@ -3,6 +3,7 @@
 import {
   Avatar,
   Button,
+  Checkbox,
   DropdownSelect,
   getFieldLabelClasses,
   Input,
@@ -232,12 +233,10 @@ export function CalendarEventEditorModal(props: CalendarEventEditorProps) {
             />
           </div>
           <label className="flex items-center gap-3 text-sm font-medium">
-            <input
-              type="checkbox"
+            <Checkbox
               checked={draft.allDay}
               disabled={!canEdit || saving}
               onChange={(event) => updateDraft("allDay", event.target.checked)}
-              className="h-4 w-4 rounded border-black/30 accent-black dark:border-white/30 dark:accent-white"
             />
             All day
           </label>
@@ -326,14 +325,13 @@ export function CalendarEventEditorModal(props: CalendarEventEditorProps) {
           )}
           {googleSyncAvailable && (
             <label className="flex items-start gap-3 text-sm font-medium">
-              <input
-                type="checkbox"
+              <Checkbox
                 checked={draft.syncToGoogle}
                 disabled={!canEdit || saving}
                 onChange={(event) =>
                   updateDraft("syncToGoogle", event.target.checked)
                 }
-                className="mt-0.5 h-4 w-4 rounded border-black/30 accent-black dark:border-white/30 dark:accent-white"
+                className="mt-0.5"
               />
               <span>
                 Add to the workspace Google Calendar
