@@ -519,7 +519,10 @@ Supabase credentials, not even as a temporary diagnostic.
 Minimum expectations:
 
 1. Run ESLint on changed TypeScript/TSX files.
-2. Run `git diff --check`.
+2. Run `git diff --check`, and format changed files with Prettier
+   (`npx prettier --write <files>`); `npm run format:check` must stay clean.
+   Format only the files you touched, so a commit never sweeps in a peer's
+   unrelated edits.
 3. Run relevant unit or Playwright tests when behavior changes.
 4. Run the affected app build for package, configuration, routing, or
    production-rendering changes.
@@ -534,6 +537,7 @@ npm run build:ryancon
 npm run build
 npm run lint   # every workspace
 npm test       # every workspace's unit tests, including packages/ui
+npm run format:check
 npm run lint --workspace=@ryanmeetup/ryanmeetup
 npm run lint --workspace=@ryanmeetup/ryancon
 ```
