@@ -48,7 +48,9 @@ select is(
   array['body', 'displayName', 'editedAt', 'id', 'item', 'photos', 'publishedAt', 'rating', 'reply', 'source', 'title', 'verifiedPurchase'],
   'public reviews carry exactly the contract fields');
 select ok((select r ->> 'publishedAt' ~ '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$' and r -> 'editedAt' = 'null'::jsonb from public.store_public_reviews('123', array['100'], 1) r), 'dates are ISO UTC and a first approval is not an edit');
-select is((select r::text ~ '9000|buyer-a|staff@' from public.store_public_reviews('123', array['100'], 1) r), false, 'no order, customer, or staff detail leaks into the public row');
+-- The order ID 9000 is checked value by value, at any depth: as a substring of the
+-- whole row it would also match random UUIDs and timestamps.
+select is((select r::text ~ 'buyer-a|staff@' or exists (select 1 from jsonb_path_query(to_jsonb(r), '$.** ? (@.type() == "string" || @.type() == "number")') v where v #>> '{}' ~ '(^|/)9000$') from public.store_public_reviews('123', array['100'], 1) r), false, 'no order, customer, or staff detail leaks into the public row');
 select is(pg_temp.public_count(shop => '999'), 0::bigint, 'another shop cannot read these reviews');
 select ok(not public.store_decide_review_revision(pg_temp.pending((select id from ids where name = 'a')), '123', true, 'staff'), 'nothing left to approve');
 
@@ -171,7 +173,7 @@ select is(public.store_review_moderation_count('00000000-0000-4000-8000-00000000
 select throws_ok($$select public.store_review_moderation_count('00000000-0000-4000-8000-000000000902', '345', 'all', null)$$, '42501', null, 'the queue count rechecks the actor');
 select throws_ok($$select public.store_review_moderation_count('00000000-0000-4000-8000-000000000901', '345', 'nope', null)$$, '22023', null, 'the queue count rejects an unknown filter');
 select is((select count(*) from public.store_review_moderation_page('00000000-0000-4000-8000-000000000901', '999', 'all', 21)), 0::bigint, 'staff reads pin the shop');
-select ok((select bool_and(r::text !~ 'customer_subject|buyer-a|order_id|9000') from pg_temp.queue() r), 'staff queue omits order and buyer identity');
+select ok((select bool_and(r::text !~ 'customer_subject|buyer-a|order_id' and not exists (select 1 from jsonb_path_query(to_jsonb(r), '$.** ? (@.type() == "string" || @.type() == "number")') v where v #>> '{}' ~ '(^|/)9000$')) from pg_temp.queue() r), 'staff queue omits order and buyer identity');
 select is((select count(*) from public.store_review_moderation_page('00000000-0000-4000-8000-000000000901', '345', 'all', 21,
   (select created_at from public.store_reviews where id = (select id from ids where name = 'mod-low')), (select id from ids where name = 'mod-low'))), 1::bigint, 'keyset paging excludes the cursor and retains the next row');
 select ok(not pg_temp.moderate((select id from ids where name = 'mod-low'), 'approve', pg_temp.pending((select id from ids where name = 'mod-high'))), 'a revision from another review cannot be approved');

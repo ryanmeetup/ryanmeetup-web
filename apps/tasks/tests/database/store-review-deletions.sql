@@ -76,7 +76,12 @@ select results_eq($$select review_id, product_id, product_title, rating::integer
   from public.store_review_deletions$$,
   $$values ((select id from fixtures where name = 'spam'), '100', 'Shirt', 5, false, true, 'spam', 'Link spam', 1, '00000000-0000-4000-8000-000000000911')$$,
   'the audit row records reason, rating, and actor');
-select ok((select bool_and(to_jsonb(d)::text !~ 'spam-buyer|followers|910') from public.store_review_deletions d), 'the audit row holds no review text or buyer identity');
+-- Value by value, at any depth: the order ID is a short number, so a substring search
+-- of the whole row would also match random UUIDs and timestamps. A leaked order ID is a
+-- whole value or the end of a Shopify GID; the buyer subject and review text are words.
+select ok(not exists (select 1 from public.store_review_deletions d,
+  jsonb_path_query(to_jsonb(d), '$.** ? (@.type() == "string" || @.type() == "number")') v
+  where v #>> '{}' ~ '(^|/)910$' or v #>> '{}' ~ 'spam-buyer|followers'), 'the audit row holds no review text or buyer identity');
 select is(pg_temp.del((select id from fixtures where name = 'other'), reason => 'unrelated'), '{}'::uuid[], 'a review without photos returns an empty list');
 select is((select count(*) from public.store_review_deletions), 2::bigint, 'each deletion is recorded once');
 

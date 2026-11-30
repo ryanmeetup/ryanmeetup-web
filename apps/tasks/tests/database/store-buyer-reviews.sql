@@ -69,7 +69,9 @@ select is(
   (select array_agg(distinct key order by key) from pg_temp.mine() r, jsonb_object_keys(r) key),
   array['createdAt', 'current', 'hasPendingEdit', 'id', 'item', 'lineId', 'publishedAt', 'rejectedPhotos', 'rejectionReason', 'status', 'updatedAt'],
   'only buyer-facing fields are returned');
-select is((select bool_or(r::text ~ 'Looks good|Phone number|Links are not|staff|buyer-a|9000') from pg_temp.mine() r), false, 'no private notes, stale reasons, staff names, subject, or order ID leak');
+-- The order ID 9000 is checked value by value, at any depth: as a substring of the
+-- whole row it would also match random UUIDs and timestamps.
+select is((select bool_or(r::text ~ 'Looks good|Phone number|Links are not|staff|buyer-a' or exists (select 1 from jsonb_path_query(to_jsonb(r), '$.** ? (@.type() == "string" || @.type() == "number")') v where v #>> '{}' ~ '(^|/)9000$')) from pg_temp.mine() r), false, 'no private notes, stale reasons, staff names, subject, or order ID leak');
 
 -- The list is bounded and pages by immutable creation order, even when edited.
 select ok((select bool_and(r->>'updatedAt' ~ '\.\d{6}Z$' and r->>'createdAt' ~ '\.\d{6}Z$') from pg_temp.mine() r),'private versions keep exact microseconds');
