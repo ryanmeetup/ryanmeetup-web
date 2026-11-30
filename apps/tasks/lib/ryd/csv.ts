@@ -127,3 +127,38 @@ export function csvRecordCell(row: Record<string, string>, name: string) {
   );
   return header === undefined ? "" : row[header];
 }
+
+/**
+ * Names, locations, and form answers are free text, and a spreadsheet runs a
+ * cell that starts with one of these as a formula. A leading apostrophe keeps
+ * it text.
+ */
+export function spreadsheetText(value: string) {
+  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+}
+
+/**
+ * A CSV a spreadsheet opens cleanly: the byte-order mark tells Excel the file
+ * is UTF-8, so `Pérez` opens as `Pérez`, and every cell is formula-safe.
+ */
+export function spreadsheetCsv({ headers, rows }: CsvTable) {
+  return `﻿${serializeCsv({
+    headers,
+    rows: rows.map((row) => row.map(spreadsheetText)),
+  })}`;
+}
+
+/** Save a CSV in the browser. Nothing is sent to the server. */
+export function downloadCsv(csv: string, filename: string) {
+  const url = URL.createObjectURL(
+    new Blob([csv], { type: "text/csv;charset=utf-8" }),
+  );
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  // Safari reads the blob after click() returns.
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

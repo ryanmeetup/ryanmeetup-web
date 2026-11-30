@@ -10,6 +10,7 @@ import {
   FiSend,
 } from "react-icons/fi";
 import { rydSelectedCardsFile } from "@/lib/ryd/card-export";
+import { downloadCsv } from "@/lib/ryd/csv";
 import {
   rydFulfillmentCounts,
   rydFulfillmentStage,
@@ -62,17 +63,7 @@ export function RydProductionPanel({
   const cardsFile = rydSelectedCardsFile(selectedOrders, queue.timeZone);
 
   function downloadCards() {
-    const url = URL.createObjectURL(
-      new Blob([cardsFile.csv], { type: "text/csv;charset=utf-8" }),
-    );
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = cardsFile.filename;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    // Safari reads the blob after click() returns.
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadCsv(cardsFile.csv, cardsFile.filename);
     const count = cardsFile.printable.length;
     toast.success(
       `${count} card${count === 1 ? "" : "s"} downloaded. No stages changed.`,

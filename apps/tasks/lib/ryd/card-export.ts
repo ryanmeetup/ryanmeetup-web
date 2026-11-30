@@ -1,5 +1,5 @@
 import { rydCardComplete } from "./card";
-import { serializeCsv } from "./csv";
+import { spreadsheetCsv } from "./csv";
 import type { RydQueueOrder } from "./queue-types";
 
 /** One printed card. */
@@ -19,30 +19,17 @@ export const RYD_CARD_CSV_HEADERS = [
   "Date",
 ];
 
-/**
- * Locations and names are free text, and a spreadsheet runs a cell that starts
- * with one of these as a formula. A leading apostrophe keeps it text.
- */
-function spreadsheetText(value: string) {
-  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
-}
-
-/**
- * Exactly what fulfillment prints. The byte-order mark tells Excel the file is
- * UTF-8, so `Pérez` opens as `Pérez`.
- */
+/** Exactly what fulfillment prints. */
 export function rydCardCsv(rows: RydCardRow[]) {
-  return `﻿${serializeCsv({
+  return spreadsheetCsv({
     headers: RYD_CARD_CSV_HEADERS,
-    rows: rows.map((row) =>
-      [
-        row.order_id,
-        `${row.first_name} ${row.last_name}`.trim(),
-        row.location,
-        row.ryan_since,
-      ].map(spreadsheetText),
-    ),
-  })}`;
+    rows: rows.map((row) => [
+      row.order_id,
+      `${row.first_name} ${row.last_name}`.trim(),
+      row.location,
+      row.ryan_since,
+    ]),
+  });
 }
 
 /** `ry-d-cards-2026-10-27.csv`, dated by the workspace's day. */
