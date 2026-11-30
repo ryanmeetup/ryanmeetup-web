@@ -62,6 +62,7 @@ export * from "./PendingResults";
 export * from "./RichTextarea";
 export * from "./SearchInput";
 export * from "./SectionHeader";
+export * from "./SegmentedControl";
 export * from "./SiteHeader";
 export * from "./siteLayout";
 export * from "./SiteMobileMenu";

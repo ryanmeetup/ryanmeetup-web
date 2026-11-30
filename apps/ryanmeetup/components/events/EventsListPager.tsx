@@ -4,7 +4,7 @@ import { useCallback, useMemo, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 // Components
-import { EmptyState, Pagination } from "@ryanmeetup/ui";
+import { EmptyState, Pagination, SegmentedControl } from "@ryanmeetup/ui";
 import { UpcomingEventsList } from "@/components/events";
 import { EventsEmptyTable } from "@/components/events/EventsEmptyTable";
 import {
@@ -103,41 +103,16 @@ const EventsListPager = (props: EventsListPagerProps) => {
   const resolvedCta = ctaLabel ?? (view === "upcoming" ? "RSVP" : "View event");
   const emptyMessage = getEventEmptyMessage(view);
   const displayModeSwitch = showDisplayModeSwitch ? (
-    <div
-      className="inline-flex rounded-full border border-black/15 bg-black/5 p-1 shadow-sm dark:border-white/15 dark:bg-white/5"
+    <SegmentedControl
       aria-label="Event view"
-    >
-      {[
-        {
-          value: "summary" as const,
-          label: "Summary",
-          icon: <SummaryIcon className="h-3.5 w-3.5" />,
-        },
-        {
-          value: "details" as const,
-          label: "Details",
-          icon: <DetailsIcon className="h-3.5 w-3.5" />,
-        },
-      ].map((item) => {
-        const isActive = displayMode === item.value;
-        return (
-          <button
-            key={item.value}
-            type="button"
-            onClick={() => setDisplayMode(item.value)}
-            aria-pressed={isActive}
-            className={`inline-flex min-h-9 items-center justify-center gap-2 rounded-full px-3 text-xs font-semibold transition ${
-              isActive
-                ? "bg-black text-white shadow-sm dark:bg-white dark:text-black"
-                : "text-black/70 hover:bg-black/10 hover:text-black dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white"
-            }`}
-          >
-            {item.icon}
-            <span>{item.label}</span>
-          </button>
-        );
-      })}
-    </div>
+      variant="pill"
+      options={[
+        { value: "summary", label: "Summary", icon: <SummaryIcon aria-hidden /> },
+        { value: "details", label: "Details", icon: <DetailsIcon aria-hidden /> },
+      ]}
+      value={displayMode}
+      onChange={setDisplayMode}
+    />
   ) : null;
   return (
     <div className="space-y-4">

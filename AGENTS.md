@@ -377,7 +377,9 @@ Rules:
   field and `variant="compact"` for a toolbar or filter control. Reach for
   `MultiSelect` when more than one value may be chosen.
 - Use the shared `Checkbox` for an on/off choice in a form or list and
-  `Switch` for a setting that takes effect immediately. Do not style a native
+  `Switch` for a setting that takes effect immediately. A view or layout
+  switch between a few options that apply at once is `SegmentedControl`
+  (`track` or `bare` in app toolbars, `pill` on the public sites). Do not style a native
   checkbox by hand; a visually hidden one is fine only behind a custom chip or
   box that draws its own state.
 - Exception: star-review ratings use the shared `StarRating` control. Match its

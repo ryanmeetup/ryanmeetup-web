@@ -18,6 +18,8 @@ import {
   IconButton,
   type DropdownSelectOption,
   MetaLabel,
+  SegmentedControl,
+  type SegmentedControlOption,
 } from "@ryanmeetup/ui";
 import type { RydSubmission, RydSubmitter } from "@/lib/ryd/matching";
 import type { RydQueue } from "@/lib/ryd/queue-types";
@@ -38,10 +40,10 @@ import { tableHeadClassName } from "@/components/global";
 
 export type RydUnmatchedLayout = "cards" | "table";
 
-const LAYOUTS = [
-  { value: "cards", label: "Cards", icon: FiGrid },
-  { value: "table", label: "Table", icon: FiList },
-] as const;
+const LAYOUTS: SegmentedControlOption<RydUnmatchedLayout>[] = [
+  { value: "cards", label: "Cards", icon: <FiGrid aria-hidden /> },
+  { value: "table", label: "Table", icon: <FiList aria-hidden /> },
+];
 
 /** Thumbnails a table row shows before it summarizes the rest. */
 const ROW_TILES = 4;
@@ -54,23 +56,13 @@ export function RydUnmatchedLayoutToggle({
   onChange: (layout: RydUnmatchedLayout) => void;
 }) {
   return (
-    <div
-      role="group"
+    <SegmentedControl
       aria-label="Layout"
-      className="flex shrink-0 self-start rounded-lg border border-black/10 p-0.5 dark:border-white/10"
-    >
-      {LAYOUTS.map(({ value, label, icon: Icon }) => (
-        <button
-          key={value}
-          type="button"
-          aria-pressed={layout === value}
-          onClick={() => onChange(value)}
-          className={`view-button py-1.5 [&_svg]:size-4 ${layout === value ? "view-button-active" : ""}`}
-        >
-          <Icon aria-hidden /> {label}
-        </button>
-      ))}
-    </div>
+      options={LAYOUTS}
+      value={layout}
+      onChange={onChange}
+      className="shrink-0 self-start"
+    />
   );
 }
 

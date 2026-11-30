@@ -1,7 +1,7 @@
 "use client";
 
 import { useQueryParamState } from "@ryanmeetup/hooks";
-import { Heading, Text } from "@ryanmeetup/ui";
+import { Heading, SegmentedControl, Text } from "@ryanmeetup/ui";
 import { EventsListPager } from "@/components/events/EventsListPager";
 import type { RyanEvent } from "@/lib/types";
 
@@ -27,36 +27,17 @@ const EventsPreview = (props: EventsPreviewProps) => {
             See what&apos;s coming up — or browse past meetups.
           </Text>
         </div>
-        <div className="inline-flex items-center justify-center gap-2 self-center rounded-full border border-black/10 bg-white/80 p-1 shadow-sm dark:border-white/10 dark:bg-white/10 lg:self-auto">
-          <button
-            type="button"
-            onClick={() => {
-              setView("upcoming");
-            }}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-              view === "upcoming"
-                ? "bg-black text-white dark:bg-white dark:text-black"
-                : "text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
-            }`}
-            aria-pressed={view === "upcoming"}
-          >
-            Upcoming
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setView("past");
-            }}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
-              view === "past"
-                ? "bg-black text-white dark:bg-white dark:text-black"
-                : "text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
-            }`}
-            aria-pressed={view === "past"}
-          >
-            Past
-          </button>
-        </div>
+        <SegmentedControl
+          aria-label="Events"
+          variant="pill"
+          options={[
+            { value: "upcoming", label: "Upcoming" },
+            { value: "past", label: "Past" },
+          ]}
+          value={view}
+          onChange={setView}
+          className="self-center lg:self-auto"
+        />
       </div>
 
       <EventsListPager
