@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { demoProductId } from "../lib/demo-data";
-import { configure, reset, signIn, state } from "./fixtures/buyer-browser";
+import { configure, reset, signIn, state, stubRemoteImages } from "./fixtures/buyer-browser";
 import { customerPurchasePage } from "./fixtures/customer-purchase";
 import { screenshotPath } from "./fixtures/screenshots";
 
@@ -35,7 +35,7 @@ async function openComposer(page: Page) {
   return { reviews, dialog: page.getByRole("dialog", { name: "Write a review", exact: true }), phone: false };
 }
 
-test.beforeEach(async ({ request }) => { await reset(request, { empty: true }); await buyTee(request); });
+test.beforeEach(async ({ page, request }) => { await stubRemoteImages(page); await reset(request, { empty: true }); await buyTee(request); });
 
 for (const theme of ["light", "dark"]) {
   for (const width of [390, 1024, 1280, 1536]) {
@@ -168,6 +168,7 @@ test("keyboard arrows step by half stars with a full-star keyboard-only focus ou
 test("touch selects whole and half stars", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, hasTouch: true, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
+  await stubRemoteImages(page);
   await signIn(page, baseURL!);
   const { dialog } = await openComposer(page);
   const four = dialog.getByRole("radio", { name: "4 stars", exact: true });

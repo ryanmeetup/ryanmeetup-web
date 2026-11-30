@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { demoProductId } from "../lib/demo-data";
-import { configure, fixture, reset, signIn, state } from "./fixtures/buyer-browser";
+import { configure, fixture, reset, signIn, state, stubRemoteImages } from "./fixtures/buyer-browser";
 import { customerPurchasePage } from "./fixtures/customer-purchase";
 import { screenshotPath } from "./fixtures/screenshots";
 
@@ -16,7 +16,7 @@ function reminderPurchase(orderId = "100", lineId = "101") {
   purchase.order.fulfillments.nodes[0].fulfillmentLineItems.nodes[0].lineItem.id = `gid://shopify/LineItem/${lineId}`;
   return purchase;
 }
-test.beforeEach(async({page,request,baseURL})=>{await reset(request);await signIn(page,baseURL!);});
+test.beforeEach(async({page,request,baseURL})=>{await stubRemoteImages(page);await reset(request);await signIn(page,baseURL!);});
 
 test("review reminder dismissals survive reloads and sessions, preserve other purchases and can be restored", async ({ page, request, baseURL }) => {
   await configure(request, { purchases: [reminderPurchase(), reminderPurchase("200", "202")] });
