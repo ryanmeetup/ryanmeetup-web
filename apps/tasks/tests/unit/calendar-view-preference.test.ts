@@ -51,12 +51,10 @@ describe("calendarDefaultView", () => {
       "away",
       "important",
     ]);
-    expect(availableCalendarDefaultView(["google"], true)).toEqual([
-      "google",
+    expect(availableCalendarDefaultView(["google"], true)).toEqual(["google"]);
+    expect(availableCalendarDefaultView(["task", "google"], false)).toEqual([
+      "task",
     ]);
-    expect(
-      availableCalendarDefaultView(["task", "google"], false),
-    ).toEqual(["task"]);
   });
 });
 

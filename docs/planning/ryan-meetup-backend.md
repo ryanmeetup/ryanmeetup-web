@@ -65,7 +65,7 @@ It stays in the monorepo:
 
 - `apps/tasks`, `apps/tasks-mcp` and every website;
 - `check-database-contract.mjs` and `check-ryd-contract.mjs`. They are the
-  Tasks app's deploy gate and describe what *the app* needs from whichever
+  Tasks app's deploy gate and describe what _the app_ needs from whichever
   database it is built against;
 - `@ryanmeetup/reviews`, until the reviews API exists and its contracts can
   be published from the backend.
@@ -170,6 +170,7 @@ run log at the end of this section.
    - pass or fail results for both isolated profiles and the planner tests.
 
    Every later check is compared against this baseline.
+
 3. **Carry peers' work over before landing.** Run
    `git diff <base>..main -- apps/tasks/supabase apps/tasks/tests/database apps/tasks/scripts`.
    Replay anything new into the moved paths, then rebase onto `main`.
@@ -210,6 +211,7 @@ move and from `backend` after it.
     empty.
 
   The outputs must be byte-identical before and after.
+
 - **Schema drift:** `supabase db diff --linked --schema public` gives the same
   output before and after. It needs Docker.
 - **Isolated profiles:** `node scripts/test-store-customer-auth.mjs` and

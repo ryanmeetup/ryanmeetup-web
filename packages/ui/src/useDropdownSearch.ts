@@ -47,5 +47,11 @@ export function useDropdownSearch() {
     [],
   );
 
-  return { handleInputKeyDown, handleOptionsKeyDown, inputRef, query, setQuery };
+  return {
+    handleInputKeyDown,
+    handleOptionsKeyDown,
+    inputRef,
+    query,
+    setQuery,
+  };
 }

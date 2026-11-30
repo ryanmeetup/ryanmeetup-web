@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useTransition } from "react";
-import {
-  DropdownSelect,
-  EmptyState,
-  FilterBar,
-  Input,
-} from "@ryanmeetup/ui";
+import { DropdownSelect, EmptyState, FilterBar, Input } from "@ryanmeetup/ui";
 import { SearchIndicator } from "@/components/global";
 import { FaSliders as Filters } from "react-icons/fa6";
 import { ChapterTile } from "@/components/chapters";

@@ -36,18 +36,22 @@ const NAMED_ENTITIES: Record<string, string> = {
 };
 
 function decodeEntities(value: string) {
-  return value.replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (match, entity: string) => {
-    if (!entity.startsWith("#"))
-      return NAMED_ENTITIES[entity.toLowerCase()] ?? match;
-    const code = entity[1]?.toLowerCase() === "x"
-      ? Number.parseInt(entity.slice(2), 16)
-      : Number.parseInt(entity.slice(1), 10);
-    try {
-      return String.fromCodePoint(code);
-    } catch {
-      return match;
-    }
-  });
+  return value.replace(
+    /&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi,
+    (match, entity: string) => {
+      if (!entity.startsWith("#"))
+        return NAMED_ENTITIES[entity.toLowerCase()] ?? match;
+      const code =
+        entity[1]?.toLowerCase() === "x"
+          ? Number.parseInt(entity.slice(2), 16)
+          : Number.parseInt(entity.slice(1), 10);
+      try {
+        return String.fromCodePoint(code);
+      } catch {
+        return match;
+      }
+    },
+  );
 }
 
 /**
@@ -61,7 +65,9 @@ function unwrapAnchors(value: string) {
     /<a\b[^>]*\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))[^>]*>([\s\S]*?)<\s*\/\s*a\s*>/gi,
     (_match, double, single, bare, inner: string) => {
       const label = inner.replace(/<[^>]*>/g, "").trim();
-      const url = safeLinkUrl(decodeEntities((double ?? single ?? bare ?? "").trim()));
+      const url = safeLinkUrl(
+        decodeEntities((double ?? single ?? bare ?? "").trim()),
+      );
       if (!url) return label;
       if (!label) return url.href;
       return label.includes(url.href) || label.includes(url.hostname)
@@ -88,7 +94,10 @@ export function flattenGoogleHtml(value: string | null | undefined) {
       // line between them. List items are the exception: their own bullet marks
       // where they start, and a second break would space the list out.
       .replace(/<\s*(p|div|ul|ol|tr|table|blockquote|h[1-6])\b[^>]*>/gi, "\n")
-      .replace(/<\s*\/\s*(p|div|li|tr|ul|ol|h[1-6]|blockquote|table)\s*>/gi, "\n")
+      .replace(
+        /<\s*\/\s*(p|div|li|tr|ul|ol|h[1-6]|blockquote|table)\s*>/gi,
+        "\n",
+      )
       .replace(/<\s*li\b[^>]*>/gi, "• ")
       .replace(/<[^>]*>/g, ""),
   )
@@ -142,7 +151,10 @@ const MEETING_PROVIDERS: { host: RegExp; label: string }[] = [
 export function meetingProviderLabel(value: string | null | undefined) {
   const host = safeLinkUrl(value)?.hostname.toLowerCase();
   if (!host) return null;
-  return MEETING_PROVIDERS.find((provider) => provider.host.test(host))?.label ?? null;
+  return (
+    MEETING_PROVIDERS.find((provider) => provider.host.test(host))?.label ??
+    null
+  );
 }
 
 export type GoogleConferenceSource = {
@@ -168,7 +180,9 @@ const CONFERENCE_KINDS = new Set(["video", "phone", "sip", "more"]);
 
 function dialUri(value: string | undefined) {
   const trimmed = value?.trim();
-  return trimmed && /^tel:[+0-9][0-9\s\-.,;()*#]*$/i.test(trimmed) ? trimmed : null;
+  return trimmed && /^tel:[+0-9][0-9\s\-.,;()*#]*$/i.test(trimmed)
+    ? trimmed
+    : null;
 }
 
 // A number written for a human to dial, with the extension some providers hang
@@ -259,7 +273,8 @@ export function googleConferenceEntries(
             ? "More ways to join"
             : label || url.href,
       uri: url.href,
-      meetingCode: kind === "video" ? point.meetingCode?.trim() || undefined : undefined,
+      meetingCode:
+        kind === "video" ? point.meetingCode?.trim() || undefined : undefined,
       pin: point.pin?.trim() || undefined,
     });
   }
@@ -278,7 +293,9 @@ export function googleConferenceEntries(
       add(entry);
   }
   const rank = { video: 0, phone: 1, sip: 2, more: 3 } as const;
-  return entries.sort((left, right) => rank[left.kind] - rank[right.kind]).slice(0, limit);
+  return entries
+    .sort((left, right) => rank[left.kind] - rank[right.kind])
+    .slice(0, limit);
 }
 
 const RESPONSE_ORDER: Record<GoogleCalendarResponse, number> = {
@@ -347,7 +364,10 @@ function isResource(attendee: GoogleCalendarAttendee, segments: string[]) {
  */
 export function googleAttendees(
   source: GoogleAttendeeSource[] | undefined,
-  { limit = GOOGLE_ATTENDEE_LIMIT, location }: { limit?: number; location?: string } = {},
+  {
+    limit = GOOGLE_ATTENDEE_LIMIT,
+    location,
+  }: { limit?: number; location?: string } = {},
 ) {
   const segments = locationSegments(location);
   const attendees: GoogleCalendarAttendee[] = (source ?? [])
@@ -393,7 +413,9 @@ export function googleEventPlace(
   rooms: GoogleCalendarPerson[],
 ) {
   if (!location) return undefined;
-  const names = new Set(rooms.map((room) => googleAttendeeName(room).toLowerCase()));
+  const names = new Set(
+    rooms.map((room) => googleAttendeeName(room).toLowerCase()),
+  );
   return (
     location
       .split(";")
@@ -458,7 +480,10 @@ const formatDate = (formatter: Intl.DateTimeFormat, date: string) =>
  * name the day, so a reader never has to work out which date they clicked.
  */
 export function googleEventWhen(
-  event: Pick<GoogleCalendarEvent, "start" | "end" | "allDay" | "startTime" | "endTime">,
+  event: Pick<
+    GoogleCalendarEvent,
+    "start" | "end" | "allDay" | "startTime" | "endTime"
+  >,
 ) {
   const sameDay = event.start === event.end;
   if (event.allDay)
@@ -513,8 +538,7 @@ export function linkedTextParts(text: string): LinkedTextPart[] {
 }
 
 export type GoogleNoteBlock =
-  | { key: string; kind: "rule" }
-  | { key: string; kind: "text"; text: string };
+  { key: string; kind: "rule" } | { key: string; kind: "text"; text: string };
 
 // A row of typed punctuation standing in for a horizontal rule. Providers pad
 // these out to the width of the mail they were written for.
@@ -533,7 +557,8 @@ export function googleNoteBlocks(text: string): GoogleNoteBlock[] {
   const flush = (index: number) => {
     const joined = buffer.join("\n").trim();
     buffer = [];
-    if (joined) blocks.push({ key: `text:${index}`, kind: "text", text: joined });
+    if (joined)
+      blocks.push({ key: `text:${index}`, kind: "text", text: joined });
   };
   text.split("\n").forEach((line, index) => {
     if (!RULE_LINE.test(line)) {
@@ -541,13 +566,15 @@ export function googleNoteBlocks(text: string): GoogleNoteBlock[] {
       return;
     }
     flush(index);
-    if (blocks.at(-1)?.kind === "text") blocks.push({ key: `rule:${index}`, kind: "rule" });
+    if (blocks.at(-1)?.kind === "text")
+      blocks.push({ key: `rule:${index}`, kind: "rule" });
   });
   flush(text.length);
   return blocks.at(-1)?.kind === "rule" ? blocks.slice(0, -1) : blocks;
 }
 
-const dayNumber = (date: string) => Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
+const dayNumber = (date: string) =>
+  Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
 
 /** Today's date in the workspace zone, as the calendar writes dates. */
 export function workspaceToday(now = new Date()) {

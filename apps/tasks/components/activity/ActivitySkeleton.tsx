@@ -24,7 +24,11 @@ export function ActivityCardSkeletons() {
   ));
 }
 
-export function ActivityRowSkeletons({ showProject }: { showProject: boolean }) {
+export function ActivityRowSkeletons({
+  showProject,
+}: {
+  showProject: boolean;
+}) {
   return skeletonRows.map((index) => (
     <tr
       key={index}

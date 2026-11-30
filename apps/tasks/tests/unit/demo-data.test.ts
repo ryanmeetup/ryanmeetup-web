@@ -84,8 +84,7 @@ describe("demo workspace", () => {
               (assignment) =>
                 assignment.task_id === task.id &&
                 assignment.profile_id === demoData.currentProfile.id,
-            ) ||
-            task.reported_by === demoData.currentProfile.id,
+            ) || task.reported_by === demoData.currentProfile.id,
         )
         .map((task) => task.id),
     );

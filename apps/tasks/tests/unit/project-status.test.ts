@@ -27,13 +27,12 @@ describe("project list filters", () => {
 
   it("splits projects by whether their status closed them", () => {
     expect(projects.map(isCurrentProject)).toEqual([true, false, false]);
-    expect(filterProjects(projects, "current").map((item) => item.name)).toEqual([
-      "Current",
-    ]);
-    expect(filterProjects(projects, "closed").map((item) => item.name)).toEqual([
-      "Complete",
-      "Dropped",
-    ]);
+    expect(
+      filterProjects(projects, "current").map((item) => item.name),
+    ).toEqual(["Current"]);
+    expect(filterProjects(projects, "closed").map((item) => item.name)).toEqual(
+      ["Complete", "Dropped"],
+    );
     expect(filterProjects(projects, "all")).toHaveLength(3);
   });
 });
@@ -51,13 +50,21 @@ describe("projectClosedAt", () => {
 
   it("keeps the original close date when a closed project changes outcome", () => {
     expect(
-      projectClosedAt({ status: "complete", closed_at: closedAt }, "dropped", now),
+      projectClosedAt(
+        { status: "complete", closed_at: closedAt },
+        "dropped",
+        now,
+      ),
     ).toBe(closedAt);
   });
 
   it("clears the close date when a project reopens", () => {
     expect(
-      projectClosedAt({ status: "complete", closed_at: closedAt }, "active", now),
+      projectClosedAt(
+        { status: "complete", closed_at: closedAt },
+        "active",
+        now,
+      ),
     ).toBeNull();
   });
 });

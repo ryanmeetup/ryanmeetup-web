@@ -128,7 +128,9 @@ export function CreateAccessGroupModal({
         autoFocus
         required
         error={reserved}
-        aria-describedby={reserved ? `access-group-name-reserved-${kind}` : undefined}
+        aria-describedby={
+          reserved ? `access-group-name-reserved-${kind}` : undefined
+        }
       />
       {reserved && (
         <p

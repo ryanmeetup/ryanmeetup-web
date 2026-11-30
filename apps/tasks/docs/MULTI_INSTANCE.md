@@ -440,7 +440,7 @@ ryan@ryanmeetup.com` for a mailbox, `Learn more` for a page — so an instance
   and the link label are ordinary overrides: blank falls back to the compiled
   notice and to the derived label. Because a cleared link is stored as `NULL`,
   `banner_link_url` carries the maintainer address as a column default: a row
-  created by saving some *other* setting would otherwise read as an instance
+  created by saving some _other_ setting would otherwise read as an instance
   that had chosen to send people nowhere.
 - **Tasks has one compact footer layout.** Its uploaded instance logo (or text
   fallback) comes from editable identity settings and renders in the current

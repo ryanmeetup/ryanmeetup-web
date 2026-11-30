@@ -17,35 +17,77 @@ const WALL: WallTile[] = [
     className: "col-span-2 md:col-span-3 md:row-span-2",
     sizes: "(min-width: 768px) 50vw, 100vw",
     photos: [
-      { src: "/hero/ryan-merch-booth.jpg", alt: "Ryan Meetup shirts hanging above a merch table, with a volunteer in a Ryan’s Father tee", objectPosition: "35% 50%" },
-      { src: "/hero/i-heart-ry-crewneck-pair.jpg", alt: "Two Ryans posing deadpan in name tags, one in an I heart RY tee and cap, the other in a Ryan Meetup crewneck holding a pool cue", objectPosition: "50% 30%" },
+      {
+        src: "/hero/ryan-merch-booth.jpg",
+        alt: "Ryan Meetup shirts hanging above a merch table, with a volunteer in a Ryan’s Father tee",
+        objectPosition: "35% 50%",
+      },
+      {
+        src: "/hero/i-heart-ry-crewneck-pair.jpg",
+        alt: "Two Ryans posing deadpan in name tags, one in an I heart RY tee and cap, the other in a Ryan Meetup crewneck holding a pool cue",
+        objectPosition: "50% 30%",
+      },
     ],
   },
   {
     className: "row-span-2",
     sizes: "(min-width: 768px) 17vw, 50vw",
     photos: [
-      { src: "/hero/ryan-name-tag-tee.jpg", alt: "A Ryan in sunglasses and a Ryans beanie, wearing a white tee with a Hello my name is Ryan name tag", objectPosition: "50% 40%" },
-      { src: "/hero/ryan-super-tee.jpg", alt: "A Ryan tearing open a dress shirt to reveal a superhero-style R logo tee", objectPosition: "50% 40%" },
-      { src: "/hero/ryan-meetup-hoodie.jpg", alt: "A Ryan in sunglasses under telephone wires, wearing a black Ryan Meetup hoodie", objectPosition: "50% 35%" },
-      { src: "/hero/ryan-ryan-ryan-cap.jpg", alt: "A Ryan pulling down a black cap embroidered with Ryan three times in red, yellow, and blue", objectPosition: "50% 30%" },
-      { src: "/hero/ryans-not-a-cult-beanie.jpg", alt: "A Ryan with a skateboard on one shoulder, wearing a black beanie stitched with Ryans and Not a cult", objectPosition: "50% 40%" },
-      { src: "/hero/ryan-beanie-and-cap-pair.jpg", alt: "Two smiling Ryans by a chain-link fence, one in a name tag tee and beanie, the other in a yellow Ryan Meetup chain tee and cap", objectPosition: "50% 35%" },
+      {
+        src: "/hero/ryan-name-tag-tee.jpg",
+        alt: "A Ryan in sunglasses and a Ryans beanie, wearing a white tee with a Hello my name is Ryan name tag",
+        objectPosition: "50% 40%",
+      },
+      {
+        src: "/hero/ryan-super-tee.jpg",
+        alt: "A Ryan tearing open a dress shirt to reveal a superhero-style R logo tee",
+        objectPosition: "50% 40%",
+      },
+      {
+        src: "/hero/ryan-meetup-hoodie.jpg",
+        alt: "A Ryan in sunglasses under telephone wires, wearing a black Ryan Meetup hoodie",
+        objectPosition: "50% 35%",
+      },
+      {
+        src: "/hero/ryan-ryan-ryan-cap.jpg",
+        alt: "A Ryan pulling down a black cap embroidered with Ryan three times in red, yellow, and blue",
+        objectPosition: "50% 30%",
+      },
+      {
+        src: "/hero/ryans-not-a-cult-beanie.jpg",
+        alt: "A Ryan with a skateboard on one shoulder, wearing a black beanie stitched with Ryans and Not a cult",
+        objectPosition: "50% 40%",
+      },
+      {
+        src: "/hero/ryan-beanie-and-cap-pair.jpg",
+        alt: "Two smiling Ryans by a chain-link fence, one in a name tag tee and beanie, the other in a yellow Ryan Meetup chain tee and cap",
+        objectPosition: "50% 35%",
+      },
     ],
   },
   {
     className: "md:col-span-2",
     sizes: "(min-width: 768px) 33vw, 50vw",
     photos: [
-      { src: "/hero/ryan-hammock-crewneck.jpg", alt: "A Ryan in red heart sunglasses lounging in a hammock in a Ryan Meetup crewneck, phone in one hand and cash in the other", objectPosition: "65% 50%" },
+      {
+        src: "/hero/ryan-hammock-crewneck.jpg",
+        alt: "A Ryan in red heart sunglasses lounging in a hammock in a Ryan Meetup crewneck, phone in one hand and cash in the other",
+        objectPosition: "65% 50%",
+      },
     ],
   },
   {
     className: "",
     sizes: "(min-width: 768px) 17vw, 50vw",
     photos: [
-      { src: "/hero/ryan-philadelphia-tee.jpg", alt: "A Ryan in mirrored sunglasses showing off an It’s Always Ryan in Philadelphia tee" },
-      { src: "/hero/ryan-merch-table.jpg", alt: "A volunteer in a Ryan’s Father tee unpacking a shirt for a shopper at the merch table" },
+      {
+        src: "/hero/ryan-philadelphia-tee.jpg",
+        alt: "A Ryan in mirrored sunglasses showing off an It’s Always Ryan in Philadelphia tee",
+      },
+      {
+        src: "/hero/ryan-merch-table.jpg",
+        alt: "A volunteer in a Ryan’s Father tee unpacking a shirt for a shopper at the merch table",
+      },
     ],
   },
   {
@@ -53,7 +95,10 @@ const WALL: WallTile[] = [
     className: "col-span-2 md:col-span-1",
     sizes: "(min-width: 768px) 17vw, 100vw",
     photos: [
-      { src: "/hero/ryan-family-merch-table.jpg", alt: "Three volunteers in Ryan’s Mother, Ryan’s Sister, and Ryan’s Father tees behind a table of Ryan Meetup shirts and hats" },
+      {
+        src: "/hero/ryan-family-merch-table.jpg",
+        alt: "Three volunteers in Ryan’s Mother, Ryan’s Sister, and Ryan’s Father tees behind a table of Ryan Meetup shirts and hats",
+      },
     ],
   },
 ];
@@ -69,8 +114,16 @@ const TAKEOVER_LANDSCAPES = WALL.filter((tile) => tile !== PORTRAIT_TILE)
   .filter((photo) => photo !== TAKEOVER_BACKDROP);
 const TAKEOVER_WALL: WallTile[] = [
   { className: "row-span-2", sizes: "18vw", photos: PORTRAIT_TILE.photos },
-  { className: "", sizes: "26vw", photos: TAKEOVER_LANDSCAPES.filter((_, index) => index % 2 === 0) },
-  { className: "", sizes: "26vw", photos: TAKEOVER_LANDSCAPES.filter((_, index) => index % 2 === 1) },
+  {
+    className: "",
+    sizes: "26vw",
+    photos: TAKEOVER_LANDSCAPES.filter((_, index) => index % 2 === 0),
+  },
+  {
+    className: "",
+    sizes: "26vw",
+    photos: TAKEOVER_LANDSCAPES.filter((_, index) => index % 2 === 1),
+  },
 ];
 
 /**
@@ -80,7 +133,12 @@ const TAKEOVER_WALL: WallTile[] = [
  */
 export function HomeHero({ bandFacts }: { bandFacts: string[] }) {
   return (
-    <section data-analytics-placement="home_hero" data-analytics-section="home_hero" aria-label="Ryan Meetup merch" className="relative border-b border-black/10 dark:border-white/10">
+    <section
+      data-analytics-placement="home_hero"
+      data-analytics-section="home_hero"
+      aria-label="Ryan Meetup merch"
+      className="relative border-b border-black/10 dark:border-white/10"
+    >
       <SaleTakeoverSwitch backdrop={TAKEOVER_BACKDROP} tiles={TAKEOVER_WALL}>
         <PhotoWall
           tiles={WALL}
@@ -107,7 +165,8 @@ export function HomeHero({ bandFacts }: { bandFacts: string[] }) {
                   Merch with your name on it.
                 </Heading>
                 <Text className="mt-3 max-w-md text-balance text-base !text-white sm:mt-4 sm:text-lg">
-                  Shirts, hats, and everyday goods for the world’s most organized first name.
+                  Shirts, hats, and everyday goods for the world’s most
+                  organized first name.
                 </Text>
               </div>
               {/* Phones stack the pair at full width, with the link centred under the button. */}
@@ -120,7 +179,12 @@ export function HomeHero({ bandFacts }: { bandFacts: string[] }) {
                 >
                   Shop all merch
                 </Button.Link>
-                <Button.Link href="#collections" size="lg" variant="link" className="!w-full sm:!w-auto">
+                <Button.Link
+                  href="#collections"
+                  size="lg"
+                  variant="link"
+                  className="!w-full sm:!w-auto"
+                >
                   Browse collections
                 </Button.Link>
               </div>

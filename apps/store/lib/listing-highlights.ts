@@ -8,7 +8,8 @@ import type { CatalogSections, ProductListing } from "./types";
  * Client-safe: cards import the labels, and the server attaches the highlight.
  */
 
-export type ListingHighlight = "best-seller" | "trending" | "hot" | "top-rated" | "new";
+export type ListingHighlight =
+  "best-seller" | "trending" | "hot" | "top-rated" | "new";
 
 /** Read-only labels, so they may be uppercase on screen; the source stays sentence case. */
 export const highlightLabels: Record<ListingHighlight, string> = {
@@ -60,60 +61,119 @@ const numericProductId = (gid: string) => {
   return /^[1-9][0-9]{0,19}$/.test(id) ? id : null;
 };
 
-const designProducts = (listing: ProductListing) => listing.designs?.map((design) => design.product) ?? [listing];
+const designProducts = (listing: ProductListing) =>
+  listing.designs?.map((design) => design.product) ?? [listing];
 
 /** A design group's figures pool every design in it. */
-export function poolListingActivity(listing: ProductListing, activity: Record<string, ProductActivity>): ProductActivity | null {
-  const entries = designProducts(listing).map((product) => activity[numericProductId(product.id) ?? ""]).filter((entry): entry is ProductActivity => Boolean(entry));
+export function poolListingActivity(
+  listing: ProductListing,
+  activity: Record<string, ProductActivity>,
+): ProductActivity | null {
+  const entries = designProducts(listing)
+    .map((product) => activity[numericProductId(product.id) ?? ""])
+    .filter((entry): entry is ProductActivity => Boolean(entry));
   if (!entries.length) return null;
   return entries.reduce((sum, entry) => ({
-    sold30: sum.sold30 + entry.sold30, sold7: sum.sold7 + entry.sold7, soldPrior7: sum.soldPrior7 + entry.soldPrior7,
-    soldInSale: sum.soldInSale + entry.soldInSale, carts24h: sum.carts24h + entry.carts24h, carts7: sum.carts7 + entry.carts7,
+    sold30: sum.sold30 + entry.sold30,
+    sold7: sum.sold7 + entry.sold7,
+    soldPrior7: sum.soldPrior7 + entry.soldPrior7,
+    soldInSale: sum.soldInSale + entry.soldInSale,
+    carts24h: sum.carts24h + entry.carts24h,
+    carts7: sum.carts7 + entry.carts7,
   }));
 }
 
 /** Shop-wide best sellers by numeric product ID, ranked across every product with activity. */
 export function rankBestSellers(activity: Record<string, ProductActivity>) {
   const { top, minUnits } = highlightRules.bestSeller;
-  return new Set(Object.entries(activity).filter(([, entry]) => entry.sold30 >= minUnits)
-    .sort(([, a], [, b]) => b.sold30 - a.sold30).slice(0, top).map(([id]) => id));
+  return new Set(
+    Object.entries(activity)
+      .filter(([, entry]) => entry.sold30 >= minUnits)
+      .sort(([, a], [, b]) => b.sold30 - a.sold30)
+      .slice(0, top)
+      .map(([id]) => id),
+  );
 }
 
 /**
  * The one label a listing earns, strongest first: what sells, then what's moving, then
  * what's loved, then what's new. Sold-out and off-Shopify listings earn none.
  */
-export function pickListingHighlight(listing: ProductListing, activity: Record<string, ProductActivity> | null, bestSellers: Set<string>, now: number): ListingHighlight | null {
+export function pickListingHighlight(
+  listing: ProductListing,
+  activity: Record<string, ProductActivity> | null,
+  bestSellers: Set<string>,
+  now: number,
+): ListingHighlight | null {
   if (!listing.availableForSale || listing.externalUrl) return null;
   const pooled = activity ? poolListingActivity(listing, activity) : null;
-  if (designProducts(listing).some((product) => bestSellers.has(numericProductId(product.id) ?? ""))) return "best-seller";
-  if (pooled && pooled.sold7 >= highlightRules.trending.minUnits && pooled.sold7 >= highlightRules.trending.ratio * pooled.soldPrior7) return "trending";
+  if (
+    designProducts(listing).some((product) =>
+      bestSellers.has(numericProductId(product.id) ?? ""),
+    )
+  )
+    return "best-seller";
+  if (
+    pooled &&
+    pooled.sold7 >= highlightRules.trending.minUnits &&
+    pooled.sold7 >= highlightRules.trending.ratio * pooled.soldPrior7
+  )
+    return "trending";
   if (pooled && pooled.carts24h >= highlightRules.hot.minCarts) return "hot";
-  if (listing.rating && listing.rating.count >= highlightRules.topRated.minReviews && listing.rating.average >= highlightRules.topRated.minAverage) return "top-rated";
+  if (
+    listing.rating &&
+    listing.rating.count >= highlightRules.topRated.minReviews &&
+    listing.rating.average >= highlightRules.topRated.minAverage
+  )
+    return "top-rated";
   const after = Date.parse(highlightRules.new.after);
-  const newest = Math.max(...designProducts(listing).map((product) => product.createdAt ? Date.parse(product.createdAt) : Number.NaN).filter((time) => !Number.isNaN(time)));
-  if (newest >= after && now - newest <= highlightRules.new.days * 86_400_000) return "new";
+  const newest = Math.max(
+    ...designProducts(listing)
+      .map((product) =>
+        product.createdAt ? Date.parse(product.createdAt) : Number.NaN,
+      )
+      .filter((time) => !Number.isNaN(time)),
+  );
+  if (newest >= after && now - newest <= highlightRules.new.days * 86_400_000)
+    return "new";
   return null;
 }
 
 type Catalog = { products: ProductListing[] } & Partial<CatalogSections>;
 
 /** Adds `highlight` to every listing that earns one, across products, sections and leftovers. */
-export function applyListingHighlights<T extends Catalog>(catalog: T, activity: Record<string, ProductActivity> | null, now: number): T {
+export function applyListingHighlights<T extends Catalog>(
+  catalog: T,
+  activity: Record<string, ProductActivity> | null,
+  now: number,
+): T {
   const bestSellers = activity ? rankBestSellers(activity) : new Set<string>();
   const decided = new Map<ProductListing, ProductListing>();
   const mark = (listing: ProductListing) => {
     let result = decided.get(listing);
     if (!result) {
-      const highlight = pickListingHighlight(listing, activity, bestSellers, now);
-      decided.set(listing, (result = highlight ? { ...listing, highlight } : listing));
+      const highlight = pickListingHighlight(
+        listing,
+        activity,
+        bestSellers,
+        now,
+      );
+      decided.set(
+        listing,
+        (result = highlight ? { ...listing, highlight } : listing),
+      );
     }
     return result;
   };
   return {
     ...catalog,
     products: catalog.products.map(mark),
-    ...(catalog.sections && { sections: catalog.sections.map((section) => ({ ...section, products: section.products.map(mark) })) }),
+    ...(catalog.sections && {
+      sections: catalog.sections.map((section) => ({
+        ...section,
+        products: section.products.map(mark),
+      })),
+    }),
     ...(catalog.more && { more: catalog.more.map(mark) }),
   };
 }
@@ -122,7 +182,10 @@ export function applyListingHighlights<T extends Catalog>(catalog: T, activity: 
  * The product page's one rounded figure, or null below every floor: units sold during the
  * running sale, then this month, then carts this week.
  */
-export function describeListingMilestone(activity: ProductActivity | null, saleName: string | null) {
+export function describeListingMilestone(
+  activity: ProductActivity | null,
+  saleName: string | null,
+) {
   if (!activity) return null;
   const inSale = saleName ? roundMilestone(activity.soldInSale) : null;
   if (inSale) return `${inSale}+ sold during ${saleName}`;

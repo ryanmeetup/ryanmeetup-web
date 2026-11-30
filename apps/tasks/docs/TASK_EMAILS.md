@@ -19,17 +19,17 @@ next hourly run with no redeploy.
 
 `digest_settings` is a singleton row:
 
-| Column | Meaning |
-| --- | --- |
-| `enabled` | Pause every digest without losing the schedule. |
-| `weekdays` | Send days as `Date.getDay()` indexes, `0` = Sunday. |
-| `send_hour` | Hour of the day, in `time_zone`, messages are created. |
-| `time_zone` | The zone both the schedule and date classification use. |
+| Column           | Meaning                                                  |
+| ---------------- | -------------------------------------------------------- |
+| `enabled`        | Pause every digest without losing the schedule.          |
+| `weekdays`       | Send days as `Date.getDay()` indexes, `0` = Sunday.      |
+| `send_hour`      | Hour of the day, in `time_zone`, messages are created.   |
+| `time_zone`      | The zone both the schedule and date classification use.  |
 | `review_minutes` | Delay between creating a message in Resend and delivery. |
-| `upcoming_days` | How far ahead "Coming up" reaches. |
-| `recent_days` | How far back "Recently updated" looks. |
-| `sections` | Enabled sections, in render order. |
-| `max_recipients` | Ceiling on messages created per run. |
+| `upcoming_days`  | How far ahead "Coming up" reaches.                       |
+| `recent_days`    | How far back "Recently updated" looks.                   |
+| `sections`       | Enabled sections, in render order.                       |
+| `max_recipients` | Ceiling on messages created per run.                     |
 
 A send slot is a whole hour, so a run that is retried or arrives late within
 the same hour still matches. Off-schedule hours read one row and return.
@@ -41,7 +41,7 @@ run that silently stopped happening â€” or one that ran and failed every send â€
 looked exactly like a quiet day. `digest_runs` is the fix: every run that makes
 a decision appends a row with its outcome (`sent`, `empty`, `paused`,
 `unconfigured`, `failed`), its counts, and the failure detail. The digest run
-ledger on `/admin/usage` renders it. Off-schedule hours are deliberately *not*
+ledger on `/admin/usage` renders it. Off-schedule hours are deliberately _not_
 recorded; 23 no-ops a day would bury the runs that mean something.
 
 Rows older than 90 days are pruned opportunistically by the worker, so the

@@ -83,7 +83,10 @@ function Section({
         <span className="text-xs font-bold uppercase tracking-caps-tight text-black dark:text-white">
           {title}
         </span>
-        <span aria-hidden className="h-px flex-1 bg-black/10 dark:bg-white/10" />
+        <span
+          aria-hidden
+          className="h-px flex-1 bg-black/10 dark:bg-white/10"
+        />
       </h3>
       {children}
     </section>
@@ -94,7 +97,9 @@ function Section({
 // rebuilt as real anchors instead of being handed back to the browser as markup.
 function LinkedText({ text }: { text: string }) {
   return (
-    <p className={`whitespace-pre-wrap break-words text-sm leading-relaxed ${quietText}`}>
+    <p
+      className={`whitespace-pre-wrap break-words text-sm leading-relaxed ${quietText}`}
+    >
       {linkedTextParts(text).map((part) =>
         part.url ? (
           <a
@@ -123,18 +128,28 @@ function ConferenceRow({ entry }: { entry: GoogleCalendarConferenceEntry }) {
   if (entry.kind === "video")
     return (
       <div className="rounded-xl border border-blue-500/25 bg-blue-500/[0.07] p-3 dark:border-blue-400/25 dark:bg-blue-400/10">
-        <Button.Link href={entry.uri} newTab size="sm" fullWidth leftIcon={<FiVideo />}>
+        <Button.Link
+          href={entry.uri}
+          newTab
+          size="sm"
+          fullWidth
+          leftIcon={<FiVideo />}
+        >
           Join {entry.label}
         </Button.Link>
         <p className={`mt-2 truncate text-center text-2xs ${quietText}`}>
-          {details.length ? details.join(" · ") : entry.uri.replace(/^https?:\/\//, "")}
+          {details.length
+            ? details.join(" · ")
+            : entry.uri.replace(/^https?:\/\//, "")}
         </p>
       </div>
     );
   return (
     <a
       href={entry.uri}
-      {...(entry.kind === "phone" ? {} : { target: "_blank", rel: "noreferrer" })}
+      {...(entry.kind === "phone"
+        ? {}
+        : { target: "_blank", rel: "noreferrer" })}
       className="flex items-center gap-3 rounded-xl border border-black/10 bg-black/[0.025] px-3 py-2 text-sm transition hover:bg-black/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
     >
       <span aria-hidden className="text-black/50 dark:text-white/50">
@@ -160,7 +175,9 @@ function AttendeeRow({ attendee }: { attendee: GoogleCalendarAttendee }) {
     attendee.optional && "Optional",
   ].filter(Boolean);
   return (
-    <li className={`flex items-center gap-3 py-1.5 ${attendee.self ? "font-medium" : ""}`}>
+    <li
+      className={`flex items-center gap-3 py-1.5 ${attendee.self ? "font-medium" : ""}`}
+    >
       <Avatar name={name} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium">
@@ -172,7 +189,9 @@ function AttendeeRow({ attendee }: { attendee: GoogleCalendarAttendee }) {
           )}
         </span>
         {attendee.email && attendee.name && (
-          <span className={`block truncate text-xs ${quietText}`}>{attendee.email}</span>
+          <span className={`block truncate text-xs ${quietText}`}>
+            {attendee.email}
+          </span>
         )}
       </span>
       <span
@@ -255,13 +274,17 @@ export function GoogleEventModal({
   const shownGuests = allGuests ? people : people.slice(0, GUEST_PREVIEW);
   const organizerName = event?.organizer?.name || event?.organizer?.email;
   const place = googleEventPlace(event?.location, rooms);
-  const noteBlocks = event?.description ? googleNoteBlocks(event.description) : [];
+  const noteBlocks = event?.description
+    ? googleNoteBlocks(event.description)
+    : [];
   const longNote = Boolean(
     event?.description &&
-      (event.description.length > LONG_NOTE_CHARACTERS ||
-        event.description.split("\n").length > LONG_NOTE_LINES),
+    (event.description.length > LONG_NOTE_CHARACTERS ||
+      event.description.split("\n").length > LONG_NOTE_LINES),
   );
-  const joinLink = event?.conference?.find((entry) => entry.kind === "video")?.uri;
+  const joinLink = event?.conference?.find(
+    (entry) => entry.kind === "video",
+  )?.uri;
   // Nothing here can send a reply, so an unanswered invite says as much and
   // points the primary button at the one place that can.
   const awaitingYou = attendees.some(
@@ -277,23 +300,22 @@ export function GoogleEventModal({
     !attendees.length;
 
   const title = event?.title ?? "Google Calendar event";
-  const description =
-    event && (
-      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span>{googleEventWhen(event)}</span>
-        {relative && (
-          <span
-            className={`rounded-full border px-2 py-0.5 text-2xs font-semibold ${
-              relative.past
-                ? "border-black/15 bg-black/[0.04] text-black/70 dark:border-white/15 dark:bg-white/[0.07] dark:text-white/70"
-                : "border-blue-500/30 bg-blue-500/10 text-blue-800 dark:border-blue-400/30 dark:text-blue-200"
-            }`}
-          >
-            {relative.label}
-          </span>
-        )}
-      </span>
-    );
+  const description = event && (
+    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span>{googleEventWhen(event)}</span>
+      {relative && (
+        <span
+          className={`rounded-full border px-2 py-0.5 text-2xs font-semibold ${
+            relative.past
+              ? "border-black/15 bg-black/[0.04] text-black/70 dark:border-white/15 dark:bg-white/[0.07] dark:text-white/70"
+              : "border-blue-500/30 bg-blue-500/10 text-blue-800 dark:border-blue-400/30 dark:text-blue-200"
+          }`}
+        >
+          {relative.label}
+        </span>
+      )}
+    </span>
+  );
   const actions = (
     <>
       {joinLink ? (
@@ -322,7 +344,9 @@ export function GoogleEventModal({
     <>
       {event && (
         <div className="space-y-6">
-          <div className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs ${quietText}`}>
+          <div
+            className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs ${quietText}`}
+          >
             <span className="inline-flex items-center gap-1.5 font-semibold text-blue-800 dark:text-blue-200">
               <FiCalendar aria-hidden />
               Google Calendar
@@ -338,7 +362,9 @@ export function GoogleEventModal({
                 Marked tentative
               </span>
             )}
-            {organizerName && <span className="truncate">Organized by {organizerName}</span>}
+            {organizerName && (
+              <span className="truncate">Organized by {organizerName}</span>
+            )}
           </div>
 
           {awaitingYou && (
@@ -392,7 +418,9 @@ export function GoogleEventModal({
                 <button
                   type="button"
                   className={inlineButton}
-                  onClick={() => setUnfolded((state) => ({ ...state, notes: !state.notes }))}
+                  onClick={() =>
+                    setUnfolded((state) => ({ ...state, notes: !state.notes }))
+                  }
                 >
                   {notesOpen ? "Show less" : "Show more"}
                 </button>
@@ -427,7 +455,9 @@ export function GoogleEventModal({
 
           {people.length > 0 && (
             <Section icon={<FiUsers />} title={`Guests · ${guestCount}`}>
-              {guestSummary && <p className={`text-xs ${quietText}`}>{guestSummary}</p>}
+              {guestSummary && (
+                <p className={`text-xs ${quietText}`}>{guestSummary}</p>
+              )}
               <ul className="divide-y divide-black/5 dark:divide-white/10">
                 {shownGuests.map((attendee) => (
                   <AttendeeRow
@@ -440,15 +470,23 @@ export function GoogleEventModal({
                 <button
                   type="button"
                   className={inlineButton}
-                  onClick={() => setUnfolded((state) => ({ ...state, guests: !state.guests }))}
+                  onClick={() =>
+                    setUnfolded((state) => ({
+                      ...state,
+                      guests: !state.guests,
+                    }))
+                  }
                 >
-                  {allGuests ? "Show fewer guests" : `Show all ${people.length} guests`}
+                  {allGuests
+                    ? "Show fewer guests"
+                    : `Show all ${people.length} guests`}
                 </button>
               )}
               {hiddenGuests > 0 && (
                 <p className={`text-xs ${quietText}`}>
-                  {hiddenGuests} more {hiddenGuests === 1 ? "guest is" : "guests are"} on
-                  this invite. Open it in Google Calendar for the full list.
+                  {hiddenGuests} more{" "}
+                  {hiddenGuests === 1 ? "guest is" : "guests are"} on this
+                  invite. Open it in Google Calendar for the full list.
                 </p>
               )}
             </Section>
@@ -458,7 +496,10 @@ export function GoogleEventModal({
             <Section icon={<FiMapPin />} title="Rooms and equipment">
               <ul className={`space-y-1 text-sm ${quietText}`}>
                 {rooms.map((room) => (
-                  <li key={room.email ?? googleAttendeeName(room)} className="truncate">
+                  <li
+                    key={room.email ?? googleAttendeeName(room)}
+                    className="truncate"
+                  >
                     {googleAttendeeName(room)}
                   </li>
                 ))}
@@ -467,9 +508,11 @@ export function GoogleEventModal({
           )}
 
           {bare && (
-            <p className={`rounded-xl border border-black/10 bg-black/[0.025] p-4 text-sm dark:border-white/10 dark:bg-white/[0.04] ${quietText}`}>
-              Google shared nothing beyond the title and time for this event. Open it in
-              Google Calendar if you expected notes or a guest list.
+            <p
+              className={`rounded-xl border border-black/10 bg-black/[0.025] p-4 text-sm dark:border-white/10 dark:bg-white/[0.04] ${quietText}`}
+            >
+              Google shared nothing beyond the title and time for this event.
+              Open it in Google Calendar if you expected notes or a guest list.
             </p>
           )}
         </div>

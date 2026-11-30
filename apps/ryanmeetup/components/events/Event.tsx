@@ -81,9 +81,7 @@ const Event = (props: EventProps) => {
 
             <div className="flex items-center gap-2">
               <Pin className="w-4 h-4" />
-              <Text className="text-sm uppercase tracking-caps">
-                {venue}
-              </Text>
+              <Text className="text-sm uppercase tracking-caps">{venue}</Text>
             </div>
           </div>
 

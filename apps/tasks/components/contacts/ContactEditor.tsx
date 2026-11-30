@@ -94,9 +94,7 @@ function ContactMethodsEditor({
             aria-hidden
             className="shrink-0 text-black/50 dark:text-white/50"
           />
-          <MetaLabel as="span">
-            {heading}
-          </MetaLabel>
+          <MetaLabel as="span">{heading}</MetaLabel>
           <CountBadge>{methods.length}</CountBadge>
         </div>
         <Button

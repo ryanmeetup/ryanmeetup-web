@@ -19,7 +19,8 @@ async function openDemoArchive(page: Page, baseURL: string | undefined) {
     .click();
 }
 
-const monthName = /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/;
+const monthName =
+  /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/;
 
 test("collapses a whole archive month on desktop and mobile", async ({
   page,
@@ -37,7 +38,11 @@ test("collapses a whole archive month on desktop and mobile", async ({
   await expect(desktopMonth).toHaveAttribute("aria-expanded", "false");
   await expect(desktopPanel).toHaveAttribute("aria-hidden", "true");
   await expect
-    .poll(() => desktopPanel.evaluate((element) => element.getBoundingClientRect().height))
+    .poll(() =>
+      desktopPanel.evaluate(
+        (element) => element.getBoundingClientRect().height,
+      ),
+    )
     .toBe(0);
   await desktopMonth.click();
   await expect(desktopPanel.locator("tbody tr").first()).toBeVisible();
@@ -52,7 +57,9 @@ test("collapses a whole archive month on desktop and mobile", async ({
   await expect(mobileMonth).toHaveAttribute("aria-expanded", "false");
   await expect(mobilePanel).toHaveAttribute("aria-hidden", "true");
   await expect
-    .poll(() => mobilePanel.evaluate((element) => element.getBoundingClientRect().height))
+    .poll(() =>
+      mobilePanel.evaluate((element) => element.getBoundingClientRect().height),
+    )
     .toBe(0);
   await mobileMonth.click();
   await expect(mobilePanel.getByRole("button").first()).toBeVisible();

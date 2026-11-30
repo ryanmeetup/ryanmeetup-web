@@ -87,13 +87,13 @@ original variant ID to Shopify's cart and checkout.
 
 ### Listings, collections, types, tags, and titles
 
-| Concept | What it controls | Example |
-| --- | --- | --- |
-| `listing:` tag | Products sharing it become one listing, titled by the text after `listing:`. | `listing:Name Tag Shirt` → `/products/name-tag-shirt` |
-| Product Type | Which type page lists the product: `Apparel` appears on `/apparel`, `Accessory` on `/accessories`, and every product on `/collections/all`. | Every name tag shirt is `Apparel`. |
-| Shopify collection | A manual collection of products, chosen in Shopify. Each one published to the storefront channel gets a home page section and a page at `/collections/<handle>`. | I Heart RY, Name Tag |
-| Product title | The member's Style label: the title with the listing name removed. | `Ryan's Dad Name Tag shirt` in `listing:Name Tag Shirt` reads `Ryan’s Dad`. |
-| Product handle | The member's URL identifier, normally also used in the `design` query parameter. | `ryans-dad-name-tag-shirt` |
+| Concept            | What it controls                                                                                                                                                 | Example                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `listing:` tag     | Products sharing it become one listing, titled by the text after `listing:`.                                                                                     | `listing:Name Tag Shirt` → `/products/name-tag-shirt`                       |
+| Product Type       | Which type page lists the product: `Apparel` appears on `/apparel`, `Accessory` on `/accessories`, and every product on `/collections/all`.                      | Every name tag shirt is `Apparel`.                                          |
+| Shopify collection | A manual collection of products, chosen in Shopify. Each one published to the storefront channel gets a home page section and a page at `/collections/<handle>`. | I Heart RY, Name Tag                                                        |
+| Product title      | The member's Style label: the title with the listing name removed.                                                                                               | `Ryan's Dad Name Tag shirt` in `listing:Name Tag Shirt` reads `Ryan’s Dad`. |
+| Product handle     | The member's URL identifier, normally also used in the `design` query parameter.                                                                                 | `ryans-dad-name-tag-shirt`                                                  |
 
 **The tag controls inclusion; the title controls the label.** Putting "Name Tag"
 in a product title alone does not add it to a listing, and neither does its Type.
@@ -248,7 +248,7 @@ This is a Shopify catalog task:
    that does not contain the listing name is shown whole.
 3. In Shopify **Products → the product → Product organization → Tags**, add
    `listing:` followed by the listing name, such as **`listing:I Heart RY
-   Hoodie`**. Give a product only one `listing:` tag.
+Hoodie`**. Give a product only one `listing:` tag.
 4. Set its Type to `Apparel` or `Accessory` so it appears on the matching type
    page, and add it to its Shopify collection.
 5. Make the product active and publish it to the storefront's sales channel.
@@ -353,15 +353,15 @@ individually, use a collection and keep their standalone pages.
 
 ### Troubleshooting
 
-| Symptom | Check |
-| --- | --- |
-| Product remains standalone | The product has a `listing:` tag with a name after the colon. A similar title or Type does not establish membership. |
-| Product is missing from a listing | Active status, publication to the correct storefront channel, a `listing:` name that matches the others apart from capitalization and spacing, and cache refresh. |
-| Listing is missing from a collection | On a type page, at least one member has that exact Type. On a Shopify collection, at least one member belongs to it. Listing membership alone does not add a listing to every collection. |
-| Style label is unexpected | The product title should contain the listing name; the label is whatever remains. Identical remainders produce identical labels. |
-| Type filter or card category is unexpected | Member Types should match; the listing inherits its Type from the first member. |
-| Cart item or fulfillment is wrong | Confirm the selected underlying product and variant, then its Shopify/Printful sync. The listing tag only controls presentation. |
-| Preview differs from the live catalog | Without Shopify credentials, the app uses [lib/demo-data.ts](lib/demo-data.ts). Demo entries do not establish what is published in Shopify. |
+| Symptom                                    | Check                                                                                                                                                                                     |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product remains standalone                 | The product has a `listing:` tag with a name after the colon. A similar title or Type does not establish membership.                                                                      |
+| Product is missing from a listing          | Active status, publication to the correct storefront channel, a `listing:` name that matches the others apart from capitalization and spacing, and cache refresh.                         |
+| Listing is missing from a collection       | On a type page, at least one member has that exact Type. On a Shopify collection, at least one member belongs to it. Listing membership alone does not add a listing to every collection. |
+| Style label is unexpected                  | The product title should contain the listing name; the label is whatever remains. Identical remainders produce identical labels.                                                          |
+| Type filter or card category is unexpected | Member Types should match; the listing inherits its Type from the first member.                                                                                                           |
+| Cart item or fulfillment is wrong          | Confirm the selected underlying product and variant, then its Shopify/Printful sync. The listing tag only controls presentation.                                                          |
+| Preview differs from the live catalog      | Without Shopify credentials, the app uses [lib/demo-data.ts](lib/demo-data.ts). Demo entries do not establish what is published in Shopify.                                               |
 
 ## Reviews
 

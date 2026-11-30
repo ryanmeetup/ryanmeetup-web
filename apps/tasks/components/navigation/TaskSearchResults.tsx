@@ -308,7 +308,11 @@ export function TaskSearchResults(props: Props) {
                         <span className="min-w-0 truncate font-semibold">
                           {item.name}
                         </span>
-                        <MetaLabel as="span" size="2xs" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 px-2 py-0.5 dark:border-white/10">
+                        <MetaLabel
+                          as="span"
+                          size="2xs"
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 px-2 py-0.5 dark:border-white/10"
+                        >
                           <span
                             aria-hidden
                             className="h-1.5 w-1.5 rounded-full"

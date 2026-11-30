@@ -70,7 +70,11 @@ const TeamMapView = ({ teams, className, onExpand }: TeamMapViewProps) => {
       const duration = animate && !prefersReducedMotion() ? 800 : 0;
 
       if (!bounds) {
-        map.flyTo({ center: [US_VIEW.longitude, US_VIEW.latitude], zoom: US_VIEW.zoom, duration });
+        map.flyTo({
+          center: [US_VIEW.longitude, US_VIEW.latitude],
+          zoom: US_VIEW.zoom,
+          duration,
+        });
         return;
       }
       map.fitBounds(bounds, { padding: 64, maxZoom: 7, duration });
@@ -147,7 +151,11 @@ const TeamMapView = ({ teams, className, onExpand }: TeamMapViewProps) => {
                   className="object-contain"
                 />
               )}
-              <Heading className="text-base text-black" size="h3" ignoreColorMode>
+              <Heading
+                className="text-base text-black"
+                size="h3"
+                ignoreColorMode
+              >
                 {selected.name}
               </Heading>
               <ul className="space-y-1 text-xs text-black/70">
@@ -168,7 +176,10 @@ const TeamMapView = ({ teams, className, onExpand }: TeamMapViewProps) => {
                   className="text-sm font-semibold text-black underline underline-offset-4 transition hover:text-black/70"
                 >
                   Get tickets
-                  <span className="sr-only"> for {selected.name} (opens in a new tab)</span>
+                  <span className="sr-only">
+                    {" "}
+                    for {selected.name} (opens in a new tab)
+                  </span>
                 </a>
               ) : (
                 <span
@@ -176,7 +187,10 @@ const TeamMapView = ({ teams, className, onExpand }: TeamMapViewProps) => {
                   className="cursor-not-allowed text-sm font-semibold text-black/70"
                 >
                   Tickets soon
-                  <span className="sr-only"> for {selected.name}: not on sale yet</span>
+                  <span className="sr-only">
+                    {" "}
+                    for {selected.name}: not on sale yet
+                  </span>
                 </span>
               )}
             </div>
@@ -215,7 +229,10 @@ const TeamMap = ({ teams }: TeamMapProps) => {
 
   if (isTestMode) {
     return (
-      <div data-testid="baseball-map" className="space-y-1 rounded-2xl border border-black/10 p-4 dark:border-white/10">
+      <div
+        data-testid="baseball-map"
+        className="space-y-1 rounded-2xl border border-black/10 p-4 dark:border-white/10"
+      >
         {teams.map((team) => (
           <div key={team.slug} data-testid="baseball-marker">
             {team.name}

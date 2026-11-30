@@ -97,10 +97,18 @@ export type CollectionSummary = {
 };
 
 /** `grouping` marks a garment grouping on a department page rather than a Shopify collection. */
-export type CollectionSection = { collection: CollectionSummary; products: ProductListing[]; total: number; grouping?: boolean };
+export type CollectionSection = {
+  collection: CollectionSummary;
+  products: ProductListing[];
+  total: number;
+  grouping?: boolean;
+};
 
 /** Listings broken up by Shopify collection, with `more` holding those in none. */
-export type CatalogSections = { sections: CollectionSection[]; more: ProductListing[] };
+export type CatalogSections = {
+  sections: CollectionSection[];
+  more: ProductListing[];
+};
 
 export type ProductPage = {
   collection: CollectionSummary;
@@ -111,7 +119,11 @@ export type CartLine = {
   id: string;
   merchandise: ProductVariant & {
     /** `href` is the canonical product link, resolved on the server; older saved carts lack it. */
-    product: Pick<Product, "handle" | "title"> & { id?: string; tags?: string[]; href?: string };
+    product: Pick<Product, "handle" | "title"> & {
+      id?: string;
+      tags?: string[];
+      href?: string;
+    };
   };
   quantity: number;
 };
@@ -143,19 +155,21 @@ export type Review = {
   reply?: PublicReviewReply;
 };
 
-export type ReviewsData = {
-  status: "available";
-  averageRating: number;
-  count: number;
-  reviews: Review[];
-  /** Custom public reads only. Later pages are read by this internal numeric product ID, never shown in browser navigation. */
-  productId?: string;
-} | {
-  status: "unavailable";
-  averageRating: 0;
-  count: 0;
-  reviews: [];
-};
+export type ReviewsData =
+  | {
+      status: "available";
+      averageRating: number;
+      count: number;
+      reviews: Review[];
+      /** Custom public reads only. Later pages are read by this internal numeric product ID, never shown in browser navigation. */
+      productId?: string;
+    }
+  | {
+      status: "unavailable";
+      averageRating: 0;
+      count: 0;
+      reviews: [];
+    };
 
 /** A policy written in Shopify Admin → Settings → Policies. `body` is HTML. */
 export type ShopPolicy = {

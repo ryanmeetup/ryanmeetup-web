@@ -1,6 +1,10 @@
 import { getAdminClient } from "@/lib/server/admin-client";
 
-export function attachmentObjectPath(resourceId: string, id: string, fileName: string) {
+export function attachmentObjectPath(
+  resourceId: string,
+  id: string,
+  fileName: string,
+) {
   const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, "-");
   return `${resourceId}/${id}-${safeName}`;
 }
@@ -12,7 +16,8 @@ export async function uploadAttachmentObject(
   mimeType: string,
 ) {
   const admin = getAdminClient();
-  if (!admin) return { error: new Error("Attachment uploads are unavailable.") };
+  if (!admin)
+    return { error: new Error("Attachment uploads are unavailable.") };
   return admin.storage.from(bucket).upload(path, bytes, {
     contentType: mimeType,
     upsert: false,
@@ -28,12 +33,17 @@ export async function removeAttachmentObject(path: string, bucket: string) {
 
 export async function signAttachmentObject(path: string, bucket: string) {
   const admin = getAdminClient();
-  if (!admin) return { data: null, error: new Error("Attachment storage is unavailable.") };
+  if (!admin)
+    return {
+      data: null,
+      error: new Error("Attachment storage is unavailable."),
+    };
   return admin.storage.from(bucket).createSignedUrl(path, 3600);
 }
 
 export async function signAttachmentObjects(paths: string[], bucket: string) {
-  if (!paths.length) return { data: [] as { path: string; signedUrl?: string }[] };
+  if (!paths.length)
+    return { data: [] as { path: string; signedUrl?: string }[] };
   const admin = getAdminClient();
   if (!admin) return { data: [] as { path: string; signedUrl?: string }[] };
   return admin.storage.from(bucket).createSignedUrls(paths, 3600);

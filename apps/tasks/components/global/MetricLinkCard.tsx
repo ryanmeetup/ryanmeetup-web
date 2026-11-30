@@ -52,7 +52,11 @@ export function MetricLinkCard({
           : ""
       } ${active ? "ring-2 ring-black/70 dark:ring-white/75" : ""} ${toneClasses[tone]}`}
     >
-      <MetaLabel as="span" size="2xs" className="relative z-10 flex items-center gap-1 whitespace-nowrap sm:gap-2 sm:text-xs">
+      <MetaLabel
+        as="span"
+        size="2xs"
+        className="relative z-10 flex items-center gap-1 whitespace-nowrap sm:gap-2 sm:text-xs"
+      >
         <span className="shrink-0">{icon}</span>
         <span className="shrink-0 md:hidden">{mobileLabel}</span>
         <span className="hidden shrink-0 md:inline">{label}</span>

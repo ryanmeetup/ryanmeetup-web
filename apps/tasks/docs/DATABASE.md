@@ -35,10 +35,10 @@ Keep every applied file in `supabase/migrations` unchanged. The adjacent
 are shared Tasks migrations. `store_`/`rmt_` migration filenames require an
 explicit registry entry so a new extension cannot silently land on PRD.
 
-| Profile | SQL |
-| --- | --- |
-| RMT | Shared Tasks migrations plus all declared Ryan Meetup extensions, in original version order. |
-| PRD | Shared Tasks migrations only. Excluded versions are neither required nor recorded as applied. |
+| Profile | SQL                                                                                           |
+| ------- | --------------------------------------------------------------------------------------------- |
+| RMT     | Shared Tasks migrations plus all declared Ryan Meetup extensions, in original version order.  |
+| PRD     | Shared Tasks migrations only. Excluded versions are neither required nor recorded as applied. |
 
 The existing RMT CLI directory still contains its complete history, including
 `20261120130000_store_customer_auth_storage.sql`; no rename, history repair, or

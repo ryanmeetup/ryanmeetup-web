@@ -13,7 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AccountErrorPage() {
   const user = await requireWorkspaceUser();
-  const result = await (await createClient())
+  const result = await (
+    await createClient()
+  )
     .from("profiles")
     .select("onboarding_completed")
     .eq("id", user.id)

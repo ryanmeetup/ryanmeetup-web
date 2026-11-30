@@ -120,9 +120,7 @@ export function RecentEmailTable({
       >
         <Card variant="solid" size="none" className="overflow-hidden">
           <div className="border-b border-black/10 px-4 py-3 dark:border-white/10 xl:hidden">
-            <MetaLabel size="2xs">
-              Recent email activity
-            </MetaLabel>
+            <MetaLabel size="2xs">Recent email activity</MetaLabel>
           </div>
           <div className="divide-y divide-black/10 dark:divide-white/10 xl:hidden">
             {visibleEmails.map((email) => (
@@ -160,7 +158,8 @@ export function RecentEmailTable({
               </article>
             ))}
             {visibleEmails.length === 0 && (
-              <EmptyState icon={<FiMail />}
+              <EmptyState
+                icon={<FiMail />}
                 variant="plain"
                 message={
                   emails.length === 0
@@ -233,7 +232,8 @@ export function RecentEmailTable({
                 {visibleEmails.length === 0 && (
                   <tr>
                     <td colSpan={4}>
-                      <EmptyState icon={<FiMail />}
+                      <EmptyState
+                        icon={<FiMail />}
                         variant="plain"
                         message={
                           emails.length === 0

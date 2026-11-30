@@ -1,9 +1,16 @@
 import type { VerifiedReviewPurchase } from "@ryanmeetup/reviews";
 import type { CustomerAccountSession } from "./customer-account/storage";
-import { lookupRecentReviewablePurchases, lookupReviewBuyerName, lookupReviewablePurchases } from "./customer-account/review-lookups";
+import {
+  lookupRecentReviewablePurchases,
+  lookupReviewBuyerName,
+  lookupReviewablePurchases,
+} from "./customer-account/review-lookups";
 
 /** A purchased line the signed-in buyer may review, with a label and order name safe to show them. */
-export type ReviewablePurchaseLine = VerifiedReviewPurchase & { label: string; orderLabel: string };
+export type ReviewablePurchaseLine = VerifiedReviewPurchase & {
+  label: string;
+  orderLabel: string;
+};
 
 /**
  * Why a buyer has nothing to review for a product. `not_shipped` will open on
@@ -17,11 +24,18 @@ export type ReviewNoneReason = "not_purchased" | "not_shipped" | "needs_help";
  * means the lookup itself failed and may succeed on retry, never "bought nothing".
  */
 export type ReviewEligibility =
-  | { status: "eligible"; buyer: { firstName: string | null; lastName: string | null }; purchases: ReviewablePurchaseLine[] }
+  | {
+      status: "eligible";
+      buyer: { firstName: string | null; lastName: string | null };
+      purchases: ReviewablePurchaseLine[];
+    }
   | { status: "none"; reason: ReviewNoneReason }
   | { status: "unavailable" };
 
-export type ReviewEligibilityLookup = (session: CustomerAccountSession, productId: string) => Promise<ReviewEligibility>;
+export type ReviewEligibilityLookup = (
+  session: CustomerAccountSession,
+  productId: string,
+) => Promise<ReviewEligibility>;
 
 /**
  * Exact-line eligibility from the Shopify Customer Account API: the buyer's
@@ -30,10 +44,16 @@ export type ReviewEligibilityLookup = (session: CustomerAccountSession, productI
  * The adapter rereads encrypted session storage, scans bounded customer order
  * references, verifies matching orders, and checks the session again at the end.
  */
-export const findReviewablePurchases: ReviewEligibilityLookup = lookupReviewablePurchases;
+export const findReviewablePurchases: ReviewEligibilityLookup =
+  lookupReviewablePurchases;
 
-export type ReviewBuyerName = { firstName: string | null; lastName: string | null };
-export type ReviewBuyerNameLookup = (session: CustomerAccountSession) => Promise<ReviewBuyerName | null>;
+export type ReviewBuyerName = {
+  firstName: string | null;
+  lastName: string | null;
+};
+export type ReviewBuyerNameLookup = (
+  session: CustomerAccountSession,
+) => Promise<ReviewBuyerName | null>;
 
 /**
  * The signed-in buyer's name from the Shopify Customer Account API, for

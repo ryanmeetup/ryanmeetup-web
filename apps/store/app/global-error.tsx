@@ -8,7 +8,13 @@ import "./globals.css";
  * Replaces the root layout when the layout itself fails, so it brings its own
  * document, styles, and theme. Like the rest of the store, it is always dark.
  */
-export default function GlobalError({ error, retry }: { error: unknown; retry: () => void }) {
+export default function GlobalError({
+  error,
+  retry,
+}: {
+  error: unknown;
+  retry: () => void;
+}) {
   return (
     <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
       <body className="antialiased">

@@ -63,10 +63,7 @@ export function PageHeader({
             of their own. Inline boxes ride along with the last word instead. */}
         <Heading
           size="h1"
-          className={clsx(
-            "wrap-anywhere text-page-title",
-            kicker && "mt-2",
-          )}
+          className={clsx("wrap-anywhere text-page-title", kicker && "mt-2")}
         >
           {/* Muted so the icon labels the page without competing with it. */}
           {Icon && (
@@ -88,9 +85,7 @@ export function PageHeader({
             </span>
           )}
         </Heading>
-        {description && (
-          <Text className="mt-2 text-body">{description}</Text>
-        )}
+        {description && <Text className="mt-2 text-body">{description}</Text>}
       </div>
       {/*
         `shrink-0` is load-bearing. The actions sit behind `sm:justify-end` at

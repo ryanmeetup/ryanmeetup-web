@@ -17,12 +17,7 @@ import { buildTaskDigest, taskDigestCount } from "@/lib/tasks/task-digest";
 import { errorMessage } from "../presentation";
 
 export type DigestRunOutcome =
-  | "sent"
-  | "empty"
-  | "off_schedule"
-  | "paused"
-  | "unconfigured"
-  | "failed";
+  "sent" | "empty" | "off_schedule" | "paused" | "unconfigured" | "failed";
 
 export type DigestRunResult = {
   outcome: DigestRunOutcome;
@@ -152,11 +147,9 @@ export async function runTaskDigest({
     admin.from("task_assignees").select("task_id,profile_id"),
   ]);
   if (taskResult.error || profileResult.error || assigneeResult.error) {
-    const detail = (
-      taskResult.error ??
+    const detail = (taskResult.error ??
       profileResult.error ??
-      assigneeResult.error
-    )!.message;
+      assigneeResult.error)!.message;
     await recordDigestRun({
       outcome: "failed",
       source,

@@ -9,8 +9,12 @@ import { getReviewWriteLimiter } from "@/lib/review-write-limits";
 /** Collection authenticates the buyer and checks eligibility server-side. */
 export async function POST(request: Request) {
   return submitCustomReview(request, {
-    loadSession: () => getCustomerAccountSession(request), findPurchases: findReviewablePurchases,
-    findBuyerName, findProductTitle: getProductTitleById, backend: getReviewBackend(),
-    photosEnabled: reviewPhotosEnabled(), limitWrites: getReviewWriteLimiter(),
+    loadSession: () => getCustomerAccountSession(request),
+    findPurchases: findReviewablePurchases,
+    findBuyerName,
+    findProductTitle: getProductTitleById,
+    backend: getReviewBackend(),
+    photosEnabled: reviewPhotosEnabled(),
+    limitWrites: getReviewWriteLimiter(),
   });
 }

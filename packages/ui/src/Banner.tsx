@@ -47,8 +47,16 @@ export function Banner({
       <div
         className={`flex w-full ${mobileInline ? "flex-row items-center justify-between gap-3" : "flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"} ${contentClassName ?? ""}`}
       >
-        <div className={`flex min-w-0 gap-2 text-left ${iconAlign === "start" ? "items-start" : "items-center"}`}>
-          {icon && <span className={`shrink-0 ${iconAlign === "start" ? "mt-0.5" : ""}`}>{icon}</span>}
+        <div
+          className={`flex min-w-0 gap-2 text-left ${iconAlign === "start" ? "items-start" : "items-center"}`}
+        >
+          {icon && (
+            <span
+              className={`shrink-0 ${iconAlign === "start" ? "mt-0.5" : ""}`}
+            >
+              {icon}
+            </span>
+          )}
           <div className="min-w-0">
             {title && <p className="font-semibold">{title}</p>}
             {children && <div>{children}</div>}

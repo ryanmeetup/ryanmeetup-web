@@ -60,11 +60,7 @@ export default function ErrorPage({
               Reference: <code>{error.digest}</code>
             </p>
           ) : null}
-          <Button
-            type="button"
-            size="md"
-            onClick={retry}
-          >
+          <Button type="button" size="md" onClick={retry}>
             Try again
           </Button>
         </div>

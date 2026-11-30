@@ -117,7 +117,11 @@ export function InclusionFilterMenu({
             return (
               <Fragment key={option.value}>
                 {showGroup && (
-                  <MetaLabel as="div" size="2xs" className="mb-1 mt-2 flex items-center gap-2 border-b border-black/10 px-2 pb-2 first:mt-0 dark:border-white/10">
+                  <MetaLabel
+                    as="div"
+                    size="2xs"
+                    className="mb-1 mt-2 flex items-center gap-2 border-b border-black/10 px-2 pb-2 first:mt-0 dark:border-white/10"
+                  >
                     {option.group?.icon}
                     {option.group?.color && (
                       <i

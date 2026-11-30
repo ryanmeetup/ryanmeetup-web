@@ -40,14 +40,14 @@ validated and return safe errors. The server lives in
 version parsing live in `apps/tasks/lib/api-schema/store-review-moderation.ts`
 and `apps/tasks/lib/store-reviews/moderation.ts`.
 
-| Method / route | Fields or query | Result |
-| --- | --- | --- |
-| `GET /api/admin/reviews` | `filter` (default pending), optional numeric `productId`; paging requires both `afterCreatedAt` and `afterId`. No duplicate/extra query keys. | Up to twenty reviews, product options and a next cursor. Uses `store_review_moderation_page_v5` and `store_review_moderation_products`. |
-| `POST /api/admin/reviews` | Exactly `action`, `reviewId`, `expectedUpdatedAt`, `revisionId`, `note`. | `{saved:true}` after transactional decision/audit. |
-| `PATCH /api/admin/reviews` | Exactly `reviewId`, `expectedUpdatedAt`, `body`. Nonempty normalized body sets a reply; explicit null removes it. | `{saved:true}` after transactional reply/audit. |
-| `GET /api/admin/reviews/photos` | Exactly `reviewId`, `revisionId`, `photoId`, `expectedUpdatedAt`. | Owner-only verified WebP preview; old versions become unavailable. |
-| `POST /api/admin/reviews/photos` | Those four fields plus `action` (`approve`/`reject`) and nullable `note`; reject requires a private reason. | Atomic independent media decision/audit/version update. |
-| `DELETE /api/admin/reviews` | Exactly `reviewId`, `expectedUpdatedAt`, `reason`, nullable `note` up to 1,000 characters. | `{deleted:true,photosRemoved:boolean}`; stale/missing review returns 409. |
+| Method / route                   | Fields or query                                                                                                                               | Result                                                                                                                                  |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/admin/reviews`         | `filter` (default pending), optional numeric `productId`; paging requires both `afterCreatedAt` and `afterId`. No duplicate/extra query keys. | Up to twenty reviews, product options and a next cursor. Uses `store_review_moderation_page_v5` and `store_review_moderation_products`. |
+| `POST /api/admin/reviews`        | Exactly `action`, `reviewId`, `expectedUpdatedAt`, `revisionId`, `note`.                                                                      | `{saved:true}` after transactional decision/audit.                                                                                      |
+| `PATCH /api/admin/reviews`       | Exactly `reviewId`, `expectedUpdatedAt`, `body`. Nonempty normalized body sets a reply; explicit null removes it.                             | `{saved:true}` after transactional reply/audit.                                                                                         |
+| `GET /api/admin/reviews/photos`  | Exactly `reviewId`, `revisionId`, `photoId`, `expectedUpdatedAt`.                                                                             | Owner-only verified WebP preview; old versions become unavailable.                                                                      |
+| `POST /api/admin/reviews/photos` | Those four fields plus `action` (`approve`/`reject`) and nullable `note`; reject requires a private reason.                                   | Atomic independent media decision/audit/version update.                                                                                 |
+| `DELETE /api/admin/reviews`      | Exactly `reviewId`, `expectedUpdatedAt`, `reason`, nullable `note` up to 1,000 characters.                                                    | `{deleted:true,photosRemoved:boolean}`; stale/missing review returns 409.                                                               |
 
 **Keep all six fractional timestamp digits.** Do not round-trip concurrency
 versions through JavaScript `Date`. A stale version or superseded action returns

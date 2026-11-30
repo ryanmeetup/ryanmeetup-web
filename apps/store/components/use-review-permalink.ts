@@ -17,11 +17,17 @@ const readHash = () => reviewIdFromHash(window.location.hash);
 const serverHash = () => null;
 
 /** Opens a permalinked review: on screen already, or the page storage says holds it, through the same approved-only reads. */
-export function useReviewPermalink(data: ReviewsData, list: ReturnType<typeof usePublicReviews>) {
+export function useReviewPermalink(
+  data: ReviewsData,
+  list: ReturnType<typeof usePublicReviews>,
+) {
   const target = useSyncExternalStore(subscribeToHash, readHash, serverHash);
   const opened = useRef<{ target: string; data: ReviewsData } | null>(null);
   const looked = useRef<{ target: string; data: ReviewsData } | null>(null);
-  const [lookup, setLookup] = useState<{ target: string; status: "finding" | "missing" } | null>(null);
+  const [lookup, setLookup] = useState<{
+    target: string;
+    status: "finding" | "missing";
+  } | null>(null);
   const { reviews, pending, error, focusReview } = list;
 
   useEffect(() => {
@@ -30,7 +36,13 @@ export function useReviewPermalink(data: ReviewsData, list: ReturnType<typeof us
       looked.current = null;
       return;
     }
-    if ((opened.current?.target === target && opened.current.data === data) || data.status !== "available" || pending || error) return;
+    if (
+      (opened.current?.target === target && opened.current.data === data) ||
+      data.status !== "available" ||
+      pending ||
+      error
+    )
+      return;
     const element = document.getElementById(reviewAnchorId(target));
     if (element) {
       opened.current = { target, data };
@@ -38,7 +50,8 @@ export function useReviewPermalink(data: ReviewsData, list: ReturnType<typeof us
       element.focus({ preventScroll: true });
       return;
     }
-    if (looked.current?.target === target && looked.current.data === data) return;
+    if (looked.current?.target === target && looked.current.data === data)
+      return;
     looked.current = { target, data };
     setLookup({ target, status: "finding" });
     void focusReview(target).then((found) => {
@@ -52,6 +65,9 @@ export function useReviewPermalink(data: ReviewsData, list: ReturnType<typeof us
   return {
     target,
     finding: current === "finding",
-    message: current === "missing" ? "This review is no longer available on this product page." : "",
+    message:
+      current === "missing"
+        ? "This review is no longer available on this product page."
+        : "",
   };
 }

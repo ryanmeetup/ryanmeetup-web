@@ -133,7 +133,8 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setPaused(false);
       }}
     >
       <div className="pointer-events-none absolute inset-y-6 left-2 z-0 w-16 -translate-x-1 overflow-hidden rounded-2xl border border-white/20 bg-black/10 opacity-60 shadow-lg sm:inset-y-8 sm:left-3 sm:w-20 sm:-translate-x-2">
@@ -196,7 +197,10 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
                 {slide.fit === "contain" && (
                   // Blur fades to transparent at its edges; the opaque base keeps
                   // the peek thumbnails behind the slide from showing through.
-                  <div className="absolute inset-0 overflow-hidden bg-neutral-900" aria-hidden="true">
+                  <div
+                    className="absolute inset-0 overflow-hidden bg-neutral-900"
+                    aria-hidden="true"
+                  >
                     <NextImage
                       className="scale-125 object-cover blur-2xl brightness-75"
                       src={slide.src}
@@ -239,7 +243,9 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
               <span className="sm:hidden">
                 {items[activeSlide].mobileTitle ?? items[activeSlide].title}
               </span>
-              <span className="hidden sm:inline">{items[activeSlide].title}</span>
+              <span className="hidden sm:inline">
+                {items[activeSlide].title}
+              </span>
             </Pill>
           )}
           {items[activeSlide]?.city && (

@@ -29,9 +29,13 @@ test("paginates teams with tickets and merch on mobile", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: /Tickets for Manchester Ryanlanders/ }),
   ).toHaveAttribute("href", "https://example.com/tickets/manchester");
-  await expect(page.getByRole("link", { name: /Classic Jersey/ })).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Every Ryan Baseball Classic night includes..." }),
+    page.getByRole("link", { name: /Classic Jersey/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Every Ryan Baseball Classic night includes...",
+    }),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "See the map" })).toHaveAttribute(
     "href",
@@ -52,7 +56,9 @@ test("paginates teams with tickets and merch on mobile", async ({ page }) => {
 
   const pagination = page.getByRole("navigation", { name: "teams pagination" });
   await expect(pagination).toContainText("Showing 1–5 of 6 teams");
-  await pagination.getByRole("button", { name: "Next page", exact: true }).click();
+  await pagination
+    .getByRole("button", { name: "Next page", exact: true })
+    .click();
   await expect(page).toHaveURL(/page=2/);
   await expect(teamCards(page)).toHaveCount(1);
   await expect(teamCards(page).first()).toContainText("Sacramento River Ryans");
@@ -69,7 +75,9 @@ test("paginates teams with tickets and merch on mobile", async ({ page }) => {
   await expect(pagination).toContainText("Page 1 of 2");
 });
 
-test("a state without a team shows the team that covers it", async ({ page }) => {
+test("a state without a team shows the team that covers it", async ({
+  page,
+}) => {
   await page.goto("/baseball?state=VT");
 
   await expect(teamCards(page)).toHaveCount(1);
@@ -87,8 +95,12 @@ test("mobile puts game results before night details, merch, and the map", async 
   await expect(
     page.locator('a[href="#find"]').filter({ hasText: "Find your game" }),
   ).toBeInViewport();
-  await expect(page.getByRole("link", { name: "Sing the anthem" })).toBeInViewport();
-  await expect(page.getByRole("button", { name: "Photo albums" })).toBeInViewport();
+  await expect(
+    page.getByRole("link", { name: "Sing the anthem" }),
+  ).toBeInViewport();
+  await expect(
+    page.getByRole("button", { name: "Photo albums" }),
+  ).toBeInViewport();
 
   const topOf = async (selector: string) => {
     const box = await page.locator(selector).boundingBox();
@@ -145,7 +157,9 @@ test("desktop map stays visible when the mobile map is collapsed", async ({
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(page.getByTestId("baseball-map")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Show team map" })).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: "Show team map" }),
+  ).toBeHidden();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByTestId("baseball-map")).toHaveCount(0);
@@ -175,7 +189,10 @@ for (const width of [390, 1280]) {
       await expect(nav).toBeInViewport();
     }
 
-    const details = nav.getByRole("link", { name: "Night details", exact: true });
+    const details = nav.getByRole("link", {
+      name: "Night details",
+      exact: true,
+    });
     await details.focus();
     await details.press("Enter");
     await expect(page).toHaveURL("/baseball?state=VT#includes");
@@ -212,7 +229,9 @@ test("zip search lists nearby teams, nearest first", async ({ page }) => {
   await expect(page.getByText("Columbus Clip-Ryans")).toHaveCount(0);
 });
 
-test("zip search far from every team offers the nearest ones", async ({ page }) => {
+test("zip search far from every team offers the nearest ones", async ({
+  page,
+}) => {
   // An old ?zip= link still works, and moves to ?q=.
   await page.goto("/baseball?zip=05401");
   await expect(page).toHaveURL(/q=05401/);
@@ -229,12 +248,16 @@ test("a Canadian postal code searches near it", async ({ page }) => {
 
   const search = page.getByLabel("Search teams");
   await search.fill("V6B");
-  await expect(page.getByText("Enter your full postal code, like V6B 1A1.")).toBeVisible();
+  await expect(
+    page.getByText("Enter your full postal code, like V6B 1A1."),
+  ).toBeVisible();
 
   await search.fill("v6b1a1");
   await expect(page).toHaveURL(/q=v6b1a1/);
   await expect(
-    page.getByText(/No teams within 120 miles of Vancouver, British Columbia, Canada/),
+    page.getByText(
+      /No teams within 120 miles of Vancouver, British Columbia, Canada/,
+    ),
   ).toBeVisible();
   await expect(teamCards(page)).toHaveCount(2);
 });

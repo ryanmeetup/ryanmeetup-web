@@ -52,7 +52,9 @@ test("dropdown options include served places", () => {
   const states = getStateOptions(teams);
   expect(states).toContainEqual({ value: "VT", label: "Vermont" });
   expect(states.map((option) => option.label)).toEqual(
-    [...states.map((option) => option.label)].sort((a, b) => a.localeCompare(b)),
+    [...states.map((option) => option.label)].sort((a, b) =>
+      a.localeCompare(b),
+    ),
   );
   expect(getCityOptions(teams)).toContainEqual({
     value: "burlington",
@@ -161,19 +163,32 @@ test("a few digits or a postal prefix read as a code still being typed", () => {
 });
 
 test("season stats count teams, host states, countries, and distinct nights", () => {
-  expect(getSeasonStats(teams)).toEqual({ teams: 6, states: 6, countries: 1, nights: 5 });
-  expect(getSeasonStats([])).toEqual({ teams: 0, states: 0, countries: 0, nights: 0 });
+  expect(getSeasonStats(teams)).toEqual({
+    teams: 6,
+    states: 6,
+    countries: 1,
+    nights: 5,
+  });
+  expect(getSeasonStats([])).toEqual({
+    teams: 0,
+    states: 0,
+    countries: 0,
+    nights: 0,
+  });
   // A Canadian team adds a country, not a state.
   const vancouver = { ...teams[0], slug: "vancouver", state: "BC" };
-  expect(getSeasonStats([...teams, vancouver])).toMatchObject({ states: 6, countries: 2 });
+  expect(getSeasonStats([...teams, vancouver])).toMatchObject({
+    states: 6,
+    countries: 2,
+  });
 });
 
 test("provinces read as their full names", () => {
   expect(getStateName("BC")).toBe("British Columbia");
   expect(getStateName("nh")).toBe("New Hampshire");
-  expect(getStateOptions([{ ...teams[0], state: "BC", servesStates: [] }])).toEqual([
-    { value: "BC", label: "British Columbia" },
-  ]);
+  expect(
+    getStateOptions([{ ...teams[0], state: "BC", servesStates: [] }]),
+  ).toEqual([{ value: "BC", label: "British Columbia" }]);
 });
 
 test("states and provinces group by country once both are listed", () => {
@@ -188,5 +203,7 @@ test("states and provinces group by country once both are listed", () => {
   });
   expect(options[0].group).toEqual({ label: "United States" });
   // Without a province, there's nothing to group.
-  expect(getStateOptions(teams).every((option) => !("group" in option))).toBe(true);
+  expect(getStateOptions(teams).every((option) => !("group" in option))).toBe(
+    true,
+  );
 });

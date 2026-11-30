@@ -2,7 +2,13 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { Button, DisclosureCard, IconButton, Tooltip, SkeletonBar } from "@ryanmeetup/ui";
+import {
+  Button,
+  DisclosureCard,
+  IconButton,
+  Tooltip,
+  SkeletonBar,
+} from "@ryanmeetup/ui";
 import {
   FiExternalLink,
   FiFile,

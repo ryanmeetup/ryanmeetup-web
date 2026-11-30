@@ -57,7 +57,13 @@ const Breadcrumbs = ({
                   }
                 >
                   {crumb.icon}
-                  <span className={compact ? "truncate tracking-wide" : "title truncate tracking-wide"}>
+                  <span
+                    className={
+                      compact
+                        ? "truncate tracking-wide"
+                        : "title truncate tracking-wide"
+                    }
+                  >
                     {crumb.title}
                   </span>
                 </span>
@@ -85,7 +91,10 @@ const Breadcrumbs = ({
               )}
 
               {index !== crumbs.length - 1 && (
-                <span aria-hidden className="shrink-0 text-black/50 dark:text-white/50">
+                <span
+                  aria-hidden
+                  className="shrink-0 text-black/50 dark:text-white/50"
+                >
                   /
                 </span>
               )}

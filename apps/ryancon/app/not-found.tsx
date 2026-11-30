@@ -14,7 +14,13 @@ export default function NotFound() {
     <Layout headerClassName="overflow-hidden">
       <div className="grid min-h-[65vh] items-center py-4 sm:py-8 lg:py-12">
         <NotFoundCard
-          title={<>Wrong room.<br />Right crowd.</>}
+          title={
+            <>
+              Wrong room.
+              <br />
+              Right crowd.
+            </>
+          }
           description="We couldn’t find this page. The RyanCon details are right this way."
           primaryAction={{ href: "/about", label: "Explore RyanCon" }}
           secondaryAction={{ href: "/", label: "RyanCon home" }}

@@ -9,11 +9,19 @@ export function serializeJsonLd(data: object) {
 export const STORE_ID = `${SITE_URL}/#store`;
 export const BRAND = { "@type": "Brand", name: "Ryan Meetup" } as const;
 /** The store by name as well as by `@id`, since only the home page carries its full node. */
-export const SELLER = { "@type": "OnlineStore", "@id": STORE_ID, name: SITE_NAME, url: SITE_URL } as const;
+export const SELLER = {
+  "@type": "OnlineStore",
+  "@id": STORE_ID,
+  name: SITE_NAME,
+  url: SITE_URL,
+} as const;
 
 /** The parent organization, described in full on RyanMeetup.com. */
-const ryanMeetup = { "@type": "Organization", name: "Ryan Meetup", url: "https://ryanmeetup.com" };
-
+const ryanMeetup = {
+  "@type": "Organization",
+  name: "Ryan Meetup",
+  url: "https://ryanmeetup.com",
+};
 
 /** Google reads at most this many countries in one return policy. */
 const maxPolicyCountries = 50;
@@ -25,7 +33,11 @@ const maxPolicyCountries = 50;
  */
 export function buildReturnPolicy(shippingCountries: string[]) {
   const applicableCountry = [...new Set(shippingCountries)];
-  if (!applicableCountry.length || applicableCountry.length > maxPolicyCountries) return null;
+  if (
+    !applicableCountry.length ||
+    applicableCountry.length > maxPolicyCountries
+  )
+    return null;
   return {
     "@type": "MerchantReturnPolicy",
     applicableCountry,

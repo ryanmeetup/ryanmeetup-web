@@ -122,7 +122,9 @@ export function TaskHeaderActions({
                 <>
                   <MetaLabel
                     id="mobile-account-menu-account"
-                    as="div" size="2xs" className="px-3 pb-1 pt-1"
+                    as="div"
+                    size="2xs"
+                    className="px-3 pb-1 pt-1"
                   >
                     Account
                   </MetaLabel>
@@ -150,7 +152,9 @@ export function TaskHeaderActions({
                   <DropdownMenuSeparator />
                   <MetaLabel
                     id="mobile-account-menu-admin"
-                    as="div" size="2xs" className="px-3 pb-1 pt-1"
+                    as="div"
+                    size="2xs"
+                    className="px-3 pb-1 pt-1"
                   >
                     Admin
                   </MetaLabel>
@@ -164,7 +168,9 @@ export function TaskHeaderActions({
               <DropdownMenuSeparator />
               <MetaLabel
                 id="mobile-account-menu-preferences"
-                as="div" size="2xs" className="px-3 pb-1 pt-1"
+                as="div"
+                size="2xs"
+                className="px-3 pb-1 pt-1"
               >
                 Preferences
               </MetaLabel>

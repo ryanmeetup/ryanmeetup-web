@@ -32,7 +32,13 @@ export function BugReportBanner() {
       title="Ryan-tested, not yet Ryan-proofed."
       action={
         <div className="flex items-center gap-2">
-          <Button.Link href={getBugReportHref(pathname)} variant="secondary" size="sm" leftIcon={<LuBug aria-hidden />} className="whitespace-nowrap">
+          <Button.Link
+            href={getBugReportHref(pathname)}
+            variant="secondary"
+            size="sm"
+            leftIcon={<LuBug aria-hidden />}
+            className="whitespace-nowrap"
+          >
             Report a bug
           </Button.Link>
           <IconButton label="Dismiss" tooltip={false} onClick={dismiss}>
@@ -41,7 +47,10 @@ export function BugReportBanner() {
         </div>
       }
     >
-      <p className="font-normal">See something broken or weird? Report it to help us keep improving the store. We’ll send you a discount code as a thanks.</p>
+      <p className="font-normal">
+        See something broken or weird? Report it to help us keep improving the
+        store. We’ll send you a discount code as a thanks.
+      </p>
     </Banner>
   );
 }

@@ -55,7 +55,9 @@ describe("RMT read API client", () => {
       "https://tasks.ryanmeetup.com/api/mcp/v1/query",
       expect.objectContaining({
         method: "POST",
-        headers: expect.objectContaining({ Authorization: `Bearer ${"t".repeat(32)}` }),
+        headers: expect.objectContaining({
+          Authorization: `Bearer ${"t".repeat(32)}`,
+        }),
         body: JSON.stringify({ action: "list_tasks", params: { limit: 10 } }),
       }),
     );
@@ -63,16 +65,23 @@ describe("RMT read API client", () => {
 
   it("surfaces safe API errors", async () => {
     const request = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify({ error: "A valid MCP read token is required." }), {
-        status: 401,
-        headers: { "Content-Type": "application/json" },
-      }),
+      new Response(
+        JSON.stringify({ error: "A valid MCP read token is required." }),
+        {
+          status: 401,
+          headers: { "Content-Type": "application/json" },
+        },
+      ),
     );
     await expect(
-      callRmtReadApi("get_workspace_overview", {}, {
-        fetch: request,
-        token: "t".repeat(32),
-      }),
+      callRmtReadApi(
+        "get_workspace_overview",
+        {},
+        {
+          fetch: request,
+          token: "t".repeat(32),
+        },
+      ),
     ).rejects.toThrow(/valid MCP read token/);
   });
 
@@ -81,10 +90,14 @@ describe("RMT read API client", () => {
     const request = vi.fn().mockRejectedValue(cause);
 
     await expect(
-      callRmtReadApi("list_tasks", {}, {
-        fetch: request,
-        token: "t".repeat(32),
-      }),
+      callRmtReadApi(
+        "list_tasks",
+        {},
+        {
+          fetch: request,
+          token: "t".repeat(32),
+        },
+      ),
     ).rejects.toMatchObject({
       message: "RMT Tasks could not be reached: Connection closed",
       cause,

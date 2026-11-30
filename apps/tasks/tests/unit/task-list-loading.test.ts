@@ -50,8 +50,12 @@ describe("task list loading", () => {
 
       expect(markup).not.toContain(staleTask.title);
       expect(markup.match(/data-task-list-skeleton=""/g)).toHaveLength(20);
-      expect(markup.match(/data-task-list-skeleton="" class="h-14"/g)).toHaveLength(10);
-      expect(markup.match(/data-task-list-skeleton="" class="h-24 p-4"/g)).toHaveLength(10);
+      expect(
+        markup.match(/data-task-list-skeleton="" class="h-14"/g),
+      ).toHaveLength(10);
+      expect(
+        markup.match(/data-task-list-skeleton="" class="h-24 p-4"/g),
+      ).toHaveLength(10);
       expect(markup).toContain('role="status">Loading tasks</span>');
       expect(markup).toContain('aria-busy="true"');
     },

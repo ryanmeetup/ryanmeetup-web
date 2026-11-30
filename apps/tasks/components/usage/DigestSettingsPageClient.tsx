@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { editorPageContentClassName, WorkspacePageShell } from "@/components/global";
+import {
+  editorPageContentClassName,
+  WorkspacePageShell,
+} from "@/components/global";
 import type { DigestSettings } from "@/lib/digest/digest-settings";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import { DigestCadenceModal } from "./DigestCadenceModal";
@@ -25,7 +28,8 @@ export function DigestSettingsPageClient({
   const [data, setData] = useState(initialData);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const router = useRouter();
-  const Editor = editor === "cadence" ? DigestCadenceModal : DigestStructureModal;
+  const Editor =
+    editor === "cadence" ? DigestCadenceModal : DigestStructureModal;
 
   return (
     <WorkspacePageShell

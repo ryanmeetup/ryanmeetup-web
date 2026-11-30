@@ -276,7 +276,9 @@ export async function getGoogleCalendarEvent(
 ) {
   const token = await accessToken(connection);
   const url = new URL(eventUrl(connection, eventId));
-  url.search = new URLSearchParams({ timeZone: WORKSPACE_TIME_ZONE }).toString();
+  url.search = new URLSearchParams({
+    timeZone: WORKSPACE_TIME_ZONE,
+  }).toString();
   const response = await fetch(url, {
     headers: { Authorization: `Bearer ${token}` },
     cache: "no-store",

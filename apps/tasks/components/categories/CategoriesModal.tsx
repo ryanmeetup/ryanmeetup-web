@@ -1038,7 +1038,9 @@ export function CategoriesModal({
                           : "Try another name or include categories with a different status."
                       }
                       action={
-                        query.trim() || (categoryStatus !== "all" && data.categories.length > 0) ? (
+                        query.trim() ||
+                        (categoryStatus !== "all" &&
+                          data.categories.length > 0) ? (
                           <Button
                             size="sm"
                             variant="secondary"

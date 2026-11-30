@@ -16,12 +16,48 @@ export type RyanMeetupSocialProfile = {
 };
 
 export const ryanMeetupSocialProfiles: readonly RyanMeetupSocialProfile[] = [
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/ryanmeetup/", ctaVerb: "Follow", kind: "social" },
-  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/ryanmeetup/", ctaVerb: "Follow", kind: "social" },
-  { id: "partiful", label: "Partiful", href: "https://partiful.com/u/sJG4HpH0wS3ZA3YkzaL5", ctaVerb: "Follow", kind: "events" },
-  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@ryanmeetup", ctaVerb: "Subscribe to", kind: "social" },
-  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@ryanmeetup/", ctaVerb: "Follow", kind: "social" },
-  { id: "threads", label: "Threads", href: "https://www.threads.net/@ryanmeetup", ctaVerb: "Follow", kind: "social" },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/ryanmeetup/",
+    ctaVerb: "Follow",
+    kind: "social",
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: "https://www.facebook.com/ryanmeetup/",
+    ctaVerb: "Follow",
+    kind: "social",
+  },
+  {
+    id: "partiful",
+    label: "Partiful",
+    href: "https://partiful.com/u/sJG4HpH0wS3ZA3YkzaL5",
+    ctaVerb: "Follow",
+    kind: "events",
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    href: "https://www.youtube.com/@ryanmeetup",
+    ctaVerb: "Subscribe to",
+    kind: "social",
+  },
+  {
+    id: "tiktok",
+    label: "TikTok",
+    href: "https://www.tiktok.com/@ryanmeetup/",
+    ctaVerb: "Follow",
+    kind: "social",
+  },
+  {
+    id: "threads",
+    label: "Threads",
+    href: "https://www.threads.net/@ryanmeetup",
+    ctaVerb: "Follow",
+    kind: "social",
+  },
 ];
 
 /** Each profile's URL by id, for code that needs one specific profile. */

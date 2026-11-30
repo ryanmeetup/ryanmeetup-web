@@ -218,7 +218,9 @@ const Highlights = (props: HighlightsProps) => {
                 {item.icon}
               </span>
               {/* Only the title is a label; the link beside it stays sentence case. */}
-              <span className="flex-1 uppercase tracking-caps-tight">{item.title}</span>
+              <span className="flex-1 uppercase tracking-caps-tight">
+                {item.title}
+              </span>
               <NextLink
                 href={item.href}
                 className="hidden xl:inline-flex items-center gap-2 text-xs font-semibold text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"

@@ -117,12 +117,16 @@ export function revokeRydGoogle(connection: RydGoogleIntegrationRow) {
 
 // No Next cache, database storage, or media retention. Keys include the current
 // credential and connection revision; callers still authorize every request.
-const tokens = createRydGoogleReadCache<string>({ ttlMs: 10_000, maxEntries: 4 });
+const tokens = createRydGoogleReadCache<string>({
+  ttlMs: 10_000,
+  maxEntries: 4,
+});
 const forms = createRydGoogleReadCache<RydFormRead>({
   ttlMs: 10_000,
   maxEntries: 2,
   // Large forms still share an in-flight read, without retaining its result.
-  retain: (value) => Buffer.byteLength(JSON.stringify(value)) <= 4 * 1024 * 1024,
+  retain: (value) =>
+    Buffer.byteLength(JSON.stringify(value)) <= 4 * 1024 * 1024,
 });
 
 function connectionKey(connection: RydGoogleIntegrationRow) {
@@ -142,7 +146,11 @@ function token(connection: RydGoogleIntegrationRow, signal?: AbortSignal) {
   return tokens.read(
     connectionKey(connection),
     (sharedSignal) =>
-      googleAccessToken(connection.encrypted_refresh_token, SERVICE, sharedSignal),
+      googleAccessToken(
+        connection.encrypted_refresh_token,
+        SERVICE,
+        sharedSignal,
+      ),
     { signal },
   );
 }
@@ -152,7 +160,11 @@ type ResponsePage = {
   nextPageToken?: string;
 };
 
-async function readForm(accessToken: string, formId: string, signal: AbortSignal) {
+async function readForm(
+  accessToken: string,
+  formId: string,
+  signal: AbortSignal,
+) {
   const headers = { Authorization: `Bearer ${accessToken}` };
   const base = `${FORMS_URL}/${encodeURIComponent(formId)}`;
   const form = await googleJson<GoogleForm>(base, { headers, signal }, SERVICE);
@@ -200,7 +212,9 @@ export async function readRydSubmissions(
       return {
         submissions: parseRydFormResponses(form, responses),
         title:
-          form.info?.title || form.info?.documentTitle || "RY-dentification form",
+          form.info?.title ||
+          form.info?.documentTitle ||
+          "RY-dentification form",
         warnings: inspectRydForm(form).warnings,
       };
     },

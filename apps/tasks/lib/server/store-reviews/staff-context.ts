@@ -13,7 +13,13 @@ export async function storeReviewStaffContext() {
   const owner = await privilegedContext({ owner: true });
   if ("response" in owner) return owner;
   const scope = getStoreCustomerAuthScope();
-  return scope ? { ...owner, shopId: scope.shopId } : {
-    response: apiError(503, "SERVICE_UNAVAILABLE", "Store review moderation is not configured for this instance."),
-  };
+  return scope
+    ? { ...owner, shopId: scope.shopId }
+    : {
+        response: apiError(
+          503,
+          "SERVICE_UNAVAILABLE",
+          "Store review moderation is not configured for this instance.",
+        ),
+      };
 }

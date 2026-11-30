@@ -1,7 +1,14 @@
 import { reviewModerationActions } from "./moderation";
 import type { ModerationAction, ModerationReview } from "./moderation";
 
-export const BULK_REVIEW_ACTIONS = ["approve", "republish", "reject", "hide", "restore", "delete"] as const;
+export const BULK_REVIEW_ACTIONS = [
+  "approve",
+  "republish",
+  "reject",
+  "hide",
+  "restore",
+  "delete",
+] as const;
 export type BulkReviewAction = ModerationAction | "delete";
 
 export const bulkReviewActionLabels: Record<BulkReviewAction, string> = {
@@ -14,6 +21,12 @@ export const bulkReviewActionLabels: Record<BulkReviewAction, string> = {
 };
 
 /** Apply only to selected reviews that support the action, in queue order. */
-export function bulkReviewTargets(reviews: ModerationReview[], action: BulkReviewAction): ModerationReview[] {
-  return reviews.filter((review) => action === "delete" || reviewModerationActions(review).includes(action));
+export function bulkReviewTargets(
+  reviews: ModerationReview[],
+  action: BulkReviewAction,
+): ModerationReview[] {
+  return reviews.filter(
+    (review) =>
+      action === "delete" || reviewModerationActions(review).includes(action),
+  );
 }

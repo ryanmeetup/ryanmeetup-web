@@ -14,10 +14,7 @@ import {
   rydOrderFilters,
   rydSalesInsights,
 } from "@/lib/server/mcp/ryd-read";
-import type {
-  McpReadAction,
-  McpReadResult,
-} from "@/lib/server/mcp/read-types";
+import type { McpReadAction, McpReadResult } from "@/lib/server/mcp/read-types";
 
 type AdminClient = SupabaseClient;
 type Row = Record<string, unknown>;
@@ -81,7 +78,9 @@ function stringList(params: Record<string, unknown>, name: string) {
   const value = params[name];
   if (!Array.isArray(value)) return [];
   return value
-    .filter((item): item is string => typeof item === "string" && item.length > 0)
+    .filter(
+      (item): item is string => typeof item === "string" && item.length > 0,
+    )
     .slice(0, 50);
 }
 
@@ -118,7 +117,8 @@ function pagination(
 ) {
   const limit = limitParam(params);
   const offset = decodeOffset(params.cursor);
-  const hasMore = count == null ? returned === limit : offset + returned < count;
+  const hasMore =
+    count == null ? returned === limit : offset + returned < count;
   return {
     limit,
     offset,
@@ -133,10 +133,19 @@ function pagination(
 
 async function catalogs(admin: AdminClient) {
   const [statuses, projects, categories, profiles, labels] = await Promise.all([
-    admin.from("statuses").select(WORKSPACE_COLUMNS.statuses).order("sort_order"),
+    admin
+      .from("statuses")
+      .select(WORKSPACE_COLUMNS.statuses)
+      .order("sort_order"),
     admin.from("projects").select(WORKSPACE_COLUMNS.projects).order("name"),
-    admin.from("work_groups").select(WORKSPACE_COLUMNS.categories).order("name"),
-    admin.from("profiles").select(WORKSPACE_COLUMNS.profiles).order("full_name"),
+    admin
+      .from("work_groups")
+      .select(WORKSPACE_COLUMNS.categories)
+      .order("name"),
+    admin
+      .from("profiles")
+      .select(WORKSPACE_COLUMNS.profiles)
+      .order("full_name"),
     admin.from("labels").select(WORKSPACE_COLUMNS.labels).order("name"),
   ]);
   return {
@@ -214,7 +223,7 @@ async function hydrateTasks(
       key: taskKey({ task_number: Number(task.task_number) }),
       status: statusMap.get(String(task.status_id)) ?? null,
       project: task.project_id
-        ? projectMap.get(String(task.project_id)) ?? null
+        ? (projectMap.get(String(task.project_id)) ?? null)
         : null,
       reporter: profileMap.get(String(task.reported_by)) ?? null,
       creator: profileMap.get(String(task.created_by)) ?? null,
@@ -234,10 +243,7 @@ async function hydrateTasks(
   });
 }
 
-async function listTasks(
-  admin: AdminClient,
-  params: Record<string, unknown>,
-) {
+async function listTasks(admin: AdminClient, params: Record<string, unknown>) {
   const limit = limitParam(params);
   const offset = decodeOffset(params.cursor);
   let query = admin.from("tasks").select(WORKSPACE_COLUMNS.tasks, {
@@ -268,8 +274,7 @@ async function listTasks(
       .select("task_id")
       .in("category_id", categoryIds);
     const ids = [...new Set(rows(related).map((item) => String(item.task_id)))];
-    if (!ids.length)
-      return { items: [], pagination: pagination(params, 0, 0) };
+    if (!ids.length) return { items: [], pagination: pagination(params, 0, 0) };
     query = query.in("id", ids);
   }
   if (assigneeIds.length) {
@@ -278,8 +283,7 @@ async function listTasks(
       .select("task_id")
       .in("profile_id", assigneeIds);
     const ids = [...new Set(rows(related).map((item) => String(item.task_id)))];
-    if (!ids.length)
-      return { items: [], pagination: pagination(params, 0, 0) };
+    if (!ids.length) return { items: [], pagination: pagination(params, 0, 0) };
     query = query.in("id", ids);
   }
 
@@ -295,7 +299,8 @@ async function listTasks(
 }
 
 async function getTask(admin: AdminClient, params: Record<string, unknown>) {
-  const reference = textParam(params, "key", 100) ?? textParam(params, "id", 100);
+  const reference =
+    textParam(params, "key", 100) ?? textParam(params, "id", 100);
   if (!reference) throw { code: "22P02", message: "A task key is required." };
   const number = parseTaskKey(reference);
   let query = admin.from("tasks").select(WORKSPACE_COLUMNS.tasks);
@@ -356,7 +361,9 @@ async function pagedTable(
 ) {
   const limit = limitParam(params);
   const offset = decodeOffset(params.cursor);
-  let query = admin.from(options.table).select(options.columns, { count: "exact" });
+  let query = admin
+    .from(options.table)
+    .select(options.columns, { count: "exact" });
   if (options.archivedColumn && !booleanParam(params, "includeArchived"))
     query = query.is(options.archivedColumn, null);
   const search = textParam(params, "query", 200);
@@ -391,7 +398,7 @@ async function listNotes(admin: AdminClient, params: Record<string, unknown>) {
       ...note,
       creator: profiles.get(String(note.created_by)) ?? null,
       category: note.category_id
-        ? categories.get(String(note.category_id)) ?? null
+        ? (categories.get(String(note.category_id)) ?? null)
         : null,
     })),
   };
@@ -419,7 +426,7 @@ async function getNote(admin: AdminClient, params: Record<string, unknown>) {
     ...note,
     creator: profiles.get(String(note.created_by)) ?? null,
     category: note.category_id
-      ? categories.get(String(note.category_id)) ?? null
+      ? (categories.get(String(note.category_id)) ?? null)
       : null,
     comments: rows(commentsResult).map((comment) => ({
       ...comment,
@@ -428,25 +435,26 @@ async function getNote(admin: AdminClient, params: Record<string, unknown>) {
   };
 }
 
-async function getProject(
-  admin: AdminClient,
-  params: Record<string, unknown>,
-) {
+async function getProject(admin: AdminClient, params: Record<string, unknown>) {
   const id = textParam(params, "id", 100);
   const name = textParam(params, "name", 200);
   let query = admin.from("projects").select(WORKSPACE_COLUMNS.projects);
-  query = id && isUuid(id)
-    ? query.eq("id", id)
-    : name
-      ? query.ilike("name", name)
-      : query.eq("id", "00000000-0000-0000-0000-000000000000");
+  query =
+    id && isUuid(id)
+      ? query.eq("id", id)
+      : name
+        ? query.ilike("name", name)
+        : query.eq("id", "00000000-0000-0000-0000-000000000000");
   const projectResult = await query.maybeSingle();
   const project = row(projectResult);
   if (!project) return null;
   const projectId = String(project.id);
   const [owners, grants, attachments, tasks, profiles, groups] =
     await Promise.all([
-      admin.from("project_owners").select("project_id,profile_id").eq("project_id", projectId),
+      admin
+        .from("project_owners")
+        .select("project_id,profile_id")
+        .eq("project_id", projectId),
       admin
         .from("project_group_grants")
         .select("project_id,group_id,permission,created_at,updated_at")
@@ -463,7 +471,11 @@ async function getProject(
         .order("updated_at", { ascending: false })
         .limit(500),
       admin.from("profiles").select(WORKSPACE_COLUMNS.profiles),
-      admin.from("access_groups").select("id,name,description,kind,hierarchy_rank,grants_global_content"),
+      admin
+        .from("access_groups")
+        .select(
+          "id,name,description,kind,hierarchy_rank,grants_global_content",
+        ),
     ]);
   const profileMap = byId(rows(profiles));
   const groupMap = byId(rows(groups));
@@ -490,18 +502,22 @@ async function getCategory(
   const id = textParam(params, "id", 100);
   const name = textParam(params, "name", 200);
   let query = admin.from("work_groups").select(WORKSPACE_COLUMNS.categories);
-  query = id && isUuid(id)
-    ? query.eq("id", id)
-    : name
-      ? query.ilike("name", name)
-      : query.eq("id", "00000000-0000-0000-0000-000000000000");
+  query =
+    id && isUuid(id)
+      ? query.eq("id", id)
+      : name
+        ? query.ilike("name", name)
+        : query.eq("id", "00000000-0000-0000-0000-000000000000");
   const categoryResult = await query.maybeSingle();
   const category = row(categoryResult);
   if (!category) return null;
   const categoryId = String(category.id);
   const [owners, grants, attachments, relations, profiles, groups] =
     await Promise.all([
-      admin.from("category_owners").select("category_id,profile_id").eq("category_id", categoryId),
+      admin
+        .from("category_owners")
+        .select("category_id,profile_id")
+        .eq("category_id", categoryId),
       admin
         .from("category_group_grants")
         .select("category_id,group_id,created_at")
@@ -511,15 +527,26 @@ async function getCategory(
         .select(`category_id,${RESOURCE_ATTACHMENT_COLUMNS}`)
         .eq("category_id", categoryId)
         .order("sort_order"),
-      admin.from("task_categories").select("task_id").eq("category_id", categoryId).limit(500),
+      admin
+        .from("task_categories")
+        .select("task_id")
+        .eq("category_id", categoryId)
+        .limit(500),
       admin.from("profiles").select(WORKSPACE_COLUMNS.profiles),
-      admin.from("access_groups").select("id,name,description,kind,hierarchy_rank,grants_global_content"),
+      admin
+        .from("access_groups")
+        .select(
+          "id,name,description,kind,hierarchy_rank,grants_global_content",
+        ),
     ]);
   const profileMap = byId(rows(profiles));
   const groupMap = byId(rows(groups));
   const taskIds = rows(relations).map((relation) => String(relation.task_id));
   const tasks = taskIds.length
-    ? await admin.from("tasks").select(WORKSPACE_COLUMNS.tasks).in("id", taskIds)
+    ? await admin
+        .from("tasks")
+        .select(WORKSPACE_COLUMNS.tasks)
+        .in("id", taskIds)
     : ({ data: [], error: null } as QueryResult);
   return {
     ...category,
@@ -557,27 +584,54 @@ async function searchWorkspace(
     categories,
     contacts,
     contactNotes,
-  ] =
-    await Promise.all([
-      admin.from("tasks").select(WORKSPACE_COLUMNS.tasks).ilike("title", pattern).limit(limit),
-      admin.from("tasks").select(WORKSPACE_COLUMNS.tasks).ilike("description", pattern).limit(limit),
-      admin.from("notes").select(noteColumns).ilike("body", pattern).limit(limit),
-      admin.from("notes").select(noteColumns).ilike("title", pattern).limit(limit),
-      admin
-        .from("task_comments")
-        .select(WORKSPACE_COLUMNS.comments)
-        .ilike("body", pattern)
-        .limit(limit),
-      admin
-        .from("note_comments")
-        .select(noteCommentColumns)
-        .ilike("body", pattern)
-        .limit(limit),
-      admin.from("projects").select(WORKSPACE_COLUMNS.projects).ilike("name", pattern).limit(limit),
-      admin.from("work_groups").select(WORKSPACE_COLUMNS.categories).ilike("name", pattern).limit(limit),
-      admin.from("contacts").select(CONTACT_COLUMNS).ilike("display_name", pattern).limit(limit),
-      admin.from("contacts").select(CONTACT_COLUMNS).ilike("notes", pattern).limit(limit),
-    ]);
+  ] = await Promise.all([
+    admin
+      .from("tasks")
+      .select(WORKSPACE_COLUMNS.tasks)
+      .ilike("title", pattern)
+      .limit(limit),
+    admin
+      .from("tasks")
+      .select(WORKSPACE_COLUMNS.tasks)
+      .ilike("description", pattern)
+      .limit(limit),
+    admin.from("notes").select(noteColumns).ilike("body", pattern).limit(limit),
+    admin
+      .from("notes")
+      .select(noteColumns)
+      .ilike("title", pattern)
+      .limit(limit),
+    admin
+      .from("task_comments")
+      .select(WORKSPACE_COLUMNS.comments)
+      .ilike("body", pattern)
+      .limit(limit),
+    admin
+      .from("note_comments")
+      .select(noteCommentColumns)
+      .ilike("body", pattern)
+      .limit(limit),
+    admin
+      .from("projects")
+      .select(WORKSPACE_COLUMNS.projects)
+      .ilike("name", pattern)
+      .limit(limit),
+    admin
+      .from("work_groups")
+      .select(WORKSPACE_COLUMNS.categories)
+      .ilike("name", pattern)
+      .limit(limit),
+    admin
+      .from("contacts")
+      .select(CONTACT_COLUMNS)
+      .ilike("display_name", pattern)
+      .limit(limit),
+    admin
+      .from("contacts")
+      .select(CONTACT_COLUMNS)
+      .ilike("notes", pattern)
+      .limit(limit),
+  ]);
   const taskMap = new Map(
     [...rows(taskTitles), ...rows(taskDescriptions)].map((task) => [
       String(task.id),
@@ -619,7 +673,9 @@ async function listActivity(
     order: "created_at",
     searchColumn: "action",
   });
-  const taskIds = [...new Set(result.items.map((item) => String(item.task_id)))];
+  const taskIds = [
+    ...new Set(result.items.map((item) => String(item.task_id))),
+  ];
   const actorIds = [
     ...new Set(
       result.items
@@ -632,7 +688,10 @@ async function listActivity(
       ? admin.from("tasks").select(WORKSPACE_COLUMNS.tasks).in("id", taskIds)
       : Promise.resolve({ data: [], error: null }),
     actorIds.length
-      ? admin.from("profiles").select(WORKSPACE_COLUMNS.profiles).in("id", actorIds)
+      ? admin
+          .from("profiles")
+          .select(WORKSPACE_COLUMNS.profiles)
+          .in("id", actorIds)
       : Promise.resolve({ data: [], error: null }),
   ]);
   const tasks = byId(rows(taskResult));
@@ -653,7 +712,7 @@ async function listActivity(
             }
           : null,
         actor: activity.actor_id
-          ? profiles.get(String(activity.actor_id)) ?? null
+          ? (profiles.get(String(activity.actor_id)) ?? null)
           : null,
       };
     }),
@@ -680,8 +739,7 @@ async function listComments(
     if (search) query = query.ilike("body", `%${search}%`);
     if (createdFrom)
       query = query.gte("created_at", `${createdFrom}T00:00:00Z`);
-    if (createdTo)
-      query = query.lt("created_at", `${createdTo}T23:59:59.999Z`);
+    if (createdTo) query = query.lt("created_at", `${createdTo}T23:59:59.999Z`);
     return query
       .order("created_at", { ascending: false })
       .range(offset, offset + limit - 1);
@@ -693,8 +751,7 @@ async function listComments(
     if (search) query = query.ilike("body", `%${search}%`);
     if (createdFrom)
       query = query.gte("created_at", `${createdFrom}T00:00:00Z`);
-    if (createdTo)
-      query = query.lt("created_at", `${createdTo}T23:59:59.999Z`);
+    if (createdTo) query = query.lt("created_at", `${createdTo}T23:59:59.999Z`);
     return query
       .order("created_at", { ascending: false })
       .range(offset, offset + limit - 1);
@@ -760,7 +817,11 @@ async function listComments(
       return {
         ...comment,
         note: note
-          ? { id: note.id, title: note.title, bodyPreview: String(note.body).slice(0, 240) }
+          ? {
+              id: note.id,
+              title: note.title,
+              bodyPreview: String(note.body).slice(0, 240),
+            }
           : null,
         creator: profiles.get(String(comment.created_by)) ?? null,
       };
@@ -795,10 +856,15 @@ async function workspaceOverview(admin: AdminClient) {
   const [catalog, digestSettings, recentRuns, instanceSettings] =
     await Promise.all([
       catalogs(admin),
-      admin.from("digest_settings").select(DIGEST_SETTINGS_COLUMNS).maybeSingle(),
+      admin
+        .from("digest_settings")
+        .select(DIGEST_SETTINGS_COLUMNS)
+        .maybeSingle(),
       admin
         .from("digest_runs")
-        .select("id,ran_at,digest_date,time_zone,outcome,source,scheduled_count,skipped_count,failed_count,deliver_at,detail")
+        .select(
+          "id,ran_at,digest_date,time_zone,outcome,source,scheduled_count,skipped_count,failed_count,deliver_at,detail",
+        )
         .order("ran_at", { ascending: false })
         .limit(20),
       admin
@@ -842,7 +908,10 @@ function increment(group: Record<string, number>, key: unknown) {
   group[normalized] = (group[normalized] ?? 0) + 1;
 }
 
-async function workMetrics(admin: AdminClient, params: Record<string, unknown>) {
+async function workMetrics(
+  admin: AdminClient,
+  params: Record<string, unknown>,
+) {
   const from = dateParam(params, "from");
   const to = dateParam(params, "to");
   let query = admin.from("tasks").select(WORKSPACE_COLUMNS.tasks);
@@ -886,7 +955,12 @@ async function workMetrics(admin: AdminClient, params: Record<string, unknown>) 
       );
     }
     if (task.archived_at) archived += 1;
-    if (!task.completed_at && !task.archived_at && task.due_date && task.due_date < now)
+    if (
+      !task.completed_at &&
+      !task.archived_at &&
+      task.due_date &&
+      task.due_date < now
+    )
       overdue += 1;
   }
   cycleDays.sort((left, right) => left - right);
@@ -924,17 +998,24 @@ async function governanceActivity(
   const [permission, privileged, groups, memberships] = await Promise.all([
     admin
       .from("permission_audit_events")
-      .select("id,actor_id,action,target_type,target_id,before_state,after_state,created_at", { count: "exact" })
+      .select(
+        "id,actor_id,action,target_type,target_id,before_state,after_state,created_at",
+        { count: "exact" },
+      )
       .order("created_at", { ascending: false })
       .range(offset, offset + limit - 1),
     admin
       .from("privileged_audit_events")
-      .select("id,actor_id,action,target_type,target_id,metadata,created_at", { count: "exact" })
+      .select("id,actor_id,action,target_type,target_id,metadata,created_at", {
+        count: "exact",
+      })
       .order("created_at", { ascending: false })
       .range(offset, offset + limit - 1),
     admin
       .from("access_groups")
-      .select("id,name,description,kind,hierarchy_rank,grants_global_content,is_default"),
+      .select(
+        "id,name,description,kind,hierarchy_rank,grants_global_content,is_default",
+      ),
     admin
       .from("access_group_members")
       .select("group_id,profile_id,added_by,created_at"),

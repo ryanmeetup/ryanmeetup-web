@@ -20,8 +20,17 @@ import { customerAccountIssuer } from "../lib/customer-account/config";
 import { createCustomerAccountStorage } from "../lib/customer-account/storage";
 import type { BuyerReview } from "@ryanmeetup/reviews";
 import { demoProductId, demoProducts } from "../lib/demo-data";
-import { SAMPLE_SCENARIOS, isSampleScenario, sampleScenario, type SampleScenario, type SamplePurchase } from "../lib/my-reviews-samples";
-import { customerAccountConfig, customerAccountEnvironment } from "../tests/fixtures/customer-account";
+import {
+  SAMPLE_SCENARIOS,
+  isSampleScenario,
+  sampleScenario,
+  type SampleScenario,
+  type SamplePurchase,
+} from "../lib/my-reviews-samples";
+import {
+  customerAccountConfig,
+  customerAccountEnvironment,
+} from "../tests/fixtures/customer-account";
 import { fakeSupabaseKey } from "../tests/fixtures/customer-auth-backend";
 import { customerPurchasePage } from "../tests/fixtures/customer-purchase";
 
@@ -39,28 +48,58 @@ const subject = "preview-buyer";
 // ---------------------------------------------------------------------------
 
 /** A sample review as a fixture row; live statuses carry their published text. */
-const record = (review: BuyerReview) => ({ subject, published: ["published", "hidden"].includes(review.status) ? review.current : null, value: review });
+const record = (review: BuyerReview) => ({
+  subject,
+  published: ["published", "hidden"].includes(review.status)
+    ? review.current
+    : null,
+  value: review,
+});
 
 /** One shipped order with a single line, in the Customer API's shape. */
 function order(purchase: SamplePurchase) {
   const n = purchase.orderNumber;
-  const shipped = new Date(Date.now() - purchase.shippedDaysAgo * 86400000).toISOString();
+  const shipped = new Date(
+    Date.now() - purchase.shippedDaysAgo * 86400000,
+  ).toISOString();
   const page = customerPurchasePage();
-  Object.assign(page.order, { id: `gid://shopify/Order/${n}`, name: `#${n}`, updatedAt: shipped });
+  Object.assign(page.order, {
+    id: `gid://shopify/Order/${n}`,
+    name: `#${n}`,
+    updatedAt: shipped,
+  });
   page.order.customer.id = "gid://shopify/Customer/123";
   const line = page.order.lineItems.nodes[0];
-  Object.assign(line, { id: `gid://shopify/LineItem/${n}1`, productId: demoProductId(purchase.handle), variantId: `gid://shopify/ProductVariant/${n}2`,
-    name: demoProducts.find((product) => product.handle === purchase.handle)!.title, variantTitle: purchase.variant,
-    quantity: purchase.quantity, refundableQuantity: purchase.quantity });
+  Object.assign(line, {
+    id: `gid://shopify/LineItem/${n}1`,
+    productId: demoProductId(purchase.handle),
+    variantId: `gid://shopify/ProductVariant/${n}2`,
+    name: demoProducts.find((product) => product.handle === purchase.handle)!
+      .title,
+    variantTitle: purchase.variant,
+    quantity: purchase.quantity,
+    refundableQuantity: purchase.quantity,
+  });
   const fulfillment = page.order.fulfillments.nodes[0];
-  Object.assign(fulfillment, { id: `gid://shopify/Fulfillment/${n}3`, createdAt: shipped });
-  Object.assign(fulfillment.fulfillmentLineItems.nodes[0], { id: `gid://shopify/FulfillmentLineItem/${n}4`, quantity: purchase.quantity, lineItem: { id: line.id } });
+  Object.assign(fulfillment, {
+    id: `gid://shopify/Fulfillment/${n}3`,
+    createdAt: shipped,
+  });
+  Object.assign(fulfillment.fulfillmentLineItems.nodes[0], {
+    id: `gid://shopify/FulfillmentLineItem/${n}4`,
+    quantity: purchase.quantity,
+    lineItem: { id: line.id },
+  });
   return page;
 }
 
 function fixtureReset(key: SampleScenario) {
   const { reviews, purchases } = sampleScenario(key);
-  return { records: reviews.map(record), purchases: purchases.map(order), ...(key === "load-error" ? { failRead: true } : {}) };
+  return {
+    records: reviews.map(record),
+    purchases: purchases.map(order),
+    ...(key === "load-error" ? { failRead: true } : {}),
+  };
 }
 const scenarios = SAMPLE_SCENARIOS;
 
@@ -69,9 +108,24 @@ const scenarios = SAMPLE_SCENARIOS;
 // ---------------------------------------------------------------------------
 
 const children: ChildProcess[] = [];
-function start(command: string, args: string[], env: NodeJS.ProcessEnv, label: string) {
-  const child = spawn(command, args, { cwd: root, env, stdio: ["ignore", "pipe", "pipe"] });
-  const prefix = (chunk: Buffer) => chunk.toString().split("\n").filter(Boolean).map((line) => `[${label}] ${line}`).join("\n");
+function start(
+  command: string,
+  args: string[],
+  env: NodeJS.ProcessEnv,
+  label: string,
+) {
+  const child = spawn(command, args, {
+    cwd: root,
+    env,
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  const prefix = (chunk: Buffer) =>
+    chunk
+      .toString()
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => `[${label}] ${line}`)
+      .join("\n");
   child.stdout?.on("data", (chunk: Buffer) => console.log(prefix(chunk)));
   child.stderr?.on("data", (chunk: Buffer) => console.error(prefix(chunk)));
   children.push(child);
@@ -80,7 +134,13 @@ function start(command: string, args: string[], env: NodeJS.ProcessEnv, label: s
 async function waitFor(url: string, timeoutMs = 180000) {
   const until = Date.now() + timeoutMs;
   while (Date.now() < until) {
-    if (await fetch(url).then((response) => response.status < 500, () => false)) return;
+    if (
+      await fetch(url).then(
+        (response) => response.status < 500,
+        () => false,
+      )
+    )
+      return;
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
   throw new Error(`Timed out waiting for ${url}`);
@@ -93,25 +153,72 @@ process.on("SIGINT", () => stop());
 process.on("SIGTERM", () => stop());
 
 async function post(pathname: string, data: unknown = {}) {
-  const response = await fetch(`${fixture}${pathname}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
-  if (!response.ok) throw new Error(`Fixture ${pathname} failed: ${response.status}`);
+  const response = await fetch(`${fixture}${pathname}`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok)
+    throw new Error(`Fixture ${pathname} failed: ${response.status}`);
 }
 
 /** A synthetic encrypted session minted through the store's real storage contract, as the browser suite does. */
 async function signIn(context: BrowserContext) {
-  const scope = { shopId: customerAccountConfig.shopId, clientId: customerAccountConfig.clientId, issuer: customerAccountIssuer(customerAccountConfig.shopId), redirectUri: customerAccountConfig.redirectUri };
-  const backend = createCustomerAuthBackend({ database: createClient(fixture, fakeSupabaseKey, { auth: { persistSession: false } }), scope });
-  const storage = createCustomerAccountStorage({ config: customerAccountConfig, keyring: { activeKeyId: "test", keys: new Map([["test", Buffer.alloc(32, 7)]]) }, backend });
-  const created = await storage.createSession({ subject, tokens: { accessToken: "synthetic-access", refreshToken: "synthetic-refresh", idToken: "synthetic-id" },
-    accessExpiresAt: Date.now() + 3600000, expiresAt: Date.now() + 86400000 });
+  const scope = {
+    shopId: customerAccountConfig.shopId,
+    clientId: customerAccountConfig.clientId,
+    issuer: customerAccountIssuer(customerAccountConfig.shopId),
+    redirectUri: customerAccountConfig.redirectUri,
+  };
+  const backend = createCustomerAuthBackend({
+    database: createClient(fixture, fakeSupabaseKey, {
+      auth: { persistSession: false },
+    }),
+    scope,
+  });
+  const storage = createCustomerAccountStorage({
+    config: customerAccountConfig,
+    keyring: {
+      activeKeyId: "test",
+      keys: new Map([["test", Buffer.alloc(32, 7)]]),
+    },
+    backend,
+  });
+  const created = await storage.createSession({
+    subject,
+    tokens: {
+      accessToken: "synthetic-access",
+      refreshToken: "synthetic-refresh",
+      idToken: "synthetic-id",
+    },
+    accessExpiresAt: Date.now() + 3600000,
+    expiresAt: Date.now() + 86400000,
+  });
   await context.clearCookies({ name: "__Host-store-customer-session" });
-  await context.addCookies([{ name: "__Host-store-customer-session", value: created.id, url: `https://localhost:${storePort}`, secure: true, httpOnly: true, sameSite: "Lax" }]);
+  await context.addCookies([
+    {
+      name: "__Host-store-customer-session",
+      value: created.id,
+      url: `https://localhost:${storePort}`,
+      secure: true,
+      httpOnly: true,
+      sameSite: "Lax",
+    },
+  ]);
 }
 
-const escape = (text: string) => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+const escape = (text: string) =>
+  text.replace(
+    /[&<>"]/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!,
+  );
 function controlPage(current: string) {
-  const items = Object.entries(scenarios).map(([key, scenario]) => `<li${key === current ? ' aria-current="true"' : ""}>
-    <a href="/scenario/${key}" target="store">${escape(scenario.label)}</a><p>${escape(scenario.description)}</p></li>`).join("");
+  const items = Object.entries(scenarios)
+    .map(
+      ([key, scenario]) => `<li${key === current ? ' aria-current="true"' : ""}>
+    <a href="/scenario/${key}" target="store">${escape(scenario.label)}</a><p>${escape(scenario.description)}</p></li>`,
+    )
+    .join("");
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My reviews preview</title>
 <style>:root{color-scheme:light dark}body{font:15px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem}
 ul{list-style:none;padding:0;display:grid;gap:.75rem}li{border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:.75rem;padding:.75rem 1rem}
@@ -121,28 +228,59 @@ li[aria-current]{border-color:currentColor}a{font-weight:600}p{margin:.25rem 0 0
 }
 
 async function main() {
-  const fixtureEnv = { ...process.env, FAKE_SUPABASE_PORT: String(fixturePort) };
-  start(process.execPath, ["tests/fixtures/fake-supabase-server.mjs"], fixtureEnv, "fixture");
+  const fixtureEnv = {
+    ...process.env,
+    FAKE_SUPABASE_PORT: String(fixturePort),
+  };
+  start(
+    process.execPath,
+    ["tests/fixtures/fake-supabase-server.mjs"],
+    fixtureEnv,
+    "fixture",
+  );
   await waitFor(`${fixture}/health`);
 
-  console.log(`Starting the store preview on ${store} (first compile takes a minute)…`);
-  start("npm", ["run", "dev", "--", "--port", String(storePort)], {
-    ...process.env, ...customerAccountEnvironment, SUPABASE_URL: fixture, MY_REVIEWS_FIXTURE: "1", NEXT_DIST_DIR: ".next-preview",
-    SHOPIFY_STOREFRONT_API_TOKEN: "", SHOPIFY_PRIVATE_ACCESS_TOKEN: "", SHOPIFY_ADMIN_CLIENT_ID: "", SHOPIFY_ADMIN_CLIENT_SECRET: "", STORE_REVIEW_PHOTOS_ENABLED: "false",
-    NODE_OPTIONS: `--import=${path.join(root, "tests/fixtures/my-reviews-preload.mjs")}`,
-  }, "store");
+  console.log(
+    `Starting the store preview on ${store} (first compile takes a minute)…`,
+  );
+  start(
+    "npm",
+    ["run", "dev", "--", "--port", String(storePort)],
+    {
+      ...process.env,
+      ...customerAccountEnvironment,
+      SUPABASE_URL: fixture,
+      MY_REVIEWS_FIXTURE: "1",
+      NEXT_DIST_DIR: ".next-preview",
+      SHOPIFY_STOREFRONT_API_TOKEN: "",
+      SHOPIFY_PRIVATE_ACCESS_TOKEN: "",
+      SHOPIFY_ADMIN_CLIENT_ID: "",
+      SHOPIFY_ADMIN_CLIENT_SECRET: "",
+      STORE_REVIEW_PHOTOS_ENABLED: "false",
+      NODE_OPTIONS: `--import=${path.join(root, "tests/fixtures/my-reviews-preload.mjs")}`,
+    },
+    "store",
+  );
   await waitFor(store);
 
-  const shotsDir = process.env.PREVIEW_SCREENSHOTS ? path.resolve(process.env.PREVIEW_SCREENSHOTS) : null;
+  const shotsDir = process.env.PREVIEW_SCREENSHOTS
+    ? path.resolve(process.env.PREVIEW_SCREENSHOTS)
+    : null;
   const browser = await chromium.launch({ headless: Boolean(shotsDir) });
   const context = await browser.newContext({ viewport: null });
   let current: SampleScenario = "everything";
   let signedIn = false;
   async function load(key: SampleScenario) {
-    if (key === "signed-out") { await post("/__revoke"); await context.clearCookies({ name: "__Host-store-customer-session" }); signedIn = false; }
-    else {
+    if (key === "signed-out") {
+      await post("/__revoke");
+      await context.clearCookies({ name: "__Host-store-customer-session" });
+      signedIn = false;
+    } else {
       await post("/__reset", { ...fixtureReset(key), keepSessions: true });
-      if (!signedIn) { await signIn(context); signedIn = true; }
+      if (!signedIn) {
+        await signIn(context);
+        signedIn = true;
+      }
     }
     current = key;
   }
@@ -150,10 +288,19 @@ async function main() {
   createServer(async (req, res) => {
     const match = /^\/scenario\/([a-z-]+)$/.exec(req.url ?? "");
     if (match && isSampleScenario(match[1])) {
-      try { await load(match[1]); } catch (error) { res.writeHead(500); res.end(String(error)); return; }
-      res.writeHead(302, { location: `${store}/reviews/mine` }); res.end(); return;
+      try {
+        await load(match[1]);
+      } catch (error) {
+        res.writeHead(500);
+        res.end(String(error));
+        return;
+      }
+      res.writeHead(302, { location: `${store}/reviews/mine` });
+      res.end();
+      return;
     }
-    res.writeHead(200, { "content-type": "text/html; charset=utf-8" }); res.end(controlPage(current));
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    res.end(controlPage(current));
   }).listen(controlPort, "localhost");
 
   // PREVIEW_SCREENSHOTS=<dir> captures every scenario headlessly and exits, to check the data still renders.
@@ -164,7 +311,10 @@ async function main() {
       await load(key);
       await page.goto(`${store}/reviews/mine`);
       await page.waitForLoadState("networkidle");
-      await page.screenshot({ path: path.join(shotsDir, `${key}.png`), fullPage: true });
+      await page.screenshot({
+        path: path.join(shotsDir, `${key}.png`),
+        fullPage: true,
+      });
       console.log(`Captured ${key}`);
     }
     stop();
@@ -176,10 +326,17 @@ async function main() {
   await switcher.goto(control);
   const page = await context.newPage();
   // Links on the scenario page open here.
-  await page.evaluate(() => { window.name = "store"; });
+  await page.evaluate(() => {
+    window.name = "store";
+  });
   await page.goto(`${store}/reviews/mine`);
-  console.log(`\nMy reviews preview is ready.\n  Store:     ${store}/reviews/mine\n  Scenarios: ${control}\nClose the browser or press Ctrl+C to stop.\n`);
+  console.log(
+    `\nMy reviews preview is ready.\n  Store:     ${store}/reviews/mine\n  Scenarios: ${control}\nClose the browser or press Ctrl+C to stop.\n`,
+  );
   browser.on("disconnected", () => stop());
 }
 
-main().catch((error) => { console.error(error); stop(1); });
+main().catch((error) => {
+  console.error(error);
+  stop(1);
+});

@@ -47,7 +47,14 @@ export async function NotePage({
 
   if (!isUuid(id)) notFound();
   const { data, supabase } = await loadWorkspacePage(
-    ["profiles", "statuses", "categories", "projects", "tasks", "taskCategories"],
+    [
+      "profiles",
+      "statuses",
+      "categories",
+      "projects",
+      "tasks",
+      "taskCategories",
+    ],
     { area: "notes" },
   );
   const [noteResult, commentsResult] = await Promise.all([

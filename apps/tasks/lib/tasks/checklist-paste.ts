@@ -28,11 +28,7 @@ export type ChecklistPasteItem = { title: string; completed: boolean };
 export function parseChecklistPaste(text: string): ChecklistPasteItem[] {
   return text.split(/\r\n|\r|\n/).flatMap((line) => {
     const trimmed = line.trim();
-    if (
-      !trimmed ||
-      BARE_MARKER.test(trimmed) ||
-      HORIZONTAL_RULE.test(trimmed)
-    )
+    if (!trimmed || BARE_MARKER.test(trimmed) || HORIZONTAL_RULE.test(trimmed))
       return [];
     const withoutMarker = trimmed.replace(LIST_MARKER, "");
     const box = TASK_BOX.exec(withoutMarker);

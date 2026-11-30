@@ -6,7 +6,13 @@ import { FiTrash2 } from "react-icons/fi";
 import { useCart } from "./cart-provider";
 
 /** Empties the whole cart, after the shopper confirms it. `iconOnly` fits it beside a panel's close button. */
-export function EmptyCartButton({ className = "", iconOnly = false }: { className?: string; iconOnly?: boolean }) {
+export function EmptyCartButton({
+  className = "",
+  iconOnly = false,
+}: {
+  className?: string;
+  iconOnly?: boolean;
+}) {
   const { cart, clearCart, loading } = useCart();
   const [confirming, setConfirming] = useState(false);
   const count = cart?.totalQuantity ?? 0;
@@ -14,11 +20,26 @@ export function EmptyCartButton({ className = "", iconOnly = false }: { classNam
   return (
     <>
       {iconOnly ? (
-        <IconButton label="Empty cart" variant="danger" tooltipPlacement="bottom" className={className} disabled={loading} onClick={() => setConfirming(true)}>
+        <IconButton
+          label="Empty cart"
+          variant="danger"
+          tooltipPlacement="bottom"
+          className={className}
+          disabled={loading}
+          onClick={() => setConfirming(true)}
+        >
           <FiTrash2 className="h-4 w-4" aria-hidden />
         </IconButton>
       ) : (
-        <Button variant="secondary" size="md" fullWidth className={`sm:w-auto ${className}`} leftIcon={<FiTrash2 aria-hidden />} disabled={loading} onClick={() => setConfirming(true)}>
+        <Button
+          variant="secondary"
+          size="md"
+          fullWidth
+          className={`sm:w-auto ${className}`}
+          leftIcon={<FiTrash2 aria-hidden />}
+          disabled={loading}
+          onClick={() => setConfirming(true)}
+        >
           Empty cart
         </Button>
       )}

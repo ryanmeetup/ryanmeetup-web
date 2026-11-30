@@ -10,7 +10,17 @@ export type NameTagProps = {
   className?: string;
 };
 
-const sizes: Record<NameTagSize, { tag: string; hello: string; label: string; header: string; name: string; footer: string }> = {
+const sizes: Record<
+  NameTagSize,
+  {
+    tag: string;
+    hello: string;
+    label: string;
+    header: string;
+    name: string;
+    footer: string;
+  }
+> = {
   sm: {
     tag: "grid aspect-[7/4] w-28 grid-rows-[auto_minmax(0,1fr)_auto] rounded-lg border-2 shadow-lg sm:w-36",
     header: "py-0.5",
@@ -42,10 +52,25 @@ export function NameTag({ name, size = "lg", className }: NameTagProps) {
       )}
     >
       <div className={clsx("text-white", s.header)}>
-        <span className={clsx("block font-bold leading-none tracking-caps-tight", s.hello)}>HELLO</span>
-        <span className={clsx("block font-semibold tracking-caps-tight", s.label)}>MY NAME IS</span>
+        <span
+          className={clsx(
+            "block font-bold leading-none tracking-caps-tight",
+            s.hello,
+          )}
+        >
+          HELLO
+        </span>
+        <span
+          className={clsx("block font-semibold tracking-caps-tight", s.label)}
+        >
+          MY NAME IS
+        </span>
       </div>
-      <div className={clsx("bg-white font-cooper leading-none text-black", s.name)}>{name}</div>
+      <div
+        className={clsx("bg-white font-cooper leading-none text-black", s.name)}
+      >
+        {name}
+      </div>
       <div className={s.footer} />
     </div>
   );

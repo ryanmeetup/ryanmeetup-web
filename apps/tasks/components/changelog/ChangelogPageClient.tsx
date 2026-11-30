@@ -75,9 +75,9 @@ export function ChangelogPageClient({
             A build log, not a claim of stability. Feature milestones advance
             the 0.x.0 series, while contained fixes and polish advance 0.x.y.
             This app is in beta, and v1.0.0 is reserved for the deliberate
-            production-readiness release. Until then anything can change,
-            break, or be replaced. Each entry records what shipped, the
-            engineering underneath it, and what is still rough.
+            production-readiness release. Until then anything can change, break,
+            or be replaced. Each entry records what shipped, the engineering
+            underneath it, and what is still rough.
           </p>
         </header>
 

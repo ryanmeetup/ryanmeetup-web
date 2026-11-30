@@ -115,16 +115,25 @@ export const taskChildReconcilers = {
       (a, b) => b.created_at.localeCompare(a.created_at),
     ),
   task_assignees: (data: WorkspaceData, payload: RealtimePayload) =>
-    reconcileTaskChild<TaskAssignee>(data, payload, "taskAssignees", (item) =>
-      `${String(item.task_id)}:${String(item.profile_id)}`,
+    reconcileTaskChild<TaskAssignee>(
+      data,
+      payload,
+      "taskAssignees",
+      (item) => `${String(item.task_id)}:${String(item.profile_id)}`,
     ),
   task_labels: (data: WorkspaceData, payload: RealtimePayload) =>
-    reconcileTaskChild<TaskLabel>(data, payload, "taskLabels", (item) =>
-      `${String(item.task_id)}:${String(item.label_id)}`,
+    reconcileTaskChild<TaskLabel>(
+      data,
+      payload,
+      "taskLabels",
+      (item) => `${String(item.task_id)}:${String(item.label_id)}`,
     ),
   task_categories: (data: WorkspaceData, payload: RealtimePayload) =>
-    reconcileTaskChild<TaskCategory>(data, payload, "taskCategories", (item) =>
-      `${String(item.task_id)}:${String(item.category_id)}`,
+    reconcileTaskChild<TaskCategory>(
+      data,
+      payload,
+      "taskCategories",
+      (item) => `${String(item.task_id)}:${String(item.category_id)}`,
     ),
 } as const;
 
@@ -136,7 +145,9 @@ export function reconcileAttachmentEvent(
   if (payload.eventType === "DELETE") {
     return {
       ...data,
-      attachments: removeByKey(data.attachments, row, (item) => String(item.id)),
+      attachments: removeByKey(data.attachments, row, (item) =>
+        String(item.id),
+      ),
     };
   }
   if (!hasTask(data, row.task_id)) return data;

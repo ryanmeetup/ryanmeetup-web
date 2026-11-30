@@ -49,11 +49,7 @@ export type ProjectTeamGroup = {
 const groupCaps = { members: 6, links: 6, notes: 3, files: 3 } as const;
 
 function Subheading({ children }: { children: React.ReactNode }) {
-  return (
-    <MetaLabel className="mb-2">
-      {children}
-    </MetaLabel>
-  );
+  return <MetaLabel className="mb-2">{children}</MetaLabel>;
 }
 
 function MoreButton({
@@ -303,7 +299,8 @@ export function ProjectDetailsCard({
             />
           )}
           {emptyContext && !canEdit && (
-            <EmptyState icon={<FiFolder />}
+            <EmptyState
+              icon={<FiFolder />}
               variant="plain"
               message="No links, notes, or files on this project."
             />

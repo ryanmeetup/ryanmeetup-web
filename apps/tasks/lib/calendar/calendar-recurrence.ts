@@ -4,10 +4,7 @@
 // the same day for every reader regardless of their zone.
 
 export type CalendarRecurrenceFrequency =
-  | "daily"
-  | "weekly"
-  | "monthly"
-  | "yearly";
+  "daily" | "weekly" | "monthly" | "yearly";
 
 export type CalendarRecurrenceEnd =
   | { type: "never" }
@@ -121,10 +118,13 @@ function nthWeekdayOfMonth(
 }
 
 export const sortedWeekdays = (weekdays: number[]) =>
-  [...new Set(weekdays)].filter((day) => day >= 0 && day <= 6).sort((a, b) => a - b);
+  [...new Set(weekdays)]
+    .filter((day) => day >= 0 && day <= 6)
+    .sort((a, b) => a - b);
 
 const isWeekdaySet = (weekdays: number[]) =>
-  weekdays.length === 5 && weekdays.every((day, index) => day === WEEKDAY_SET[index]);
+  weekdays.length === 5 &&
+  weekdays.every((day, index) => day === WEEKDAY_SET[index]);
 
 export function recurrenceEquals(
   left: CalendarRecurrence | null,
@@ -169,7 +169,8 @@ export function parseRecurrence(value: unknown): CalendarRecurrence | null {
   if (
     !Array.isArray(rawWeekdays) ||
     rawWeekdays.some(
-      (day) => typeof day !== "number" || !Number.isInteger(day) || day < 0 || day > 6,
+      (day) =>
+        typeof day !== "number" || !Number.isInteger(day) || day < 0 || day > 6,
     )
   )
     return null;
@@ -193,7 +194,8 @@ function parseEnd(value: unknown): CalendarRecurrenceEnd | null {
   const ends = value as Record<string, unknown>;
   if (ends.type === "never") return { type: "never" };
   if (ends.type === "on")
-    return typeof ends.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(ends.date)
+    return typeof ends.date === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(ends.date)
       ? { type: "on", date: ends.date }
       : null;
   if (ends.type === "after")
@@ -212,7 +214,10 @@ function stepDates(start: string, rule: CalendarRecurrence, step: number) {
   const { year, month, day } = partsOf(start);
   if (rule.frequency === "daily") return [addDays(start, step * rule.interval)];
   if (rule.frequency === "weekly") {
-    const weekStart = addDays(start, -weekdayOf(start) + step * rule.interval * 7);
+    const weekStart = addDays(
+      start,
+      -weekdayOf(start) + step * rule.interval * 7,
+    );
     return sortedWeekdays(rule.weekdays).map((weekday) =>
       addDays(weekStart, weekday),
     );
@@ -251,7 +256,11 @@ const periodDays = (rule: CalendarRecurrence) =>
 
 // Rules that run forever are only expanded around the range being drawn, so the
 // first step is found by arithmetic instead of by counting from the beginning.
-function firstStepFor(start: string, rule: CalendarRecurrence, rangeStart: string) {
+function firstStepFor(
+  start: string,
+  rule: CalendarRecurrence,
+  rangeStart: string,
+) {
   if (rangeStart <= start) return 0;
   const startParts = partsOf(start);
   const rangeParts = partsOf(rangeStart);
@@ -287,7 +296,8 @@ export function occurrencesInRange(
   const until = rule.ends.type === "on" ? rule.ends.date : null;
   // A capped series is counted from its first occurrence, so it is expanded
   // from the beginning; an open-ended one can safely start near the range.
-  const limit = rule.ends.type === "after" ? rule.ends.count : Number.POSITIVE_INFINITY;
+  const limit =
+    rule.ends.type === "after" ? rule.ends.count : Number.POSITIVE_INFINITY;
   const counted = Number.isFinite(limit);
   const firstStep = counted
     ? 0
@@ -340,13 +350,7 @@ export function recurrenceSpanConflict(
 }
 
 export type RecurrencePreset =
-  | "none"
-  | "daily"
-  | "weekly"
-  | "monthly"
-  | "yearly"
-  | "weekdays"
-  | "custom";
+  "none" | "daily" | "weekly" | "monthly" | "yearly" | "weekdays" | "custom";
 
 const baseRule = (
   frequency: CalendarRecurrenceFrequency,
@@ -377,7 +381,13 @@ export function recurrencePreset(
   startDate: string,
 ): RecurrencePreset {
   if (!recurrence) return "none";
-  const named: RecurrencePreset[] = ["daily", "weekly", "monthly", "yearly", "weekdays"];
+  const named: RecurrencePreset[] = [
+    "daily",
+    "weekly",
+    "monthly",
+    "yearly",
+    "weekdays",
+  ];
   return (
     named.find((preset) =>
       recurrenceEquals(recurrence, presetRecurrence(preset, startDate)),
@@ -393,7 +403,10 @@ export function recurrencePresetOptions(startDate: string) {
     { label: "Daily", value: "daily" },
     { label: `Weekly on ${weekday}`, value: "weekly" },
     { label: `Monthly on the ${ordinal} ${weekday}`, value: "monthly" },
-    { label: `Annually on ${dateFormatter.format(utc(startDate))}`, value: "yearly" },
+    {
+      label: `Annually on ${dateFormatter.format(utc(startDate))}`,
+      value: "yearly",
+    },
     { label: "Every weekday (Monday to Friday)", value: "weekdays" },
     { label: "Custom…", value: "custom" },
   ] satisfies { label: string; value: RecurrencePreset }[];
@@ -412,7 +425,9 @@ const every = (interval: number, unit: string) =>
 export function recurrenceShortLabel(recurrence: CalendarRecurrence | null) {
   if (!recurrence) return undefined;
   if (recurrence.frequency === "weekly" && isWeekdaySet(recurrence.weekdays))
-    return recurrence.interval === 1 ? "Every weekday" : every(recurrence.interval, "week");
+    return recurrence.interval === 1
+      ? "Every weekday"
+      : every(recurrence.interval, "week");
   return every(
     recurrence.interval,
     recurrence.frequency === "daily"
@@ -444,7 +459,8 @@ export function recurrenceSummary(
       monthlyMode === "weekday"
         ? `${every(interval, "month")} on the ${ORDINAL_NAMES[weekdayOrdinal(startDate) - 1]} ${WEEKDAY_NAMES[weekdayOf(startDate)]}`
         : `${every(interval, "month")} on day ${partsOf(startDate).day}`;
-  else sentence = `${every(interval, "year")} on ${dateFormatter.format(utc(startDate))}`;
+  else
+    sentence = `${every(interval, "year")} on ${dateFormatter.format(utc(startDate))}`;
   if (ends.type === "on")
     return `${sentence}, until ${shortDateFormatter.format(utc(ends.date))}.`;
   if (ends.type === "after")
@@ -462,11 +478,15 @@ export function recurrenceRuleString(
   allDay: boolean,
 ) {
   if (!recurrence) return null;
-  const parts = [`FREQ=${recurrence.frequency.replace("ly", "").toUpperCase()}LY`];
+  const parts = [
+    `FREQ=${recurrence.frequency.replace("ly", "").toUpperCase()}LY`,
+  ];
   if (recurrence.interval > 1) parts.push(`INTERVAL=${recurrence.interval}`);
   if (recurrence.frequency === "weekly")
     parts.push(
-      `BYDAY=${sortedWeekdays(recurrence.weekdays).map((day) => WEEKDAY_CODES[day]).join(",")}`,
+      `BYDAY=${sortedWeekdays(recurrence.weekdays)
+        .map((day) => WEEKDAY_CODES[day])
+        .join(",")}`,
     );
   if (recurrence.frequency === "monthly")
     parts.push(
@@ -485,7 +505,8 @@ export function recurrenceRuleString(
     // included by taking the end of that UTC day.
     parts.push(`UNTIL=${allDay ? until : `${until}T235959Z`}`);
   }
-  if (recurrence.ends.type === "after") parts.push(`COUNT=${recurrence.ends.count}`);
+  if (recurrence.ends.type === "after")
+    parts.push(`COUNT=${recurrence.ends.count}`);
   return `RRULE:${parts.join(";")}`;
 }
 

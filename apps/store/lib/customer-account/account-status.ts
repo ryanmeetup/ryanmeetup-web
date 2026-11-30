@@ -13,10 +13,22 @@ export type CustomerAccountStatus =
   | { status: "unavailable" };
 
 /** The signed-in buyer's own status. Private and uncached; the email never leaves this browser's response. */
-export async function handleAccountStatus(request: Request, { loadSession }: { loadSession: () => Promise<CustomerSessionResult> }) {
-  if (!isSameOriginRead(request)) return privateJson(403, { error: "Read your account from this storefront." });
-  const session = await loadSession().catch((): CustomerSessionResult => ({ status: "unavailable" }));
-  const body: CustomerAccountStatus = session.status === "authenticated" ? { status: "signed-in", email: customerAccountEmail(session.session) }
-    : session.status === "sign_in_required" ? { status: "signed-out" } : { status: "unavailable" };
+export async function handleAccountStatus(
+  request: Request,
+  { loadSession }: { loadSession: () => Promise<CustomerSessionResult> },
+) {
+  if (!isSameOriginRead(request))
+    return privateJson(403, {
+      error: "Read your account from this storefront.",
+    });
+  const session = await loadSession().catch((): CustomerSessionResult => ({
+    status: "unavailable",
+  }));
+  const body: CustomerAccountStatus =
+    session.status === "authenticated"
+      ? { status: "signed-in", email: customerAccountEmail(session.session) }
+      : session.status === "sign_in_required"
+        ? { status: "signed-out" }
+        : { status: "unavailable" };
   return privateJson(200, body);
 }

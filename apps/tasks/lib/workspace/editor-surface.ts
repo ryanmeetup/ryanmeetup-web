@@ -24,8 +24,7 @@ export const editorSurfaceOptions: readonly {
   {
     value: "auto",
     label: "Automatic",
-    description:
-      "Dialog on desktop; full page on phone. This is the default.",
+    description: "Dialog on desktop; full page on phone. This is the default.",
   },
   {
     value: "modal",

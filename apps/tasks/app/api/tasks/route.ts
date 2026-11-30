@@ -216,11 +216,7 @@ export async function GET(request: Request): Promise<NextResponse> {
         : ["00000000-0000-0000-0000-000000000000"],
     );
   if (excludedAssigneeTaskIds.length)
-    query = query.not(
-      "id",
-      "in",
-      `(${excludedAssigneeTaskIds.join(",")})`,
-    );
+    query = query.not("id", "in", `(${excludedAssigneeTaskIds.join(",")})`);
 
   for (const [includeParam, excludeParam, column] of TASK_EXACT_FILTERS) {
     const included = (params.get(includeParam) ?? "")
@@ -301,9 +297,9 @@ export async function GET(request: Request): Promise<NextResponse> {
           ? query
               .order("completed_at", { ascending: true, nullsFirst: false })
               .order("id", { ascending: true })
-        : query
-            .order("updated_at", { ascending: false })
-            .order("id", { ascending: false });
+          : query
+              .order("updated_at", { ascending: false })
+              .order("id", { ascending: false });
   if (paginated) {
     const requestedFrom = (requestedPage - 1) * pageSize;
     query = query.range(requestedFrom, requestedFrom + pageSize - 1);
@@ -442,9 +438,9 @@ export async function GET(request: Request): Promise<NextResponse> {
             ? corrected
                 .order("completed_at", { ascending: true, nullsFirst: false })
                 .order("id", { ascending: true })
-          : corrected
-              .order("updated_at", { ascending: false })
-              .order("id", { ascending: false });
+            : corrected
+                .order("updated_at", { ascending: false })
+                .order("id", { ascending: false });
     result = await corrected.range(pageState.from, pageState.to);
     if (result.error)
       return databaseFailure(request, "tasks.list", result.error, {

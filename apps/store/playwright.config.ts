@@ -18,7 +18,11 @@ const fakeSupabasePort = Number(process.env.FAKE_SUPABASE_PORT ?? 54360);
 export default defineConfig({
   testDir: "./tests",
   // These need their own fixture servers; each has a config of its own.
-  testIgnore: ["my-reviews-browser.spec.ts", "review-composer-browser.spec.ts", "review-photos-browser.spec.ts"],
+  testIgnore: [
+    "my-reviews-browser.spec.ts",
+    "review-composer-browser.spec.ts",
+    "review-photos-browser.spec.ts",
+  ],
   fullyParallel: false,
   retries: 0,
   reporter: "line",
@@ -26,27 +30,32 @@ export default defineConfig({
     baseURL,
     trace: "retain-on-failure",
   },
-  webServer: process.env.STORE_BASE_URL ? undefined : [{
-    command: "node tests/fixtures/fake-supabase-server.mjs",
-    url: `http://127.0.0.1:${fakeSupabasePort}/health`,
-    reuseExistingServer: false,
-    env: { FAKE_SUPABASE_PORT: String(fakeSupabasePort) },
-  }, {
-    command: `npm run dev -- --port ${port}`,
-    url: origin,
-    reuseExistingServer: !process.env.CI,
-    env: {
-      ...process.env,
-      NEXT_DIST_DIR: ".next-e2e",
-      // The suite runs against the demo catalog, never the live Shopify store
-      // in .env.local. Empty values win over .env files.
-      SHOPIFY_STORE_DOMAIN: "",
-      SHOPIFY_STOREFRONT_API_TOKEN: "",
-      SUPABASE_URL: `http://127.0.0.1:${fakeSupabasePort}`,
-      SUPABASE_SECRET_KEY: "synthetic-supabase-secret",
-      SHOPIFY_CUSTOMER_ACCOUNT_SHOP_ID: "123456",
-      // The suite assumes sign-in closed, whatever .env.local turns on.
-      STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED: "",
-    },
-  }],
+  webServer: process.env.STORE_BASE_URL
+    ? undefined
+    : [
+        {
+          command: "node tests/fixtures/fake-supabase-server.mjs",
+          url: `http://127.0.0.1:${fakeSupabasePort}/health`,
+          reuseExistingServer: false,
+          env: { FAKE_SUPABASE_PORT: String(fakeSupabasePort) },
+        },
+        {
+          command: `npm run dev -- --port ${port}`,
+          url: origin,
+          reuseExistingServer: !process.env.CI,
+          env: {
+            ...process.env,
+            NEXT_DIST_DIR: ".next-e2e",
+            // The suite runs against the demo catalog, never the live Shopify store
+            // in .env.local. Empty values win over .env files.
+            SHOPIFY_STORE_DOMAIN: "",
+            SHOPIFY_STOREFRONT_API_TOKEN: "",
+            SUPABASE_URL: `http://127.0.0.1:${fakeSupabasePort}`,
+            SUPABASE_SECRET_KEY: "synthetic-supabase-secret",
+            SHOPIFY_CUSTOMER_ACCOUNT_SHOP_ID: "123456",
+            // The suite assumes sign-in closed, whatever .env.local turns on.
+            STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED: "",
+          },
+        },
+      ],
 });

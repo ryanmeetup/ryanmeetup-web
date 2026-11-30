@@ -7,9 +7,9 @@ not recorded, so the verification items below remain open.
 
 ## Two separate payments
 
-| Payment | Where to resolve it |
-| --- | --- |
-| Shopper → store | Shopify order cancellation/refund to the shopper. |
+| Payment          | Where to resolve it                                               |
+| ---------------- | ----------------------------------------------------------------- |
+| Shopper → store  | Shopify order cancellation/refund to the shopper.                 |
 | Store → Printful | Printful cancellation and its separate fulfillment charge/refund. |
 
 Cancelling in Printful does not cancel/refund the connected Shopify order.

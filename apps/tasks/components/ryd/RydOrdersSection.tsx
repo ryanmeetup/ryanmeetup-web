@@ -18,7 +18,14 @@ import {
   PendingResults,
   SearchInput,
 } from "@ryanmeetup/ui";
-import { FiCheckCircle, FiCheckSquare, FiMail, FiPackage, FiSearch, FiX } from "react-icons/fi";
+import {
+  FiCheckCircle,
+  FiCheckSquare,
+  FiMail,
+  FiPackage,
+  FiSearch,
+  FiX,
+} from "react-icons/fi";
 import { derivePagination } from "@ryanmeetup/utils";
 import { RYD_STATUS_LABELS } from "@/lib/ryd/orders";
 import { rydDecisionLocked } from "@/lib/ryd/ryd-decisions";
@@ -450,8 +457,30 @@ export function RydOrdersSection({
         <PendingResults pending={searchPending} label="Loading orders">
           {filtered.length === 0 ? (
             <EmptyState
-              icon={query.trim() ? <FiSearch /> : view === "follow-up" ? <FiCheckCircle /> : <FiPackage />}
-              action={query.trim() ? <Button size="sm" variant="secondary" leftIcon={<FiX aria-hidden />} onClick={() => { setQuery(""); setPage(1); }}>Clear search</Button> : undefined}
+              icon={
+                query.trim() ? (
+                  <FiSearch />
+                ) : view === "follow-up" ? (
+                  <FiCheckCircle />
+                ) : (
+                  <FiPackage />
+                )
+              }
+              action={
+                query.trim() ? (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    leftIcon={<FiX aria-hidden />}
+                    onClick={() => {
+                      setQuery("");
+                      setPage(1);
+                    }}
+                  >
+                    Clear search
+                  </Button>
+                ) : undefined
+              }
               message={
                 !queue.orders.length
                   ? "No orders yet. Upload this week's file from fulfillment to start."

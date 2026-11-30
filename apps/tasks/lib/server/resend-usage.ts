@@ -152,9 +152,7 @@ export async function getResendEmail(
     },
   );
   if (!response.ok) return null;
-  return parseEmailDetail(
-    (await response.json()) as ResendEmailDetailResponse,
-  );
+  return parseEmailDetail((await response.json()) as ResendEmailDetailResponse);
 }
 
 async function mutateScheduledResendEmail(

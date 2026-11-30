@@ -19,16 +19,16 @@ HTTPS tunnel; a plain localhost callback is rejected. Register the storefront
 origin for token requests and its root (`https://<origin>/`) as the post-logout
 redirect used by account switching.
 
-| Server setting | Purpose |
-| --- | --- |
-| `SHOPIFY_STORE_DOMAIN` | Canonical `.myshopify.com` domain for public discovery. |
-| `SHOPIFY_CUSTOMER_ACCOUNT_SHOP_ID` | Numeric shop ID; this store's recorded ID is `71870054511`. |
-| `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID` / `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET` | Confidential Customer Account client; secret remains server-only. |
-| `SHOPIFY_CUSTOMER_ACCOUNT_REDIRECT_URI` | Exact registered public HTTPS callback; no query/fragment. |
-| `STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED` | Exactly `true` enables configured start/callback and ordinary session loading. There is no provider-selection gate. |
-| `SUPABASE_URL` / `SUPABASE_SECRET_KEY` | RMT persistence; see the database guide for the nonproduction loopback allowance. |
-| `STORE_CUSTOMER_ACCOUNT_ENCRYPTION_KEY_ID` | Active key ID. |
-| `STORE_CUSTOMER_ACCOUNT_ENCRYPTION_KEYS` | JSON map from key ID to a 32-byte unpadded base64url key. |
+| Server setting                                                                  | Purpose                                                                                                             |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `SHOPIFY_STORE_DOMAIN`                                                          | Canonical `.myshopify.com` domain for public discovery.                                                             |
+| `SHOPIFY_CUSTOMER_ACCOUNT_SHOP_ID`                                              | Numeric shop ID; this store's recorded ID is `71870054511`.                                                         |
+| `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID` / `SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET` | Confidential Customer Account client; secret remains server-only.                                                   |
+| `SHOPIFY_CUSTOMER_ACCOUNT_REDIRECT_URI`                                         | Exact registered public HTTPS callback; no query/fragment.                                                          |
+| `STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED`                                        | Exactly `true` enables configured start/callback and ordinary session loading. There is no provider-selection gate. |
+| `SUPABASE_URL` / `SUPABASE_SECRET_KEY`                                          | RMT persistence; see the database guide for the nonproduction loopback allowance.                                   |
+| `STORE_CUSTOMER_ACCOUNT_ENCRYPTION_KEY_ID`                                      | Active key ID.                                                                                                      |
+| `STORE_CUSTOMER_ACCOUNT_ENCRYPTION_KEYS`                                        | JSON map from key ID to a 32-byte unpadded base64url key.                                                           |
 
 `config.ts` reports missing/invalid **names**, never secret values. There is no
 default encryption key or borrowed Tasks/Shopify secret. Use distinct isolated
@@ -66,13 +66,13 @@ its hash is stored. Buyer auth creates no Supabase user or Tasks membership.
 
 ## Routes and account behavior
 
-| Route | Behavior |
-| --- | --- |
-| `GET /api/reviews/auth/start?returnTo=...` | Saves the attempt, sets browser binding and redirects to Shopify. Navigate normally with prefetch disabled. |
-| `GET /api/reviews/auth/callback` | Validates/consumes once, verifies exchanged identity, persists the session, then sets its cookie and returns to the saved path. |
-| `POST /api/reviews/auth/logout` | Exact-origin session revocation and cookie clearing. Works during a sign-in pause if client/keyring/database configuration remains available. |
-| `POST /api/reviews/auth/switch` | Loads and revokes the Store session, clears cookies and returns Shopify's logout URL for the browser. It uses `id_token_hint` and the registered root post-logout URI so Shopify can forget the previous account. Requires enabled sign-in. |
-| `GET /api/account` | Private same-origin status for the current browser; may include the authenticated buyer's email. It does not expose a session or token-read API. |
+| Route                                      | Behavior                                                                                                                                                                                                                                    |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/reviews/auth/start?returnTo=...` | Saves the attempt, sets browser binding and redirects to Shopify. Navigate normally with prefetch disabled.                                                                                                                                 |
+| `GET /api/reviews/auth/callback`           | Validates/consumes once, verifies exchanged identity, persists the session, then sets its cookie and returns to the saved path.                                                                                                             |
+| `POST /api/reviews/auth/logout`            | Exact-origin session revocation and cookie clearing. Works during a sign-in pause if client/keyring/database configuration remains available.                                                                                               |
+| `POST /api/reviews/auth/switch`            | Loads and revokes the Store session, clears cookies and returns Shopify's logout URL for the browser. It uses `id_token_hint` and the registered root post-logout URI so Shopify can forget the previous account. Requires enabled sign-in. |
+| `GET /api/account`                         | Private same-origin status for the current browser; may include the authenticated buyer's email. It does not expose a session or token-read API.                                                                                            |
 
 Ordinary logout ends only the Store review session; it leaves Shopify's own
 checkout/account session intact. **Use a different account** intentionally

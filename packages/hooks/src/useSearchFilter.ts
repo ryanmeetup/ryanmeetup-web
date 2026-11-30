@@ -10,7 +10,7 @@ type SearchFilterOptions<T> = {
   debounceMs?: number;
 };
 
-const useSearchFilter = <T,>(options: SearchFilterOptions<T>) => {
+const useSearchFilter = <T>(options: SearchFilterOptions<T>) => {
   const { data, buildHaystack, queryParam = "q", debounceMs = 300 } = options;
   const [urlQuery, setUrlQuery] = useQueryParamState(queryParam);
   const [query, setQuery] = useState(urlQuery);

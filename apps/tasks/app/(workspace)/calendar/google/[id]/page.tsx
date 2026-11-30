@@ -45,11 +45,17 @@ export default async function GoogleEventPage({
     { owner: loaded.data.currentProfile.app_role === "owner" },
   );
   if (!googleCanView || !integration) notFound();
-  const result = await getGoogleCalendarEvent(integration, decodeURIComponent(id)).then(
+  const result = await getGoogleCalendarEvent(
+    integration,
+    decodeURIComponent(id),
+  ).then(
     (event) => ({ event }),
     (error: unknown) => {
       console.error("Google Calendar event could not be loaded", error);
-      return { event: null, error: "Google Calendar could not be loaded. Try again in a moment." };
+      return {
+        event: null,
+        error: "Google Calendar could not be loaded. Try again in a moment.",
+      };
     },
   );
   if (!result.event && !("error" in result)) notFound();

@@ -164,7 +164,9 @@ export function deriveVisibleTasks({
             : sort === "closed"
               ? (b.completed_at ?? "").localeCompare(a.completed_at ?? "")
               : sort === "closed-asc"
-                ? (a.completed_at ?? "9999").localeCompare(b.completed_at ?? "9999")
-              : b.updated_at.localeCompare(a.updated_at),
+                ? (a.completed_at ?? "9999").localeCompare(
+                    b.completed_at ?? "9999",
+                  )
+                : b.updated_at.localeCompare(a.updated_at),
     );
 }

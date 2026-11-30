@@ -28,16 +28,33 @@ export type SaleBadgeProps = {
  * Marks a markdown or a sitewide sale in words as well as color, or renders nothing when neither applies.
  * A deeper red than the nametag red keeps the white lettering readable.
  */
-export function SaleBadge({ markedDown = false, promotable = true, size = "md", className = "" }: SaleBadgeProps) {
+export function SaleBadge({
+  markedDown = false,
+  promotable = true,
+  size = "md",
+  className = "",
+}: SaleBadgeProps) {
   const promotion = usePromotion();
   const sitewide = promotable && getSitewidePercentOff(promotion) !== null;
   if (!markedDown && !sitewide) return null;
   return (
-    <span className={`inline-grid shrink-0 -rotate-12 place-items-center drop-shadow-md ${sizeClasses[size]} ${className}`}>
-      <svg aria-hidden viewBox="0 0 100 100" className="col-start-1 row-start-1 size-full overflow-visible">
-        <polygon points={starburst} strokeLinejoin="round" className="fill-red-700 stroke-white [stroke-width:4]" />
+    <span
+      className={`inline-grid shrink-0 -rotate-12 place-items-center drop-shadow-md ${sizeClasses[size]} ${className}`}
+    >
+      <svg
+        aria-hidden
+        viewBox="0 0 100 100"
+        className="col-start-1 row-start-1 size-full overflow-visible"
+      >
+        <polygon
+          points={starburst}
+          strokeLinejoin="round"
+          className="fill-red-700 stroke-white [stroke-width:4]"
+        />
       </svg>
-      <span className="col-start-1 row-start-1 font-cooper leading-none tracking-wide text-white">Sale</span>
+      <span className="col-start-1 row-start-1 font-cooper leading-none tracking-wide text-white">
+        Sale
+      </span>
     </span>
   );
 }

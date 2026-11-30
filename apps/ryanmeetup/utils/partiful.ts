@@ -59,8 +59,24 @@ const DESCRIPTION_LIMIT = 256;
 
 /** Words whose trailing period doesn't end a sentence ("Wild vs. Senators"). */
 const ABBREVIATIONS = new Set([
-  "vs", "st", "ave", "blvd", "rd", "dr", "mr", "mrs", "ms", "jr", "sr",
-  "mt", "ft", "no", "approx", "etc", "e.g", "i.e",
+  "vs",
+  "st",
+  "ave",
+  "blvd",
+  "rd",
+  "dr",
+  "mr",
+  "mrs",
+  "ms",
+  "jr",
+  "sr",
+  "mt",
+  "ft",
+  "no",
+  "approx",
+  "etc",
+  "e.g",
+  "i.e",
 ]);
 
 /** Names chapter hosts use for a chapter that differ from its Contentful value. */
@@ -108,7 +124,8 @@ const summarizeDescription = (text: string, limit = DESCRIPTION_LIMIT) => {
   const window = joined.slice(0, limit);
   let sentenceEnd = -1;
   for (const match of window.matchAll(/([\p{L}.]*)[.!?](?=\s)/gu)) {
-    if (match[0].endsWith(".") && ABBREVIATIONS.has(match[1].toLowerCase())) continue;
+    if (match[0].endsWith(".") && ABBREVIATIONS.has(match[1].toLowerCase()))
+      continue;
     sentenceEnd = match.index + match[0].length - 1;
   }
   if (sentenceEnd >= limit / 3) {
@@ -267,7 +284,8 @@ const inferChapter = (
     .sort((a, b) => b.length - a.length)
     .find((name) => mentions(input.title, name));
   const fromTitle = titled && resolveName(titled);
-  if (fromTitle) return { chapter: fromTitle, reason: `"${titled}" in the title` };
+  if (fromTitle)
+    return { chapter: fromTitle, reason: `"${titled}" in the title` };
 
   if (input.city) {
     const cityName = input.city.split(",")[0];
@@ -291,7 +309,9 @@ const buildEventDraft = (
   const title = cleanTitle(event.title ?? "");
   const description = summarizeDescription(event.description ?? "");
   if (description.truncated) {
-    warnings.push("Description was shortened to fit Contentful's 256 characters.");
+    warnings.push(
+      "Description was shortened to fit Contentful's 256 characters.",
+    );
   }
   if (!description.text) warnings.push("Partiful listing has no description.");
 
@@ -315,7 +335,9 @@ const buildEventDraft = (
     );
   }
   if (!regionZone) {
-    warnings.push(`No venue yet, so the time is labeled with Partiful's timezone (${venueZone}); confirm it once the venue is set.`);
+    warnings.push(
+      `No venue yet, so the time is labeled with Partiful's timezone (${venueZone}); confirm it once the venue is set.`,
+    );
   }
 
   const match = inferChapter(
@@ -324,11 +346,16 @@ const buildEventDraft = (
     context.cityChapters,
   );
   if (!match) warnings.push("No chapter matched; pick one before publishing.");
-  else warnings.push(`Chapter guessed from ${match.reason}; add Main if it's national.`);
+  else
+    warnings.push(
+      `Chapter guessed from ${match.reason}; add Main if it's national.`,
+    );
 
   const imageUrl = event.image?.upload?.url ?? event.image?.url;
   const contentType =
-    event.image?.upload?.contentType ?? event.image?.contentType ?? "image/jpeg";
+    event.image?.upload?.contentType ??
+    event.image?.contentType ??
+    "image/jpeg";
   const extension = contentType.split("/")[1]?.replace("jpeg", "jpg") ?? "jpg";
   if (!imageUrl) warnings.push("Partiful listing has no cover image.");
 
@@ -345,7 +372,11 @@ const buildEventDraft = (
     },
     chapterReason: match?.reason ?? null,
     image: imageUrl
-      ? { url: imageUrl, contentType, fileName: `partiful-${event.id}.${extension}` }
+      ? {
+          url: imageUrl,
+          contentType,
+          fileName: `partiful-${event.id}.${extension}`,
+        }
       : null,
     warnings,
   };

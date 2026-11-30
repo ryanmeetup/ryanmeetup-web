@@ -110,15 +110,60 @@ describe("RY-D routes", () => {
   });
 
   const mutations = [
-    ["batches", "POST", () => import("@/app/api/ryd/batches/route").then((route) => route.POST)],
-    ["decisions", "POST", () => import("@/app/api/ryd/decisions/route").then((route) => route.POST)],
-    ["dismissals", "POST", () => import("@/app/api/ryd/dismissals/route").then((route) => route.POST)],
-    ["dismissals", "DELETE", () => import("@/app/api/ryd/dismissals/route").then((route) => route.DELETE)],
-    ["production", "POST", () => import("@/app/api/ryd/production/route").then((route) => route.POST)],
-    ["reminders", "POST", () => import("@/app/api/ryd/reminders/route").then((route) => route.POST)],
-    ["settings", "PATCH", () => import("@/app/api/ryd/settings/route").then((route) => route.PATCH)],
-    ["submitter-contacts", "POST", () => import("@/app/api/ryd/submitter-contacts/route").then((route) => route.POST)],
-    ["orders/[orderId]", "PATCH", () => import("@/app/api/ryd/orders/[orderId]/route").then((route) => route.PATCH)],
+    [
+      "batches",
+      "POST",
+      () => import("@/app/api/ryd/batches/route").then((route) => route.POST),
+    ],
+    [
+      "decisions",
+      "POST",
+      () => import("@/app/api/ryd/decisions/route").then((route) => route.POST),
+    ],
+    [
+      "dismissals",
+      "POST",
+      () =>
+        import("@/app/api/ryd/dismissals/route").then((route) => route.POST),
+    ],
+    [
+      "dismissals",
+      "DELETE",
+      () =>
+        import("@/app/api/ryd/dismissals/route").then((route) => route.DELETE),
+    ],
+    [
+      "production",
+      "POST",
+      () =>
+        import("@/app/api/ryd/production/route").then((route) => route.POST),
+    ],
+    [
+      "reminders",
+      "POST",
+      () => import("@/app/api/ryd/reminders/route").then((route) => route.POST),
+    ],
+    [
+      "settings",
+      "PATCH",
+      () => import("@/app/api/ryd/settings/route").then((route) => route.PATCH),
+    ],
+    [
+      "submitter-contacts",
+      "POST",
+      () =>
+        import("@/app/api/ryd/submitter-contacts/route").then(
+          (route) => route.POST,
+        ),
+    ],
+    [
+      "orders/[orderId]",
+      "PATCH",
+      () =>
+        import("@/app/api/ryd/orders/[orderId]/route").then(
+          (route) => route.PATCH,
+        ),
+    ],
   ] as const;
 
   it.each(mutations)(
@@ -145,7 +190,9 @@ describe("RY-D routes", () => {
   it.each(mutations)(
     "%s %s checks page access before reading a malformed body",
     async (path, method, load) => {
-      authorize.mockResolvedValue({ response: new Response(null, { status: 403 }) });
+      authorize.mockResolvedValue({
+        response: new Response(null, { status: 403 }),
+      });
       const handle = await load();
       const request = new Request(`http://localhost/api/ryd/${path}`, {
         ...json(null, method),
@@ -298,7 +345,17 @@ describe("RY-D routes", () => {
   });
 
   it("validates every suggested response before dispatching one review transaction", async () => {
-    const result = { ok: true, order: { order_id: "1001", status: "verified", note: "Checked", decided_at: "now", decided_by: member.user.id, updated_at: "new-revision" } };
+    const result = {
+      ok: true,
+      order: {
+        order_id: "1001",
+        status: "verified",
+        note: "Checked",
+        decided_at: "now",
+        decided_by: member.user.id,
+        updated_at: "new-revision",
+      },
+    };
     rpc.mockResolvedValue({ data: result, error: null });
     getAdminClient.mockReturnValue(admin({}));
     const { PATCH } = await import("@/app/api/ryd/orders/[orderId]/route");
@@ -427,7 +484,13 @@ describe("RY-D routes", () => {
     );
   });
 
-  it.each(["anonymous", "denied", "feature-off", "disconnected", "form-changed"])(
+  it.each([
+    "anonymous",
+    "denied",
+    "feature-off",
+    "disconnected",
+    "form-changed",
+  ])(
     "rechecks %s access or provenance on subsequent evidence requests",
     async (change) => {
       getAdminClient.mockReturnValue(admin({}));
@@ -448,7 +511,10 @@ describe("RY-D routes", () => {
       expect((await request()).status).toBe(200);
       if (change === "anonymous" || change === "denied")
         authorize.mockResolvedValue({
-          response: Response.json({}, { status: change === "anonymous" ? 401 : 403 }),
+          response: Response.json(
+            {},
+            { status: change === "anonymous" ? 401 : 403 },
+          ),
         });
       if (change === "feature-off")
         getInstanceSettings.mockResolvedValue({ rydEnabled: false });
@@ -462,7 +528,8 @@ describe("RY-D routes", () => {
         );
         readRydSubmissions.mockResolvedValue({ submissions: [] });
       }
-      const expectedStatus = change === "anonymous" ? 401 : change === "denied" ? 403 : 404;
+      const expectedStatus =
+        change === "anonymous" ? 401 : change === "denied" ? 403 : 404;
       expect((await request()).status).toBe(expectedStatus);
       expect(fetchRydEvidence).toHaveBeenCalledTimes(1);
     },
@@ -489,7 +556,9 @@ describe("RY-D routes", () => {
     readRydSubmissions.mockResolvedValue({ submissions: [] });
     const { GET } = await import("@/app/api/ryd/route");
 
-    const recent = await (await GET(new Request("http://localhost/api/ryd"))).json();
+    const recent = await (
+      await GET(new Request("http://localhost/api/ryd"))
+    ).json();
     const all = await (
       await GET(new Request("http://localhost/api/ryd?done=all"))
     ).json();
@@ -993,32 +1062,77 @@ describe("RY-D routes", () => {
 
   it("generates an email and CSV without saving or confirming a batch", async () => {
     getAdminClient.mockReturnValue(admin({}));
-    rpc.mockResolvedValue({ data: {
-      recipient: "toney@example.test", generated_at: "2026-10-23T12:00:00Z", headers: ["OrderId", "Verified?"],
-      order_rows: [{ order_id: "1001", raw: { OrderId: "1001" }, status: "verified", first_name: "Ryan", last_name: "Example" }],
-    }, error: null });
+    rpc.mockResolvedValue({
+      data: {
+        recipient: "toney@example.test",
+        generated_at: "2026-10-23T12:00:00Z",
+        headers: ["OrderId", "Verified?"],
+        order_rows: [
+          {
+            order_id: "1001",
+            raw: { OrderId: "1001" },
+            status: "verified",
+            first_name: "Ryan",
+            last_name: "Example",
+          },
+        ],
+      },
+      error: null,
+    });
     const { POST } = await import("@/app/api/ryd/batches/route");
-    const send = (body: unknown) => POST(new Request("http://localhost/api/ryd/batches", json(body, "POST")));
+    const send = (body: unknown) =>
+      POST(new Request("http://localhost/api/ryd/batches", json(body, "POST")));
     const response = await send({ orderIds: ["1001", "1001"] });
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
-    expect(await response.json()).toMatchObject({ orderCount: 1, recipient: "toney@example.test", csv: expect.stringContaining("1001,✅") });
-    expect(rpc).toHaveBeenCalledExactlyOnceWith("ryd_generate_fulfillment", { requested_actor: "member-1", requested_orders: ["1001"] });
-    for (const body of [{ action: "prepare" }, { action: "confirm", snapshotId: "00000000-0000-4000-8000-000000000301" }, { orderIds: [] }, { orderIds: ["1001"], replaceSnapshotId: "old" }]) expect((await send(body)).status).toBe(400);
+    expect(await response.json()).toMatchObject({
+      orderCount: 1,
+      recipient: "toney@example.test",
+      csv: expect.stringContaining("1001,✅"),
+    });
+    expect(rpc).toHaveBeenCalledExactlyOnceWith("ryd_generate_fulfillment", {
+      requested_actor: "member-1",
+      requested_orders: ["1001"],
+    });
+    for (const body of [
+      { action: "prepare" },
+      { action: "confirm", snapshotId: "00000000-0000-4000-8000-000000000301" },
+      { orderIds: [] },
+      { orderIds: ["1001"], replaceSnapshotId: "old" },
+    ])
+      expect((await send(body)).status).toBe(400);
     expect(rpc).toHaveBeenCalledTimes(1);
   });
 
   it("accepts a large selection without truncation and keeps a bounded request", async () => {
     getAdminClient.mockReturnValue(admin({}));
-    rpc.mockResolvedValue({ data: { recipient: "toney@example.test", generated_at: "2026-10-23T12:00:00Z", headers: [], order_rows: [] }, error: null });
+    rpc.mockResolvedValue({
+      data: {
+        recipient: "toney@example.test",
+        generated_at: "2026-10-23T12:00:00Z",
+        headers: [],
+        order_rows: [],
+      },
+      error: null,
+    });
     const { POST } = await import("@/app/api/ryd/batches/route");
-    const send = (body: unknown) => POST(new Request("http://localhost/api/ryd/batches", json(body, "POST")));
-    const orderIds = Array.from({ length: 5000 }, (_, i) => `selected-order-${i}`);
+    const send = (body: unknown) =>
+      POST(new Request("http://localhost/api/ryd/batches", json(body, "POST")));
+    const orderIds = Array.from(
+      { length: 5000 },
+      (_, i) => `selected-order-${i}`,
+    );
     expect((await send({ orderIds })).status).toBe(200);
-    expect(rpc).toHaveBeenCalledExactlyOnceWith("ryd_generate_fulfillment", { requested_actor: "member-1", requested_orders: orderIds });
-    expect((await send({ orderIds: [...orderIds, "too-many"] })).status).toBe(400);
-    expect((await send({ orderIds: ["x".repeat(512 * 1024)] })).status).toBe(413);
+    expect(rpc).toHaveBeenCalledExactlyOnceWith("ryd_generate_fulfillment", {
+      requested_actor: "member-1",
+      requested_orders: orderIds,
+    });
+    expect((await send({ orderIds: [...orderIds, "too-many"] })).status).toBe(
+      400,
+    );
+    expect((await send({ orderIds: ["x".repeat(512 * 1024)] })).status).toBe(
+      413,
+    );
     expect(rpc).toHaveBeenCalledTimes(1);
   });
-
 });

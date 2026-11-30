@@ -37,6 +37,7 @@ is not connected or cannot be read, the count is `null` and no badge shows.
    An existing connection keeps working without the old `spreadsheets` scope.
    After deploying this change, disconnect and reconnect RY-D Google once to
    revoke the previous grant and authorize only the scopes still needed.
+
 3. Turn on **RY-D Verification** in /admin/settings → Features. Saving is
    refused until the database passes `ryd_contract_health()`, so apply step 1
    first.
@@ -169,7 +170,7 @@ uses, set in /admin/usage).
    first name, last name, location, and Ryan since. Until someone saves it,
    the card is a draft read from Chipply's `Options Detail` column
    (`[First Name : Ryan] [Last Name : Le] [Location : Brooklyn, NY]
-   [Full Birthday : 04/07/1999]`). Location is kept as typed. Ryan since is
+[Full Birthday : 04/07/1999]`). Location is kept as typed. Ryan since is
    filled only from a four-digit birthday year; a two-digit year such as
    `07/14/76` offers **Use 1976** for a person to accept, and a birthday
    with no year, such as `Dec 3`, is left blank. An export without
@@ -192,6 +193,7 @@ uses, set in /admin/usage).
    unavailable responses, and unfinished cards remain selected for review.
    Orders already with fulfillment stay protected. An unexpected database
    failure rolls back the entire group.
+
 3. **Follow up.** The Follow-up view lists orders asked for more, or with
    nothing on the form. **Email** on a row and the review dialog's ask
    action open the same draft workflow as **Email everyone** and **Email
@@ -255,6 +257,7 @@ uses, set in /admin/usage).
    Linking a person's responses uses one transaction: a conflicting claim leaves
    the whole group unlinked. Groups above 100 responses or the request budget
    open the order review for individual linking instead of partially saving.
+
 4. **Download a card file.** In the Verified view, select orders (or
    **Select all**) in Ready to send or Sent to fulfillment and choose
    **Download cards CSV (N)**. The browser builds `ry-d-cards-<date>.csv`,
@@ -308,6 +311,7 @@ uses, set in /admin/usage).
    sent to fulfillment; its progress chip reads "Sent to fulfillment Oct 20".
    Orders sent before In production returned carry their handoff's date, and
    an older record with only a production date counts as sent on that date.
+
 5. **Mark production.** When fulfillment confirms orders are being made,
    select them in **Sent to fulfillment** and choose **Mark in production**.
    This records `production_started_at` and `production_started_by`; the chip

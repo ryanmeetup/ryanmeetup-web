@@ -20,11 +20,7 @@ const RegionSection = (props: RegionSectionProps) => {
     <section id={id} className="scroll-mt-24">
       <SectionHeader
         title={title}
-        meta={
-          <Kicker className="w-full lg:w-auto">
-            {subtitle}
-          </Kicker>
-        }
+        meta={<Kicker className="w-full lg:w-auto">{subtitle}</Kicker>}
         align="left"
         className="mb-4"
         headingClassName="text-2xl title sm:text-3xl"

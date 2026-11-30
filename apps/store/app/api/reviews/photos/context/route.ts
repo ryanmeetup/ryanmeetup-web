@@ -6,6 +6,9 @@ import { reviewPhotosEnabled } from "@/lib/review-photo-policy";
 export const runtime = "nodejs";
 export function GET(request: Request) {
   const enabled = reviewPhotosEnabled();
-  return handleReviewPhotoRead(request, "context", { enabled, reader: enabled ? getReviewPhotoReader() : null,
-    loadSession: () => getCustomerAccountSession(request) });
+  return handleReviewPhotoRead(request, "context", {
+    enabled,
+    reader: enabled ? getReviewPhotoReader() : null,
+    loadSession: () => getCustomerAccountSession(request),
+  });
 }

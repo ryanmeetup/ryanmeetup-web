@@ -75,7 +75,10 @@ export const ScrollRegion = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-16 items-end justify-center bg-gradient-to-t from-white via-white/90 to-transparent pb-2 dark:from-[#181818] dark:via-[#181818]/90"
         >
-          <MetaLabel as="span" className="flex items-center gap-1 rounded-full border border-black/10 bg-white/95 px-3 py-1 shadow-sm dark:border-white/15 dark:bg-[#242424]/95">
+          <MetaLabel
+            as="span"
+            className="flex items-center gap-1 rounded-full border border-black/10 bg-white/95 px-3 py-1 shadow-sm dark:border-white/15 dark:bg-[#242424]/95"
+          >
             Scroll for more
             <MdKeyboardArrowDown className="h-4 w-4" />
           </MetaLabel>

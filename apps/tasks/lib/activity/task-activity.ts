@@ -16,10 +16,7 @@ export function taskStatusChangesForTasks(
 
 export function taskStatusChange<
   T extends Pick<Status, "id" | "name" | "color">,
->(
-  item: TaskActivity,
-  statuses: T[],
-) {
+>(item: TaskActivity, statuses: T[]) {
   const fromId =
     typeof item.details.from_status_id === "string"
       ? item.details.from_status_id

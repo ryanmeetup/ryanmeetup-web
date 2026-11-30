@@ -6,7 +6,9 @@ import Link from "next/link";
 export function FinalSaleNote({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <>
-      <strong className="font-semibold text-black dark:text-white">All sales are final.</strong>{" "}
+      <strong className="font-semibold text-black dark:text-white">
+        All sales are final.
+      </strong>{" "}
       <Link
         href="/policies/refund-policy"
         onClick={onNavigate}

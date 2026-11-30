@@ -121,15 +121,11 @@ export function StatusSettings({
     setSettingActionPending(true);
     try {
       if (!demoMode) await statusRequest("DELETE", { id });
-      onStatusesChange((current) =>
-        current.filter((item) => item.id !== id),
-      );
+      onStatusesChange((current) => current.filter((item) => item.id !== id));
       setStatusToDelete(null);
       toast.success("Status deleted.");
     } catch (error) {
-      toast.error(
-        errorMessage(error, "The status could not be deleted."),
-      );
+      toast.error(errorMessage(error, "The status could not be deleted."));
     } finally {
       setSettingActionPending(false);
     }
@@ -150,9 +146,7 @@ export function StatusSettings({
             : "Tasks here archive after 14 days without counting as completed.",
       );
     } catch (error) {
-      toast.error(
-        errorMessage(error, "The status could not be updated."),
-      );
+      toast.error(errorMessage(error, "The status could not be updated."));
     } finally {
       setSettingActionPending(false);
     }
@@ -183,9 +177,7 @@ export function StatusSettings({
 
   async function moveStatus(id: string, direction: -1 | 1) {
     if (settingActionPending) return;
-    const ordered = [...statuses].sort(
-      (a, b) => a.sort_order - b.sort_order,
-    );
+    const ordered = [...statuses].sort((a, b) => a.sort_order - b.sort_order);
     const index = ordered.findIndex((item) => item.id === id);
     const swapIndex = index + direction;
     if (index < 0 || swapIndex < 0 || swapIndex >= ordered.length) return;
@@ -211,9 +203,7 @@ export function StatusSettings({
       }
       onStatusesChange(() => next);
     } catch (error) {
-      toast.error(
-        errorMessage(error, "The status order could not be saved."),
-      );
+      toast.error(errorMessage(error, "The status order could not be saved."));
     } finally {
       setSettingActionPending(false);
     }

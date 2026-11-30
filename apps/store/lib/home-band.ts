@@ -8,7 +8,9 @@ import type { Promotion } from "./promotion";
  * The shop-wide rating in a few words, or null while there are too few reviews to trust it
  * (the same floor product cards use) or the read failed.
  */
-export function describeShopRating(summary: Pick<ReviewSummary, "average" | "count"> | null) {
+export function describeShopRating(
+  summary: Pick<ReviewSummary, "average" | "count"> | null,
+) {
   if (!summary || summary.count < MIN_LISTING_RATING_REVIEWS) return null;
   return `${summary.average.toFixed(1)} stars from ${summary.count.toLocaleString("en-US")} reviews`;
 }
@@ -22,7 +24,11 @@ export const SUPPORT_PHRASE = "Every order helps fund Ryan Meetup";
  * come from the shipping policy and checkout; a fact that is missing is left out, except that
  * every item is made to order.
  */
-export function getHomeBandFacts(summary: Pick<ReviewSummary, "average" | "count"> | null, policies: ShopPolicy[], countries: string[]) {
+export function getHomeBandFacts(
+  summary: Pick<ReviewSummary, "average" | "count"> | null,
+  policies: ShopPolicy[],
+  countries: string[],
+) {
   const days = getProductionTime(policies);
   return [
     SUPPORT_PHRASE,
@@ -38,8 +44,13 @@ export function getHomeBandFacts(summary: Pick<ReviewSummary, "average" | "count
  * information, and the support phrase is always among the facts, so the run is never empty.
  */
 export function buildHomeBand(promotion: Promotion | null, facts: string[]) {
-  const sale = promotion && !promotion.takeover
-    ? [promotion.name, `Up to ${Math.max(...promotion.tiers.map(({ percentOff }) => percentOff))}% off`, `Ends ${promotion.endsLabel}`]
-    : [];
+  const sale =
+    promotion && !promotion.takeover
+      ? [
+          promotion.name,
+          `Up to ${Math.max(...promotion.tiers.map(({ percentOff }) => percentOff))}% off`,
+          `Ends ${promotion.endsLabel}`,
+        ]
+      : [];
   return [...sale, ...facts];
 }

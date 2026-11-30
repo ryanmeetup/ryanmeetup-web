@@ -124,8 +124,10 @@ const ryd =
     ? createRydFixture(json, readBody, profile)
     : null;
 
-const reviewModeration = process.env.PLAYWRIGHT_STORE_REVIEWS_FIXTURE === "1"
-  ? createReviewModerationFixture(json, readBody, profile) : null;
+const reviewModeration =
+  process.env.PLAYWRIGHT_STORE_REVIEWS_FIXTURE === "1"
+    ? createReviewModerationFixture(json, readBody, profile)
+    : null;
 
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? "/", `http://${request.headers.host}`);
@@ -149,7 +151,8 @@ const server = createServer(async (request, response) => {
   }
 
   if (ryd && (await ryd(request, response, url, { single, signedIn }))) return;
-  if (reviewModeration && (await reviewModeration(request, response, url))) return;
+  if (reviewModeration && (await reviewModeration(request, response, url)))
+    return;
 
   if (url.pathname === "/rest/v1/instance_settings") {
     json(response, 200, {});

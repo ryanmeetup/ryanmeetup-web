@@ -117,8 +117,14 @@ const SponsorCarousel = (props: SponsorCarousel) => {
                       ?.name ?? "Monthly Backer"}
                   </span>
                   <ThemedImage
-                    src={convertImageUrl(featuredRecurringSponsor.lightModeImage) ?? ""}
-                    darkSrc={convertImageUrl(featuredRecurringSponsor.darkModeImage)}
+                    src={
+                      convertImageUrl(
+                        featuredRecurringSponsor.lightModeImage,
+                      ) ?? ""
+                    }
+                    darkSrc={convertImageUrl(
+                      featuredRecurringSponsor.darkModeImage,
+                    )}
                     alt={featuredRecurringSponsor.name}
                     width={1100}
                     height={550}

@@ -24,7 +24,9 @@ const GET_INVOLVED_PATHS = [
 
 const matchesPath = (pathname: string, paths: string[]) =>
   paths.some((path) =>
-    path.endsWith("/") ? pathname.startsWith(path) : pathname === path || pathname.startsWith(`${path}/`),
+    path.endsWith("/")
+      ? pathname.startsWith(path)
+      : pathname === path || pathname.startsWith(`${path}/`),
   );
 
 const getRouteMenuActiveClass = (title: string, pathname: string) => {

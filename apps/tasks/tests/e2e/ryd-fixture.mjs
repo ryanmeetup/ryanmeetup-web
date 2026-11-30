@@ -125,37 +125,86 @@ export function createRydFixture(json, readBody, profile) {
     const order = state.orders[index];
     const refuse = (code, message) => ({ error: { code, message } });
     if (!order) return refuse("RY404", "Order missing");
-    if ((patch.expectedStatus && patch.expectedStatus !== order.status) ||
-        (patch.expectedUpdatedAt && patch.expectedUpdatedAt !== order.updated_at))
-      return refuse("RY409", "This order changed while you were reviewing it. Refresh and review it again.");
-    if (knownKeys && (order.cleared_batch_id || order.production_sent_at || order.done_at))
+    if (
+      (patch.expectedStatus && patch.expectedStatus !== order.status) ||
+      (patch.expectedUpdatedAt && patch.expectedUpdatedAt !== order.updated_at)
+    )
+      return refuse(
+        "RY409",
+        "This order changed while you were reviewing it. Refresh and review it again.",
+      );
+    if (
+      knownKeys &&
+      (order.cleared_batch_id || order.production_sent_at || order.done_at)
+    )
       return refuse("RY409", "This order is already with fulfillment or done.");
     if (knownKeys && keys.some((key) => !knownKeys.includes(key)))
       return refuse("RY409", "A response is no longer in the configured form.");
-    if (keys.some((key) => state.links.some((link) => link.submission_key === key && link.order_id !== orderId)))
+    if (
+      keys.some((key) =>
+        state.links.some(
+          (link) => link.submission_key === key && link.order_id !== orderId,
+        ),
+      )
+    )
       return refuse("RY409", "That response is already linked to an order.");
     const card = patch.card;
     // As the database does: a sent card changes only when unlocked, a done
     // card never.
-    const cardChanged = card && (card.firstName !== order.card_first_name ||
-      card.lastName !== order.card_last_name || card.location !== order.card_location ||
-      card.ryanSince !== order.card_ryan_since);
+    const cardChanged =
+      card &&
+      (card.firstName !== order.card_first_name ||
+        card.lastName !== order.card_last_name ||
+        card.location !== order.card_location ||
+        card.ryanSince !== order.card_ryan_since);
     if (cardChanged && order.done_at)
       return refuse("RY409", "This order is done. Its card cannot be changed.");
-    if (cardChanged && !patch.unlockCard && (order.cleared_batch_id || order.production_sent_at))
-      return refuse("RY409", "This card has already gone to fulfillment. Unlock it to change it.");
+    if (
+      cardChanged &&
+      !patch.unlockCard &&
+      (order.cleared_batch_id || order.production_sent_at)
+    )
+      return refuse(
+        "RY409",
+        "This card has already gone to fulfillment. Unlock it to change it.",
+      );
     const next = {
       ...order,
-      ...(card ? { card_first_name: card.firstName, card_last_name: card.lastName,
-        card_location: card.location, card_ryan_since: card.ryanSince } : {}),
+      ...(card
+        ? {
+            card_first_name: card.firstName,
+            card_last_name: card.lastName,
+            card_location: card.location,
+            card_ryan_since: card.ryanSince,
+          }
+        : {}),
     };
-    if (patch.status === "verified" && !(next.card_first_name && next.card_last_name &&
-        next.card_location && /^\d{4}$/.test(next.card_ryan_since ?? "")))
-      return refuse("RY400", "Fill in every line of the card, with a four-digit Ryan since year, before verifying.");
-    state.orders[index] = changedOrder({ ...next, status: patch.status ?? order.status,
-      note: patch.note ?? order.note, decided_at: NOW, decided_by: profile.id });
+    if (
+      patch.status === "verified" &&
+      !(
+        next.card_first_name &&
+        next.card_last_name &&
+        next.card_location &&
+        /^\d{4}$/.test(next.card_ryan_since ?? "")
+      )
+    )
+      return refuse(
+        "RY400",
+        "Fill in every line of the card, with a four-digit Ryan since year, before verifying.",
+      );
+    state.orders[index] = changedOrder({
+      ...next,
+      status: patch.status ?? order.status,
+      note: patch.note ?? order.note,
+      decided_at: NOW,
+      decided_by: profile.id,
+    });
     for (const key of keys)
-      if (!state.links.some((link) => link.submission_key === key && link.order_id === orderId))
+      if (
+        !state.links.some(
+          (link) => link.submission_key === key && link.order_id === orderId,
+        )
+      )
         state.links.push({ order_id: orderId, submission_key: key });
     return { result: { ok: true, order: publicOrder(state.orders[index]) } };
   }
@@ -168,15 +217,23 @@ export function createRydFixture(json, readBody, profile) {
     }
     if (path === "/__ryd/order-revision") {
       const { orderId } = await readBody(request);
-      state.orders = state.orders.map((order) => order.order_id === orderId ? changedOrder(order) : order);
+      state.orders = state.orders.map((order) =>
+        order.order_id === orderId ? changedOrder(order) : order,
+      );
       json(response, 200, { ok: true });
       return true;
     }
     if (path === "/__ryd/age-done") {
       const { orderId } = await readBody(request);
-      state.orders = state.orders.map((order) => order.order_id === orderId
-        ? { ...order, production_sent_at: "2025-01-01T00:00:00.000Z", done_at: "2025-01-02T00:00:00.000Z" }
-        : order);
+      state.orders = state.orders.map((order) =>
+        order.order_id === orderId
+          ? {
+              ...order,
+              production_sent_at: "2025-01-01T00:00:00.000Z",
+              done_at: "2025-01-02T00:00:00.000Z",
+            }
+          : order,
+      );
       json(response, 200, { ok: true });
       return true;
     }
@@ -225,17 +282,28 @@ export function createRydFixture(json, readBody, profile) {
               title: "Social profile",
               questionItem: { question: { questionId: "social" } },
             },
-            ...(state.evidenceFiles.length ? [{
-              title: "Uploaded evidence",
-              questionItem: { question: { questionId: "files", fileUploadQuestion: {} } },
-            }] : []),
-            ...(state.ambiguousForm ? [{
-              title: "Full name",
-              questionItem: { question: { questionId: "otherName" } },
-            }, {
-              title: "Alternative email",
-              questionItem: { question: { questionId: "otherEmail" } },
-            }] : []),
+            ...(state.evidenceFiles.length
+              ? [
+                  {
+                    title: "Uploaded evidence",
+                    questionItem: {
+                      question: { questionId: "files", fileUploadQuestion: {} },
+                    },
+                  },
+                ]
+              : []),
+            ...(state.ambiguousForm
+              ? [
+                  {
+                    title: "Full name",
+                    questionItem: { question: { questionId: "otherName" } },
+                  },
+                  {
+                    title: "Alternative email",
+                    questionItem: { question: { questionId: "otherEmail" } },
+                  },
+                ]
+              : []),
           ],
         });
       else if (
@@ -249,14 +317,32 @@ export function createRydFixture(json, readBody, profile) {
               lastSubmittedTime: NOW,
               answers: {
                 email: { textAnswers: { answers: [{ value: EMAIL }] } },
-                name: { textAnswers: { answers: [{ value: state.legalName }] } },
-                ...(state.evidenceFiles.length ? {
-                  files: { fileUploadAnswers: { answers: state.evidenceFiles.map((fileId) => ({ fileId })) } },
-                } : {}),
-                ...(state.ambiguousForm ? {
-                  otherName: { textAnswers: { answers: [{ value: "Ryan Other" }] } },
-                  otherEmail: { textAnswers: { answers: [{ value: "other@example.test" }] } },
-                } : {}),
+                name: {
+                  textAnswers: { answers: [{ value: state.legalName }] },
+                },
+                ...(state.evidenceFiles.length
+                  ? {
+                      files: {
+                        fileUploadAnswers: {
+                          answers: state.evidenceFiles.map((fileId) => ({
+                            fileId,
+                          })),
+                        },
+                      },
+                    }
+                  : {}),
+                ...(state.ambiguousForm
+                  ? {
+                      otherName: {
+                        textAnswers: { answers: [{ value: "Ryan Other" }] },
+                      },
+                      otherEmail: {
+                        textAnswers: {
+                          answers: [{ value: "other@example.test" }],
+                        },
+                      },
+                    }
+                  : {}),
                 social: {
                   textAnswers: {
                     answers: [{ value: "https://instagram.com/ryanfixture" }],
@@ -427,31 +513,70 @@ export function createRydFixture(json, readBody, profile) {
       } else if (name === "ryd_review_orders") {
         const reviews = [];
         const failures = [];
-        for (const { orderId, submissionKeys = [], ...patch } of body.requested_decisions) {
-          const reviewed = reviewOrder(orderId, patch, submissionKeys, body.requested_known_keys);
-          if (reviewed.error) failures.push({ orderId, message: reviewed.error.message });
-          else reviews.push({ result: reviewed.result, linkedKeys: submissionKeys });
+        for (const {
+          orderId,
+          submissionKeys = [],
+          ...patch
+        } of body.requested_decisions) {
+          const reviewed = reviewOrder(
+            orderId,
+            patch,
+            submissionKeys,
+            body.requested_known_keys,
+          );
+          if (reviewed.error)
+            failures.push({ orderId, message: reviewed.error.message });
+          else
+            reviews.push({
+              result: reviewed.result,
+              linkedKeys: submissionKeys,
+            });
         }
         json(response, 200, { reviews, failures });
       } else if (name === "ryd_review_order") {
-        const reviewed = reviewOrder(body.requested_order, body.requested_patch, body.requested_keys);
-        if (reviewed.error) error(response, reviewed.error.code, reviewed.error.message);
+        const reviewed = reviewOrder(
+          body.requested_order,
+          body.requested_patch,
+          body.requested_keys,
+        );
+        if (reviewed.error)
+          error(response, reviewed.error.code, reviewed.error.message);
         else json(response, 200, reviewed.result);
       } else if (name === "ryd_generate_fulfillment") {
         const ids = [...new Set(body.requested_orders)];
-        if (ids.some((id) => !state.orders.some((order) => order.order_id === id && eligible(order)))) {
-          error(response, "RY409", "Some selected orders are no longer ready to send.");
+        if (
+          ids.some(
+            (id) =>
+              !state.orders.some(
+                (order) => order.order_id === id && eligible(order),
+              ),
+          )
+        ) {
+          error(
+            response,
+            "RY409",
+            "Some selected orders are no longer ready to send.",
+          );
           return true;
         }
-        json(response, 200, { recipient: state.settings.fulfillment_email, generated_at: NOW,
+        json(response, 200, {
+          recipient: state.settings.fulfillment_email,
+          generated_at: NOW,
           headers: state.imports.at(-1).headers,
-          order_rows: state.orders.filter((order) => ids.includes(order.order_id)).map((order) => ({ ...order })),
+          order_rows: state.orders
+            .filter((order) => ids.includes(order.order_id))
+            .map((order) => ({ ...order })),
         });
       } else if (name === "ryd_record_reminders") {
         // Mirrors the database: only orders still waiting on the buyer count.
         const marked = body.requested_targets.filter(({ orderId }) => {
           const order = state.orders.find((o) => o.order_id === orderId);
-          if (!order || !["pending", "needs_info"].includes(order.status) || order.cleared_batch_id) return false;
+          if (
+            !order ||
+            !["pending", "needs_info"].includes(order.status) ||
+            order.cleared_batch_id
+          )
+            return false;
           order.last_emailed_at = NOW;
           return true;
         });
@@ -468,14 +593,22 @@ export function createRydFixture(json, readBody, profile) {
           const to = move.to === "not-started" ? "ready-to-send" : move.to;
           if (to === "sent-to-fulfillment" && !order.cleared_batch_id) {
             order.cleared_batch_id = body.requested_operation;
-            state.batches.push({ recipient: null, order_count: 1, verified_count: 1, sent_at: NOW });
+            state.batches.push({
+              recipient: null,
+              order_count: 1,
+              verified_count: 1,
+              sent_at: NOW,
+            });
           }
           if (to === "ready-to-send") order.cleared_batch_id = null;
-          order.production_sent_at = to === "ready-to-send" ? null : (order.production_sent_at ?? NOW);
+          order.production_sent_at =
+            to === "ready-to-send" ? null : (order.production_sent_at ?? NOW);
           order.production_started_at =
-            to === "in-production" ? (order.production_started_at ?? NOW)
-            : to === "done" ? (order.production_started_at ?? null)
-            : null;
+            to === "in-production"
+              ? (order.production_started_at ?? NOW)
+              : to === "done"
+                ? (order.production_started_at ?? null)
+                : null;
           order.done_at = to === "done" ? NOW : null;
           orders.push({
             orderId: order.order_id,
@@ -521,7 +654,9 @@ export function createRydFixture(json, readBody, profile) {
         if (value.startsWith("eq."))
           rows = rows.filter((row) => String(row[key]) === value.slice(3));
         else if (value.startsWith("lt."))
-          rows = rows.filter((row) => row[key] != null && row[key] < value.slice(3));
+          rows = rows.filter(
+            (row) => row[key] != null && row[key] < value.slice(3),
+          );
       if (url.searchParams.get("cleared_batch_id") === "not.is.null")
         rows = rows.filter((row) => row.cleared_batch_id);
       if (request.method === "HEAD") {

@@ -83,7 +83,10 @@ const getButtonClasses = (
   const base =
     "relative inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/10 group";
 
-  const variantStyles: Record<Exclude<ButtonVariant, "filter" | "link">, string> = {
+  const variantStyles: Record<
+    Exclude<ButtonVariant, "filter" | "link">,
+    string
+  > = {
     primary:
       "border border-black/60 bg-black text-white shadow-lg hover:border-black/80 hover:bg-black/90 hover:-translate-y-0.5 dark:border-white/10 dark:bg-white dark:text-black dark:hover:bg-white/90 dark:hover:text-black",
     secondary:

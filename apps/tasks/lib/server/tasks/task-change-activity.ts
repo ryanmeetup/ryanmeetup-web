@@ -21,10 +21,7 @@ export async function loadTaskChangeSnapshot(
 ): Promise<TaskChangeSnapshot | null> {
   const [task, assignees, categories] = await Promise.all([
     supabase.from("tasks").select(TASK_COLUMNS).eq("id", taskId).maybeSingle(),
-    supabase
-      .from("task_assignees")
-      .select("profile_id")
-      .eq("task_id", taskId),
+    supabase.from("task_assignees").select("profile_id").eq("task_id", taskId),
     supabase
       .from("task_categories")
       .select("category_id")

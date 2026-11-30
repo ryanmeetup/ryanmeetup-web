@@ -8,18 +8,38 @@ const removeChunk = 100;
 export const reviewCleanupBatch = 500;
 
 export type ReviewCleanupCounts = {
-  authorizations: number; sessions: number; photoBudgets: number; writeBudgets: number;
-  expiredDrafts: number; unreferencedPhotos: number; orphanObjects: number;
+  authorizations: number;
+  sessions: number;
+  photoBudgets: number;
+  writeBudgets: number;
+  expiredDrafts: number;
+  unreferencedPhotos: number;
+  orphanObjects: number;
 };
-export type ReviewCleanupResult = ReviewCleanupCounts & { objectsRemoved: number };
+export type ReviewCleanupResult = ReviewCleanupCounts & {
+  objectsRemoved: number;
+};
 
-const countKeys = ["authorizations", "sessions", "photoBudgets", "writeBudgets", "expiredDrafts", "unreferencedPhotos", "orphanObjects"] as const;
+const countKeys = [
+  "authorizations",
+  "sessions",
+  "photoBudgets",
+  "writeBudgets",
+  "expiredDrafts",
+  "unreferencedPhotos",
+  "orphanObjects",
+] as const;
 
 export class ReviewCleanupError extends Error {
-  constructor(readonly step: "database" | "storage") { super(`Review cleanup failed at ${step}.`); }
+  constructor(readonly step: "database" | "storage") {
+    super(`Review cleanup failed at ${step}.`);
+  }
 }
 
-function parse(value: unknown, shopId: string): { counts: ReviewCleanupCounts; paths: string[] } | null {
+function parse(
+  value: unknown,
+  shopId: string,
+): { counts: ReviewCleanupCounts; paths: string[] } | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const record = value as Record<string, unknown>;
   const counts = {} as ReviewCleanupCounts;
@@ -31,7 +51,11 @@ function parse(value: unknown, shopId: string): { counts: ReviewCleanupCounts; p
   const paths = record.objectPaths;
   // Only ever remove `<shop>/<id>.webp` in this shop's folder, whatever the database says.
   const shape = new RegExp(`^${shopId}/[0-9a-f-]{36}\\.webp$`);
-  if (!Array.isArray(paths) || !paths.every((path) => typeof path === "string" && shape.test(path))) return null;
+  if (
+    !Array.isArray(paths) ||
+    !paths.every((path) => typeof path === "string" && shape.test(path))
+  )
+    return null;
   return { counts, paths: paths as string[] };
 }
 
@@ -41,8 +65,18 @@ function parse(value: unknown, shopId: string): { counts: ReviewCleanupCounts; p
  * A failed object removal is retried by the next run, which finds the object
  * again as an orphan.
  */
-export async function runReviewCleanup({ database, shopId }: { database: SupabaseClient; shopId: string }): Promise<ReviewCleanupResult> {
-  const result = await database.rpc("store_review_cleanup", { p_shop_id: shopId, p_limit: reviewCleanupBatch })
+export async function runReviewCleanup({
+  database,
+  shopId,
+}: {
+  database: SupabaseClient;
+  shopId: string;
+}): Promise<ReviewCleanupResult> {
+  const result = await database
+    .rpc("store_review_cleanup", {
+      p_shop_id: shopId,
+      p_limit: reviewCleanupBatch,
+    })
     .abortSignal(AbortSignal.timeout(30_000));
   const parsed = result.error ? null : parse(result.data, shopId);
   if (!parsed) throw new ReviewCleanupError("database");
@@ -60,5 +94,7 @@ export async function runReviewCleanup({ database, shopId }: { database: Supabas
 export function getReviewCleanup(env: NodeJS.ProcessEnv = process.env) {
   const database = getStoreDatabase(env);
   const shopId = getStoreShopId(env);
-  return database && shopId ? () => runReviewCleanup({ database, shopId }) : null;
+  return database && shopId
+    ? () => runReviewCleanup({ database, shopId })
+    : null;
 }

@@ -46,12 +46,12 @@ to the verified product. Missing products and browser hints cannot fabricate
 attribution. `SUCCESS` means fulfilled, not proven delivered. The query cannot
 date refunds against receipt.
 
-| Internal reason | Verification outcome |
-| --- | --- |
-| `unpaid`, `unfulfilled` | Not eligible yet; those facts may change. |
-| `cancelled`, `not_physical`, `not_found`, `wrong_product` | No eligible matching line. |
-| `refunded`, `edited`, `unverifiable` | No verified badge; a lasting reason is logged for investigation without buyer/order/product IDs. |
-| Provider/storage failure, changed order/ownership, inconsistent session | Unavailable; do not open an unverified review as a substitute. |
+| Internal reason                                                         | Verification outcome                                                                             |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `unpaid`, `unfulfilled`                                                 | Not eligible yet; those facts may change.                                                        |
+| `cancelled`, `not_physical`, `not_found`, `wrong_product`               | No eligible matching line.                                                                       |
+| `refunded`, `edited`, `unverifiable`                                    | No verified badge; a lasting reason is logged for investigation without buyer/order/product IDs. |
+| Provider/storage failure, changed order/ownership, inconsistent session | Unavailable; do not open an unverified review as a substitute.                                   |
 
 The product lookup aggregates skipped lines into `none/not_shipped`,
 `none/needs_help` or `none/not_purchased`. These are internal reason codes,

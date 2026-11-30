@@ -2,16 +2,9 @@ import { Avatar, FormattedTextPreview, Tooltip } from "@ryanmeetup/ui";
 import Link from "next/link";
 import type { DragEvent } from "react";
 import { FiExternalLink, FiFolder, FiUsers } from "react-icons/fi";
-import type {
-  Category,
-  Project,
-} from "@/lib/resources/resource-types";
+import type { Category, Project } from "@/lib/resources/resource-types";
 import type { Profile } from "@/lib/workspace/workspace-types";
-import type {
-  Status,
-  Subtask,
-  Task,
-} from "@/lib/tasks/task-types";
+import type { Status, Subtask, Task } from "@/lib/tasks/task-types";
 import { profileDisplayName } from "@/lib/presentation";
 import { taskPath } from "@/lib/tasks/task-key";
 import { TaskCategoryBadge } from "./TaskCategoryBadge";

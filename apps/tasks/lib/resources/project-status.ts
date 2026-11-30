@@ -74,9 +74,10 @@ export function isCurrentProject(project: Pick<Project, "status">) {
   return !isClosedProjectStatus(project.status);
 }
 
-export function filterProjects<
-  T extends Pick<Project, "status" | "name">,
->(projects: T[], filter: ProjectListFilter) {
+export function filterProjects<T extends Pick<Project, "status" | "name">>(
+  projects: T[],
+  filter: ProjectListFilter,
+) {
   const sorted = [...projects].sort((a, b) => a.name.localeCompare(b.name));
   if (filter === "all") return sorted;
   const closed = filter === "closed";

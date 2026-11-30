@@ -17,7 +17,9 @@ export function ResourceAttachmentsPreview({
   files: ResourceAttachmentDraft[];
   className?: string;
 }) {
-  const [openNote, setOpenNote] = useState<ResourceAttachmentDraft | null>(null);
+  const [openNote, setOpenNote] = useState<ResourceAttachmentDraft | null>(
+    null,
+  );
 
   if (notes.length === 0 && files.length === 0) return null;
 

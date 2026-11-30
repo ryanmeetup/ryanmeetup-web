@@ -119,9 +119,7 @@ export function IntegrationSetupModal({
 
         {setup.variables.length ? (
           <div>
-            <MetaLabel as="h3">
-              Variables to set
-            </MetaLabel>
+            <MetaLabel as="h3">Variables to set</MetaLabel>
             <ul className="mt-2 grid gap-2">
               {setup.variables.map((variable) => (
                 <Variable key={variable.name} variable={variable} />

@@ -8,8 +8,19 @@ import { CurrencyProvider } from "@/components/currency-provider";
 import { Header } from "@/components/header";
 import { NavSectionProvider } from "@/components/nav-section";
 import { PromotionBanner, PromotionProvider } from "@/components/promotion";
-import { DEFAULT_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/metadata";
-import { getCollections, getCustomerAccountUrl, getPolicies, getStockedGarments, isShopifyConfigured } from "@/lib/shopify";
+import {
+  DEFAULT_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/metadata";
+import {
+  getCollections,
+  getCustomerAccountUrl,
+  getPolicies,
+  getStockedGarments,
+  isShopifyConfigured,
+} from "@/lib/shopify";
 import { currentPromotion, isPromotionLive } from "@/lib/promotion";
 import { getBugReportHref } from "@/lib/support";
 import "./globals.css";
@@ -35,12 +46,20 @@ export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
-  openGraph: { siteName: SITE_NAME, locale: "en_US", type: "website", images: [DEFAULT_IMAGE] },
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: "en_US",
+    type: "website",
+    images: [DEFAULT_IMAGE],
+  },
   twitter: { card: "summary_large_image", images: [DEFAULT_IMAGE.url] },
 };
 
 // The theme is forced dark, so the browser chrome and native controls match it.
-export const viewport: Viewport = { themeColor: "#171717", colorScheme: "dark" };
+export const viewport: Viewport = {
+  themeColor: "#171717",
+  colorScheme: "dark",
+};
 
 // The header menu is on every page, including the error pages, so a Shopify outage
 // leaves the Collections menu with only Shop All instead of failing the layout.
@@ -49,14 +68,21 @@ async function getMenuCollections() {
     console.error("Could not load collections for the header menu.", error);
     return [];
   });
-  return collections.map(({ handle, title, description }) => ({ handle, title, description }));
+  return collections.map(({ handle, title, description }) => ({
+    handle,
+    title,
+    description,
+  }));
 }
 
 // Apparel and Accessories list only the groupings with something in them. An outage
 // lists every grouping rather than emptying both menus.
 async function getMenuGarments() {
   return getStockedGarments().catch((error: unknown) => {
-    console.error("Could not load garment groupings for the header menu.", error);
+    console.error(
+      "Could not load garment groupings for the header menu.",
+      error,
+    );
     return null;
   });
 }
@@ -67,7 +93,10 @@ async function getPolicyLinks() {
     console.error("Could not load policies for the footer.", error);
     return [];
   });
-  return policies.map(({ handle, title }) => ({ href: `/policies/${handle}`, label: title }));
+  return policies.map(({ handle, title }) => ({
+    href: `/policies/${handle}`,
+    label: title,
+  }));
 }
 
 // The header's Your orders link; a Shopify outage just leaves it out.
@@ -85,40 +114,70 @@ function isPromotionLiveNow() {
   return isPromotionLive(currentPromotion, Date.now());
 }
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   const commerceConfigured = isShopifyConfigured();
-  const [collections, garments, policyLinks, accountUrl] = await Promise.all([getMenuCollections(), getMenuGarments(), getPolicyLinks(), getHeaderAccountUrl()]);
+  const [collections, garments, policyLinks, accountUrl] = await Promise.all([
+    getMenuCollections(),
+    getMenuGarments(),
+    getPolicyLinks(),
+    getHeaderAccountUrl(),
+  ]);
   return (
     // The store is always dark, so it sets the class itself rather than
     // running a theme provider.
-    <html lang="en" className="dark" style={{ colorScheme: "dark" }} data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      className="dark"
+      style={{ colorScheme: "dark" }}
+      data-scroll-behavior="smooth"
+    >
       <body className="antialiased">
-          <CartProvider commerceConfigured={commerceConfigured}>
-            <PromotionProvider live={isPromotionLiveNow()}>
-              <CurrencyProvider>
-                <NavSectionProvider>
-                  <PromotionBanner />
-                  <BugReportBanner />
-                  <Header collections={collections} garments={garments} accountUrl={accountUrl} />
-                  {children}
-                </NavSectionProvider>
-                <RyanMeetupFooter
-                  homeHref="https://ryanmeetup.com"
-                  sections={[
-                    { title: "Help", links: [{ href: "/contact", label: "Customer service" }, { href: getBugReportHref(), label: "Report a bug" }] },
-                    ...(policyLinks.length ? [{ title: "Policies", href: "/policies", links: policyLinks }] : []),
-                  ]}
-                  followColumn={false}
-                  builtWith={builtWith}
-                  className="store-container"
+        <CartProvider commerceConfigured={commerceConfigured}>
+          <PromotionProvider live={isPromotionLiveNow()}>
+            <CurrencyProvider>
+              <NavSectionProvider>
+                <PromotionBanner />
+                <BugReportBanner />
+                <Header
+                  collections={collections}
+                  garments={garments}
+                  accountUrl={accountUrl}
                 />
-                {/* Inside the currency provider so the cart can explain converted estimates. */}
-                <CartDrawer />
-              </CurrencyProvider>
-            </PromotionProvider>
-            <ToastHost />
-            <StoreAnalytics />
-          </CartProvider>
+                {children}
+              </NavSectionProvider>
+              <RyanMeetupFooter
+                homeHref="https://ryanmeetup.com"
+                sections={[
+                  {
+                    title: "Help",
+                    links: [
+                      { href: "/contact", label: "Customer service" },
+                      { href: getBugReportHref(), label: "Report a bug" },
+                    ],
+                  },
+                  ...(policyLinks.length
+                    ? [
+                        {
+                          title: "Policies",
+                          href: "/policies",
+                          links: policyLinks,
+                        },
+                      ]
+                    : []),
+                ]}
+                followColumn={false}
+                builtWith={builtWith}
+                className="store-container"
+              />
+              {/* Inside the currency provider so the cart can explain converted estimates. */}
+              <CartDrawer />
+            </CurrencyProvider>
+          </PromotionProvider>
+          <ToastHost />
+          <StoreAnalytics />
+        </CartProvider>
       </body>
     </html>
   );

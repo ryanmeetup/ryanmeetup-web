@@ -17,9 +17,7 @@ export type TaskSearchRelatedResults = {
 };
 
 export type TaskSearchGroup =
-  | keyof TaskSearchRelatedResults
-  | "issues"
-  | "archived";
+  keyof TaskSearchRelatedResults | "issues" | "archived";
 export type TaskSearchPreview = Record<string, string | null | undefined>;
 
 /**

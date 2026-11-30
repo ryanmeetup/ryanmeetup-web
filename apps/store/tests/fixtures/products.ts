@@ -1,9 +1,15 @@
 import { demoProductId, demoProducts } from "../../lib/demo-data";
 import type { Product, StoreImage } from "../../lib/types";
 
-export const ryan = demoProducts.find((product) => product.handle === "ryan-name-tag-shirt")!;
-export const dad = demoProducts.find((product) => product.handle === "ryans-dad-name-tag-shirt")!;
-export const tee = demoProducts.find((product) => product.handle === "ryan-meetup-tee")!;
+export const ryan = demoProducts.find(
+  (product) => product.handle === "ryan-name-tag-shirt",
+)!;
+export const dad = demoProducts.find(
+  (product) => product.handle === "ryans-dad-name-tag-shirt",
+)!;
+export const tee = demoProducts.find(
+  (product) => product.handle === "ryan-meetup-tee",
+)!;
 
 const superImage = (color: string, view: string): StoreImage => ({
   ...tee.featuredImage!,
@@ -20,7 +26,10 @@ export const superBlack: Product = {
   featuredImage: superImage("Black", "front"),
   images: [superImage("Black", "front"), superImage("Black", "back")],
   variants: tee.variants.map((variant) => ({
-    ...variant, id: `${variant.id}-super-black`, image: superImage("Black", "front"), selectedOptions: [variant.selectedOptions[0]],
+    ...variant,
+    id: `${variant.id}-super-black`,
+    image: superImage("Black", "front"),
+    selectedOptions: [variant.selectedOptions[0]],
   })),
 };
 
@@ -31,15 +40,28 @@ export const superBlue: Product = {
   handle: "super-ryan-blue",
   title: "Super Ryan Shirt - Blue",
   featuredImage: superImage("Royal", "front"),
-  images: superColors.flatMap((color) => [superImage(color, "front"), superImage(color, "back")]),
-  options: [{ id: "super-color", name: "Color", values: superColors }, tee.options[0]],
-  variants: superColors.flatMap((color) => tee.variants.map((variant) => ({
-    ...variant,
-    id: `${variant.id}-super-${color.toLowerCase()}`,
-    image: superImage(color, "front"),
-    availableForSale: !(color === "Sapphire" && variant.selectedOptions[0].value === "M"),
-    selectedOptions: [variant.selectedOptions[0], { name: "Color", value: color }],
-  }))),
+  images: superColors.flatMap((color) => [
+    superImage(color, "front"),
+    superImage(color, "back"),
+  ]),
+  options: [
+    { id: "super-color", name: "Color", values: superColors },
+    tee.options[0],
+  ],
+  variants: superColors.flatMap((color) =>
+    tee.variants.map((variant) => ({
+      ...variant,
+      id: `${variant.id}-super-${color.toLowerCase()}`,
+      image: superImage(color, "front"),
+      availableForSale: !(
+        color === "Sapphire" && variant.selectedOptions[0].value === "M"
+      ),
+      selectedOptions: [
+        variant.selectedOptions[0],
+        { name: "Color", value: color },
+      ],
+    })),
+  ),
 };
 
 export const superRed: Product = {
@@ -49,10 +71,18 @@ export const superRed: Product = {
   title: "Super Ryan Shirt - Red",
   featuredImage: superImage("Red", "front"),
   images: [superImage("Red", "front"), superImage("Red", "back")],
-  variants: superBlack.variants.map((variant) => ({ ...variant, id: `${variant.id}-red`, image: superImage("Red", "front") })),
+  variants: superBlack.variants.map((variant) => ({
+    ...variant,
+    id: `${variant.id}-red`,
+    image: superImage("Red", "front"),
+  })),
 };
 
-const momImage = { ...dad.featuredImage!, url: "https://cdn.shopify.com/test/ryans-mom.jpg", altText: "Ryan's Mom Nametag Shirt" };
+const momImage = {
+  ...dad.featuredImage!,
+  url: "https://cdn.shopify.com/test/ryans-mom.jpg",
+  altText: "Ryan's Mom Nametag Shirt",
+};
 
 // A new Shopify product that has no entry in the storefront's group configuration.
 export const mom: Product = {
@@ -64,13 +94,23 @@ export const mom: Product = {
   descriptionHtml: "<p>A name tag shirt for Ryan’s mom.</p>",
   featuredImage: momImage,
   images: [momImage],
-  variants: dad.variants.map((variant, index) => ({ ...variant, id: `gid://shopify/ProductVariant/demo-ryans-mom-${index}`, image: momImage })),
+  variants: dad.variants.map((variant, index) => ({
+    ...variant,
+    id: `gid://shopify/ProductVariant/demo-ryans-mom-${index}`,
+    image: momImage,
+  })),
 };
 
 export function productNode(product: Product) {
   return {
     ...product,
-    images: { edges: product.images.map((node) => ({ node })), pageInfo: { endCursor: null, hasNextPage: false } },
-    variants: { edges: product.variants.map((node) => ({ node })), pageInfo: { endCursor: null, hasNextPage: false } },
+    images: {
+      edges: product.images.map((node) => ({ node })),
+      pageInfo: { endCursor: null, hasNextPage: false },
+    },
+    variants: {
+      edges: product.variants.map((node) => ({ node })),
+      pageInfo: { endCursor: null, hasNextPage: false },
+    },
   };
 }

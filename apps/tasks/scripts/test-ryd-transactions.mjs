@@ -204,16 +204,24 @@ try {
     `select public.ryd_review_order('${actor}','race-1','{"status":"verified"}');`,
   );
   const manualOperation = "40000000-0000-4000-8000-000000000291";
-  const manualMove = JSON.stringify([{ orderId: "race-1", from: "ready-to-send", to: "sent-to-fulfillment" }]);
+  const manualMove = JSON.stringify([
+    { orderId: "race-1", from: "ready-to-send", to: "sent-to-fulfillment" },
+  ]);
   await race(
     `select public.ryd_move_production('${actor}','${manualOperation}','${manualMove}')`,
     `select public.ryd_move_production('${actor}','${manualOperation}','${manualMove}')`,
     true,
   );
-  if (sql("select count(*) from public.ryd_fulfillment_batches;") !== "1" ||
-      sql("select count(*) from public.ryd_fulfillment_snapshots;") !== "0")
-    throw new Error("Manual handoff retries must record one stage change without a saved email");
-  console.log("PASS: concurrent manual handoff retries record one stage change and no saved emails");
+  if (
+    sql("select count(*) from public.ryd_fulfillment_batches;") !== "1" ||
+    sql("select count(*) from public.ryd_fulfillment_snapshots;") !== "0"
+  )
+    throw new Error(
+      "Manual handoff retries must record one stage change without a saved email",
+    );
+  console.log(
+    "PASS: concurrent manual handoff retries record one stage change and no saved emails",
+  );
   const payload = (id, filename) =>
     JSON.stringify({
       filename,
@@ -309,18 +317,37 @@ try {
     ('bulk-race-a','{}','20000000-0000-4000-8000-000000000291'),
     ('bulk-race-b','{}','20000000-0000-4000-8000-000000000291');`);
   const bulkDecisions = ["a", "b"].map((id) => ({
-    orderId: `bulk-race-${id}`, status: "verified", expectedStatus: "pending",
-    card: { firstName: "Ryan", lastName: "Test", location: "Brooklyn", ryanSince: "1999" },
+    orderId: `bulk-race-${id}`,
+    status: "verified",
+    expectedStatus: "pending",
+    card: {
+      firstName: "Ryan",
+      lastName: "Test",
+      location: "Brooklyn",
+      ryanSince: "1999",
+    },
     submissionKeys: [`bulk-response-${id}`],
   }));
-  const bulk = (decisions) => `select public.ryd_review_orders('${actor}','${JSON.stringify(decisions)}','${form}',array['bulk-response-a','bulk-response-b'])`;
+  const bulk = (decisions) =>
+    `select public.ryd_review_orders('${actor}','${JSON.stringify(decisions)}','${form}',array['bulk-response-a','bulk-response-b'])`;
   await race(bulk(bulkDecisions), bulk([...bulkDecisions].reverse()), true);
-  if (sql("select count(*) from public.ryd_orders where order_id like 'bulk-race-%' and status='verified';") !== "2" ||
-      sql("select count(*) from public.ryd_order_events where order_id like 'bulk-race-%' and action='status';") !== "2" ||
-      sql("select count(*) from public.ryd_order_submissions where order_id like 'bulk-race-%';") !== "2")
-    throw new Error("Overlapping bulk reviews must serialize without repeating decisions or claims");
-  console.log("PASS: reversed bulk review groups serialize and retain one audited decision per order");
-
+  if (
+    sql(
+      "select count(*) from public.ryd_orders where order_id like 'bulk-race-%' and status='verified';",
+    ) !== "2" ||
+    sql(
+      "select count(*) from public.ryd_order_events where order_id like 'bulk-race-%' and action='status';",
+    ) !== "2" ||
+    sql(
+      "select count(*) from public.ryd_order_submissions where order_id like 'bulk-race-%';",
+    ) !== "2"
+  )
+    throw new Error(
+      "Overlapping bulk reviews must serialize without repeating decisions or claims",
+    );
+  console.log(
+    "PASS: reversed bulk review groups serialize and retain one audited decision per order",
+  );
 } finally {
   run("docker", [
     "exec",

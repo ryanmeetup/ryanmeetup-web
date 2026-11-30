@@ -217,7 +217,9 @@ export function CalendarGridAgenda({
             {weekdays.map((day) => (
               <MetaLabel
                 key={day}
-                as="div" size="2xs" className="px-2 py-2 text-center"
+                as="div"
+                size="2xs"
+                className="px-2 py-2 text-center"
               >
                 {day}
               </MetaLabel>
@@ -276,7 +278,11 @@ export function CalendarGridAgenda({
           ) : googleSyncing ? (
             <SyncingItems rows={3} />
           ) : (
-            <EmptyState icon={<FiCalendar />} message="Nothing scheduled this month" description="A suspiciously peaceful calendar. Events and task deadlines will appear here." />
+            <EmptyState
+              icon={<FiCalendar />}
+              message="Nothing scheduled this month"
+              description="A suspiciously peaceful calendar. Events and task deadlines will appear here."
+            />
           )}
         </div>
       </section>

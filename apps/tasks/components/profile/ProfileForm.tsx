@@ -308,7 +308,9 @@ export function ProfileForm({
   function changeFilterPanelsPreference(nextValue: boolean) {
     setFilterPanelsExpanded(nextValue);
     localStorage.setItem(filterPanelsExpandedPreferenceKey, String(nextValue));
-    toast.success(`Filter panels will start ${nextValue ? "expanded" : "collapsed"}.`);
+    toast.success(
+      `Filter panels will start ${nextValue ? "expanded" : "collapsed"}.`,
+    );
   }
 
   function changePaginationPageSize(nextValue: 10 | 25 | 50 | 100) {
@@ -422,7 +424,10 @@ export function ProfileForm({
           <div>
             {savingPreferences && (
               <div className="absolute inset-0 z-10 rounded-xl bg-[#f1f2ef]/80 backdrop-blur-sm dark:bg-[#101010]/80">
-                <div role="status" className="sticky top-20 flex justify-center p-4">
+                <div
+                  role="status"
+                  className="sticky top-20 flex justify-center p-4"
+                >
                   <span className="flex items-center gap-3 rounded-xl border border-black/15 bg-white px-5 py-3 text-sm font-semibold shadow-lg dark:border-white/15 dark:bg-[#181818]">
                     <Spinner aria-hidden size={20} />
                     Saving preferences

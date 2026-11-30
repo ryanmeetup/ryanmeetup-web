@@ -331,7 +331,8 @@ describe("one Google event for its own page", () => {
       vi.fn(async (input: RequestInfo | URL) => {
         const url = String(input);
         requests.push(url);
-        if (url.includes("oauth2")) return Response.json({ access_token: "token" });
+        if (url.includes("oauth2"))
+          return Response.json({ access_token: "token" });
         return event;
       }),
     );
@@ -341,7 +342,11 @@ describe("one Google event for its own page", () => {
   function connection() {
     configure();
     return {
-      ...googleCalendarIntegrationValues("refresh-token", "ryan@example.com", "user-1"),
+      ...googleCalendarIntegrationValues(
+        "refresh-token",
+        "ryan@example.com",
+        "user-1",
+      ),
       calendar_id: "team@example.com",
     } as Parameters<typeof getGoogleCalendarEvent>[0];
   }
@@ -357,7 +362,9 @@ describe("one Google event for its own page", () => {
         htmlLink: "https://calendar.google.com/event?eid=abc",
       }),
     );
-    await expect(getGoogleCalendarEvent(connection(), "abc_20261123T150000Z")).resolves.toMatchObject({
+    await expect(
+      getGoogleCalendarEvent(connection(), "abc_20261123T150000Z"),
+    ).resolves.toMatchObject({
       id: "abc_20261123T150000Z",
       title: "Standup",
       start: "2026-11-23",
@@ -366,13 +373,17 @@ describe("one Google event for its own page", () => {
       allDay: false,
     });
     const eventRequest = new URL(requests.at(-1)!);
-    expect(eventRequest.pathname).toBe("/calendar/v3/calendars/team%40example.com/events/abc_20261123T150000Z");
+    expect(eventRequest.pathname).toBe(
+      "/calendar/v3/calendars/team%40example.com/events/abc_20261123T150000Z",
+    );
     expect(eventRequest.searchParams.get("timeZone")).toBeTruthy();
   });
 
   it("has no event when Google has none or the calendar would hide it", async () => {
     google(new Response("", { status: 404 }));
-    await expect(getGoogleCalendarEvent(connection(), "gone")).resolves.toBeNull();
+    await expect(
+      getGoogleCalendarEvent(connection(), "gone"),
+    ).resolves.toBeNull();
     google(
       Response.json({
         id: "cancelled",
@@ -381,7 +392,9 @@ describe("one Google event for its own page", () => {
         end: { date: "2026-11-24" },
       }),
     );
-    await expect(getGoogleCalendarEvent(connection(), "cancelled")).resolves.toBeNull();
+    await expect(
+      getGoogleCalendarEvent(connection(), "cancelled"),
+    ).resolves.toBeNull();
   });
 
   it("throws when Google fails, rather than claiming the event is gone", async () => {

@@ -1015,9 +1015,7 @@ export function ProjectsModal({
                             className="h-2 w-2 shrink-0 rounded-full"
                             style={{ backgroundColor: group.color }}
                           />
-                          <MetaLabel as="h3">
-                            {group.label}
-                          </MetaLabel>
+                          <MetaLabel as="h3">{group.label}</MetaLabel>
                           <CountBadge>{group.projects.length}</CountBadge>
                           <FiChevronDown
                             aria-hidden

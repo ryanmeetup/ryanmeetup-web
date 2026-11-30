@@ -17,7 +17,8 @@ function normalizeOrigin(value: string | undefined) {
 
   try {
     const url = new URL(value);
-    const isLoopback = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    const isLoopback =
+      url.hostname === "localhost" || url.hostname === "127.0.0.1";
     if (
       url.username ||
       url.password ||
@@ -36,7 +37,9 @@ function configuredOrigin() {
     process.env.TASKS_APP_URL ?? process.env.NEXT_PUBLIC_TASKS_APP_URL;
   const origin = normalizeOrigin(configured);
   if (configured && !origin) {
-    throw new Error("TASKS_APP_URL must be a valid HTTPS origin (or loopback HTTP URL).");
+    throw new Error(
+      "TASKS_APP_URL must be a valid HTTPS origin (or loopback HTTP URL).",
+    );
   }
   return origin;
 }
@@ -100,7 +103,8 @@ function forwardedOrigin(requestHeaders?: Headers | null) {
     firstEntry(requestHeaders.get("x-forwarded-host")) ??
     firstEntry(requestHeaders.get("host"));
   if (!host) return null;
-  const isLoopback = host.startsWith("localhost") || host.startsWith("127.0.0.1");
+  const isLoopback =
+    host.startsWith("localhost") || host.startsWith("127.0.0.1");
   const protocol =
     firstEntry(requestHeaders.get("x-forwarded-proto")) ??
     (isLoopback ? "http" : "https");

@@ -29,18 +29,14 @@ describe("MCP read authorization", () => {
 
   it("stays disabled unless the deployment explicitly opts in", async () => {
     process.env.TASKS_MCP_READ_ENABLED = "false";
-    const { authorizeMcpRead } = await import(
-      "@/lib/server/mcp/read-auth"
-    );
+    const { authorizeMcpRead } = await import("@/lib/server/mcp/read-auth");
     const result = authorizeMcpRead(new Request("http://localhost/api/mcp/v1"));
     expect("response" in result && result.response.status).toBe(503);
     expect(getAdminClient).not.toHaveBeenCalled();
   });
 
   it("rejects missing and incorrect bearer tokens before creating an admin client", async () => {
-    const { authorizeMcpRead } = await import(
-      "@/lib/server/mcp/read-auth"
-    );
+    const { authorizeMcpRead } = await import("@/lib/server/mcp/read-auth");
     for (const authorization of [undefined, "Basic nope", "Bearer wrong"]) {
       const headers: HeadersInit = authorization
         ? { Authorization: authorization }
@@ -56,9 +52,7 @@ describe("MCP read authorization", () => {
   it("returns the server-only client for the dedicated token", async () => {
     const admin = { from: vi.fn() };
     getAdminClient.mockReturnValue(admin);
-    const { authorizeMcpRead } = await import(
-      "@/lib/server/mcp/read-auth"
-    );
+    const { authorizeMcpRead } = await import("@/lib/server/mcp/read-auth");
     const result = authorizeMcpRead(
       new Request("http://localhost/api/mcp/v1", {
         headers: { Authorization: `Bearer ${token}` },

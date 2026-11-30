@@ -73,7 +73,10 @@ const NavMenu = ({
     resizeObserver.observe(button);
     resizeObserver.observe(panel);
     // Headless UI shifts its anchored panel to keep it inside the viewport.
-    positionObserver.observe(panel, { attributes: true, attributeFilter: ["style"] });
+    positionObserver.observe(panel, {
+      attributes: true,
+      attributeFilter: ["style"],
+    });
     window.addEventListener("scroll", update, true);
     update();
 

@@ -67,7 +67,9 @@ export default async function EditTaskPage({
   if (await isWorkspaceDemo()) {
     const task = demoData.tasks.find((item) => item.task_number === taskNumber);
     if (!task) notFound();
-    return <EditTaskPageClient initialData={demoData} taskId={task.id} demoMode />;
+    return (
+      <EditTaskPageClient initialData={demoData} taskId={task.id} demoMode />
+    );
   }
 
   const loaded = await loadWorkspacePage([...EDITOR_COLLECTIONS]);

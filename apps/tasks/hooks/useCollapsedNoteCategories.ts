@@ -24,10 +24,7 @@ export function useCollapsedNoteCategories() {
 
   useEffect(() => {
     if (!collapsedCategoryIds) return;
-    localStorage.setItem(
-      storageKey,
-      JSON.stringify([...collapsedCategoryIds]),
-    );
+    localStorage.setItem(storageKey, JSON.stringify([...collapsedCategoryIds]));
   }, [collapsedCategoryIds]);
 
   const toggleCategorySection = (categoryId: string) => {

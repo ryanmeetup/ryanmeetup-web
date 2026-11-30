@@ -28,13 +28,13 @@ the scroll length inside a fixed-height box.
 The five heaviest editors now have dedicated routes. Contacts use those routes
 at every viewport; the other four default to a dialog on a desktop.
 
-| Editor | Route | Dialog |
-| --- | --- | --- |
-| Task | `/task/new`, `/task/[key]/edit` | `TaskEditor` |
-| Project | `/projects/new`, `/projects/[id]/edit` | `ProjectsModal` |
-| Category | `/categories/new`, `/categories/[id]/edit` | `CategoriesModal` |
-| Contact | `/contacts/new`, `/contacts/[contact]/edit` | None — the route is the only surface |
-| Calendar event | `/calendar/event/new`, `/calendar/event/[id]/edit` | `CalendarEventEditorModal` |
+| Editor         | Route                                              | Dialog                               |
+| -------------- | -------------------------------------------------- | ------------------------------------ |
+| Task           | `/task/new`, `/task/[key]/edit`                    | `TaskEditor`                         |
+| Project        | `/projects/new`, `/projects/[id]/edit`             | `ProjectsModal`                      |
+| Category       | `/categories/new`, `/categories/[id]/edit`         | `CategoriesModal`                    |
+| Contact        | `/contacts/new`, `/contacts/[contact]/edit`        | None — the route is the only surface |
+| Calendar event | `/calendar/event/new`, `/calendar/event/[id]/edit` | `CalendarEventEditorModal`           |
 
 ### Who chooses: `profiles.editor_surface`
 
@@ -44,11 +44,11 @@ and someone else would rather never lose the board behind the dialog. So the
 choice is a profile column, `editor_surface`, set on `/profile` under
 Preferences and owned by `lib/workspace/editor-surface.ts`:
 
-| Value | What a trigger does |
-| --- | --- |
+| Value            | What a trigger does                                                     |
+| ---------------- | ----------------------------------------------------------------------- |
 | `auto` (default) | Dialog from the `sm` breakpoint up, route below it — what shipped first |
-| `modal` | Dialog at every width |
-| `page` | The dedicated route at every width |
+| `modal`          | Dialog at every width                                                   |
+| `page`           | The dedicated route at every width                                      |
 
 Contacts are unaffected: they have no dialog to prefer. `auto` stays the default
 because it is right for anyone who has not thought about it — a dialog has the
@@ -86,7 +86,7 @@ what it covered. A route covers nothing. So `EditorPageSurface` builds a page:
   pinned above them;
 - a **column that widens with the form**. `size` is the one dialog-shaped prop
   the page branch honours, because it is really a statement about how much room
-  the form needs: the editors whose supporting details open *beside* the fields
+  the form needs: the editors whose supporting details open _beside_ the fields
   already raise it, and `EditorPageSurface` reads it off its own scale — the
   dialog's rungs shifted one wider, since a page has no backdrop to leave room
   for. A page that dropped it kept a fixed column and crushed the two-column
@@ -118,7 +118,7 @@ Three rules keep the dual-surface editors from diverging:
   `/reviews/mine/[reviewId]/edit` on a phone.
 - **The trail is canonical; the return is not.** `parents` names the screens the
   editor sits under — always the list itself, plus the record's own page where
-  there is one. Where cancelling *returns* to is a separate question answered by
+  there is one. Where cancelling _returns_ to is a separate question answered by
   `?from=` or `router.back()`, because the author may have arrived from the
   calendar or a project.
 
@@ -136,14 +136,14 @@ paired individually on the management cards.
 The same route/dialog pair, through the same `editorTriggers`, for the next
 tier of dialogs that were too big for a phone.
 
-| Surface | Route | Dialog |
-| --- | --- | --- |
-| New tier or team | `/admin/access/new?kind=tier\|team` | `CreateAccessGroupModal` |
-| Digest cadence | `/admin/usage/digest/cadence` | `DigestCadenceModal` |
-| Digest structure | `/admin/usage/digest/structure` | `DigestStructureModal` |
-| Note | `/notes/[id]`, `/notes/[id]/edit` | `NoteModal` |
-| Email detail | `/admin/usage/emails/[id]` | `EmailDetailModal` |
-| Google Calendar event | `/calendar/google/[id]` | `GoogleEventModal` |
+| Surface               | Route                               | Dialog                   |
+| --------------------- | ----------------------------------- | ------------------------ |
+| New tier or team      | `/admin/access/new?kind=tier\|team` | `CreateAccessGroupModal` |
+| Digest cadence        | `/admin/usage/digest/cadence`       | `DigestCadenceModal`     |
+| Digest structure      | `/admin/usage/digest/structure`     | `DigestStructureModal`   |
+| Note                  | `/notes/[id]`, `/notes/[id]/edit`   | `NoteModal`              |
+| Email detail          | `/admin/usage/emails/[id]`          | `EmailDetailModal`       |
+| Google Calendar event | `/calendar/google/[id]`             | `GoogleEventModal`       |
 
 Notes on the less obvious ones:
 

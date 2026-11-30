@@ -84,7 +84,10 @@ const syncPartifulEvents = async (options: {
         continue;
       }
       if (event.visibility && event.visibility !== "public") {
-        result.skipped.push({ partifulId: listing.id, reason: "Event isn't public." });
+        result.skipped.push({
+          partifulId: listing.id,
+          reason: "Event isn't public.",
+        });
         continue;
       }
 
@@ -99,7 +102,9 @@ const syncPartifulEvents = async (options: {
         const assetId = draft.image
           ? await createCoverAsset(draft.fields.title, draft.image)
           : null;
-        synced.entryUrl = entryEditorUrl(await createEventDraft(draft, assetId));
+        synced.entryUrl = entryEditorUrl(
+          await createEventDraft(draft, assetId),
+        );
       }
       result.created.push(synced);
     } catch (error) {

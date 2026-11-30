@@ -27,4 +27,3 @@ Profile preferences take effect as soon as they are saved rather than waiting fo
 ## Under the hood
 
 The Tasks app's Next.js packages now use the same patch release, avoiding a mixed framework toolchain between development and production builds.
-

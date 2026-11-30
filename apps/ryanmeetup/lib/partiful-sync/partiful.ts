@@ -13,9 +13,15 @@ class PartifulShapeError extends Error {
   }
 }
 
-type PartifulListing = { id: string; startDate: string; status?: string; title?: string };
+type PartifulListing = {
+  id: string;
+  startDate: string;
+  status?: string;
+  title?: string;
+};
 
-const USER_AGENT = "Mozilla/5.0 (compatible; RyanMeetupEventSync/1.0; +https://ryanmeetup.com)";
+const USER_AGENT =
+  "Mozilla/5.0 (compatible; RyanMeetupEventSync/1.0; +https://ryanmeetup.com)";
 
 const fetchPageProps = async (url: string) => {
   const response = await fetch(url, {
@@ -50,7 +56,9 @@ const fetchProfileEvents = async (profileUrl: string) => {
   const props = await fetchPageProps(profileUrl);
   const events = props.initialPublishedEvents;
   if (!Array.isArray(events) || !events.every(isListing)) {
-    throw new PartifulShapeError("Profile page no longer lists initialPublishedEvents");
+    throw new PartifulShapeError(
+      "Profile page no longer lists initialPublishedEvents",
+    );
   }
   return events;
 };
@@ -62,7 +70,9 @@ const fetchEvent = async (id: string): Promise<PartifulEvent | null> => {
   const event = props.event as PartifulEvent | undefined;
   if (!event || event.id !== id) return null;
   if (typeof event.startDate !== "string" || typeof event.title !== "string") {
-    throw new PartifulShapeError(`Event ${id} is missing its title or start date`);
+    throw new PartifulShapeError(
+      `Event ${id} is missing its title or start date`,
+    );
   }
   return event;
 };

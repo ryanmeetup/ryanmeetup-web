@@ -116,5 +116,4 @@ export const getMonthlyBackerTierRank = (slug?: string) =>
   getMonthlyBackerTier(slug)?.rank ?? 0;
 
 export const SPONSORSHIP_INBOX = "ryan@ryanmeetup.com";
-export const MONTHLY_BACKERS_ANCHOR =
-  "/sponsors/partnerships#monthly-backers";
+export const MONTHLY_BACKERS_ANCHOR = "/sponsors/partnerships#monthly-backers";

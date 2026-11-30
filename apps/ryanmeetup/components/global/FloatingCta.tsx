@@ -114,7 +114,6 @@ const FloatingCta = (props: FloatingCtaProps) => {
   const isVisible = !dismissedHere && !dismissedEarlier;
   const hasDetailLinks = details?.some((detail) => detail.href) ?? false;
 
-
   if (!isCampaignActive || !isVisible || hiddenRoutes.includes(pathname)) {
     return null;
   }

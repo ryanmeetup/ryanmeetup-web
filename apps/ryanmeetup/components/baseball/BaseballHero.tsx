@@ -55,7 +55,8 @@ const ANTHEM_SINGER_FORM_URL = "https://forms.gle/1i7iNp52M7Dfzp966";
 const ClassicLogoPlaceholder = () => (
   <MetaLabel
     aria-hidden
-    as="div" className="hidden aspect-[2/1] w-64 items-center justify-center rounded-2xl border-2 border-dashed border-black/20 bg-black/[0.03] sm:flex dark:border-white/20 dark:bg-white/5"
+    as="div"
+    className="hidden aspect-[2/1] w-64 items-center justify-center rounded-2xl border-2 border-dashed border-black/20 bg-black/[0.03] sm:flex dark:border-white/20 dark:bg-white/5"
   >
     Official logo
   </MetaLabel>
@@ -132,11 +133,7 @@ const SeamEdge = ({ side }: { side: "left" | "right" }) => (
   </svg>
 );
 
-const BaseballHero = ({
-  teams,
-  seasonRange,
-  hasMap,
-}: BaseballHeroProps) => {
+const BaseballHero = ({ teams, seasonRange, hasMap }: BaseballHeroProps) => {
   const stats = getSeasonStats(teams);
 
   return (
@@ -201,9 +198,7 @@ const BaseballHero = ({
                 key={stat.label}
                 className="flex flex-col-reverse items-center gap-1"
               >
-                <MetaLabel as="dt">
-                  {stat.label}
-                </MetaLabel>
+                <MetaLabel as="dt">{stat.label}</MetaLabel>
                 <dd className="font-cooper text-2xl leading-none text-black sm:text-3xl dark:text-white">
                   {stat.value}
                 </dd>

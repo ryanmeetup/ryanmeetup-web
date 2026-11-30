@@ -14,22 +14,38 @@ export type ProductSchemaInput = {
 type ReturnPolicy = ReturnType<typeof buildReturnPolicy>;
 
 // Option names schema.org has a property for; any other option is an additionalProperty.
-const variantProperties: Record<string, "size" | "color" | "material" | "pattern"> = {
-  size: "size", color: "color", colour: "color", material: "material", pattern: "pattern",
+const variantProperties: Record<
+  string,
+  "size" | "color" | "material" | "pattern"
+> = {
+  size: "size",
+  color: "color",
+  colour: "color",
+  material: "material",
+  pattern: "pattern",
 };
 
-const availability = (available: boolean) => `https://schema.org/${available ? "InStock" : "OutOfStock"}`;
+const availability = (available: boolean) =>
+  `https://schema.org/${available ? "InStock" : "OutOfStock"}`;
 
 // Shopify's plain `description` runs bullets together ("cotton• Fabric weight"), so the
 // HTML is flattened instead, with block ends kept as spaces.
-function getSchemaDescription(product: Pick<Product, "description" | "descriptionHtml">) {
-  const text = product.descriptionHtml.trim() ? htmlToText(product.descriptionHtml) : product.description;
+function getSchemaDescription(
+  product: Pick<Product, "description" | "descriptionHtml">,
+) {
+  const text = product.descriptionHtml.trim()
+    ? htmlToText(product.descriptionHtml)
+    : product.description;
   return text.replace(/\s+/g, " ").trim();
 }
 
 // Google's product test checks each offer, not the store's own node on the home page.
 // Shipping is not marked up: rates come from weight tiers quoted only at checkout.
-function buildOffer(variant: ProductVariant, url: string, returnPolicy: ReturnPolicy) {
+function buildOffer(
+  variant: ProductVariant,
+  url: string,
+  returnPolicy: ReturnPolicy,
+) {
   return {
     "@type": "Offer",
     price: variant.price.amount,
@@ -42,13 +58,28 @@ function buildOffer(variant: ProductVariant, url: string, returnPolicy: ReturnPo
   };
 }
 
-function buildVariant(product: Product, variant: ProductVariant, title: string, url: string, returnPolicy: ReturnPolicy) {
+function buildVariant(
+  product: Product,
+  variant: ProductVariant,
+  title: string,
+  url: string,
+  returnPolicy: ReturnPolicy,
+) {
   const known: Record<string, string> = {};
-  const additionalProperty: { "@type": "PropertyValue"; name: string; value: string }[] = [];
+  const additionalProperty: {
+    "@type": "PropertyValue";
+    name: string;
+    value: string;
+  }[] = [];
   for (const option of variant.selectedOptions) {
     const property = variantProperties[option.name.toLowerCase()];
     if (property) known[property] = option.value;
-    else additionalProperty.push({ "@type": "PropertyValue", name: option.name, value: option.value });
+    else
+      additionalProperty.push({
+        "@type": "PropertyValue",
+        name: option.name,
+        value: option.value,
+      });
   }
   return {
     "@type": "Product",
@@ -65,7 +96,13 @@ function buildVariant(product: Product, variant: ProductVariant, title: string, 
  * A product with options is a ProductGroup with one variant per Shopify variant, the
  * shape Google's merchant listings read sizes, colors, and per-size stock from.
  */
-export function buildProductSchema({ product, reviews, url, title = product.title, shippingCountries = [] }: ProductSchemaInput) {
+export function buildProductSchema({
+  product,
+  reviews,
+  url,
+  title = product.title,
+  shippingCountries = [],
+}: ProductSchemaInput) {
   const returnPolicy = buildReturnPolicy(shippingCountries);
   const shared = {
     "@context": "https://schema.org",
@@ -75,22 +112,36 @@ export function buildProductSchema({ product, reviews, url, title = product.titl
     // The listing itself is the canonical page; offers keep the selected design or color.
     url: url.split(/[?#]/)[0],
     brand: BRAND,
-    ...(reviews.status === "available" && reviews.count > 0 ? {
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: reviews.averageRating.toFixed(1),
-        reviewCount: reviews.count,
-        bestRating: 5,
-        worstRating: 0.5,
-      },
-    } : {}),
+    ...(reviews.status === "available" && reviews.count > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: reviews.averageRating.toFixed(1),
+            reviewCount: reviews.count,
+            bestRating: 5,
+            worstRating: 0.5,
+          },
+        }
+      : {}),
   };
   const [only] = product.variants;
   // "Default Title" is Shopify's lone variant for a product without options.
   if (product.variants.length <= 1) {
-    return { ...shared, "@type": "Product", ...(only ? { offers: buildOffer(only, url, returnPolicy) } : {}) };
+    return {
+      ...shared,
+      "@type": "Product",
+      ...(only ? { offers: buildOffer(only, url, returnPolicy) } : {}),
+    };
   }
-  const variesBy = [...new Set(product.variants.flatMap((variant) => variant.selectedOptions.map((option) => variantProperties[option.name.toLowerCase()])))]
+  const variesBy = [
+    ...new Set(
+      product.variants.flatMap((variant) =>
+        variant.selectedOptions.map(
+          (option) => variantProperties[option.name.toLowerCase()],
+        ),
+      ),
+    ),
+  ]
     .filter(Boolean)
     .map((property) => `https://schema.org/${property}`);
   return {
@@ -98,6 +149,8 @@ export function buildProductSchema({ product, reviews, url, title = product.titl
     "@type": "ProductGroup",
     productGroupID: product.id.split("/").pop(),
     ...(variesBy.length ? { variesBy } : {}),
-    hasVariant: product.variants.map((variant) => buildVariant(product, variant, title, url, returnPolicy)),
+    hasVariant: product.variants.map((variant) =>
+      buildVariant(product, variant, title, url, returnPolicy),
+    ),
   };
 }

@@ -18,7 +18,9 @@ export const THEME_STORAGE_KEY = "theme";
 function storedTheme(): Theme {
   if (typeof window === "undefined") return "dark";
   try {
-    return localStorage.getItem(THEME_STORAGE_KEY) === "light" ? "light" : "dark";
+    return localStorage.getItem(THEME_STORAGE_KEY) === "light"
+      ? "light"
+      : "dark";
   } catch {
     return "dark";
   }

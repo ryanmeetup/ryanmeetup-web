@@ -1,10 +1,5 @@
 export type DigestRunOutcome =
-  | "sent"
-  | "empty"
-  | "off_schedule"
-  | "paused"
-  | "unconfigured"
-  | "failed";
+  "sent" | "empty" | "off_schedule" | "paused" | "unconfigured" | "failed";
 
 /** One row of the delivery ledger, as the Usage page renders it. */
 export type DigestRun = {

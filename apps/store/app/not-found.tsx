@@ -12,7 +12,13 @@ export default function NotFound() {
   return (
     <main className="store-container grid min-h-[65vh] items-center py-12 sm:py-16 lg:py-20">
       <NotFoundCard
-        title={<>Wrong aisle.<br />Right store.</>}
+        title={
+          <>
+            Wrong aisle.
+            <br />
+            Right store.
+          </>
+        }
         description="We couldn’t find the page you’re looking for. Let’s get you back to the Ryan goods."
         primaryAction={{ href: "/collections/all", label: "Shop All" }}
         secondaryAction={{ href: "/", label: "Store home" }}

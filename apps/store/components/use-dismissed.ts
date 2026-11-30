@@ -28,7 +28,11 @@ function isStored(key: string) {
 
 /** Whether the banner under `key` was dismissed, and a function that dismisses it. */
 export function useDismissed(key: string) {
-  const dismissed = useSyncExternalStore(subscribe, () => sessionDismissed.has(key) || isStored(key), () => false);
+  const dismissed = useSyncExternalStore(
+    subscribe,
+    () => sessionDismissed.has(key) || isStored(key),
+    () => false,
+  );
   const dismiss = useCallback(() => {
     try {
       window.localStorage.setItem(key, "1");

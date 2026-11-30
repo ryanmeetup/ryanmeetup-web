@@ -9,7 +9,10 @@ import {
   type InputHTMLAttributes,
 } from "react";
 
-export type CheckboxProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
+export type CheckboxProps = Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "type"
+> & {
   /** The mixed state of a select-all box when only some items are chosen. */
   indeterminate?: boolean;
   /**

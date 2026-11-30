@@ -15,12 +15,22 @@ import { fetchSponsors } from "@/actions/fetchContent";
 import { contactHrefs } from "@/utils/contact";
 
 const partnershipPerks: PartnershipPerk[] = [
-  { text: "Logo placement across RyanCon web, event, and promotional materials." },
-  { text: "On-site booths, branded experiences, and memorable attendee activations." },
-  { text: "Custom partnership opportunities aligned with your brand and goals." },
+  {
+    text: "Logo placement across RyanCon web, event, and promotional materials.",
+  },
+  {
+    text: "On-site booths, branded experiences, and memorable attendee activations.",
+  },
+  {
+    text: "Custom partnership opportunities aligned with your brand and goals.",
+  },
   { text: "Visibility through RyanCon and Ryan Meetup social storytelling." },
-  { text: "Inclusion in event recaps and content that extends beyond RyanCon itself." },
-  { text: "Stage recognition and sponsor mentions when the program format fits." },
+  {
+    text: "Inclusion in event recaps and content that extends beyond RyanCon itself.",
+  },
+  {
+    text: "Stage recognition and sponsor mentions when the program format fits.",
+  },
 ];
 
 const SponsorsPage = async () => {

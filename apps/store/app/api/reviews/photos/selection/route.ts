@@ -8,6 +8,9 @@ export const maxDuration = 30;
 
 export function GET(request: Request) {
   const enabled = reviewPhotosEnabled();
-  return handleReviewPhotoRead(request, "selection", { enabled, reader: enabled ? getReviewPhotoReader() : null,
-    loadSession: () => getCustomerAccountSession(request) });
+  return handleReviewPhotoRead(request, "selection", {
+    enabled,
+    reader: enabled ? getReviewPhotoReader() : null,
+    loadSession: () => getCustomerAccountSession(request),
+  });
 }

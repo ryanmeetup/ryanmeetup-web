@@ -41,7 +41,16 @@ export function DigestSurface({
   actions: ReactNode;
   children: ReactNode;
 }) {
-  const common = { title, description, open, closable, formId, onSubmit, actions, size: "md" as const };
+  const common = {
+    title,
+    description,
+    open,
+    closable,
+    formId,
+    onSubmit,
+    actions,
+    size: "md" as const,
+  };
   return presentation === "page" ? (
     <EditorSurface
       {...common}

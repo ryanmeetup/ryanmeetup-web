@@ -49,18 +49,10 @@ describe("RY-D upload reminder", () => {
   it("sends only in the slot's hour, in the workspace zone", () => {
     expect(isRydUploadReminderSlot(tuesday, zone, tuesdayNoon)).toBe(true);
     expect(
-      isRydUploadReminderSlot(
-        tuesday,
-        zone,
-        new Date("2026-10-20T16:59:00Z"),
-      ),
+      isRydUploadReminderSlot(tuesday, zone, new Date("2026-10-20T16:59:00Z")),
     ).toBe(true);
     expect(
-      isRydUploadReminderSlot(
-        tuesday,
-        zone,
-        new Date("2026-10-20T12:00:00Z"),
-      ),
+      isRydUploadReminderSlot(tuesday, zone, new Date("2026-10-20T12:00:00Z")),
     ).toBe(false);
     expect(
       isRydUploadReminderSlot(

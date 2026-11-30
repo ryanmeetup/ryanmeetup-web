@@ -10,7 +10,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { kind } = await searchParams;
   return {
-    title: { absolute: await pageTitle(kind === "tier" ? "New Tier" : "New Team") },
+    title: {
+      absolute: await pageTitle(kind === "tier" ? "New Tier" : "New Team"),
+    },
   };
 }
 

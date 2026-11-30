@@ -34,8 +34,7 @@ export async function readMcpRequest(
   request: Request,
 ): Promise<{ response: NextResponse } | { data: McpReadRequest }> {
   if (
-    request.headers.get("content-type")?.split(";", 1)[0] !==
-    "application/json"
+    request.headers.get("content-type")?.split(";", 1)[0] !== "application/json"
   ) {
     return {
       response: apiError(

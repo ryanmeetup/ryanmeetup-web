@@ -14,7 +14,10 @@ export type NameTagStickerProps = {
  * Decorative, so it stays out of the accessibility tree. For a tag with
  * custom text, use the drawn `NameTag` instead.
  */
-export function NameTagSticker({ className, sizes = "112px" }: NameTagStickerProps) {
+export function NameTagSticker({
+  className,
+  sizes = "112px",
+}: NameTagStickerProps) {
   return (
     <Image
       src={nameTag}

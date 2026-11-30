@@ -50,9 +50,10 @@ test("shows multiple calendar sources at once", async ({ page, baseURL }) => {
   await page.getByRole("option", { name: "Time away" }).click();
 
   await expect(showSources).toContainText("Deadlines +1");
-  await expect(
-    page.getByRole("option", { name: "Deadlines" }),
-  ).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("option", { name: "Deadlines" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   await expect(
     page.getByRole("option", { name: "Important dates" }),
   ).toHaveAttribute("aria-selected", "true");

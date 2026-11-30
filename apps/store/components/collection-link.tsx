@@ -10,9 +10,10 @@ export function CollectionLink({
   collection: Pick<CollectionSummary, "handle" | "title">;
   total?: number;
 }) {
-  const label = total === undefined
-    ? "Shop collection"
-    : `Shop all ${total} item${total === 1 ? "" : "s"}`;
+  const label =
+    total === undefined
+      ? "Shop collection"
+      : `Shop all ${total} item${total === 1 ? "" : "s"}`;
 
   return (
     <Button.Link

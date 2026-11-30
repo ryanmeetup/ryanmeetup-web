@@ -1,6 +1,9 @@
 // The topics entry carries no React, so these helpers stay importable from
 // plain tests and server code without loading the contact form and UI kit.
-import { buildContactHref, type ContactTopic } from "@ryanmeetup/contact/topics";
+import {
+  buildContactHref,
+  type ContactTopic,
+} from "@ryanmeetup/contact/topics";
 
 import {
   getMonthlyBackerTier,
@@ -170,7 +173,8 @@ const contactTopics: ContactTopic[] = [
     value: "baseball-classic",
     label: "Ryan Baseball Classic",
     subject: "Ryan Baseball Classic Question",
-    description: "Tickets, game nights, merch, or partnering as a baseball team.",
+    description:
+      "Tickets, game nights, merch, or partnering as a baseball team.",
     message: `${greeting}I have a question about the Ryan Baseball Classic.\n`,
     messagePlaceholder: "Which team or game are you asking about?",
     routeTo: DEFAULT_INBOX,

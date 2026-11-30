@@ -6,10 +6,7 @@ export type GoogleCalendarConnection = {
 };
 
 export type GoogleCalendarResponse =
-  | "accepted"
-  | "declined"
-  | "tentative"
-  | "needsAction";
+  "accepted" | "declined" | "tentative" | "needsAction";
 
 export type GoogleCalendarPerson = {
   email?: string;

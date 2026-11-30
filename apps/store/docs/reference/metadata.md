@@ -32,11 +32,11 @@ this before adding a route or changing what a page publishes in its `<head>`.
 JSON-LD is rendered with `components/json-ld.tsx`, which escapes `<` so the
 payload cannot close its script early.
 
-| Page | Schema | Builder |
-| --- | --- | --- |
-| Home | `OnlineStore` (parent organization Ryan Meetup, social profiles, no-returns policy) and `WebSite` | `buildStoreSchema` |
-| Product, collection, department, garment | `BreadcrumbList` by canonical path, ignoring the visible `from` trail | `buildBreadcrumbSchema` |
-| Product | `ProductGroup` with one `Product` + `Offer` per Shopify variant; a single-variant product is a plain `Product` | `buildProductSchema` |
+| Page                                     | Schema                                                                                                         | Builder                 |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Home                                     | `OnlineStore` (parent organization Ryan Meetup, social profiles, no-returns policy) and `WebSite`              | `buildStoreSchema`      |
+| Product, collection, department, garment | `BreadcrumbList` by canonical path, ignoring the visible `from` trail                                          | `buildBreadcrumbSchema` |
+| Product                                  | `ProductGroup` with one `Product` + `Offer` per Shopify variant; a single-variant product is a plain `Product` | `buildProductSchema`    |
 
 The store's `MerchantReturnPolicy` is `MerchantReturnNotPermitted`, since all
 sales are final, and its countries come live from Shopify Markets

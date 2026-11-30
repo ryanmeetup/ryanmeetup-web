@@ -90,7 +90,11 @@ function ToastHost({ duration = 4000 }: ToastHostProps) {
   // a toast's dismiss button does not close the dialog behind it.
   // False on the server and through hydration, true once the client owns the
   // tree; document.body is only safe to portal into after that.
-  const mounted = useSyncExternalStore(subscribeToNothing, () => true, () => false);
+  const mounted = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
   if (!mounted) return null;
   return createPortal(
     <Toaster

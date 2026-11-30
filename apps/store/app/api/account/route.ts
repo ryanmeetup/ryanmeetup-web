@@ -5,5 +5,7 @@ export const runtime = "nodejs";
 
 /** Who is signed in, for the header's account menu. */
 export function GET(request: Request) {
-  return handleAccountStatus(request, { loadSession: () => getCustomerAccountSession(request) });
+  return handleAccountStatus(request, {
+    loadSession: () => getCustomerAccountSession(request),
+  });
 }

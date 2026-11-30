@@ -60,9 +60,7 @@ const DisclosureCard = ({
             </div>
           )}
           {description && <div className="-mt-1">{description}</div>}
-          {actions && (
-            <div className={actionsClassName}>{actions}</div>
-          )}
+          {actions && <div className={actionsClassName}>{actions}</div>}
         </div>
         <div>{children}</div>
       </div>
@@ -96,11 +94,13 @@ const DisclosureCard = ({
                 buttonRef.current?.click();
             }}
           >
-            {Title ? <Title className="m-0">{toggle(open)}</Title> : toggle(open)}
+            {Title ? (
+              <Title className="m-0">{toggle(open)}</Title>
+            ) : (
+              toggle(open)
+            )}
             {description && <div className="-mt-1">{description}</div>}
-            {actions && (
-            <div className={actionsClassName}>{actions}</div>
-          )}
+            {actions && <div className={actionsClassName}>{actions}</div>}
           </div>
           <AnimatedDisclosurePanel open={open} className={panelClassName}>
             {children}

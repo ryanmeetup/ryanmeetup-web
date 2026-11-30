@@ -56,7 +56,8 @@ export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
       </MetaLabel>
       <Card variant="solid" size="none" className="overflow-hidden">
         {runs.length === 0 ? (
-          <EmptyState icon={<FiClock />}
+          <EmptyState
+            icon={<FiClock />}
             variant="plain"
             message="No digest runs have been recorded yet. Runs appear here once the worker has executed on this schedule."
           />

@@ -2,12 +2,21 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { editorPageContentClassName, WorkspacePageShell } from "@/components/global";
+import {
+  editorPageContentClassName,
+  WorkspacePageShell,
+} from "@/components/global";
 import { useAccessManagement } from "@/hooks/useAccessManagement";
 import { accessGroupSlug } from "@/lib/access/access-groups";
-import { adminAccessGroupPath, adminAccessPath } from "@/lib/admin/admin-routes";
+import {
+  adminAccessGroupPath,
+  adminAccessPath,
+} from "@/lib/admin/admin-routes";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
-import { CreateAccessGroupModal, type AccessGroupKind } from "./CreateAccessGroupModal";
+import {
+  CreateAccessGroupModal,
+  type AccessGroupKind,
+} from "./CreateAccessGroupModal";
 
 /**
  * `/admin/access/new?kind=tier|team` — the create dialog as a page. A new

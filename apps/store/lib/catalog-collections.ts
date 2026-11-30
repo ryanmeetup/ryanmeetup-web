@@ -16,7 +16,8 @@ export const catalogCollections: CatalogCollection[] = [
     handle: "all",
     // The page's own name, as the menus and buttons that link here call it.
     title: "Shop All",
-    description: "Official issue for Ryans, friends of Ryans, and the Ryan-curious.",
+    description:
+      "Official issue for Ryans, friends of Ryans, and the Ryan-curious.",
     image: null,
     productType: null,
   },
@@ -45,7 +46,9 @@ export function getCatalogCollection(handle: string) {
 }
 
 /** Apparel and Accessories, the departments with top-level pages. */
-export const departments = catalogCollections.filter((collection) => collection.department);
+export const departments = catalogCollections.filter(
+  (collection) => collection.department,
+);
 
 export function isDepartment(handle: string) {
   return departments.some((collection) => collection.handle === handle);
@@ -57,21 +60,41 @@ export function getCollectionPath(handle: string) {
   return isDepartment(handle) ? `/${handle}` : `/collections/${handle}`;
 }
 
-export function getCatalogCollectionSummary({ id, handle, title, description, image }: CatalogCollection): CollectionSummary {
+export function getCatalogCollectionSummary({
+  id,
+  handle,
+  title,
+  description,
+  image,
+}: CatalogCollection): CollectionSummary {
   return { id, handle, title, description, image };
 }
 
 export function getCatalogProductQuery(collection: CatalogCollection) {
-  return collection.productType ? `product_type:${JSON.stringify(collection.productType)}` : null;
+  return collection.productType
+    ? `product_type:${JSON.stringify(collection.productType)}`
+    : null;
 }
 
-export function isInCatalogCollection(collection: CatalogCollection, product: Pick<Product, "productType">) {
-  return collection.productType === null || product.productType === collection.productType;
+export function isInCatalogCollection(
+  collection: CatalogCollection,
+  product: Pick<Product, "productType">,
+) {
+  return (
+    collection.productType === null ||
+    product.productType === collection.productType
+  );
 }
 
 /** The typed catalog page a product belongs under, such as Apparel for a shirt. */
-export function getProductTypeCollection(product: Pick<Product, "productType">) {
-  return catalogCollections.find((collection) => collection.productType !== null && isInCatalogCollection(collection, product));
+export function getProductTypeCollection(
+  product: Pick<Product, "productType">,
+) {
+  return catalogCollections.find(
+    (collection) =>
+      collection.productType !== null &&
+      isInCatalogCollection(collection, product),
+  );
 }
 
 /** A collection's title as a section heading, so "I ❤️ RY" reads as "I ❤️ RY Collection". */

@@ -1,7 +1,10 @@
 import clsx from "clsx";
 import type { HTMLAttributes } from "react";
 
-export type WordmarkProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
+export type WordmarkProps = Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  "children"
+> & {
   /** The display name, such as "RYAN" or "RYANCON". */
   name: string;
   /** A small line set beneath the name. */

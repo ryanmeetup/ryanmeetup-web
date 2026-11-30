@@ -27,7 +27,11 @@ const tooltipStyle =
   "pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-black px-3 py-1 text-2xs font-semibold uppercase tracking-caps-wide text-white opacity-0 transition dark:bg-white dark:text-black";
 
 /** A floating stack of icon links that jump to sections of a long page. */
-const AnchorNav = ({ items, className, label = "Jump to section" }: AnchorNavProps) => {
+const AnchorNav = ({
+  items,
+  className,
+  label = "Jump to section",
+}: AnchorNavProps) => {
   const [expandedHref, setExpandedHref] = useState<string | null>(null);
 
   return (

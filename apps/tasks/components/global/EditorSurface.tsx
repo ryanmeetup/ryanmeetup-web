@@ -2,7 +2,11 @@
 
 import { Modal } from "@ryanmeetup/ui";
 import type { FormEventHandler, ReactNode } from "react";
-import { EditorPageSurface, type EditorCrumb, type EditorSize } from "./EditorPageSurface";
+import {
+  EditorPageSurface,
+  type EditorCrumb,
+  type EditorSize,
+} from "./EditorPageSurface";
 
 type EditorSurfaceCommonProps = {
   title: ReactNode;

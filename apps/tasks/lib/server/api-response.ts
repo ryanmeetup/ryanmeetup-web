@@ -32,7 +32,9 @@ export function apiError(
 }
 
 /** Marks a response carrying private records: never cached, never referred onward. */
-export function privateResponse<Response extends NextResponse>(response: Response) {
+export function privateResponse<Response extends NextResponse>(
+  response: Response,
+) {
   response.headers.set("Cache-Control", "no-store");
   response.headers.set("Referrer-Policy", "no-referrer");
   return response;

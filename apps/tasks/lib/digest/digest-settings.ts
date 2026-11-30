@@ -168,7 +168,8 @@ export type DigestSettingsRow = {
 export function resolveDigestSettings(
   row: DigestSettingsRow | null,
 ): DigestSettings {
-  if (!row) return { ...digestDefaults, sections: [...digestDefaults.sections] };
+  if (!row)
+    return { ...digestDefaults, sections: [...digestDefaults.sections] };
   return {
     enabled:
       typeof row.enabled === "boolean" ? row.enabled : digestDefaults.enabled,
@@ -292,7 +293,8 @@ export function describeCadence(settings: DigestSettings) {
   }).format(new Date(Date.UTC(2026, 0, 1, settings.sendHour)));
   const days = settings.weekdays.map((day) => WEEKDAY_LABELS[day].slice(0, 3));
   const isWeekdays =
-    settings.weekdays.length === 5 && settings.weekdays.every((d) => d >= 1 && d <= 5);
+    settings.weekdays.length === 5 &&
+    settings.weekdays.every((d) => d >= 1 && d <= 5);
   const dayLabel =
     settings.weekdays.length === 7
       ? "every day"

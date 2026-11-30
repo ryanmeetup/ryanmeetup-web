@@ -26,8 +26,7 @@ const order = (id: string, stage = "sent-to-fulfillment") =>
     orderId: id,
     status: "verified",
     sentToFulfillment: stage !== "ready-to-send",
-    productionSentAt:
-      stage === "ready-to-send" ? null : "2026-10-20T12:00:00Z",
+    productionSentAt: stage === "ready-to-send" ? null : "2026-10-20T12:00:00Z",
     productionStartedAt:
       stage === "in-production" ? "2026-10-21T08:00:00Z" : null,
     doneAt: stage === "done" ? "2026-10-21T12:00:00Z" : null,
@@ -114,14 +113,23 @@ describe("RY-D bounded operation contracts", () => {
         ],
         "fulfillment",
       ),
-    ).toEqual([[{ orderId: "3", from: "ready-to-send", to: "sent-to-fulfillment" }]]);
+    ).toEqual([
+      [{ orderId: "3", from: "ready-to-send", to: "sent-to-fulfillment" }],
+    ]);
   });
   it("marks only selected ready orders sent through the manual handoff action", () => {
-    expect(rydProductionGroups([
-      order("ready", "ready-to-send"),
-      order("already-sent"),
-      { ...order("legacy-handoff"), productionSentAt: null },
-    ], "fulfillment")).toEqual([[{ orderId: "ready", from: "ready-to-send", to: "sent-to-fulfillment" }]]);
+    expect(
+      rydProductionGroups(
+        [
+          order("ready", "ready-to-send"),
+          order("already-sent"),
+          { ...order("legacy-handoff"), productionSentAt: null },
+        ],
+        "fulfillment",
+      ),
+    ).toEqual([
+      [{ orderId: "ready", from: "ready-to-send", to: "sent-to-fulfillment" }],
+    ]);
   });
   it("completes orders sent to fulfillment or in production", () => {
     expect(
@@ -245,17 +253,31 @@ describe("RY-D bounded operation contracts", () => {
 describe("bounded RY-D review groups", () => {
   it("bounds Unicode cards and evidence by encoded bytes without losing orders", () => {
     const decisions: RydBulkDecision[] = Array.from({ length: 77 }, (_, i) => ({
-      orderId: String(i), status: "verified", expectedStatus: "pending",
-      card: { firstName: "Ryan", lastName: "Pérez", location: "東京", ryanSince: "1999" },
-      submissionKeys: Array.from({ length: 100 }, (_, key) => `${key}${"界".repeat(125)}`),
+      orderId: String(i),
+      status: "verified",
+      expectedStatus: "pending",
+      card: {
+        firstName: "Ryan",
+        lastName: "Pérez",
+        location: "東京",
+        ryanSince: "1999",
+      },
+      submissionKeys: Array.from(
+        { length: 100 },
+        (_, key) => `${key}${"界".repeat(125)}`,
+      ),
     }));
     const groups = rydDecisionGroups(decisions);
     expect(groups.length).toBeGreaterThan(1);
     expect(groups.flat()).toEqual(decisions);
     for (const group of groups) {
       expect(group.length).toBeLessThanOrEqual(RYD_BULK_LIMIT);
-      expect(rydBodyBytes({ decisions: group })).toBeLessThanOrEqual(RYD_DECISION_BODY_BYTES);
-      expect(rydBulkDecisionSchema({ decisions: group })).toEqual({ decisions: group });
+      expect(rydBodyBytes({ decisions: group })).toBeLessThanOrEqual(
+        RYD_DECISION_BODY_BYTES,
+      );
+      expect(rydBulkDecisionSchema({ decisions: group })).toEqual({
+        decisions: group,
+      });
     }
   });
 });

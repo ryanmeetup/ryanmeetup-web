@@ -183,9 +183,7 @@ export function AccessGroupGrid({
                   </div>
                 </div>
                 <div>
-                  <MetaLabel size="2xs">
-                    Effective access
-                  </MetaLabel>
+                  <MetaLabel size="2xs">Effective access</MetaLabel>
                   {overview ? (
                     <AccessSummary overview={overview} />
                   ) : (

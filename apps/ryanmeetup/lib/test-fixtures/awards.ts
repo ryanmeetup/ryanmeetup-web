@@ -1,8 +1,4 @@
-import type {
-  ChampionRyan,
-  RepeatRyan,
-  TravelingRyan,
-} from "@/lib/types";
+import type { ChampionRyan, RepeatRyan, TravelingRyan } from "@/lib/types";
 import { createImage } from "@/lib/test-fixtures/images";
 
 const getAwardsFixture = () => {

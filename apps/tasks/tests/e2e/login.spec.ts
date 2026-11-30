@@ -1,10 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-test("responses include restrictive browser security headers", async ({ request }) => {
+test("responses include restrictive browser security headers", async ({
+  request,
+}) => {
   const response = await request.get("/login");
   const headers = response.headers();
 
-  expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(headers["content-security-policy"]).toContain(
+    "frame-ancestors 'none'",
+  );
   expect(headers["content-security-policy"]).toContain("'nonce-");
   expect(headers["content-security-policy"]).toContain("connect-src 'self'");
   expect(headers["content-security-policy"]).toMatch(/wss?:\/\/[^ ;]+/);
@@ -14,7 +18,9 @@ test("responses include restrictive browser security headers", async ({ request 
   expect(headers["x-frame-options"]).toBe("DENY");
 });
 
-test("login exposes accessible credentials and validates missing input", async ({ page }) => {
+test("login exposes accessible credentials and validates missing input", async ({
+  page,
+}) => {
   await page.goto("/login");
   // The wordmark is instance-configurable and can be overridden at runtime from
   // /admin/settings, so assert that it rendered rather than what it says.
@@ -24,9 +30,14 @@ test("login exposes accessible credentials and validates missing input", async (
   await expect(wordmark).toBeVisible();
   await expect(wordmark).not.toBeEmpty();
   await expect(page.getByLabel("Username")).toBeVisible();
-  await expect(page.getByLabel(/^Password/)).toHaveAttribute("type", "password");
+  await expect(page.getByLabel(/^Password/)).toHaveAttribute(
+    "type",
+    "password",
+  );
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByText("Error: username and password are required")).toBeVisible();
+  await expect(
+    page.getByText("Error: username and password are required"),
+  ).toBeVisible();
 });
 
 test("password visibility is keyboard-operable", async ({ page }) => {
@@ -35,7 +46,9 @@ test("password visibility is keyboard-operable", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.getByLabel(/^Password/)).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "Show password" })).toBeFocused();
+  await expect(
+    page.getByRole("button", { name: "Show password" }),
+  ).toBeFocused();
   await page.getByRole("button", { name: "Show password" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByLabel(/^Password/)).toHaveAttribute("type", "text");
@@ -49,7 +62,9 @@ test("password visibility is keyboard-operable", async ({ page }) => {
  * long as the tab stayed open, painting nothing but the footer, and only a
  * hard refresh cleared it. The sign-in leaves that cache behind instead.
  */
-test("signing in lands on the workspace instead of bouncing off /login", async ({ page }) => {
+test("signing in lands on the workspace instead of bouncing off /login", async ({
+  page,
+}) => {
   const visited: string[] = [];
   page.on("framenavigated", (frame) => {
     if (frame === page.mainFrame()) visited.push(new URL(frame.url()).pathname);

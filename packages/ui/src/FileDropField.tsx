@@ -25,10 +25,15 @@ type FileDropFieldBaseProps = {
   className?: string;
 };
 
-export type FileDropFieldProps = FileDropFieldBaseProps & (
-  | { multiple?: false; file: File | null; onFileChange: (file: File | null) => void }
-  | { multiple: true; files: File[]; onFilesChange: (files: File[]) => void }
-);
+export type FileDropFieldProps = FileDropFieldBaseProps &
+  (
+    | {
+        multiple?: false;
+        file: File | null;
+        onFileChange: (file: File | null) => void;
+      }
+    | { multiple: true; files: File[]; onFilesChange: (files: File[]) => void }
+  );
 
 /** Whether a file satisfies an `accept` list of extensions and MIME types. */
 export function fileMatchesAccept(file: File, accept?: string) {
@@ -73,7 +78,11 @@ export function FileDropField(props: FileDropFieldProps) {
   const [dragging, setDragging] = useState(false);
   const [rejected, setRejected] = useState("");
   const fileSelection = props.multiple ? props.files : props.file;
-  const selected = Array.isArray(fileSelection) ? fileSelection : fileSelection ? [fileSelection] : [];
+  const selected = Array.isArray(fileSelection)
+    ? fileSelection
+    : fileSelection
+      ? [fileSelection]
+      : [];
 
   // A drop that misses the zone would otherwise open the file in the tab and
   // throw away whatever the page was holding.
@@ -94,20 +103,34 @@ export function FileDropField(props: FileDropFieldProps) {
   useEffect(() => {
     if (!input.current) return;
     const transfer = new DataTransfer();
-    const files = Array.isArray(fileSelection) ? fileSelection : fileSelection ? [fileSelection] : [];
+    const files = Array.isArray(fileSelection)
+      ? fileSelection
+      : fileSelection
+        ? [fileSelection]
+        : [];
     files.forEach((file) => transfer.items.add(file));
     input.current.files = transfer.files;
   }, [fileSelection]);
 
   const choose = (incoming: File[]) => {
     if (!incoming.length || disabled) return;
-    const next = props.multiple ? [...props.files, ...incoming] : incoming.slice(0, 1);
-    const invalidType = incoming.some((file) => !fileMatchesAccept(file, accept));
-    const tooLarge = maxFileSize !== undefined && incoming.some((file) => file.size > maxFileSize);
+    const next = props.multiple
+      ? [...props.files, ...incoming]
+      : incoming.slice(0, 1);
+    const invalidType = incoming.some(
+      (file) => !fileMatchesAccept(file, accept),
+    );
+    const tooLarge =
+      maxFileSize !== undefined &&
+      incoming.some((file) => file.size > maxFileSize);
     const tooMany = maxFiles !== undefined && next.length > maxFiles;
-    const error = invalidType ? rejectMessage
-      : tooLarge ? `Each file must be ${Math.round(maxFileSize! / 1024 / 1024)} MB or smaller.`
-      : tooMany ? `Choose up to ${maxFiles} files.` : "";
+    const error = invalidType
+      ? rejectMessage
+      : tooLarge
+        ? `Each file must be ${Math.round(maxFileSize! / 1024 / 1024)} MB or smaller.`
+        : tooMany
+          ? `Choose up to ${maxFiles} files.`
+          : "";
     setRejected(error);
     const transfer = new DataTransfer();
     (error ? selected : next).forEach((file) => transfer.items.add(file));
@@ -181,9 +204,15 @@ export function FileDropField(props: FileDropFieldProps) {
         <span id={`${id}-status`} className="min-w-0 max-w-full space-y-1">
           {selected.length ? (
             <>
-              <span className="block truncate font-semibold">{props.multiple ? `${selected.length} file${selected.length === 1 ? "" : "s"} selected` : selected[0].name}</span>
+              <span className="block truncate font-semibold">
+                {props.multiple
+                  ? `${selected.length} file${selected.length === 1 ? "" : "s"} selected`
+                  : selected[0].name}
+              </span>
               <span className="block text-xs text-black/70 dark:text-white/70">
-                {props.multiple ? "Drop more here or click to add" : "Drop another file or click to replace it"}
+                {props.multiple
+                  ? "Drop more here or click to add"
+                  : "Drop another file or click to replace it"}
               </span>
             </>
           ) : (
@@ -191,7 +220,9 @@ export function FileDropField(props: FileDropFieldProps) {
               <span className="block font-semibold">
                 {dragging
                   ? "Drop it here"
-                  : props.multiple ? "Drag files here or click to choose" : "Drag a file here or click to choose"}
+                  : props.multiple
+                    ? "Drag files here or click to choose"
+                    : "Drag a file here or click to choose"}
               </span>
               {hint && (
                 <span className="block text-xs text-black/70 dark:text-white/70">

@@ -71,8 +71,18 @@ function FooterCredit({ credit }: { credit: SiteFooterCredit }) {
 }
 
 /** Names an icon-only social link on hover and focus; a text link already says it. */
-function SocialTooltip({ link, children }: { link: SiteFooterLink; children: TooltipProps["children"] }) {
-  return link.icon ? <Tooltip content={link.label}>{children}</Tooltip> : children;
+function SocialTooltip({
+  link,
+  children,
+}: {
+  link: SiteFooterLink;
+  children: TooltipProps["children"];
+}) {
+  return link.icon ? (
+    <Tooltip content={link.label}>{children}</Tooltip>
+  ) : (
+    children
+  );
 }
 
 export function SiteFooter({
@@ -91,7 +101,9 @@ export function SiteFooter({
     // The same titled sections the branded variant stacks into columns, at a
     // quieter scale: a small label over each section's inline links. A bare
     // row of links made the section titles silently disappear.
-    const visibleSections = sections.filter((section) => section.links.length > 0 || section.href);
+    const visibleSections = sections.filter(
+      (section) => section.links.length > 0 || section.href,
+    );
 
     return (
       <footer
@@ -113,14 +125,26 @@ export function SiteFooter({
           </div>
 
           {visibleSections.length > 0 && (
-            <nav aria-label="Footer" className="flex flex-col items-center gap-4 sm:items-start">
+            <nav
+              aria-label="Footer"
+              className="flex flex-col items-center gap-4 sm:items-start"
+            >
               {visibleSections.map((section, index) => {
                 const headingId = `footer-section-${index}`;
                 return (
-                  <div key={section.title} className="flex flex-col items-center gap-1 sm:items-start">
-                    <h2 id={headingId} className="text-2xs font-semibold uppercase tracking-caps-wide">
+                  <div
+                    key={section.title}
+                    className="flex flex-col items-center gap-1 sm:items-start"
+                  >
+                    <h2
+                      id={headingId}
+                      className="text-2xs font-semibold uppercase tracking-caps-wide"
+                    >
                       {section.href ? (
-                        <Link href={section.href} className={`rounded-sm hover:underline ${focusRing}`}>
+                        <Link
+                          href={section.href}
+                          className={`rounded-sm hover:underline ${focusRing}`}
+                        >
                           {section.title}
                         </Link>
                       ) : (
@@ -134,7 +158,10 @@ export function SiteFooter({
                       >
                         {section.links.map((link) => (
                           <li key={`${link.href}-${link.label}`}>
-                            <Link href={link.href} className={`rounded-sm hover:underline ${focusRing}`}>
+                            <Link
+                              href={link.href}
+                              className={`rounded-sm hover:underline ${focusRing}`}
+                            >
                               {link.label}
                             </Link>
                           </li>
@@ -150,7 +177,10 @@ export function SiteFooter({
           {socialLinks.length > 0 && (
             <div className="flex flex-col items-center gap-1 sm:items-end">
               {socialLabel && (
-                <h2 id="footer-social" className="text-2xs font-semibold uppercase tracking-caps-wide">
+                <h2
+                  id="footer-social"
+                  className="text-2xs font-semibold uppercase tracking-caps-wide"
+                >
                   {socialLabel}
                 </h2>
               )}
@@ -217,44 +247,47 @@ export function SiteFooter({
             neighbour instead of sharing a row with a tall one and leaving a
             hole beneath it. */}
         {sections.length > 0 && (
-        <div
-          className={`grid grid-cols-2 gap-x-4 gap-y-8 sm:block sm:space-y-8 ${sections.length > 1 ? "sm:columns-2 sm:gap-8" : ""}`}
-        >
-          {sections.map((section) => (
-            <section
-              className={`break-inside-avoid ${section.columns === 2 ? "col-span-2" : ""}`}
-              key={section.title}
-              aria-labelledby={`footer-${section.title.toLowerCase().replaceAll(" ", "-")}`}
-            >
-              <h2
-                id={`footer-${section.title.toLowerCase().replaceAll(" ", "-")}`}
-                className="mb-4 text-xs font-semibold uppercase tracking-caps-wide text-black/70 dark:text-white/70"
+          <div
+            className={`grid grid-cols-2 gap-x-4 gap-y-8 sm:block sm:space-y-8 ${sections.length > 1 ? "sm:columns-2 sm:gap-8" : ""}`}
+          >
+            {sections.map((section) => (
+              <section
+                className={`break-inside-avoid ${section.columns === 2 ? "col-span-2" : ""}`}
+                key={section.title}
+                aria-labelledby={`footer-${section.title.toLowerCase().replaceAll(" ", "-")}`}
               >
-                {section.href ? (
-                  <Link href={section.href} className={`rounded-sm underline decoration-black/30 underline-offset-4 transition hover:text-black hover:decoration-current dark:decoration-white/30 dark:hover:text-white ${focusRing}`}>
-                    {section.title}
-                  </Link>
-                ) : (
-                  section.title
-                )}
-              </h2>
-              <ul
-                className={`grid gap-x-4 gap-y-2 text-sm font-medium text-black/70 dark:text-white/70 ${section.columns === 2 ? "grid-cols-2" : "grid-cols-1"}`}
-              >
-                {section.links.map((link) => (
-                  <li key={`${link.href}-${link.label}`}>
+                <h2
+                  id={`footer-${section.title.toLowerCase().replaceAll(" ", "-")}`}
+                  className="mb-4 text-xs font-semibold uppercase tracking-caps-wide text-black/70 dark:text-white/70"
+                >
+                  {section.href ? (
                     <Link
-                      href={link.href}
-                      className={`rounded-sm hover:underline ${focusRing}`}
+                      href={section.href}
+                      className={`rounded-sm underline decoration-black/30 underline-offset-4 transition hover:text-black hover:decoration-current dark:decoration-white/30 dark:hover:text-white ${focusRing}`}
                     >
-                      {link.label}
+                      {section.title}
                     </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+                  ) : (
+                    section.title
+                  )}
+                </h2>
+                <ul
+                  className={`grid gap-x-4 gap-y-2 text-sm font-medium text-black/70 dark:text-white/70 ${section.columns === 2 ? "grid-cols-2" : "grid-cols-1"}`}
+                >
+                  {section.links.map((link) => (
+                    <li key={`${link.href}-${link.label}`}>
+                      <Link
+                        href={link.href}
+                        className={`rounded-sm hover:underline ${focusRing}`}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         )}
       </div>
 

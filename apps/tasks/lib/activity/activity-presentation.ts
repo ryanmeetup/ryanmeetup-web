@@ -77,8 +77,7 @@ function projectStatusChange(detail: string) {
     from: { name: from.label, color: from.color },
     to: { name: to.label, color: to.color },
     detail:
-      parts.filter((_, index) => index !== statusIndex).join("; ") ||
-      undefined,
+      parts.filter((_, index) => index !== statusIndex).join("; ") || undefined,
   };
 }
 

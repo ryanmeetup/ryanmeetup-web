@@ -22,15 +22,15 @@ behind [listing highlights](../reference/listing-highlights.md).
 The store pulls everything from Shopify. These settings on each product decide
 what customers see:
 
-| Shopify setting | What it controls on the store |
-| --- | --- |
-| **Status** and **Sales channels** | Whether the product appears at all. |
-| **Product type** | Whether it appears on the **Apparel** or **Accessories** page. |
-| **Category** | Which grouping it sits in on that page, such as T-Shirts, Hats, or Flags. |
-| **Collections** | Which theme it belongs to, and whether the home page features it. |
-| **`listing:` tag** | Whether it is combined with similar products into one listing with a **Style** dropdown. |
-| **Title** | The product name, and the option name in that Style dropdown. |
-| **`designer:` tags** | The names credited under **Designed by Ryan** on the product page. |
+| Shopify setting                   | What it controls on the store                                                            |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Status** and **Sales channels** | Whether the product appears at all.                                                      |
+| **Product type**                  | Whether it appears on the **Apparel** or **Accessories** page.                           |
+| **Category**                      | Which grouping it sits in on that page, such as T-Shirts, Hats, or Flags.                |
+| **Collections**                   | Which theme it belongs to, and whether the home page features it.                        |
+| **`listing:` tag**                | Whether it is combined with similar products into one listing with a **Style** dropdown. |
+| **Title**                         | The product name, and the option name in that Style dropdown.                            |
+| **`designer:` tags**              | The names credited under **Designed by Ryan** on the product page.                       |
 
 If the webhook is missing or delayed, the five-minute cache refresh is the
 fallback. Confirm webhook delivery before expecting immediate freshness.
@@ -52,6 +52,7 @@ Create and sync the product through Printful as usual, then open it in Shopify
 
    Any other spelling leaves the product off both pages; it only appears under
    Shop All.
+
 5. **Category.** Pick the closest Shopify category (T-Shirts, Hoodies, Baseball
    Caps, Mugs, Door Mats, …). It decides the product's grouping on the Apparel or
    Accessories page. See [Groupings](#groupings-apparel-and-accessories).
@@ -70,16 +71,16 @@ Create and sync the product through Printful as usual, then open it in Shopify
    then run `npm run quote:shipping` from `apps/store` if it's the heaviest item
    in its category.
 10. **Image alt text.** Printful labels every mockup "Product mockup", which
-   the store ignores, so each image falls back to the bare product title. Click
-   each image → **Add alt text** and describe what a shopper would see:
-   `<Title> in <color>: <design>` for the front, `<Title> in <color>, back:
+    the store ignores, so each image falls back to the bare product title. Click
+    each image → **Add alt text** and describe what a shopper would see:
+    `<Title> in <color>: <design>` for the front, `<Title> in <color>, back:
    <design>` for the back. For example, "Ryan Hat in stone: “RYAN” embroidered
-   across the front". Screen readers and link previews read this text.
+    across the front". Screen readers and link previews read this text.
 11. **Check the store** after about 5 minutes: the product's page, its collection
-   page, and the Apparel or Accessories page. Then run
-   `npm run audit:purchase-options` from `apps/store`: it fails if any active
-   product is off the Headless channel or any variant, such as a color, can't
-   be picked on its page.
+    page, and the Apparel or Accessories page. Then run
+    `npm run audit:purchase-options` from `apps/store`: it fails if any active
+    product is off the Headless channel or any variant, such as a color, can't
+    be picked on its page.
 
 ## Designer credits
 
@@ -101,9 +102,9 @@ Printful creates a separate Shopify product for each design or print color. When
 several products are really the same item, a **listing** shows them to customers
 as **one product** with a **Style** dropdown, instead of a separate card for each.
 
-| Shopify products | What customers see |
-| --- | --- |
-| I Heart RY Hoodie - Black, I Heart RY Hoodie - White | One **I Heart RY Hoodie**, Style: Black or White |
+| Shopify products                                                             | What customers see                                             |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| I Heart RY Hoodie - Black, I Heart RY Hoodie - White                         | One **I Heart RY Hoodie**, Style: Black or White               |
 | Ryan Name Tag Shirt, Ryan's Dad Name Tag Shirt, Ryan's Mom Name Tag Shirt, … | One **Name Tag Shirt**, Style: Ryan, Ryan's Dad, Ryan's Mom, … |
 
 To add a product to a listing, give it a tag of `listing:` followed by the
@@ -150,26 +151,26 @@ the title, spelled the same way.
 
 **Color or print versions of one design:** `Listing name - Option`
 
-| Tag | Title | Style option |
-| --- | --- | --- |
-| `listing:I Heart RY Hoodie` | I Heart RY Hoodie - Black | Black |
-| `listing:I Heart RY Hoodie` | I Heart RY Hoodie - White | White |
-| `listing:Super Ryan Shirt` | Super Ryan Shirt - Blue | Blue |
+| Tag                         | Title                     | Style option |
+| --------------------------- | ------------------------- | ------------ |
+| `listing:I Heart RY Hoodie` | I Heart RY Hoodie - Black | Black        |
+| `listing:I Heart RY Hoodie` | I Heart RY Hoodie - White | White        |
+| `listing:Super Ryan Shirt`  | Super Ryan Shirt - Blue   | Blue         |
 
 **Name tag designs:** `Who Name Tag Shirt` or `Who Name Tag Hoodie`
 
-| Tag | Title | Style option |
-| --- | --- | --- |
-| `listing:Name Tag Shirt` | Ryan Name Tag Shirt | Ryan |
-| `listing:Name Tag Shirt` | Ryan's Dad Name Tag Shirt | Ryan's Dad |
+| Tag                       | Title                          | Style option   |
+| ------------------------- | ------------------------------ | -------------- |
+| `listing:Name Tag Shirt`  | Ryan Name Tag Shirt            | Ryan           |
+| `listing:Name Tag Shirt`  | Ryan's Dad Name Tag Shirt      | Ryan's Dad     |
 | `listing:Name Tag Hoodie` | Ryan's Grandma Name Tag Hoodie | Ryan's Grandma |
 
-**Standalone products:** a plain descriptive title, such as *Trademark Logo
-Shirt* or *I Heart RY Tote Bag*.
+**Standalone products:** a plain descriptive title, such as _Trademark Logo
+Shirt_ or _I Heart RY Tote Bag_.
 
 General conventions:
 
-- Title Case, with **RY** in capitals: *I Heart RY Mug*, *RY or DIE Shirt*.
+- Title Case, with **RY** in capitals: _I Heart RY Mug_, _RY or DIE Shirt_.
 - Use the product word consistently: **Shirt**, **Hoodie**, **Mug**.
 - Two products in the same listing must not end up with the same option name.
   If a title doesn't contain the listing name at all, its option shows the whole
@@ -183,18 +184,18 @@ The Apparel and Accessories pages split into groupings by each product's Shopify
 **Category**, so a new hoodie lands under Hoodies as soon as its category is set.
 Nothing else is needed.
 
-| Page | Groupings, in order | Categories that land there |
-| --- | --- | --- |
-| Apparel | T-Shirts | T-Shirts, Shirts |
-| | Hoodies & Sweatshirts | Hoodies, Sweatshirts, Activewear Sweatshirts & Hoodies |
-| | Hats | Anything under Hats: Baseball Caps, Beanies, … |
-| | Kids | Anything under Baby & Children's Clothing |
-| Accessories | RY-Ds | The RY-D membership card, sold at ryanmeetup.com |
-| | Pins | Brooches & Lapel Pins, Pinback Buttons |
-| | Bags | Anything under Luggage & Bags |
-| | Mugs | Anything under Drinkware |
-| | Home Goods | Door Mats |
-| | Flags | Anything under Flags & Windsocks |
+| Page        | Groupings, in order   | Categories that land there                             |
+| ----------- | --------------------- | ------------------------------------------------------ |
+| Apparel     | T-Shirts              | T-Shirts, Shirts                                       |
+|             | Hoodies & Sweatshirts | Hoodies, Sweatshirts, Activewear Sweatshirts & Hoodies |
+|             | Hats                  | Anything under Hats: Baseball Caps, Beanies, …         |
+|             | Kids                  | Anything under Baby & Children's Clothing              |
+| Accessories | RY-Ds                 | The RY-D membership card, sold at ryanmeetup.com       |
+|             | Pins                  | Brooches & Lapel Pins, Pinback Buttons                 |
+|             | Bags                  | Anything under Luggage & Bags                          |
+|             | Mugs                  | Anything under Drinkware                               |
+|             | Home Goods            | Door Mats                                              |
+|             | Flags                 | Anything under Flags & Windsocks                       |
 
 Kids sizes go under Kids even when they are hoodies or shirts. A product whose
 category matches none of these, such as the polo, appears at the bottom under
@@ -237,11 +238,11 @@ grouping or collection section.
 **Spotlight** is special too. Create a manual collection with the handle
 `spotlight` (published to Ryan Meetup Store Headless) and its **first** product
 becomes the large featured drop on the home page. The collection's title is the
-small label above the product name (for example *Fresh off the press*), and its
+small label above the product name (for example _Fresh off the press_), and its
 description, if any, replaces the product's own intro. To change the drop,
 reorder or swap the product; to retire it, empty the collection. With no
-spotlight product, the newest in-stock listing takes the spot as a *New
-arrival*. A popular spotlight product stays in the Best Sellers row too. The
+spotlight product, the newest in-stock listing takes the spot as a _New
+arrival_. A popular spotlight product stays in the Best Sellers row too. The
 Spotlight collection itself never gets a tile or a menu entry.
 
 **To create a new theme collection:**
@@ -270,29 +271,29 @@ do not treat unused storefront tags as proof that they are safe to delete.
 
 ## Where a product appears
 
-| Place on the store | What puts a product there |
-| --- | --- |
-| Collections | Active and on the Ryan Meetup Store Headless channel; grouped under each theme collection it is in |
-| Apparel page | Product type `Apparel`, grouped by Category |
-| Accessories page | Product type `Accessory`, grouped by Category |
-| Home page, featured drop | First in the `spotlight` collection, otherwise the newest in-stock listing |
-| Home page, favorites row | In the Best Sellers collection (up to four shown) |
-| Home page, collection tile photo | First product in that theme collection, unless the collection has its own image |
-| Collection page | In that collection |
-| Combined with other products | Same `listing:` tag |
+| Place on the store               | What puts a product there                                                                          |
+| -------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Collections                      | Active and on the Ryan Meetup Store Headless channel; grouped under each theme collection it is in |
+| Apparel page                     | Product type `Apparel`, grouped by Category                                                        |
+| Accessories page                 | Product type `Accessory`, grouped by Category                                                      |
+| Home page, featured drop         | First in the `spotlight` collection, otherwise the newest in-stock listing                         |
+| Home page, favorites row         | In the Best Sellers collection (up to four shown)                                                  |
+| Home page, collection tile photo | First product in that theme collection, unless the collection has its own image                    |
+| Collection page                  | In that collection                                                                                 |
+| Combined with other products     | Same `listing:` tag                                                                                |
 
 ## Troubleshooting
 
-| Problem | Check |
-| --- | --- |
-| Product doesn't appear anywhere | Status is Active, it's on the **Ryan Meetup Store Headless** channel, and 5 minutes have passed. |
-| Missing from the Apparel or Accessories page | Product type is exactly `Apparel` or `Accessory`. |
-| Shows under "More Ryan Goods" on Collections | It isn't in a theme collection yet. |
-| Shows as its own card instead of joining a listing | It has the `listing:` tag, and the name after `listing:` matches the other products word for word. |
-| Style option shows the whole title | The listing name isn't in the title exactly. Fix the title or the tag so they match. |
-| Two Style options have the same name | Two products in the listing have titles that differ only in the listing name. Make the part after it unique. |
-| Collection has no home page tile | It's on the **Ryan Meetup Store Headless** channel and has at least one product. |
-| Wrong item printed or shipped | The product's Printful sync. Listings only change how products are displayed; they never change what Printful prints. |
+| Problem                                            | Check                                                                                                                 |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Product doesn't appear anywhere                    | Status is Active, it's on the **Ryan Meetup Store Headless** channel, and 5 minutes have passed.                      |
+| Missing from the Apparel or Accessories page       | Product type is exactly `Apparel` or `Accessory`.                                                                     |
+| Shows under "More Ryan Goods" on Collections       | It isn't in a theme collection yet.                                                                                   |
+| Shows as its own card instead of joining a listing | It has the `listing:` tag, and the name after `listing:` matches the other products word for word.                    |
+| Style option shows the whole title                 | The listing name isn't in the title exactly. Fix the title or the tag so they match.                                  |
+| Two Style options have the same name               | Two products in the listing have titles that differ only in the listing name. Make the part after it unique.          |
+| Collection has no home page tile                   | It's on the **Ryan Meetup Store Headless** channel and has at least one product.                                      |
+| Wrong item printed or shipped                      | The product's Printful sync. Listings only change how products are displayed; they never change what Printful prints. |
 
 ## Maintenance
 

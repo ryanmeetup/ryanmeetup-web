@@ -5,10 +5,15 @@ import type {
   RyanEvent,
 } from "@/lib/types";
 import { createImage } from "@/lib/test-fixtures/images";
-import { addDays, createEvent, formatDateTime } from "@/lib/test-fixtures/events";
+import {
+  addDays,
+  createEvent,
+  formatDateTime,
+} from "@/lib/test-fixtures/events";
 
-
-const createChapter = (overrides: Partial<RyanChapter> & { active?: boolean } = {}) =>
+const createChapter = (
+  overrides: Partial<RyanChapter> & { active?: boolean } = {},
+) =>
   ({
     city: "New York",
     slug: "new-york",
@@ -20,7 +25,7 @@ const createChapter = (overrides: Partial<RyanChapter> & { active?: boolean } = 
     avatar: createImage("ryanroundup.png"),
     active: true,
     ...overrides,
-  } as RyanChapter & { active?: boolean; avatar?: ContentfulImage });
+  }) as RyanChapter & { active?: boolean; avatar?: ContentfulImage };
 
 const chapterFaqs: FrequentlyAskedQuestion[] = [
   {
@@ -44,7 +49,11 @@ const chaptersBase = [
 
 const chaptersFixtures: Record<
   string,
-  { chapters: (RyanChapter & { active?: boolean })[]; events: RyanEvent[]; faqs: FrequentlyAskedQuestion[] }
+  {
+    chapters: (RyanChapter & { active?: boolean })[];
+    events: RyanEvent[];
+    faqs: FrequentlyAskedQuestion[];
+  }
 > = {
   "with-upcoming": {
     chapters: chaptersBase,
@@ -83,7 +92,10 @@ const chaptersFixtures: Record<
 
 const chapterSlugFixtures: Record<
   string,
-  { chapter: RyanChapter & { active?: boolean; avatar?: ContentfulImage }; events: RyanEvent[] }
+  {
+    chapter: RyanChapter & { active?: boolean; avatar?: ContentfulImage };
+    events: RyanEvent[];
+  }
 > = {
   upcoming: {
     chapter: createChapter(),

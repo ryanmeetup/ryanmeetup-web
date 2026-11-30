@@ -1,5 +1,9 @@
 import type { RydSubmission } from "./matching";
-import { isRydContactEmail, normalizeEmail, parseSocialLinks } from "./normalize";
+import {
+  isRydContactEmail,
+  normalizeEmail,
+  parseSocialLinks,
+} from "./normalize";
 
 /**
  * The RY-dentification form, read through the Google Forms API.
@@ -56,9 +60,12 @@ type Role = "legalName" | "email" | "social" | "files" | "other";
 type Question = { id: string; title: string; role: Role };
 
 const EMAIL_QUESTION = /\be[\s-]?mail\b/i;
-const NAME_QUESTION = /\b(?:legal|full)\s+name\b|^(?:(?:what(?:'s| is)\s+)?your\s+)?name[?*]?$/i;
-const OTHER_IDENTITY = /\b(?:company|business|organization|organisation|employer|school|buyer|billing|purchaser|parent|guardian|nickname|username|display)\b/i;
-const SOCIAL_QUESTION = /\b(?:social|instagram|facebook|linkedin|profile|links?)\b/i;
+const NAME_QUESTION =
+  /\b(?:legal|full)\s+name\b|^(?:(?:what(?:'s| is)\s+)?your\s+)?name[?*]?$/i;
+const OTHER_IDENTITY =
+  /\b(?:company|business|organization|organisation|employer|school|buyer|billing|purchaser|parent|guardian|nickname|username|display)\b/i;
+const SOCIAL_QUESTION =
+  /\b(?:social|instagram|facebook|linkedin|profile|links?)\b/i;
 
 /** Ambiguous identity answers are retained for review, never chosen by order. */
 export function inspectRydForm(form: GoogleForm) {
@@ -69,8 +76,11 @@ export function inspectRydForm(form: GoogleForm) {
     if (question?.questionId) {
       let role: Role = question.fileUploadQuestion ? "files" : "other";
       const nonText =
-        question.choiceQuestion || question.dateQuestion ||
-        question.timeQuestion || question.scaleQuestion || question.ratingQuestion;
+        question.choiceQuestion ||
+        question.dateQuestion ||
+        question.timeQuestion ||
+        question.scaleQuestion ||
+        question.ratingQuestion;
       if (role === "other" && !nonText) {
         if (EMAIL_QUESTION.test(title)) role = "email";
         else if (NAME_QUESTION.test(title) && !OTHER_IDENTITY.test(title))
@@ -89,7 +99,8 @@ export function inspectRydForm(form: GoogleForm) {
   }
   const warnings: string[] = [];
   const counts = {
-    legalName: questions.filter((question) => question.role === "legalName").length,
+    legalName: questions.filter((question) => question.role === "legalName")
+      .length,
     email: questions.filter((question) => question.role === "email").length,
   };
   for (const role of ["legalName", "email"] as const) {
@@ -170,7 +181,7 @@ export function parseRydFormResponses(
     // invalid explicit order-email answer: it may identify a different person.
     const emailAnswer = answerFor("email");
     const candidateEmail =
-      emailQuestionCount === 0 ? response.respondentEmail ?? "" : emailAnswer;
+      emailQuestionCount === 0 ? (response.respondentEmail ?? "") : emailAnswer;
     const email = isRydContactEmail(candidateEmail)
       ? normalizeEmail(candidateEmail)
       : "";

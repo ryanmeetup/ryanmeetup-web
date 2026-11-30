@@ -31,7 +31,9 @@ export function SuccessCallout({
       />
       <div className="min-w-0 flex-1 break-words">
         {title && <p className="font-cooper text-lg">{title}</p>}
-        {children && <div className={title ? "mt-0.5" : undefined}>{children}</div>}
+        {children && (
+          <div className={title ? "mt-0.5" : undefined}>{children}</div>
+        )}
       </div>
       {onDismiss && (
         <button

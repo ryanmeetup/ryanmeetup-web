@@ -19,7 +19,10 @@ export type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tooltipTriggerClassName?: string;
 };
 
-export type IconButtonLinkProps = Omit<ComponentProps<typeof NextLink>, "href"> &
+export type IconButtonLinkProps = Omit<
+  ComponentProps<typeof NextLink>,
+  "href"
+> &
   Pick<
     IconButtonProps,
     | "children"
@@ -42,8 +45,7 @@ const variantStyles = {
     "rounded-full border border-white/50 bg-black/70 text-white shadow-lg backdrop-blur hover:bg-black/85 focus-visible:ring-white/80",
   plain:
     "rounded text-black hover:scale-125 focus-visible:ring-black/30 dark:text-white dark:focus-visible:ring-white/30",
-  edit:
-    "rounded-full border border-blue-500/20 text-blue-600 hover:-translate-y-0.5 hover:border-blue-500/40 hover:bg-blue-50 hover:shadow-sm focus-visible:ring-blue-500/30 active:translate-y-0 motion-reduce:transform-none dark:border-blue-400/25 dark:text-blue-400 dark:hover:border-blue-400/50 dark:hover:bg-blue-950/40 dark:focus-visible:ring-blue-400/30",
+  edit: "rounded-full border border-blue-500/20 text-blue-600 hover:-translate-y-0.5 hover:border-blue-500/40 hover:bg-blue-50 hover:shadow-sm focus-visible:ring-blue-500/30 active:translate-y-0 motion-reduce:transform-none dark:border-blue-400/25 dark:text-blue-400 dark:hover:border-blue-400/50 dark:hover:bg-blue-950/40 dark:focus-visible:ring-blue-400/30",
   archive:
     "rounded-full border border-green-500/25 text-green-700 hover:-translate-y-0.5 hover:border-green-500/50 hover:bg-green-50 hover:shadow-sm focus-visible:ring-green-500/30 active:translate-y-0 motion-reduce:transform-none dark:border-green-400/25 dark:text-green-300 dark:hover:border-green-400/50 dark:hover:bg-green-950/40 dark:focus-visible:ring-green-400/30",
   danger:

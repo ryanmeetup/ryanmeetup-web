@@ -95,11 +95,18 @@ const getBaseballFixtures = (): BaseballTeam[] => [
 ];
 
 /** Postcode centroids the geocode route answers with while E2E_TESTS is on. */
-const baseballZipFixtures: Record<string, { lat: number; lon: number; label: string }> = {
+const baseballZipFixtures: Record<
+  string,
+  { lat: number; lon: number; label: string }
+> = {
   "01608": { lat: 42.2626, lon: -71.8023, label: "Worcester, Massachusetts" },
   "05401": { lat: 44.4759, lon: -73.2121, label: "Burlington, Vermont" },
   "95814": { lat: 38.5806, lon: -121.4936, label: "Sacramento, California" },
-  "V6B 1A1": { lat: 49.2839, lon: -123.1055, label: "Vancouver, British Columbia, Canada" },
+  "V6B 1A1": {
+    lat: 49.2839,
+    lon: -123.1055,
+    label: "Vancouver, British Columbia, Canada",
+  },
 };
 
 const getBaseballMerchFixture = (): MerchCollection => ({
@@ -110,7 +117,12 @@ const getBaseballMerchFixture = (): MerchCollection => ({
       id: `fixture-${index}`,
       title,
       href: `https://store.ryanmeetup.com/products/fixture-${index}`,
-      image: { url: "/icons/map/ryanicon.png", altText: null, width: 512, height: 512 },
+      image: {
+        url: "/icons/map/ryanicon.png",
+        altText: null,
+        width: 512,
+        height: 512,
+      },
       price: { amount: String(20 + index * 5), currencyCode: "USD" },
     }),
   ),

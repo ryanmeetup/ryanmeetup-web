@@ -12,7 +12,13 @@ export default async function NotFound() {
   return (
     <main className="grid min-h-[85svh] items-center px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <NotFoundCard
-        title={<>Wrong turn.<br />Work awaits.</>}
+        title={
+          <>
+            Wrong turn.
+            <br />
+            Work awaits.
+          </>
+        }
         description={`We couldn’t find this page in ${instance.name}. Head back to your workspace to keep things moving.`}
         primaryAction={{ href: "/board", label: "Open task board" }}
         secondaryAction={{ href: "/", label: "Workspace home" }}

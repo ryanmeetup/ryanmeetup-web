@@ -1,4 +1,9 @@
-import type { Product, ProductDesign, ProductListing, StoreImage } from "./types";
+import type {
+  Product,
+  ProductDesign,
+  ProductListing,
+  StoreImage,
+} from "./types";
 
 export type ColorPreview = {
   value: string;
@@ -7,7 +12,9 @@ export type ColorPreview = {
   swatch: string | null;
 };
 
-type ProductColorOption = Omit<ColorPreview, "image"> & { image: StoreImage | null };
+type ProductColorOption = Omit<ColorPreview, "image"> & {
+  image: StoreImage | null;
+};
 
 export type ListingColorPreview = ProductColorOption & { href: string };
 
@@ -48,59 +55,110 @@ export function getKnownSwatch(value: string) {
 }
 
 export function getColorSlug(value: string) {
-  return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
 export function getColorOption(product: Pick<Product, "options">) {
-  return product.options.find((option) => /^colou?r$/i.test(option.name.trim()))
-    ?? product.options.find((option) => option.optionValues?.some((value) => value.swatch?.color));
+  return (
+    product.options.find((option) => /^colou?r$/i.test(option.name.trim())) ??
+    product.options.find((option) =>
+      option.optionValues?.some((value) => value.swatch?.color),
+    )
+  );
 }
 
-function getProductColorOptions(product: Pick<Product, "options" | "variants">): ProductColorOption[] {
+function getProductColorOptions(
+  product: Pick<Product, "options" | "variants">,
+): ProductColorOption[] {
   const option = getColorOption(product);
   if (!option) return [];
   return option.values.flatMap((value) => {
-    const variants = product.variants.filter((variant) => variant.image && variant.selectedOptions.some((selected) => selected.name === option.name && selected.value === value));
-    const image = (variants.find((variant) => variant.availableForSale) ?? variants[0])?.image ?? null;
+    const variants = product.variants.filter(
+      (variant) =>
+        variant.image &&
+        variant.selectedOptions.some(
+          (selected) =>
+            selected.name === option.name && selected.value === value,
+        ),
+    );
+    const image =
+      (variants.find((variant) => variant.availableForSale) ?? variants[0])
+        ?.image ?? null;
     const slug = getColorSlug(value);
-    const swatch = option.optionValues?.find((entry) => entry.name === value)?.swatch?.color
-      ?? (Object.hasOwn(fallbackSwatches, slug) ? fallbackSwatches[slug] : null);
+    const swatch =
+      option.optionValues?.find((entry) => entry.name === value)?.swatch
+        ?.color ??
+      (Object.hasOwn(fallbackSwatches, slug) ? fallbackSwatches[slug] : null);
     return [{ value, slug, image, swatch }];
   });
 }
 
 // One preview per color that has its own photo, in the option's order.
-export function getColorPreviews(product: Pick<Product, "options" | "variants">): ColorPreview[] {
-  const previews = getProductColorOptions(product).filter((option): option is ColorPreview => option.image !== null);
+export function getColorPreviews(
+  product: Pick<Product, "options" | "variants">,
+): ColorPreview[] {
+  const previews = getProductColorOptions(product).filter(
+    (option): option is ColorPreview => option.image !== null,
+  );
   return hasDistinctPhotos(previews) ? previews : [];
 }
 
-export function getColorPreview(product: Pick<Product, "options" | "variants">, slug: string | null | undefined) {
+export function getColorPreview(
+  product: Pick<Product, "options" | "variants">,
+  slug: string | null | undefined,
+) {
   if (!slug) return undefined;
-  const preview = getProductColorOptions(product).find((preview) => preview.slug === getColorSlug(slug));
+  const preview = getProductColorOptions(product).find(
+    (preview) => preview.slug === getColorSlug(slug),
+  );
   return preview?.image ? { ...preview, image: preview.image } : undefined;
 }
 
-export function getColorValue(product: Pick<Product, "options">, slug: string | null | undefined) {
+export function getColorValue(
+  product: Pick<Product, "options">,
+  slug: string | null | undefined,
+) {
   if (!slug) return undefined;
-  return getColorOption(product)?.values.find((value) => getColorSlug(value) === getColorSlug(slug));
+  return getColorOption(product)?.values.find(
+    (value) => getColorSlug(value) === getColorSlug(slug),
+  );
 }
 
-export function getVariantForColor(product: Pick<Product, "options" | "variants">, slug: string | null | undefined) {
+export function getVariantForColor(
+  product: Pick<Product, "options" | "variants">,
+  slug: string | null | undefined,
+) {
   const option = getColorOption(product);
   const value = getColorValue(product, slug);
   if (!option || !value) return undefined;
-  const variants = product.variants.filter((variant) => variant.selectedOptions.some((selected) => selected.name === option.name && selected.value === value));
+  const variants = product.variants.filter((variant) =>
+    variant.selectedOptions.some(
+      (selected) => selected.name === option.name && selected.value === value,
+    ),
+  );
   return variants.find((variant) => variant.availableForSale) ?? variants[0];
 }
 
-export function getListingColorPreviews(product: ProductListing): ListingColorPreview[] {
-  const sources = product.designs?.length ? product.designs : [{ product, label: product.title, value: undefined }];
+export function getListingColorPreviews(
+  product: ProductListing,
+): ListingColorPreview[] {
+  const sources = product.designs?.length
+    ? product.designs
+    : [{ product, label: product.title, value: undefined }];
   // When a listing splits its colors across products, the color alone picks the product.
-  const byColor = Boolean(product.designs?.length && getListingColors(product.designs));
+  const byColor = Boolean(
+    product.designs?.length && getListingColors(product.designs),
+  );
   const previews = sources.flatMap((source) => {
     const href = `/products/${product.handle}`;
-    const query = source.value && !byColor ? `design=${encodeURIComponent(source.value)}` : "";
+    const query =
+      source.value && !byColor
+        ? `design=${encodeURIComponent(source.value)}`
+        : "";
     if (getColorOption(source.product)) {
       // Shopify's actual Color values take precedence over a style's title.
       return getProductColorOptions(source.product).map((preview) => ({
@@ -111,17 +169,32 @@ export function getListingColorPreviews(product: ProductListing): ListingColorPr
     }
     // Compatibility for older size-only products whose style names a color.
     const slug = getColorSlug(source.label);
-    const swatch = Object.hasOwn(fallbackSwatches, slug) ? fallbackSwatches[slug] : undefined;
-    const image = source.product.featuredImage ?? source.product.images[0] ?? source.product.variants.find((variant) => variant.image)?.image ?? null;
-    return source.value && swatch ? [{
-      value: source.label, slug, image, swatch, href: `${href}?${query || `color=${encodeURIComponent(slug)}`}`,
-    }] : [];
+    const swatch = Object.hasOwn(fallbackSwatches, slug)
+      ? fallbackSwatches[slug]
+      : undefined;
+    const image =
+      source.product.featuredImage ??
+      source.product.images[0] ??
+      source.product.variants.find((variant) => variant.image)?.image ??
+      null;
+    return source.value && swatch
+      ? [
+          {
+            value: source.label,
+            slug,
+            image,
+            swatch,
+            href: `${href}?${query || `color=${encodeURIComponent(slug)}`}`,
+          },
+        ]
+      : [];
   });
   // A card previews fabric colors, not every style printed on them: sixteen
   // name tag styles in the same six colors are six swatches, each opening on
   // the first style (the listing's lead) that offers it.
   const bySlug = new Map<string, ListingColorPreview>();
-  for (const preview of previews) if (!bySlug.has(preview.slug)) bySlug.set(preview.slug, preview);
+  for (const preview of previews)
+    if (!bySlug.has(preview.slug)) bySlug.set(preview.slug, preview);
   const colors = [...bySlug.values()];
   // Choices come from catalog options, even when photos or swatches are missing.
   return colors.length < 2 ? [] : colors;
@@ -141,19 +214,25 @@ function hasDistinctPhotos(previews: ColorPreview[]) {
   return new Set(previews.map((preview) => preview.image.url)).size > 1;
 }
 
-export function getImageColor(product: Pick<Product, "options" | "variants">, image: StoreImage): string | undefined {
+export function getImageColor(
+  product: Pick<Product, "options" | "variants">,
+  image: StoreImage,
+): string | undefined {
   const option = getColorOption(product);
   if (!option) return undefined;
   const imageColors = new Map<string, Set<string>>();
   for (const variant of product.variants) {
-    const color = variant.selectedOptions.find((selected) => selected.name === option.name)?.value;
+    const color = variant.selectedOptions.find(
+      (selected) => selected.name === option.name,
+    )?.value;
     if (!variant.image || !color) continue;
     const colors = imageColors.get(variant.image.url) ?? new Set<string>();
     colors.add(color);
     imageColors.set(variant.image.url, colors);
   }
   const assignedColors = imageColors.get(image.url);
-  if (assignedColors) return assignedColors.size === 1 ? [...assignedColors][0] : undefined;
+  if (assignedColors)
+    return assignedColors.size === 1 ? [...assignedColors][0] : undefined;
 
   // Infer a companion photo only from naming patterns actually present in this
   // product's assigned images. No garment names, colors, or view names are fixed.
@@ -161,7 +240,9 @@ export function getImageColor(product: Pick<Product, "options" | "variants">, im
   if (!filename) return undefined;
   const colors = new Set<string>();
   for (const variant of product.variants) {
-    const color = variant.selectedOptions.find((selected) => selected.name === option.name)?.value;
+    const color = variant.selectedOptions.find(
+      (selected) => selected.name === option.name,
+    )?.value;
     if (!variant.image || !color || !option.values.includes(color)) continue;
     if (imageColors.get(variant.image.url)?.size !== 1) continue;
     const anchor = getImageFilename(variant.image);
@@ -171,7 +252,11 @@ export function getImageColor(product: Pick<Product, "options" | "variants">, im
     for (const match of anchor.matchAll(token)) {
       const colorStart = match.index + (match[0].startsWith("-") ? 1 : 0);
       const prefix = anchor.slice(0, colorStart);
-      if (filename === `${prefix}${slug}` || filename.startsWith(`${prefix}${slug}-`)) colors.add(color);
+      if (
+        filename === `${prefix}${slug}` ||
+        filename.startsWith(`${prefix}${slug}-`)
+      )
+        colors.add(color);
     }
   }
   return colors.size === 1 ? [...colors][0] : undefined;
@@ -179,14 +264,21 @@ export function getImageColor(product: Pick<Product, "options" | "variants">, im
 
 function getImageFilename(image: StoreImage) {
   try {
-    const filename = decodeURIComponent(new URL(image.url).pathname.split("/").at(-1) ?? "");
+    const filename = decodeURIComponent(
+      new URL(image.url).pathname.split("/").at(-1) ?? "",
+    );
     return getColorSlug(filename.replace(/\.[^.]+$/, ""));
   } catch {
     return undefined;
   }
 }
 
-export type ListingColor = { color: string; slug: string; design: string; available: boolean };
+export type ListingColor = {
+  color: string;
+  slug: string;
+  design: string;
+  available: boolean;
+};
 
 // A listing whose members are each just colors of one garment — say, one
 // product in Royal, Sapphire, and White beside one-offs in Black and Red —
@@ -204,16 +296,31 @@ export type ListingColor = { color: string; slug: string; design: string; availa
  * the listing isn't split by color and the design stays in the URL. `color` may
  * list candidates, such as a cart line's option values, to try in order.
  */
-export function getColorListingHref(listing: Pick<ProductListing, "handle" | "designs" | "defaultColor">, design: string, color?: string | readonly string[]) {
-  const colors = listing.designs ? getListingColors(listing.designs) : undefined;
+export function getColorListingHref(
+  listing: Pick<ProductListing, "handle" | "designs" | "defaultColor">,
+  design: string,
+  color?: string | readonly string[],
+) {
+  const colors = listing.designs
+    ? getListingColors(listing.designs)
+    : undefined;
   if (!colors) return undefined;
   const own = colors.filter((entry) => entry.design === design);
-  const wanted = [...(typeof color === "string" ? [color] : color ?? []), listing.defaultColor].flatMap((value) => value ? [getColorSlug(value)] : []);
-  const slug = (wanted.map((value) => own.find((entry) => entry.slug === value)).find(Boolean) ?? own[0])?.slug;
+  const wanted = [
+    ...(typeof color === "string" ? [color] : (color ?? [])),
+    listing.defaultColor,
+  ].flatMap((value) => (value ? [getColorSlug(value)] : []));
+  const slug = (
+    wanted
+      .map((value) => own.find((entry) => entry.slug === value))
+      .find(Boolean) ?? own[0]
+  )?.slug;
   return `/products/${listing.handle}${slug ? `?color=${encodeURIComponent(slug)}` : ""}`;
 }
 
-export function getListingColors(designs: ProductDesign[]): ListingColor[] | undefined {
+export function getListingColors(
+  designs: ProductDesign[],
+): ListingColor[] | undefined {
   const colors: ListingColor[] = [];
   for (const { label, value, product } of designs) {
     const option = getColorOption(product);
@@ -222,14 +329,33 @@ export function getListingColors(designs: ProductDesign[]): ListingColor[] | und
     const labelColor = getColorSlug(label);
     // A title color such as "- Red" names the family; the Color option's shades
     // ("Cardinal", "Team Red") are what the shopper actually chooses between.
-    const labelIsColor = Object.hasOwn(fallbackSwatches, labelColor) || option?.values.some((color) => getColorSlug(color) === labelColor);
+    const labelIsColor =
+      Object.hasOwn(fallbackSwatches, labelColor) ||
+      option?.values.some((color) => getColorSlug(color) === labelColor);
     if (option && (unlabelled || labelIsColor)) {
       for (const color of option.values) {
-        const available = product.variants.some((variant) => variant.availableForSale && variant.selectedOptions.some((selected) => selected.name === option.name && selected.value === color));
-        colors.push({ color, slug: getColorSlug(color), design: value, available });
+        const available = product.variants.some(
+          (variant) =>
+            variant.availableForSale &&
+            variant.selectedOptions.some(
+              (selected) =>
+                selected.name === option.name && selected.value === color,
+            ),
+        );
+        colors.push({
+          color,
+          slug: getColorSlug(color),
+          design: value,
+          available,
+        });
       }
     } else if (Object.hasOwn(fallbackSwatches, getColorSlug(label))) {
-      colors.push({ color: label, slug: getColorSlug(label), design: value, available: product.availableForSale });
+      colors.push({
+        color: label,
+        slug: getColorSlug(label),
+        design: value,
+        available: product.availableForSale,
+      });
     } else {
       return undefined;
     }

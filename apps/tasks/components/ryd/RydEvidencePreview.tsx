@@ -44,7 +44,9 @@ export function RydEvidencePreview({
       >
         {failed ? (
           <div className="space-y-4">
-            <ErrorCallout>That image couldn&apos;t load. Try again.</ErrorCallout>
+            <ErrorCallout>
+              That image couldn&apos;t load. Try again.
+            </ErrorCallout>
             <Button
               type="button"
               variant="secondary"

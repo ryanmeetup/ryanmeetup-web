@@ -2,11 +2,21 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 
 const catalogTopics = new Set([
-  "products/create", "products/update", "products/delete",
-  "collections/create", "collections/update", "collections/delete",
-  "inventory_levels/connect", "inventory_levels/update", "inventory_levels/disconnect",
-  "product_listings/add", "product_listings/update", "product_listings/remove",
-  "collection_listings/add", "collection_listings/update", "collection_listings/remove",
+  "products/create",
+  "products/update",
+  "products/delete",
+  "collections/create",
+  "collections/update",
+  "collections/delete",
+  "inventory_levels/connect",
+  "inventory_levels/update",
+  "inventory_levels/disconnect",
+  "product_listings/add",
+  "product_listings/update",
+  "product_listings/remove",
+  "collection_listings/add",
+  "collection_listings/update",
+  "collection_listings/remove",
 ]);
 
 /** Order topics that feed anonymous sales activity; see `lib/product-activity`. */
@@ -16,13 +26,21 @@ export type OrderActivityHandlers = {
 };
 
 function respond(body: Record<string, unknown>, status = 200) {
-  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json(body, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
 }
 
 /** The callback keeps cache mutation behind authentication and permits direct route tests. */
-export async function handleCatalogWebhook(request: Request, invalidateCatalog: () => void, orders?: OrderActivityHandlers) {
+export async function handleCatalogWebhook(
+  request: Request,
+  invalidateCatalog: () => void,
+  orders?: OrderActivityHandlers,
+) {
   const secret = process.env.SHOPIFY_WEBHOOK_SECRET;
-  if (!secret) return respond({ error: "Shopify webhooks are not configured." }, 503);
+  if (!secret)
+    return respond({ error: "Shopify webhooks are not configured." }, 503);
 
   const signature = request.headers.get("x-shopify-hmac-sha256");
   // Require a canonical SHA-256 base64 digest before decoding: Buffer otherwise
@@ -34,7 +52,10 @@ export async function handleCatalogWebhook(request: Request, invalidateCatalog: 
   const body = Buffer.from(await request.arrayBuffer());
   const expected = createHmac("sha256", secret).update(body).digest();
   const supplied = Buffer.from(signature, "base64");
-  if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
+  if (
+    supplied.length !== expected.length ||
+    !timingSafeEqual(supplied, expected)
+  ) {
     return respond({ error: "Invalid webhook signature." }, 401);
   }
 
@@ -48,7 +69,9 @@ export async function handleCatalogWebhook(request: Request, invalidateCatalog: 
       return respond({ error: "Unreadable order payload." }, 400);
     }
     // Storage failures propagate as 500s so Shopify retries; a redelivery is recorded once.
-    const result = await (topic === "orders/create" ? orders.record(order) : orders.forget(order));
+    const result = await (topic === "orders/create"
+      ? orders.record(order)
+      : orders.forget(order));
     return respond(result);
   }
   if (!catalogTopics.has(topic)) return respond({ revalidated: false });

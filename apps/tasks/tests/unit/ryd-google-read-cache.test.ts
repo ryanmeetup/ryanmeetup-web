@@ -27,12 +27,17 @@ describe("RY-D Google read retention bounds", () => {
   });
 
   it("does not interrupt active work when retention is at capacity", async () => {
-    const cache = createRydGoogleReadCache<string>({ ttlMs: 100, maxEntries: 1 });
+    const cache = createRydGoogleReadCache<string>({
+      ttlMs: 100,
+      maxEntries: 1,
+    });
     let complete!: (value: string) => void;
     let upstream!: AbortSignal;
     const first = cache.read("active", (signal) => {
       upstream = signal;
-      return new Promise((resolve) => { complete = resolve; });
+      return new Promise((resolve) => {
+        complete = resolve;
+      });
     });
     const secondLoad = vi.fn().mockResolvedValue("second");
     await cache.read("uncached", secondLoad);
@@ -60,9 +65,11 @@ describe("RY-D Google read retention bounds", () => {
   it("does not start work for an already cancelled request", async () => {
     const cache = createRydGoogleReadCache({ ttlMs: 100, maxEntries: 1 });
     const load = vi.fn().mockResolvedValue("answers");
-    await expect(cache.read("form", load, {
-      signal: AbortSignal.abort(),
-    })).rejects.toMatchObject({ name: "AbortError" });
+    await expect(
+      cache.read("form", load, {
+        signal: AbortSignal.abort(),
+      }),
+    ).rejects.toMatchObject({ name: "AbortError" });
     expect(load).not.toHaveBeenCalled();
   });
 });

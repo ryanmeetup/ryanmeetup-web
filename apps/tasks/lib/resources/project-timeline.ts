@@ -134,7 +134,11 @@ export function projectTimeline(
       ended: Boolean(project.closed_at),
     },
     due: project.due_date
-      ? dueState(project.due_date, todayValue, isClosedProjectStatus(project.status))
+      ? dueState(
+          project.due_date,
+          todayValue,
+          isClosedProjectStatus(project.status),
+        )
       : null,
   };
 }

@@ -7,12 +7,25 @@ import type { CatalogSections, Product, ProductListing } from "./types";
  * variants' own images stay, since swatches and quick add pick photos from them.
  */
 function toCardProduct<T extends Product>(product: T): T {
-  return { ...product, description: "", descriptionHtml: "", images: product.featuredImage ? [] : product.images.slice(0, 1) };
+  return {
+    ...product,
+    description: "",
+    descriptionHtml: "",
+    images: product.featuredImage ? [] : product.images.slice(0, 1),
+  };
 }
 
 function toCardListing(listing: ProductListing): ProductListing {
   const card = toCardProduct(listing);
-  return listing.designs ? { ...card, designs: listing.designs.map((design) => ({ ...design, product: toCardProduct(design.product) })) } : card;
+  return listing.designs
+    ? {
+        ...card,
+        designs: listing.designs.map((design) => ({
+          ...design,
+          product: toCardProduct(design.product),
+        })),
+      }
+    : card;
 }
 
 type Catalog = { products: ProductListing[] } & Partial<CatalogSections>;
@@ -32,7 +45,14 @@ export function toCardCatalog<T extends Catalog>(catalog: T): T {
   return {
     ...catalog,
     products: catalog.products.map(card),
-    ...(catalog.sections ? { sections: catalog.sections.map((section) => ({ ...section, products: section.products.map(card) })) } : {}),
+    ...(catalog.sections
+      ? {
+          sections: catalog.sections.map((section) => ({
+            ...section,
+            products: section.products.map(card),
+          })),
+        }
+      : {}),
     ...(catalog.more ? { more: catalog.more.map(card) } : {}),
   };
 }

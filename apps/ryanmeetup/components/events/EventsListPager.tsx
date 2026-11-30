@@ -53,7 +53,12 @@ const EventsListPager = (props: EventsListPagerProps) => {
   } = props;
 
   // The shared list pagination keeps the page and size in `page` and `perPage`, as these links always have.
-  const { page, pageSize: perPage, setPage, setPageSize } = usePagination({
+  const {
+    page,
+    pageSize: perPage,
+    setPage,
+    setPageSize,
+  } = usePagination({
     pageParam: "page",
     pageSizeParam: "perPage",
     defaultPageSize: defaultPerPage ?? perPageOptions[0],
@@ -107,8 +112,16 @@ const EventsListPager = (props: EventsListPagerProps) => {
       aria-label="Event view"
       variant="pill"
       options={[
-        { value: "summary", label: "Summary", icon: <SummaryIcon aria-hidden /> },
-        { value: "details", label: "Details", icon: <DetailsIcon aria-hidden /> },
+        {
+          value: "summary",
+          label: "Summary",
+          icon: <SummaryIcon aria-hidden />,
+        },
+        {
+          value: "details",
+          label: "Details",
+          icon: <DetailsIcon aria-hidden />,
+        },
       ]}
       value={displayMode}
       onChange={setDisplayMode}

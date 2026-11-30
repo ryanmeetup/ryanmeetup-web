@@ -8,7 +8,11 @@ function hasClosedFormatting(html: string) {
   const tags: string[] = [];
   for (const match of html.matchAll(/<\/?([a-z][\w-]*)\b[^>]*>/gi)) {
     const tag = match[1].toLowerCase();
-    if (["br", "hr", "img", "wbr", "input", "source"].includes(tag) || match[0].endsWith("/>")) continue;
+    if (
+      ["br", "hr", "img", "wbr", "input", "source"].includes(tag) ||
+      match[0].endsWith("/>")
+    )
+      continue;
     if (match[0].startsWith("</")) {
       if (tags.pop() !== tag) return false;
     } else {
@@ -18,7 +22,10 @@ function hasClosedFormatting(html: string) {
   return tags.length === 0;
 }
 
-export function splitProductDescription({ description, descriptionHtml }: Pick<Product, "description" | "descriptionHtml">): DescriptionContent {
+export function splitProductDescription({
+  description,
+  descriptionHtml,
+}: Pick<Product, "description" | "descriptionHtml">): DescriptionContent {
   const html = descriptionHtml.trim();
   if (html) {
     const paragraph = html.match(/^(<p\b[^>]*>)([\s\S]*?)<\/p>([\s\S]*)$/i);
@@ -36,15 +43,33 @@ export function splitProductDescription({ description, descriptionHtml }: Pick<P
       };
     }
     if (paragraph && paragraph[3].trim() && hasClosedFormatting(paragraph[2])) {
-      return { intro: `${paragraph[1]}${paragraph[2]}</p>`, details: paragraph[3], html: true };
+      return {
+        intro: `${paragraph[1]}${paragraph[2]}</p>`,
+        details: paragraph[3],
+        html: true,
+      };
     }
-    const needsDisclosure = html.replace(/<[^>]*>/g, "").length > 500 || /<(?:table|ul|ol|h[1-6])\b/i.test(html);
-    return { intro: needsDisclosure ? "" : html, details: needsDisclosure ? html : "", html: true };
+    const needsDisclosure =
+      html.replace(/<[^>]*>/g, "").length > 500 ||
+      /<(?:table|ul|ol|h[1-6])\b/i.test(html);
+    return {
+      intro: needsDisclosure ? "" : html,
+      details: needsDisclosure ? html : "",
+      html: true,
+    };
   }
 
   const boundary = /\r?\n\s*\r?\n|\r?\n(?=[•*−–-]\s)/.exec(description);
   if (boundary) {
-    return { intro: description.slice(0, boundary.index), details: description.slice(boundary.index), html: false };
+    return {
+      intro: description.slice(0, boundary.index),
+      details: description.slice(boundary.index),
+      html: false,
+    };
   }
-  return { intro: description.length > 500 ? "" : description, details: description.length > 500 ? description : "", html: false };
+  return {
+    intro: description.length > 500 ? "" : description,
+    details: description.length > 500 ? description : "",
+    html: false,
+  };
 }

@@ -78,12 +78,12 @@ Recheck Printful's current product/location rates before reusing these amounts.
 The examples include a $0.40 holiday allowance per contributing profile.
 
 | Tier | Shirt weight, grams (`q = 164`) | Shirt rate | Hoodie weight, grams (`q = 453`) | Hoodie rate |
-| --- | --- | --- | --- | --- |
-| 1 | 0–328 | $5.35 | 0–906 | $9.19 |
-| 2 | 328–492 | $7.55 | 906–1,359 | $11.69 |
-| 3 | 492–656 | $9.75 | 1,359–1,812 | $14.19 |
-| 4 | 656–820 | $11.95 | 1,812–2,265 | $16.69 |
-| 5 | 820–984 | $14.15 | 2,265–2,718 | $19.19 |
+| ---- | ------------------------------- | ---------- | -------------------------------- | ----------- |
+| 1    | 0–328                           | $5.35      | 0–906                            | $9.19       |
+| 2    | 328–492                         | $7.55      | 906–1,359                        | $11.69      |
+| 3    | 492–656                         | $9.75      | 1,359–1,812                      | $14.19      |
+| 4    | 656–820                         | $11.95     | 1,812–2,265                      | $16.69      |
+| 5    | 820–984                         | $14.15     | 2,265–2,718                      | $19.19      |
 
 These are the first five tiers, not a complete table for an unrestricted cart.
 Before package weight, two 5.8 oz shirts use the $7.55 tier; two 10.7 oz shirts
@@ -148,13 +148,13 @@ parallel carts can lock this machine out of cart creation for several minutes.
 Storefront cart quotes on November 21, 2026, cheapest **Standard shipping**
 option, in each market's checkout currency:
 
-| Cart | US | CA | DE | GB | AU | JP |
-| --- | --- | --- | --- | --- | --- | --- |
-| Doormat (54 oz) ×1 | $21.69 | $85 CAD | €67.95 | £57 | $113 AUD | ¥11,800 |
-| Doormat ×2 | $42.18 | $128 CAD | €123.95 | £104 | $205 AUD | ¥21,500 |
-| Hoodie 5XL (26.3 oz) ×1 | $9.19 | $16 CAD | €6.95 | £6 | $20 AUD | ¥1,300 |
-| Hoodie 5XL ×3 | $16.69 | $26 CAD | €13.95 | £12 | $30 AUD | ¥2,600 |
-| Doormat + hoodie 5XL | $30.88 | $100 CAD | €74.95 | £63 | $132 AUD | ¥13,100 |
+| Cart                    | US     | CA       | DE      | GB   | AU       | JP      |
+| ----------------------- | ------ | -------- | ------- | ---- | -------- | ------- |
+| Doormat (54 oz) ×1      | $21.69 | $85 CAD  | €67.95  | £57  | $113 AUD | ¥11,800 |
+| Doormat ×2              | $42.18 | $128 CAD | €123.95 | £104 | $205 AUD | ¥21,500 |
+| Hoodie 5XL (26.3 oz) ×1 | $9.19  | $16 CAD  | €6.95   | £6   | $20 AUD  | ¥1,300  |
+| Hoodie 5XL ×3           | $16.69 | $26 CAD  | €13.95  | £12  | $30 AUD  | ¥2,600  |
+| Doormat + hoodie 5XL    | $30.88 | $100 CAD | €74.95  | £63  | $132 AUD | ¥13,100 |
 
 Every cart had a rate. Doormats are expensive abroad because their profile
 follows Printful's doormat rates ($57.99 to Canada, $73.29 to most other

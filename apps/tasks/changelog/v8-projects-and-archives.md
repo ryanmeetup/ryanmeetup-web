@@ -58,4 +58,3 @@ Project context and timelines were consolidated into one details surface, board 
 ## Still in beta
 
 Project planning is derived from current tasks, milestones, and status history; it is not yet a dependency planner or portfolio forecast. Status outcomes improve reporting, but existing custom statuses still depend on an owner choosing the correct outcome.
-

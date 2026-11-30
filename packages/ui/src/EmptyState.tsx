@@ -3,7 +3,10 @@ import { FiInbox } from "react-icons/fi";
 import { Heading } from "./Heading";
 import { Text } from "./Text";
 
-export type EmptyStateProps = Omit<HTMLAttributes<HTMLDivElement>, "onClick"> & {
+export type EmptyStateProps = Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "onClick"
+> & {
   message: string;
   description?: ReactNode;
   /** Decorative context icon; actions belong in the action slot. */

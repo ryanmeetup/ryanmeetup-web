@@ -5,7 +5,11 @@ const GEOCODE_REVALIDATE_SECONDS = 60 * 60 * 24 * 30;
 
 type MapboxFeature = {
   geometry?: { coordinates?: [number, number] };
-  properties?: { full_address?: string; place_formatted?: string; name?: string };
+  properties?: {
+    full_address?: string;
+    place_formatted?: string;
+    name?: string;
+  };
 };
 
 const json = (body: unknown, status = 200) =>
@@ -13,7 +17,10 @@ const json = (body: unknown, status = 200) =>
     status,
     headers:
       status === 200
-        ? { "Cache-Control": "public, s-maxage=2592000, stale-while-revalidate=86400" }
+        ? {
+            "Cache-Control":
+              "public, s-maxage=2592000, stale-while-revalidate=86400",
+          }
         : undefined,
   });
 

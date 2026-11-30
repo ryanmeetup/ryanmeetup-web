@@ -150,11 +150,7 @@ export function TeamAccessGroups({
           : ""
       }
     >
-      {labeled && (
-        <MetaLabel size="2xs">
-          Access groups
-        </MetaLabel>
-      )}
+      {labeled && <MetaLabel size="2xs">Access groups</MetaLabel>}
       {groups.length > 0 ? (
         <ul className={`flex flex-wrap gap-1.5 ${labeled ? "mt-2" : ""}`}>
           {groups.map((group) => (

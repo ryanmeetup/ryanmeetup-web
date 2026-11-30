@@ -4,15 +4,15 @@ Only what is still open. Finished work is deleted rather than ticked; what the
 store does today is described in the [references](../README.md#technical-references),
 and its history is in Git. Item numbers stay stable for existing links.
 
-| # | Work | Next action |
-| --- | --- | --- |
-| 4 | [Shopify/Printful operating setup](#4-shopify-and-printful-operating-setup) | Printful certificate approval, accountant questions, product contact details, January rate cleanup. |
-| 8 | [Note to seller and personalization](#8-note-to-seller-and-personalization) | Confirm a note on the first real order; decide which personalization is needed. |
-| 14 | [Store reviews](#14-store-reviews) | Edge-case orders, recovery drills, monitoring and retention. |
-| 15 | [Search and shopping discovery](#15-search-and-shopping-discovery) | Submit to Search Console; decide on free Shopping listings. |
-| 16 | [Checkout marketing consent](#16-checkout-marketing-consent) | Decide on Shopify's "email me with news" checkbox. |
-| 17 | [Black RYDay wind-down](#17-black-ryday-wind-down) | After the sale ends November 30, 2026 (ET). |
-| 18 | [Listing highlight sales](#18-listing-highlight-sales) | Confirm a real order is recorded. |
+| #   | Work                                                                        | Next action                                                                                         |
+| --- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 4   | [Shopify/Printful operating setup](#4-shopify-and-printful-operating-setup) | Printful certificate approval, accountant questions, product contact details, January rate cleanup. |
+| 8   | [Note to seller and personalization](#8-note-to-seller-and-personalization) | Confirm a note on the first real order; decide which personalization is needed.                     |
+| 14  | [Store reviews](#14-store-reviews)                                          | Edge-case orders, recovery drills, monitoring and retention.                                        |
+| 15  | [Search and shopping discovery](#15-search-and-shopping-discovery)          | Submit to Search Console; decide on free Shopping listings.                                         |
+| 16  | [Checkout marketing consent](#16-checkout-marketing-consent)                | Decide on Shopify's "email me with news" checkbox.                                                  |
+| 17  | [Black RYDay wind-down](#17-black-ryday-wind-down)                          | After the sale ends November 30, 2026 (ET).                                                         |
+| 18  | [Listing highlight sales](#18-listing-highlight-sales)                      | Confirm a real order is recorded.                                                                   |
 
 ### 4. Shopify and Printful operating setup
 

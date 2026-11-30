@@ -3,4 +3,3 @@ export const filterPanelsExpandedPreferenceKey =
 
 export const paginationPageSizePreferenceKey =
   "ryanmeetup.pagination.page-size";
-

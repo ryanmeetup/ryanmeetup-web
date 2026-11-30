@@ -64,26 +64,113 @@ export type ResourceFieldsProps = {
 
 const noop: Dispatch<SetStateAction<ResourceLink[]>> = () => undefined;
 
-export function ResourceFields({ resource, values, changes, editor, copy, section = "all", hideOwners = false, nameSlot, primarySlot, asideSlot, primaryLayout = "stack", secondarySlot }: ResourceFieldsProps) {
-  const prefix = resource.id ? `${resource.kind}-${resource.id}` : resource.kind;
-  const nameField = <Input label={copy.nameLabel} name={`${prefix}-name`} value={values.name} onChange={(event) => changes.setName(event.target.value)} placeholder={copy.namePlaceholder} disabled={editor.disabled} required />;
-  const identity = <>
-    {nameSlot ? <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">{nameField}{nameSlot}</div> : nameField}
-    <Textarea id={`${prefix}-description`} label="Description" name={`${prefix}-description`} value={values.description} onChange={(event) => changes.setDescription(event.target.value)} placeholder={copy.descriptionPlaceholder} rows={3} disabled={editor.disabled} required={copy.descriptionRequired !== false} />
-    {primarySlot}
-  </>;
-  const owners = hideOwners ? null : <ResourceOwnerSelect label={`${resource.kind === "project" ? "Project" : "Category"} owners`} profiles={editor.profiles} value={values.ownerIds} onChange={changes.setOwnerIds} disabled={editor.disabled} />;
-  return <>
-    {section !== "supporting" && (primaryLayout === "split"
-      ? <div className="grid gap-x-8 gap-y-4 lg:grid-cols-2">
-          <div className="space-y-4">{identity}</div>
-          <div className="space-y-4 lg:border-l lg:border-black/10 lg:pl-8 lg:dark:border-white/10">{asideSlot}{owners}</div>
+export function ResourceFields({
+  resource,
+  values,
+  changes,
+  editor,
+  copy,
+  section = "all",
+  hideOwners = false,
+  nameSlot,
+  primarySlot,
+  asideSlot,
+  primaryLayout = "stack",
+  secondarySlot,
+}: ResourceFieldsProps) {
+  const prefix = resource.id
+    ? `${resource.kind}-${resource.id}`
+    : resource.kind;
+  const nameField = (
+    <Input
+      label={copy.nameLabel}
+      name={`${prefix}-name`}
+      value={values.name}
+      onChange={(event) => changes.setName(event.target.value)}
+      placeholder={copy.namePlaceholder}
+      disabled={editor.disabled}
+      required
+    />
+  );
+  const identity = (
+    <>
+      {nameSlot ? (
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
+          {nameField}
+          {nameSlot}
         </div>
-      : <>{identity}{asideSlot}{owners}</>)}
-    {section !== "primary" && <>
-      <ResourceLinksFields links={values.links ?? []} setLinks={changes.setLinks ?? noop} disabled={editor.disabled} namePrefix={prefix} />
-      <ResourceAttachments resource={resource} editor={{ demoMode: editor.demoMode, disabled: editor.disabled, currentUserId: editor.currentUserId }} onMutation={editor.onSupportingMutation} {...(values.attachments && changes.setAttachments ? { draftState: { drafts: values.attachments, onChange: changes.setAttachments } } : {})} />
-      {secondarySlot}
-    </>}
-  </>;
+      ) : (
+        nameField
+      )}
+      <Textarea
+        id={`${prefix}-description`}
+        label="Description"
+        name={`${prefix}-description`}
+        value={values.description}
+        onChange={(event) => changes.setDescription(event.target.value)}
+        placeholder={copy.descriptionPlaceholder}
+        rows={3}
+        disabled={editor.disabled}
+        required={copy.descriptionRequired !== false}
+      />
+      {primarySlot}
+    </>
+  );
+  const owners = hideOwners ? null : (
+    <ResourceOwnerSelect
+      label={`${resource.kind === "project" ? "Project" : "Category"} owners`}
+      profiles={editor.profiles}
+      value={values.ownerIds}
+      onChange={changes.setOwnerIds}
+      disabled={editor.disabled}
+    />
+  );
+  return (
+    <>
+      {section !== "supporting" &&
+        (primaryLayout === "split" ? (
+          <div className="grid gap-x-8 gap-y-4 lg:grid-cols-2">
+            <div className="space-y-4">{identity}</div>
+            <div className="space-y-4 lg:border-l lg:border-black/10 lg:pl-8 lg:dark:border-white/10">
+              {asideSlot}
+              {owners}
+            </div>
+          </div>
+        ) : (
+          <>
+            {identity}
+            {asideSlot}
+            {owners}
+          </>
+        ))}
+      {section !== "primary" && (
+        <>
+          <ResourceLinksFields
+            links={values.links ?? []}
+            setLinks={changes.setLinks ?? noop}
+            disabled={editor.disabled}
+            namePrefix={prefix}
+          />
+          <ResourceAttachments
+            resource={resource}
+            editor={{
+              demoMode: editor.demoMode,
+              disabled: editor.disabled,
+              currentUserId: editor.currentUserId,
+            }}
+            onMutation={editor.onSupportingMutation}
+            {...(values.attachments && changes.setAttachments
+              ? {
+                  draftState: {
+                    drafts: values.attachments,
+                    onChange: changes.setAttachments,
+                  },
+                }
+              : {})}
+          />
+          {secondarySlot}
+        </>
+      )}
+    </>
+  );
 }

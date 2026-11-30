@@ -8,15 +8,13 @@ test("readable task URLs retain every selected status and priority", async ({
   page,
   baseURL,
 }) => {
-  await page
-    .context()
-    .addCookies([
-      {
-        name: DEMO_PREVIEW_COOKIE,
-        value: DEMO_PREVIEW_VALUE,
-        url: baseURL ?? "http://127.0.0.1:3100",
-      },
-    ]);
+  await page.context().addCookies([
+    {
+      name: DEMO_PREVIEW_COOKIE,
+      value: DEMO_PREVIEW_VALUE,
+      url: baseURL ?? "http://127.0.0.1:3100",
+    },
+  ]);
   await page.goto("/board?status=todo,progress&priority=high,low");
   await expect
     .poll(() => new URL(page.url()).searchParams.get("status"))

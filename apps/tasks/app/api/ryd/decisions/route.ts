@@ -3,7 +3,10 @@ import { rydBulkDecisionSchema } from "@/lib/api-schema";
 import { RYD_DECISION_BODY_BYTES } from "@/lib/ryd/bulk-operations";
 import { readJson } from "@/lib/server/request";
 import { rydContext } from "@/lib/server/ryd";
-import { reviewRydOrders, rydMutationFailure } from "@/lib/server/ryd-mutations";
+import {
+  reviewRydOrders,
+  rydMutationFailure,
+} from "@/lib/server/ryd-mutations";
 
 export async function POST(request: Request) {
   const context = await rydContext();
@@ -14,7 +17,11 @@ export async function POST(request: Request) {
   if ("response" in parsed) return parsed.response;
   try {
     return NextResponse.json(
-      await reviewRydOrders(context.admin, context.user.id, parsed.data.decisions),
+      await reviewRydOrders(
+        context.admin,
+        context.user.id,
+        parsed.data.decisions,
+      ),
       { headers: { "cache-control": "no-store" } },
     );
   } catch (error) {

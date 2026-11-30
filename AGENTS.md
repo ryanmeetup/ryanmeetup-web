@@ -47,12 +47,12 @@ tasks 3100, ryanmeetup 3101, store 3102 — each overridable with `PLAYWRIGHT_PO
 branch but are otherwise completely separate — separate users, projects,
 categories, and privileges:
 
-| | Domain | Vercel org | Supabase project |
-| --- | --- | --- | --- |
-| RMT | `tasks.ryanmeetup.com` | `teamryan` | `lvfaartgcpphuokoswcm` |
-| PRD | `projects.ryanle.dev` | `ryansles-projects` | `vjsnobmfsfrsnwukfaoq` |
+|     | Domain                 | Vercel org          | Supabase project       |
+| --- | ---------------------- | ------------------- | ---------------------- |
+| RMT | `tasks.ryanmeetup.com` | `teamryan`          | `lvfaartgcpphuokoswcm` |
+| PRD | `projects.ryanle.dev`  | `ryansles-projects` | `vjsnobmfsfrsnwukfaoq` |
 
-Same Vercel account, different orgs. Different Supabase *accounts*, each with
+Same Vercel account, different orgs. Different Supabase _accounts_, each with
 its own storage buckets. Both receive every feature on merge, which is the
 point of not forking.
 
@@ -440,7 +440,7 @@ Validate in proportion to the change, from the affected workspace.
   separate commits.
 - Use Conventional Commits for every commit message, including an appropriate
   scope when it clarifies ownership, for example `feat(tasks): add activity
-  filters` or `fix(ui): keep breadcrumb labels readable`.
+filters` or `fix(ui): keep breadcrumb labels readable`.
 - Keep each commit internally coherent: include directly related tests and
   documentation with the behavior they cover, and avoid splitting a change in
   a way that leaves an intermediate commit knowingly broken.

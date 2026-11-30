@@ -25,10 +25,7 @@ import {
 } from "react-icons/io5";
 import { RiFilePaper2Line as Flyer } from "react-icons/ri";
 import { HiOutlineMail as Email } from "react-icons/hi";
-import { 
-  MdGroup as Group,
-  MdHowToVote as Suggestion,
-} from "react-icons/md";
+import { MdGroup as Group, MdHowToVote as Suggestion } from "react-icons/md";
 import { GoSponsorTiers as Sponsor } from "react-icons/go";
 
 export const routes = [
@@ -60,7 +57,8 @@ export const routes = [
         icon: <Group />,
         text: "Chapters",
         href: "/chapters",
-        description: "Find local chapters and connect with your Ryans in your city.",
+        description:
+          "Find local chapters and connect with your Ryans in your city.",
       },
       {
         icon: <Gallery />,
@@ -92,7 +90,8 @@ export const routes = [
     icon: <Handshake />,
     text: "Get Involved",
     href: "",
-    description: "Support the mission through donating, sponsoring, or helping.",
+    description:
+      "Support the mission through donating, sponsoring, or helping.",
     subroutes: [
       {
         icon: <Flyer />,
@@ -104,13 +103,15 @@ export const routes = [
         icon: <Help />,
         text: "Contribute",
         href: "/contribute",
-        description: "Check out ways to volunteer, create, and build with our team.",
+        description:
+          "Check out ways to volunteer, create, and build with our team.",
       },
       {
         icon: <Dollar />,
         text: "Donate",
         href: "/donate",
-        description: "Support the Ryan Meetup as we continue to grow our community.",
+        description:
+          "Support the Ryan Meetup as we continue to grow our community.",
       },
       {
         icon: <MembershipCard />,
@@ -130,7 +131,7 @@ export const routes = [
         href: "/charity",
         description: "Give back through Ryan-led charitable efforts.",
       },
-      { 
+      {
         icon: <Suggestion className="shrink-0" />,
         text: "Rycommendations",
         href: "https://forms.gle/FH4vSc3ngFgqziTg9",

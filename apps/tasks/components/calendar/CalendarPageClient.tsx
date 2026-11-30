@@ -71,7 +71,8 @@ const calendarSidebarStorageKey = "ryanmeetup.tasks.calendar-sidebar-open";
  */
 function calendarEventEditHref(item: CalendarItem, returnPath: string) {
   // An imported Google event is read-only, so its route is the invite's own page.
-  if (item.google) return `/calendar/google/${encodeURIComponent(item.google.id)}`;
+  if (item.google)
+    return `/calendar/google/${encodeURIComponent(item.google.id)}`;
   if (item.href || !item.event) return undefined;
   return `/calendar/event/${item.event.id}/edit?from=${encodeURIComponent(returnPath)}`;
 }

@@ -6,7 +6,10 @@ import {
 } from "@/lib/access/access-overview";
 
 export function accessMutation<T>(body: Record<string, unknown>) {
-  return mutate<T>("/api/access-groups", { method: "POST", body: JSON.stringify(body) });
+  return mutate<T>("/api/access-groups", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
 }
 
 export type AccessResourceKind = "project" | "category" | "page";

@@ -12,8 +12,7 @@ type EventsPreviewProps = {
 const EventsPreview = (props: EventsPreviewProps) => {
   const { events } = props;
   const [viewParam, setView] = useQueryParamState("event-view", "upcoming");
-  const view: "upcoming" | "past" =
-    viewParam === "past" ? "past" : "upcoming";
+  const view: "upcoming" | "past" = viewParam === "past" ? "past" : "upcoming";
   const pageSize = 5;
 
   return (

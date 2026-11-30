@@ -27,7 +27,10 @@ const cityChapters = learnCityChapters([
   { city: "Burbank, CA", chapter: ["Los Angeles"] },
   { city: "St. Paul, MN", chapter: ["Minneapolis"] },
   { city: "Brooklyn, NY", chapter: ["New York", "Main"] },
-  { city: "Huntington Beach, CA", chapter: ["Main", "Los Angeles", "San Diego"] },
+  {
+    city: "Huntington Beach, CA",
+    chapter: ["Main", "Los Angeles", "San Diego"],
+  },
   { city: "Santa Monica, CA", chapter: ["Main"] },
 ]);
 
@@ -44,12 +47,18 @@ const hockey: PartifulEvent = {
   location: "Grand Casino Arena, 199 W Kellogg Blvd, Saint Paul, MN",
   locationInfo: {
     type: "structured",
-    mapsInfo: { name: "Grand Casino Arena", approximateLocation: "Saint Paul, MN" },
+    mapsInfo: {
+      name: "Grand Casino Arena",
+      approximateLocation: "Saint Paul, MN",
+    },
   },
   image: {
     url: "https://firebasestorage.googleapis.com/hockey.jpg",
     contentType: "image/jpeg",
-    upload: { url: "https://firebasestorage.googleapis.com/hockey.jpg", contentType: "image/jpeg" },
+    upload: {
+      url: "https://firebasestorage.googleapis.com/hockey.jpg",
+      contentType: "image/jpeg",
+    },
   },
 };
 
@@ -68,18 +77,24 @@ const barHop: PartifulEvent = {
 };
 
 test("reads the event ID from guest and host links", () => {
-  expect(getPartifulEventId("https://partiful.com/e/2JC55YSZKEeQs5W8RzPB?c=vtT6d19J")).toBe(
-    "2JC55YSZKEeQs5W8RzPB",
-  );
-  expect(getPartifulEventId("https://partiful.com/events/RNWSMYWNIIgNc8AyPIpJ/edit")).toBe(
-    "RNWSMYWNIIgNc8AyPIpJ",
-  );
-  expect(getPartifulEventId("https://www.meetup.com/ryanmeetup/events/299513266/")).toBeNull();
+  expect(
+    getPartifulEventId(
+      "https://partiful.com/e/2JC55YSZKEeQs5W8RzPB?c=vtT6d19J",
+    ),
+  ).toBe("2JC55YSZKEeQs5W8RzPB");
+  expect(
+    getPartifulEventId("https://partiful.com/events/RNWSMYWNIIgNc8AyPIpJ/edit"),
+  ).toBe("RNWSMYWNIIgNc8AyPIpJ");
+  expect(
+    getPartifulEventId("https://www.meetup.com/ryanmeetup/events/299513266/"),
+  ).toBeNull();
   expect(getPartifulEventId(null)).toBeNull();
 });
 
 test("strips decorative emoji from titles", () => {
-  expect(cleanTitle("🌮 Ry-cofino Ocho Takeover")).toBe("Ry-cofino Ocho Takeover");
+  expect(cleanTitle("🌮 Ry-cofino Ocho Takeover")).toBe(
+    "Ry-cofino Ocho Takeover",
+  );
   expect(cleanTitle("Rytoberfest 🍺🌭")).toBe("Rytoberfest");
   expect(cleanTitle("Ryan Hockey Classic")).toBe("Ryan Hockey Classic");
 });
@@ -121,17 +136,35 @@ test("normalizes Partiful locations to venue and City, ST", () => {
         mapsInfo: { approximateLocation: "Vancouver, British Columbia" },
       },
     }),
-  ).toEqual({ venue: "Tacofino Ocho", city: "Vancouver, BC", regionCode: "BC" });
-  expect(parseLocation(barHop)).toEqual({ venue: "", city: "", regionCode: null });
+  ).toEqual({
+    venue: "Tacofino Ocho",
+    city: "Vancouver, BC",
+    regionCode: "BC",
+  });
+  expect(parseLocation(barHop)).toEqual({
+    venue: "",
+    city: "",
+    regionCode: null,
+  });
 });
 
 test("formats the schedule in the venue's timezone with DST", () => {
-  expect(formatEventSchedule(new Date("2026-10-24T19:00:00.000Z"), "America/Los_Angeles")).toMatchObject({
+  expect(
+    formatEventSchedule(
+      new Date("2026-10-24T19:00:00.000Z"),
+      "America/Los_Angeles",
+    ),
+  ).toMatchObject({
     date: "2026-10-24",
     dateTime: "Sat, Oct 24, 2026 @ 12:00 PM PDT",
   });
   // 01:00 UTC is still the previous evening in Phoenix.
-  expect(formatEventSchedule(new Date("2026-12-06T01:00:00.000Z"), "America/Phoenix")).toMatchObject({
+  expect(
+    formatEventSchedule(
+      new Date("2026-12-06T01:00:00.000Z"),
+      "America/Phoenix",
+    ),
+  ).toMatchObject({
     date: "2026-12-05",
     dateTime: "Sat, Dec 5, 2026 @ 6:00 PM MST",
   });
@@ -140,19 +173,36 @@ test("formats the schedule in the venue's timezone with DST", () => {
 test("keeps the typed clock time and labels it with the venue's zone", () => {
   // Noon typed on an Eastern account for a San Diego event.
   expect(
-    formatEventSchedule(new Date("2026-10-24T16:00:00.000Z"), "America/New_York", "America/Los_Angeles"),
-  ).toMatchObject({ date: "2026-10-24", dateTime: "Sat, Oct 24, 2026 @ 12:00 PM PDT" });
+    formatEventSchedule(
+      new Date("2026-10-24T16:00:00.000Z"),
+      "America/New_York",
+      "America/Los_Angeles",
+    ),
+  ).toMatchObject({
+    date: "2026-10-24",
+    dateTime: "Sat, Oct 24, 2026 @ 12:00 PM PDT",
+  });
   // The calendar day follows the typed time too: 11 PM stays on the 24th.
   expect(
-    formatEventSchedule(new Date("2026-10-25T03:00:00.000Z"), "America/New_York", "America/Los_Angeles"),
-  ).toMatchObject({ date: "2026-10-24", dateTime: "Sat, Oct 24, 2026 @ 11:00 PM PDT" });
+    formatEventSchedule(
+      new Date("2026-10-25T03:00:00.000Z"),
+      "America/New_York",
+      "America/Los_Angeles",
+    ),
+  ).toMatchObject({
+    date: "2026-10-24",
+    dateTime: "Sat, Oct 24, 2026 @ 11:00 PM PDT",
+  });
 });
 
 test("infers chapters from the listing, title, then city", () => {
   const infer = (title: string, description: string, city: string) =>
-    inferChapter({ title, description, city }, chapters, cityChapters)?.chapter ?? null;
+    inferChapter({ title, description, city }, chapters, cityChapters)
+      ?.chapter ?? null;
 
-  expect(infer("Ryan Hockey Classic", hockey.description!, "Saint Paul, MN")).toBe("Minneapolis");
+  expect(
+    infer("Ryan Hockey Classic", hockey.description!, "Saint Paul, MN"),
+  ).toBe("Minneapolis");
   expect(infer("Single Hop Double Phoenix Ry", "", "")).toBe("Phoenix");
   expect(infer("Rytoberfest", "", "Burbank, CA")).toBe("Los Angeles");
   expect(infer("Ryans at the park", "", "Denver, CO")).toBe("Denver");
@@ -167,7 +217,8 @@ test("builds a draft and flags what needs review", () => {
   const draft = buildEventDraft(hockey, { chapters, cityChapters });
   expect(draft.fields).toEqual({
     title: "Ryan Hockey Classic",
-    description: "Ryan, let's get Wild. Join the Ryan Meetup Twin Cities Chapter for the inaugural Ryan Hockey Classic at Grand Casino Arena in St. Paul.",
+    description:
+      "Ryan, let's get Wild. Join the Ryan Meetup Twin Cities Chapter for the inaugural Ryan Hockey Classic at Grand Casino Arena in St. Paul.",
     href: "https://partiful.com/e/P5vBoqdijeznyyCOVfTp",
     date: "2027-02-15",
     dateTime: "Mon, Feb 15, 2027 @ 4:30 PM CST",
@@ -180,10 +231,16 @@ test("builds a draft and flags what needs review", () => {
     contentType: "image/jpeg",
     fileName: "partiful-P5vBoqdijeznyyCOVfTp.jpg",
   });
-  expect(draft.warnings.join("\n")).toContain("local guests see it start at 3:30 PM CST");
+  expect(draft.warnings.join("\n")).toContain(
+    "local guests see it start at 3:30 PM CST",
+  );
 
   const hop = buildEventDraft(barHop, { chapters, cityChapters });
-  expect(hop.fields).toMatchObject({ city: "", venue: "", chapter: ["Phoenix"] });
+  expect(hop.fields).toMatchObject({
+    city: "",
+    venue: "",
+    chapter: ["Phoenix"],
+  });
   expect(hop.image).toBeNull();
   expect(hop.warnings.join("\n")).toMatch(/no venue or city/);
   expect(hop.warnings.join("\n")).toMatch(/no cover image/);

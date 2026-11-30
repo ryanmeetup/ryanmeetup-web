@@ -52,7 +52,9 @@ test("task titles stand out within the compact card scale across themes and widt
         dark ? "rgb(255, 255, 255)" : "rgb(0, 0, 0)",
       );
       await page.screenshot({
-        path: testInfo.outputPath(`board-${width}-${dark ? "dark" : "light"}.png`),
+        path: testInfo.outputPath(
+          `board-${width}-${dark ? "dark" : "light"}.png`,
+        ),
       });
     }
 
@@ -75,12 +77,15 @@ test("task titles stand out within the compact card scale across themes and widt
       page.getByRole("main").getByText("Website Refresh", { exact: true }),
     ).toHaveCSS("font-size", "13px");
     await expect(
-      page.getByRole("main").getByText(
-        "Content, design, and launch work for the new website.",
-        { exact: true },
-      ),
+      page
+        .getByRole("main")
+        .getByText("Content, design, and launch work for the new website.", {
+          exact: true,
+        }),
     ).toHaveCSS("font-size", "13px");
-    await page.screenshot({ path: testInfo.outputPath(`projects-${width}.png`) });
+    await page.screenshot({
+      path: testInfo.outputPath(`projects-${width}.png`),
+    });
   }
 });
 
@@ -113,7 +118,9 @@ test("task form text stays compact and consistent across phone and desktop width
     await title.evaluate(
       (input) => getComputedStyle(input, "::placeholder").fontSize,
     ),
-  ).toBe(await introduction.evaluate((text) => getComputedStyle(text).fontSize));
+  ).toBe(
+    await introduction.evaluate((text) => getComputedStyle(text).fontSize),
+  );
   await page.screenshot({
     path: testInfo.outputPath("new-task-phone-empty.png"),
     fullPage: false,

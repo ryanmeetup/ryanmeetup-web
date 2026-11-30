@@ -41,7 +41,9 @@ export const currentPromotion: Promotion | null = {
 
 /** The discount every item gets, from a tier with no real minimum, or null when the sale is tiered only. */
 export function getSitewidePercentOff(promotion: Promotion | null) {
-  return promotion?.tiers.find((tier) => tier.minQuantity <= 1)?.percentOff ?? null;
+  return (
+    promotion?.tiers.find((tier) => tier.minQuantity <= 1)?.percentOff ?? null
+  );
 }
 
 /** `money` with `percentOff` taken off, to the cent. */
@@ -50,8 +52,15 @@ export function applyPercentOff(money: Money, percentOff: number): Money {
   return { ...money, amount: (cents / 100).toFixed(2) };
 }
 
-export function isPromotionLive(promotion: Promotion | null, now: number): promotion is Promotion {
-  return Boolean(promotion) && now >= Date.parse(promotion!.startsAt) && now <= Date.parse(promotion!.endsAt);
+export function isPromotionLive(
+  promotion: Promotion | null,
+  now: number,
+): promotion is Promotion {
+  return (
+    Boolean(promotion) &&
+    now >= Date.parse(promotion!.startsAt) &&
+    now <= Date.parse(promotion!.endsAt)
+  );
 }
 
 /** "off everything" or "off 3+ items": what one tier's percentage applies to. */
@@ -68,7 +77,8 @@ export function describeTiers(tiers: PromotionTier[]) {
 
 /** The tier a cart of `quantity` items earns, and the next one it could reach. */
 export function getTierProgress(tiers: PromotionTier[], quantity: number) {
-  const current = tiers.filter((tier) => quantity >= tier.minQuantity).at(-1) ?? null;
+  const current =
+    tiers.filter((tier) => quantity >= tier.minQuantity).at(-1) ?? null;
   const next = tiers.find((tier) => quantity < tier.minQuantity) ?? null;
   return { current, next, itemsToNext: next ? next.minQuantity - quantity : 0 };
 }
@@ -77,15 +87,24 @@ export function getTierProgress(tiers: PromotionTier[], quantity: number) {
 export function describeTierProgress(tiers: PromotionTier[], quantity: number) {
   const { current, next, itemsToNext } = getTierProgress(tiers, quantity);
   const more = `${itemsToNext} more ${itemsToNext === 1 ? "item" : "items"}`;
-  if (!current && next) return `Add ${more} to get ${next.percentOff}% off your order.`;
-  if (current && next) return `You’ve unlocked ${current.percentOff}% off. Add ${more} for ${next.percentOff}% off.`;
-  if (current) return `You’ve unlocked ${current.percentOff}% off, the biggest Ryan discount there is.`;
+  if (!current && next)
+    return `Add ${more} to get ${next.percentOff}% off your order.`;
+  if (current && next)
+    return `You’ve unlocked ${current.percentOff}% off. Add ${more} for ${next.percentOff}% off.`;
+  if (current)
+    return `You’ve unlocked ${current.percentOff}% off, the biggest Ryan discount there is.`;
   return "";
 }
 
 // Sale dates are announced in the store's own time zone, so "tonight" means midnight Eastern.
-const storeDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
-const dayNumber = (time: number) => Date.parse(`${storeDay.format(time)}T00:00:00Z`) / 86_400_000;
+const storeDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/New_York",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+const dayNumber = (time: number) =>
+  Date.parse(`${storeDay.format(time)}T00:00:00Z`) / 86_400_000;
 
 /**
  * How close the sale's last day is, in calendar days in the store's time zone, or null while

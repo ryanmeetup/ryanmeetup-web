@@ -17,7 +17,9 @@ import { reviewPhotosEnabled } from "./review-photo-policy";
  * variant out as labelled rows when it has them, and falls back to the label.
  */
 export type ReviewablePurchase = {
-  lineId: string; label: string; orderLabel?: string;
+  lineId: string;
+  label: string;
+  orderLabel?: string;
   /** Shopify's "Blue / M"; the composer pairs it with the product's option names. */
   variantTitle?: string | null;
   /** Already-paired options, when the caller has them instead of a title. */
@@ -51,32 +53,66 @@ export type CustomReviewAccess =
  * so collection stays closed. A Shopify or storage failure stays unavailable;
  * it never quietly turns a buyer's order into an unverified review.
  */
-export async function getCustomReviewAccess({ productId, productPath, loadSession, findPurchases, findBuyerName, reviewedLines, reviewedProducts }: {
+export async function getCustomReviewAccess({
+  productId,
+  productPath,
+  loadSession,
+  findPurchases,
+  findBuyerName,
+  reviewedLines,
+  reviewedProducts,
+}: {
   productId: string;
   productPath: string;
   loadSession: () => Promise<CustomerSessionResult>;
   findPurchases: ReviewEligibilityLookup;
   findBuyerName: (session: CustomerAccountSession) => Promise<BuyerName | null>;
   reviewedLines: (subject: string, lineIds: string[]) => Promise<string[]>;
-  reviewedProducts: (subject: string, productIds: string[]) => Promise<string[]>;
+  reviewedProducts: (
+    subject: string,
+    productIds: string[],
+  ) => Promise<string[]>;
 }): Promise<CustomReviewAccess> {
   const id = numericProductId(productId);
   if (!id) return { status: "unavailable" };
-  const session = await loadSession().catch((): CustomerSessionResult => ({ status: "unavailable" }));
+  const session = await loadSession().catch((): CustomerSessionResult => ({
+    status: "unavailable",
+  }));
   if (session.status === "unavailable") return { status: "unavailable" };
-  if (session.status === "sign_in_required") return { status: "signed-out", signInUrl: reviewSignInUrl(`${productPath}#reviews`) };
+  if (session.status === "sign_in_required")
+    return {
+      status: "signed-out",
+      signInUrl: reviewSignInUrl(`${productPath}#reviews`),
+    };
   const subject = session.session.subject;
-  const eligibility = await findPurchases(session.session, id).catch(() => ({ status: "unavailable" as const }));
+  const eligibility = await findPurchases(session.session, id).catch(() => ({
+    status: "unavailable" as const,
+  }));
   if (eligibility.status === "unavailable") return { status: "unavailable" };
 
   if (eligibility.status === "eligible" && eligibility.purchases.length) {
-    const lines = await reviewedLines(subject, eligibility.purchases.map((purchase) => purchase.lineId)).catch(() => null);
+    const lines = await reviewedLines(
+      subject,
+      eligibility.purchases.map((purchase) => purchase.lineId),
+    ).catch(() => null);
     if (!lines) return { status: "unavailable" };
     // A withdrawn review can be resubmitted on the same line; anything else counts as reviewed.
     const reviewed = new Set(lines);
-    const open = eligibility.purchases.filter((purchase) => !reviewed.has(purchase.lineId));
+    const open = eligibility.purchases.filter(
+      (purchase) => !reviewed.has(purchase.lineId),
+    );
     if (!open.length) return { status: "reviewed" };
-    return { status: "ready", buyer: eligibility.buyer, purchases: open.map(({ lineId, label, orderLabel, variantTitle }) => ({ lineId, label, orderLabel, variantTitle })), defaultNameStyle: "first-initial" };
+    return {
+      status: "ready",
+      buyer: eligibility.buyer,
+      purchases: open.map(({ lineId, label, orderLabel, variantTitle }) => ({
+        lineId,
+        label,
+        orderLabel,
+        variantTitle,
+      })),
+      defaultNameStyle: "first-initial",
+    };
   }
 
   // No matching order (or one the store would have to check by hand): one unverified review per product.
@@ -86,28 +122,61 @@ export async function getCustomReviewAccess({ productId, productPath, loadSessio
   ]);
   if (!products || !buyer) return { status: "unavailable" };
   if (products.includes(id)) return { status: "reviewed" };
-  return { status: "ready", buyer, purchases: [], defaultNameStyle: "first-initial" };
+  return {
+    status: "ready",
+    buyer,
+    purchases: [],
+    defaultNameStyle: "first-initial",
+  };
 }
 
 /**
  * Access for every product a page lists (a multi-design page lists several):
  * one session load for the page, then each product's own purchases.
  */
-export async function getCustomReviewAccessByProduct(products: { id: string }[], productPath: string) {
+export async function getCustomReviewAccessByProduct(
+  products: { id: string }[],
+  productPath: string,
+) {
   const backend = getReviewBackend();
-  const reviewedLines = (subject: string, lineIds: string[]) => backend
-    ? backend({ operation: "reviews.reviewedLines", subject, lineIds }) : Promise.reject(new Error("unavailable"));
-  const reviewedProducts = (subject: string, productIds: string[]) => backend
-    ? backend({ operation: "reviews.reviewedProducts", subject, productIds }) : Promise.reject(new Error("unavailable"));
+  const reviewedLines = (subject: string, lineIds: string[]) =>
+    backend
+      ? backend({ operation: "reviews.reviewedLines", subject, lineIds })
+      : Promise.reject(new Error("unavailable"));
+  const reviewedProducts = (subject: string, productIds: string[]) =>
+    backend
+      ? backend({ operation: "reviews.reviewedProducts", subject, productIds })
+      : Promise.reject(new Error("unavailable"));
   const request = await currentRequest(productPath);
   let session: Promise<CustomerSessionResult> | undefined;
   const loadSession = () => (session ??= getCustomerAccountSession(request));
-  const entries = await Promise.all(products.map(async (item) => {
-    const access = await getCustomReviewAccess({ productId: item.id, productPath, loadSession, findPurchases: findReviewablePurchases, findBuyerName, reviewedLines, reviewedProducts });
-    if (access.status !== "ready" || !reviewPhotosEnabled()) return [item.id, access] as const;
-    const current = await loadSession();
-    return [item.id, current.status === "authenticated"
-      ? { ...access, photos: { productId: numericProductId(item.id)!, viewerKey: reviewViewerKey(current.session) } } : access] as const;
-  }));
+  const entries = await Promise.all(
+    products.map(async (item) => {
+      const access = await getCustomReviewAccess({
+        productId: item.id,
+        productPath,
+        loadSession,
+        findPurchases: findReviewablePurchases,
+        findBuyerName,
+        reviewedLines,
+        reviewedProducts,
+      });
+      if (access.status !== "ready" || !reviewPhotosEnabled())
+        return [item.id, access] as const;
+      const current = await loadSession();
+      return [
+        item.id,
+        current.status === "authenticated"
+          ? {
+              ...access,
+              photos: {
+                productId: numericProductId(item.id)!,
+                viewerKey: reviewViewerKey(current.session),
+              },
+            }
+          : access,
+      ] as const;
+    }),
+  );
   return Object.fromEntries(entries) as Record<string, CustomReviewAccess>;
 }

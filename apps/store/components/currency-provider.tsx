@@ -1,10 +1,22 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { ReactNode } from "react";
 import { toast } from "@ryanmeetup/ui";
 import { trackStoreEvent } from "@/lib/analytics";
-import { currencyStorageKey, isDisplayCurrency, parseCurrencyRates } from "@/lib/currency";
+import {
+  currencyStorageKey,
+  isDisplayCurrency,
+  parseCurrencyRates,
+} from "@/lib/currency";
 import type { CurrencyRates, DisplayCurrency } from "@/lib/currency";
 
 type CurrencyContextValue = {
@@ -15,7 +27,8 @@ type CurrencyContextValue = {
 };
 
 const CurrencyContext = createContext<CurrencyContextValue | null>(null);
-const unavailable = "Currency conversion is unavailable right now. Please try again.";
+const unavailable =
+  "Currency conversion is unavailable right now. Please try again.";
 
 export function CurrencyProvider({ children }: { children: ReactNode }) {
   const [currency, setCurrency] = useState<DisplayCurrency>("USD");
@@ -28,7 +41,9 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 
   const loadRates = useCallback(() => {
     if (!request.current) {
-      request.current = fetch("/api/currency-rates", { signal: AbortSignal.timeout(8000) })
+      request.current = fetch("/api/currency-rates", {
+        signal: AbortSignal.timeout(8000),
+      })
         .then(async (response) => {
           if (!response.ok) throw new Error(unavailable);
           return parseCurrencyRates(await response.json());
@@ -52,53 +67,71 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     }
     if (isDisplayCurrency(saved) && saved !== "USD") {
       const storedCurrency = saved;
-      void loadRates().then((data) => {
-        if (!active || changes.current !== startedAt) return;
-        setRates(data);
-        setCurrency(storedCurrency);
-      }).catch(() => {
-        if (active && changes.current === startedAt) toast.error(unavailable, { id: "currency-unavailable" });
-      });
+      void loadRates()
+        .then((data) => {
+          if (!active || changes.current !== startedAt) return;
+          setRates(data);
+          setCurrency(storedCurrency);
+        })
+        .catch(() => {
+          if (active && changes.current === startedAt)
+            toast.error(unavailable, { id: "currency-unavailable" });
+        });
     }
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [loadRates]);
 
-  const selectCurrency = useCallback(async (next: DisplayCurrency) => {
-    if (busy.current || next === currency) return;
-    busy.current = true;
-    changes.current += 1;
-    setLoading(true);
-    try {
-      if (next !== "USD") setRates(await loadRates());
-      trackStoreEvent("currency_changed", { from: currency, to: next });
-      setCurrency(next);
-      setAnnouncement(next === "USD" ? "Prices shown in USD." : `Approximate prices shown in ${next}. Checkout shows the exact price in your local currency.`);
+  const selectCurrency = useCallback(
+    async (next: DisplayCurrency) => {
+      if (busy.current || next === currency) return;
+      busy.current = true;
+      changes.current += 1;
+      setLoading(true);
       try {
-        window.localStorage.setItem(currencyStorageKey, next);
+        if (next !== "USD") setRates(await loadRates());
+        trackStoreEvent("currency_changed", { from: currency, to: next });
+        setCurrency(next);
+        setAnnouncement(
+          next === "USD"
+            ? "Prices shown in USD."
+            : `Approximate prices shown in ${next}. Checkout shows the exact price in your local currency.`,
+        );
+        try {
+          window.localStorage.setItem(currencyStorageKey, next);
+        } catch {
+          // The active preference still lasts until the page is closed.
+        }
       } catch {
-        // The active preference still lasts until the page is closed.
+        trackStoreEvent("currency_error", { currency: next });
+        toast.error(unavailable, { id: "currency-unavailable" });
+      } finally {
+        busy.current = false;
+        setLoading(false);
       }
-    } catch {
-      trackStoreEvent("currency_error", { currency: next });
-      toast.error(unavailable, { id: "currency-unavailable" });
-    } finally {
-      busy.current = false;
-      setLoading(false);
-    }
-  }, [currency, loadRates]);
+    },
+    [currency, loadRates],
+  );
 
-  const value = useMemo(() => ({ currency, rates, loading, selectCurrency }), [currency, rates, loading, selectCurrency]);
+  const value = useMemo(
+    () => ({ currency, rates, loading, selectCurrency }),
+    [currency, rates, loading, selectCurrency],
+  );
 
   return (
     <CurrencyContext.Provider value={value}>
       {children}
-      <span className="sr-only" role="status">{announcement}</span>
+      <span className="sr-only" role="status">
+        {announcement}
+      </span>
     </CurrencyContext.Provider>
   );
 }
 
 export function useDisplayCurrency() {
   const context = useContext(CurrencyContext);
-  if (!context) throw new Error("useDisplayCurrency must be used inside CurrencyProvider.");
+  if (!context)
+    throw new Error("useDisplayCurrency must be used inside CurrencyProvider.");
   return context;
 }

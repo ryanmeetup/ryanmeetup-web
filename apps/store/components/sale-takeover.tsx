@@ -16,19 +16,39 @@ import type { Promotion } from "@/lib/promotion";
  * running sale comes from the shared promotion clock, so the takeover appears and leaves on
  * the sale's own start and end times without a deploy.
  */
-export function SaleTakeoverSwitch({ backdrop, tiles, children }: { backdrop: WallPhoto; tiles: WallTile[]; children: ReactNode }) {
+export function SaleTakeoverSwitch({
+  backdrop,
+  tiles,
+  children,
+}: {
+  backdrop: WallPhoto;
+  tiles: WallTile[];
+  children: ReactNode;
+}) {
   const promotion = usePromotion();
   if (!promotion?.takeover) return children;
-  return <SaleTakeover promotion={promotion} backdrop={backdrop} tiles={tiles} />;
+  return (
+    <SaleTakeover promotion={promotion} backdrop={backdrop} tiles={tiles} />
+  );
 }
 
-function SaleTakeover({ promotion, backdrop, tiles }: { promotion: Promotion; backdrop: WallPhoto; tiles: WallTile[] }) {
+function SaleTakeover({
+  promotion,
+  backdrop,
+  tiles,
+}: {
+  promotion: Promotion;
+  backdrop: WallPhoto;
+  tiles: WallTile[];
+}) {
   const deadline = useSaleDeadline();
   // A photo shows in one place only, so the backdrop never also cycles through a tile.
   const wall = useMemo(
     () =>
       tiles.flatMap((tile) => {
-        const photos = tile.photos.filter((photo) => photo.src !== backdrop.src);
+        const photos = tile.photos.filter(
+          (photo) => photo.src !== backdrop.src,
+        );
         return photos.length ? [{ ...tile, photos }] : [];
       }),
     [backdrop.src, tiles],
@@ -42,12 +62,23 @@ function SaleTakeover({ promotion, backdrop, tiles }: { promotion: Promotion; ba
           fill
           sizes="(min-width: 768px) 56vw, 100vw"
           className="object-cover opacity-20 grayscale contrast-125"
-          style={backdrop.objectPosition ? { objectPosition: backdrop.objectPosition } : undefined}
+          style={
+            backdrop.objectPosition
+              ? { objectPosition: backdrop.objectPosition }
+              : undefined
+          }
         />
         <div className="store-container relative flex flex-col items-start gap-4 py-6 sm:gap-6 sm:py-10 md:!pr-8 lg:py-12 lg:!pr-12">
-          <NameTagSticker sizes="(min-width: 1280px) 128px, 112px" className="ml-1 w-28 xl:w-32" />
+          <NameTagSticker
+            sizes="(min-width: 1280px) 128px, 112px"
+            className="ml-1 w-28 xl:w-32"
+          />
           <div>
-            <Kicker className="!text-nametag">{deadline ? `${deadline} · ${promotion.endsLabel}` : `Sale ends ${promotion.endsLabel}`}</Kicker>
+            <Kicker className="!text-nametag">
+              {deadline
+                ? `${deadline} · ${promotion.endsLabel}`
+                : `Sale ends ${promotion.endsLabel}`}
+            </Kicker>
             <Heading
               size="h1"
               ignoreColorMode
@@ -59,7 +90,8 @@ function SaleTakeover({ promotion, backdrop, tiles }: { promotion: Promotion; ba
           <ul
             // Three tags share one row on phones (percent stacked over its scope); they sit inline from sm up.
             className="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:gap-3"
-            aria-label={`${promotion.name} discounts`}>
+            aria-label={`${promotion.name} discounts`}
+          >
             {promotion.tiers.map((tier, index) => {
               const top = index === promotion.tiers.length - 1;
               return (
@@ -68,8 +100,14 @@ function SaleTakeover({ promotion, backdrop, tiles }: { promotion: Promotion; ba
                   // A price tag, with a hole punched near the rounded end.
                   className={`relative flex flex-col gap-1 rounded-l-lg rounded-r-[1.75rem] py-2 pl-2.5 pr-6 shadow-drop after:absolute after:right-2.5 after:top-1/2 sm:flex-row sm:items-baseline sm:gap-2 sm:py-2.5 sm:pl-3.5 sm:pr-8 sm:after:right-3 after:h-2 after:w-2 after:-translate-y-1/2 after:rounded-full after:bg-black ${top ? "bg-nametag text-white" : "bg-white text-black"}`}
                 >
-                  <span className={`font-cooper text-2xl leading-none sm:text-3xl ${top ? "text-white" : "text-nametag"}`}>{tier.percentOff}%</span>
-                  <span className="text-xs font-semibold leading-tight sm:text-sm">{describeTierScope(tier)}</span>
+                  <span
+                    className={`font-cooper text-2xl leading-none sm:text-3xl ${top ? "text-white" : "text-nametag"}`}
+                  >
+                    {tier.percentOff}%
+                  </span>
+                  <span className="text-xs font-semibold leading-tight sm:text-sm">
+                    {describeTierScope(tier)}
+                  </span>
                 </li>
               );
             })}
@@ -79,10 +117,20 @@ function SaleTakeover({ promotion, backdrop, tiles }: { promotion: Promotion; ba
             Mix and match anything. The discount applies at checkout.
           </Text>
           <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-            <Button.Link href="/collections/all" size="lg" className="!w-full sm:!w-auto" rightIcon={<FiArrowRight aria-hidden />}>
+            <Button.Link
+              href="/collections/all"
+              size="lg"
+              className="!w-full sm:!w-auto"
+              rightIcon={<FiArrowRight aria-hidden />}
+            >
               Shop the sale
             </Button.Link>
-            <Button.Link href="#collections" size="lg" variant="link" className="!w-full sm:!w-auto">
+            <Button.Link
+              href="#collections"
+              size="lg"
+              variant="link"
+              className="!w-full sm:!w-auto"
+            >
               Browse collections
             </Button.Link>
           </div>
@@ -120,22 +168,44 @@ const noSecond = () => null;
 
 function Countdown({ endsAt }: { endsAt: string }) {
   const now = useSyncExternalStore(subscribeToSeconds, currentSecond, noSecond);
-  const left = now === null ? null : Math.max(0, Math.floor(Date.parse(endsAt) / 1000) - now);
+  const left =
+    now === null
+      ? null
+      : Math.max(0, Math.floor(Date.parse(endsAt) / 1000) - now);
   const parts = [
     { unit: "Days", value: left === null ? null : Math.floor(left / 86400) },
-    { unit: "Hrs", value: left === null ? null : Math.floor((left % 86400) / 3600) },
-    { unit: "Min", value: left === null ? null : Math.floor((left % 3600) / 60) },
+    {
+      unit: "Hrs",
+      value: left === null ? null : Math.floor((left % 86400) / 3600),
+    },
+    {
+      unit: "Min",
+      value: left === null ? null : Math.floor((left % 3600) / 60),
+    },
     { unit: "Sec", value: left === null ? null : left % 60 },
   ];
   return (
     // A timer role is not announced on every tick, which a per-second update needs.
-    <div role="timer" aria-label="Time left in the sale" className="flex gap-2 tabular-nums">
+    <div
+      role="timer"
+      aria-label="Time left in the sale"
+      className="flex gap-2 tabular-nums"
+    >
       {parts.map(({ unit, value }, index) => (
-        <div key={unit} className="min-w-14 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-center sm:min-w-16">
+        <div
+          key={unit}
+          className="min-w-14 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-center sm:min-w-16"
+        >
           <span className="block font-cooper text-2xl leading-tight text-white">
-            {value === null ? "–" : index === 0 ? value : String(value).padStart(2, "0")}
+            {value === null
+              ? "–"
+              : index === 0
+                ? value
+                : String(value).padStart(2, "0")}
           </span>
-          <span className="text-2xs font-semibold uppercase tracking-caps text-white/70">{unit}</span>
+          <span className="text-2xs font-semibold uppercase tracking-caps text-white/70">
+            {unit}
+          </span>
         </div>
       ))}
     </div>

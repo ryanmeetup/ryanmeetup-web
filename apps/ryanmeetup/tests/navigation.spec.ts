@@ -13,7 +13,9 @@ test("the mobile menu opens a drawer with the call to action and nested routes",
 
   await page.getByRole("button", { name: "Open menu" }).click();
   const drawer = page.getByRole("dialog");
-  await expect(drawer.getByRole("link", { name: "Donate" }).first()).toBeVisible();
+  await expect(
+    drawer.getByRole("link", { name: "Donate" }).first(),
+  ).toBeVisible();
 
   await drawer.getByRole("button", { name: /Community/ }).click();
   await expect(drawer.getByRole("link", { name: /About/ })).toHaveAttribute(
@@ -33,8 +35,12 @@ test("the desktop header keeps the wordmark, the call to action and the theme to
 
   // The site shell sits inside <main>, so the header is not a banner landmark.
   const header = page.locator("header");
-  await expect(header.getByRole("link", { name: /RYAN/ }).first()).toHaveAttribute("href", "/");
+  await expect(
+    header.getByRole("link", { name: /RYAN/ }).first(),
+  ).toHaveAttribute("href", "/");
   await expect(header.getByRole("link", { name: "Donate" })).toBeVisible();
   await expect(header.getByRole("button", { name: "Open menu" })).toBeHidden();
-  await expect(header.getByRole("button", { name: "Toggle color theme" })).toBeVisible();
+  await expect(
+    header.getByRole("button", { name: "Toggle color theme" }),
+  ).toBeVisible();
 });

@@ -126,8 +126,8 @@ const DonatePage = async () => {
           <Text className="text-lg text-black/70 dark:text-white/70">
             Our not-for-profit organization is sustained by donations and
             community support. Ryan Meetup isn&apos;t tax-exempt, so donations
-            aren&apos;t tax-deductible, but every one of them goes straight
-            into the next meetup.
+            aren&apos;t tax-deductible, but every one of them goes straight into
+            the next meetup.
           </Text>
 
           <Text className="text-lg text-black/70 dark:text-white/70">

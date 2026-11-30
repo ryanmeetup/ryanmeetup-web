@@ -107,25 +107,37 @@ describe("RY-D order profiles", () => {
   it("retains private names, free text, and URLs rather than anonymizing them", () => {
     const profile = profileRydOrder(
       order({ note: "Contact gift.recipient@example.test" }),
-      [submission({
-        socialLinks: [{
-          platform: "web",
-          label: "Ryan Example",
-          url: "https://example.test/ryan?contact=ryan@example.test",
-          handle: null,
-        }],
-        otherAnswers: [{
-          question: "Contact details",
-          answer: "alternate@example.test",
-        }],
-      })],
+      [
+        submission({
+          socialLinks: [
+            {
+              platform: "web",
+              label: "Ryan Example",
+              url: "https://example.test/ryan?contact=ryan@example.test",
+              handle: null,
+            },
+          ],
+          otherAnswers: [
+            {
+              question: "Contact details",
+              answer: "alternate@example.test",
+            },
+          ],
+        }),
+      ],
     );
     expect(profile.buyerLastName).toBe("Example");
     expect(profile.submissions[0].legalName).toBe("Ryan Example");
     expect(profile.note).toBe("Contact gift.recipient@example.test");
-    expect(profile.submissions[0].socialLinks[0].url).toContain("ryan@example.test");
-    expect(profile.submissions[0].otherAnswers[0].answer).toBe("alternate@example.test");
-    expect(JSON.stringify(summarizeRydSales([profile]))).toContain("alternate@example.test");
+    expect(profile.submissions[0].socialLinks[0].url).toContain(
+      "ryan@example.test",
+    );
+    expect(profile.submissions[0].otherAnswers[0].answer).toBe(
+      "alternate@example.test",
+    );
+    expect(JSON.stringify(summarizeRydSales([profile]))).toContain(
+      "alternate@example.test",
+    );
     expect(JSON.stringify(profile)).not.toContain("secret-upload");
   });
 
@@ -303,8 +315,13 @@ describe("RY-D MCP reads", () => {
     });
     const { rydSalesInsights } = await import("@/lib/server/mcp/ryd-read");
     const result = await rydSalesInsights(admin(enabled), {});
-    expect(result.data).toMatchObject({ available: true, totals: { orders: 2 } });
-    expect(result.warnings).toContain("The form has 2 possible email questions.");
+    expect(result.data).toMatchObject({
+      available: true,
+      totals: { orders: 2 },
+    });
+    expect(result.warnings).toContain(
+      "The form has 2 possible email questions.",
+    );
   });
 
   it("still returns orders, with a warning, when Google won't answer", async () => {

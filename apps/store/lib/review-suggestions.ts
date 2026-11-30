@@ -32,10 +32,15 @@ export type ReviewSuggestion = {
  * order. Pair them with the option names when the counts agree; otherwise
  * show the title as one unlabelled value rather than guess.
  */
-export function variantOptions(variantTitle: string | null, optionNames: string[]): ReviewSuggestion["options"] {
+export function variantOptions(
+  variantTitle: string | null,
+  optionNames: string[],
+): ReviewSuggestion["options"] {
   if (!variantTitle) return [];
   const values = variantTitle.split(" / ");
-  return values.length === optionNames.length ? values.map((value, index) => ({ name: optionNames[index], value })) : [{ name: null, value: variantTitle }];
+  return values.length === optionNames.length
+    ? values.map((value, index) => ({ name: optionNames[index], value }))
+    : [{ name: null, value: variantTitle }];
 }
 
 export type ReviewSuggestions = {
@@ -45,7 +50,13 @@ export type ReviewSuggestions = {
   dismissedLineIds?: string[];
 };
 
-type RecentPurchases = { status: "found"; buyer: ReviewSuggestions["buyer"]; purchases: RecentReviewablePurchase[] } | { status: "unavailable" };
+type RecentPurchases =
+  | {
+      status: "found";
+      buyer: ReviewSuggestions["buyer"];
+      purchases: RecentReviewablePurchase[];
+    }
+  | { status: "unavailable" };
 
 /**
  * What a signed-in buyer could review next: lines from their newest orders
@@ -54,7 +65,14 @@ type RecentPurchases = { status: "found"; buyer: ReviewSuggestions["buyer"]; pur
  * any failed lookup returns null and the page simply leaves them out; the
  * review form rechecks the purchase when it's submitted.
  */
-export async function getReviewSuggestions({ session, findRecent, reviewedLines, dismissedLines, productCards, accountUrl = null }: {
+export async function getReviewSuggestions({
+  session,
+  findRecent,
+  reviewedLines,
+  dismissedLines,
+  productCards,
+  accountUrl = null,
+}: {
   session: CustomerAccountSession;
   /** Shopify's customer account address; order links are built under it. */
   accountUrl?: string | null;
@@ -63,16 +81,26 @@ export async function getReviewSuggestions({ session, findRecent, reviewedLines,
   dismissedLines: (subject: string, lineIds: string[]) => Promise<string[]>;
   productCards: (productIds: string[]) => Promise<Record<string, ProductCard>>;
 }): Promise<ReviewSuggestions | null> {
-  const recent = await findRecent(session).catch((): RecentPurchases => ({ status: "unavailable" }));
+  const recent = await findRecent(session).catch((): RecentPurchases => ({
+    status: "unavailable",
+  }));
   if (recent.status !== "found") return null;
   if (!recent.purchases.length) return { buyer: recent.buyer, items: [] };
-  const reviewed = await reviewedLines(session.subject, recent.purchases.map((purchase) => purchase.lineId)).catch(() => null);
+  const reviewed = await reviewedLines(
+    session.subject,
+    recent.purchases.map((purchase) => purchase.lineId),
+  ).catch(() => null);
   if (!reviewed) return null;
-  const open = recent.purchases.filter((purchase) => !reviewed.includes(purchase.lineId));
+  const open = recent.purchases.filter(
+    (purchase) => !reviewed.includes(purchase.lineId),
+  );
   if (!open.length) return { buyer: recent.buyer, items: [] };
   const [cards, dismissedLineIds] = await Promise.all([
     productCards(open.map((purchase) => purchase.productId)).catch(() => null),
-    dismissedLines(session.subject, open.map((purchase) => purchase.lineId)).catch(() => null),
+    dismissedLines(
+      session.subject,
+      open.map((purchase) => purchase.lineId),
+    ).catch(() => null),
   ]);
   if (!cards || !dismissedLineIds) return null;
   return {
@@ -80,14 +108,29 @@ export async function getReviewSuggestions({ session, findRecent, reviewedLines,
     dismissedLineIds,
     items: open.flatMap((purchase) => {
       const card = cards[purchase.productId];
-      return card ? [{
-        lineId: purchase.lineId, productId: `gid://shopify/Product/${purchase.productId}`, productTitle: card.title,
-        label: purchase.label, options: variantOptions(purchase.variantTitle, card.options),
-        orderLabel: purchase.orderLabel, quantity: purchase.quantity, shippedAt: purchase.shippedAt,
-        orderUrl: accountUrl ? `${accountUrl.replace(/\/$/, "")}/orders/${purchase.orderId}` : null,
-        href: `/products/${card.handle}#reviews`, image: card.image,
-        reviewHref: reviewRouteHref(card.handle, { order: purchase.orderLabel, from: "mine" }),
-      }] : [];
+      return card
+        ? [
+            {
+              lineId: purchase.lineId,
+              productId: `gid://shopify/Product/${purchase.productId}`,
+              productTitle: card.title,
+              label: purchase.label,
+              options: variantOptions(purchase.variantTitle, card.options),
+              orderLabel: purchase.orderLabel,
+              quantity: purchase.quantity,
+              shippedAt: purchase.shippedAt,
+              orderUrl: accountUrl
+                ? `${accountUrl.replace(/\/$/, "")}/orders/${purchase.orderId}`
+                : null,
+              href: `/products/${card.handle}#reviews`,
+              image: card.image,
+              reviewHref: reviewRouteHref(card.handle, {
+                order: purchase.orderLabel,
+                from: "mine",
+              }),
+            },
+          ]
+        : [];
     }),
   };
 }

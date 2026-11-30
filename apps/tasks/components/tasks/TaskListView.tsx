@@ -9,7 +9,10 @@ import {
   TaskListCards,
   TaskListRows,
 } from "./TaskListItems";
-import { TaskListCardSkeletons, TaskListRowSkeletons } from "./TaskListSkeleton";
+import {
+  TaskListCardSkeletons,
+  TaskListRowSkeletons,
+} from "./TaskListSkeleton";
 import { tableHeadClassName } from "@/components/global";
 
 export type TaskListData = {
@@ -84,9 +87,7 @@ export function TaskListView({
       )}
       <div className="md:hidden" aria-busy={loading}>
         <div className="flex items-center justify-between gap-3 border-b border-black/10 bg-black/[0.025] px-4 py-3 dark:border-white/10 dark:bg-white/[0.025]">
-          <MetaLabel size="2xs">
-            {archived ? "Archive" : "Tasks"}
-          </MetaLabel>
+          <MetaLabel size="2xs">{archived ? "Archive" : "Tasks"}</MetaLabel>
           <DropdownSelect
             label="Sort"
             value={sort}
@@ -168,7 +169,9 @@ export function TaskListView({
                   {archived ? "Closed" : "Due"}
                   <FiChevronDown
                     aria-hidden="true"
-                    className={archived && sort === "closed-asc" ? "rotate-180" : ""}
+                    className={
+                      archived && sort === "closed-asc" ? "rotate-180" : ""
+                    }
                   />
                 </button>
               </th>

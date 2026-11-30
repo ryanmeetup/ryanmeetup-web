@@ -24,11 +24,7 @@ export type ProjectOverviewMetrics = {
 };
 
 export type ProjectBoardPreset =
-  | "complete"
-  | "declined"
-  | "due-soon"
-  | "open"
-  | "overdue";
+  "complete" | "declined" | "due-soon" | "open" | "overdue";
 
 export type ProjectTeamMember = {
   profile: Profile;
@@ -103,7 +99,9 @@ export function projectOverviewMetrics(
   const closed = closedStatusIds(statuses);
   const todayValue = localDateValue(today);
   const soonValue = dateAfter(today, 14);
-  const completed = tasks.filter((task) => delivered.has(task.status_id)).length;
+  const completed = tasks.filter((task) =>
+    delivered.has(task.status_id),
+  ).length;
   const declined = tasks.filter(
     (task) => closed.has(task.status_id) && !delivered.has(task.status_id),
   ).length;

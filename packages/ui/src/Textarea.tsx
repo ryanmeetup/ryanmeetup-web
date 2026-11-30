@@ -42,7 +42,11 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           {required && <span className="shrink-0 text-red-500">*</span>}
         </label>
         <textarea
-          className={resizable ? fieldControlBaseClasses : `${fieldControlBaseClasses} resize-none`}
+          className={
+            resizable
+              ? fieldControlBaseClasses
+              : `${fieldControlBaseClasses} resize-none`
+          }
           id={id}
           name={name}
           placeholder={placeholder}

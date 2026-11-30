@@ -12,30 +12,66 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { migrationTarget, readMigrationCatalog, selectMigrations } from "./migration-plan.mjs";
+import {
+  migrationTarget,
+  readMigrationCatalog,
+  selectMigrations,
+} from "./migration-plan.mjs";
 
-export function buildCatchupSql(held, { target = "prd", catalog = readMigrationCatalog() } = {}) {
+export function buildCatchupSql(
+  held,
+  { target = "prd", catalog = readMigrationCatalog() } = {},
+) {
   migrationTarget(target);
-  const heldVersions = typeof held === "string" ? held.split(/[,\s]+/).filter(Boolean) : [];
-  if (!heldVersions.length || heldVersions.some((version) => !/^\d{14}$/.test(version))) {
-    throw new Error("Provide the applied migration versions from the target's history query.");
+  const heldVersions =
+    typeof held === "string" ? held.split(/[,\s]+/).filter(Boolean) : [];
+  if (
+    !heldVersions.length ||
+    heldVersions.some((version) => !/^\d{14}$/.test(version))
+  ) {
+    throw new Error(
+      "Provide the applied migration versions from the target's history query.",
+    );
   }
   const migrations = selectMigrations(catalog, target);
   const versions = migrations.map(({ version }) => version);
   // One version retains the old prefix shorthand; a list is literal history.
-  const applied = heldVersions.length === 1
-    ? new Set(versions.filter((version) => version <= heldVersions[0]))
-    : new Set(heldVersions);
+  const applied =
+    heldVersions.length === 1
+      ? new Set(versions.filter((version) => version <= heldVersions[0]))
+      : new Set(heldVersions);
   const allVersions = new Set(catalog.map(({ version }) => version));
-  const unknown = [...new Set(heldVersions.filter((version) => !allVersions.has(version)))];
-  const ignored = target === "prd" ? heldVersions.filter((version) => catalog.some((migration) => migration.version === version && migration.scope === "rmt")) : [];
+  const unknown = [
+    ...new Set(heldVersions.filter((version) => !allVersions.has(version))),
+  ];
+  const ignored =
+    target === "prd"
+      ? heldVersions.filter((version) =>
+          catalog.some(
+            (migration) =>
+              migration.version === version && migration.scope === "rmt",
+          ),
+        )
+      : [];
   const warnings = [];
-  if (unknown.length) warnings.push(`History entries with no source file are left out of the guard: ${unknown.join(", ")}.`);
-  if (ignored.length) warnings.push(`RMT-only history entries are outside PRD's plan and remain untouched: ${ignored.join(", ")}.`);
+  if (unknown.length)
+    warnings.push(
+      `History entries with no source file are left out of the guard: ${unknown.join(", ")}.`,
+    );
+  if (ignored.length)
+    warnings.push(
+      `RMT-only history entries are outside PRD's plan and remain untouched: ${ignored.join(", ")}.`,
+    );
   const expected = versions.filter((version) => applied.has(version));
   const pending = migrations.filter(({ version }) => !applied.has(version));
   if (!pending.length) {
-    return { target, pending, expected, warnings, sql: `-- ${target.toUpperCase()} is up to date for its migration profile. No database changes.\n` };
+    return {
+      target,
+      pending,
+      expected,
+      warnings,
+      sql: `-- ${target.toUpperCase()} is up to date for its migration profile. No database changes.\n`,
+    };
   }
   const rule = `-- ${"-".repeat(73)}`;
   const first = pending[0].version;
@@ -122,19 +158,30 @@ export function buildCatchupSql(held, { target = "prd", catalog = readMigrationC
   return { target, pending, expected, warnings, sql };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (
+  process.argv[1] &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
   try {
-    const { values, positionals } = parseArgs({ options: { target: { type: "string", default: "prd" } }, allowPositionals: true });
-    if (positionals.length > 2) throw new Error("Expected applied versions and an output path.");
+    const { values, positionals } = parseArgs({
+      options: { target: { type: "string", default: "prd" } },
+      allowPositionals: true,
+    });
+    if (positionals.length > 2)
+      throw new Error("Expected applied versions and an output path.");
     const [held, out = "catchup.sql"] = positionals;
     const plan = buildCatchupSql(held, { target: values.target });
     for (const warning of plan.warnings) console.warn(warning);
     // Overwrite a requested stale output even for a no-op, so it cannot carry
     // an old store-only migration after the caller is told PRD is up to date.
     writeFileSync(out, plan.sql);
-    console.log(`${out}: ${plan.pending.length} pending ${plan.target.toUpperCase()} migrations`);
+    console.log(
+      `${out}: ${plan.pending.length} pending ${plan.target.toUpperCase()} migrations`,
+    );
   } catch (error) {
-    console.error(error instanceof Error ? error.message : "Could not build migration SQL.");
+    console.error(
+      error instanceof Error ? error.message : "Could not build migration SQL.",
+    );
     process.exitCode = 1;
   }
 }

@@ -66,7 +66,10 @@ const filterTeams = (teams: BaseballTeam[], filters: BaseballFilters) =>
 // first letter never uses D F I O Q U W Z, later ones never D F I O Q U.
 const POSTAL_FIRST = "[ABCEGHJ-NPRSTVXY]";
 const POSTAL_LETTER = "[ABCEGHJ-NPRSTV-Z]";
-const POSTAL_CODE = new RegExp(`^${POSTAL_FIRST}\\d${POSTAL_LETTER}[ -]?\\d${POSTAL_LETTER}\\d$`, "i");
+const POSTAL_CODE = new RegExp(
+  `^${POSTAL_FIRST}\\d${POSTAL_LETTER}[ -]?\\d${POSTAL_LETTER}\\d$`,
+  "i",
+);
 // Two to five characters of one, e.g. "V6" or "V6B 1A".
 const PARTIAL_POSTAL_CODE = new RegExp(
   `^${POSTAL_FIRST}\\d(?:${POSTAL_LETTER}(?:[ -]?(?:\\d${POSTAL_LETTER}?)?)?)?$`,
@@ -114,7 +117,8 @@ const getSeasonStats = (teams: BaseballTeam[]) => {
   return {
     teams: teams.length,
     states: codes.filter((code) => !isProvince(code)).length,
-    countries: new Set(codes.map((code) => (isProvince(code) ? "CA" : "US"))).size,
+    countries: new Set(codes.map((code) => (isProvince(code) ? "CA" : "US")))
+      .size,
     nights: new Set(teams.map((team) => team.gameDate.slice(0, 10))).size,
   };
 };
@@ -133,7 +137,9 @@ const getStateOptions = (teams: BaseballTeam[]) => {
   const codes = new Set<string>();
   teams.forEach((team) => {
     codes.add(team.state.toUpperCase());
-    (team.servesStates ?? []).forEach((state) => codes.add(state.toUpperCase()));
+    (team.servesStates ?? []).forEach((state) =>
+      codes.add(state.toUpperCase()),
+    );
   });
 
   const options = Array.from(codes)
@@ -145,7 +151,8 @@ const getStateOptions = (teams: BaseballTeam[]) => {
     // US states first, then provinces, each alphabetical.
     .sort(
       (a, b) =>
-        Number(a.province) - Number(b.province) || a.label.localeCompare(b.label),
+        Number(a.province) - Number(b.province) ||
+        a.label.localeCompare(b.label),
     );
 
   // Country headers only earn their place once both countries are listed.
@@ -195,9 +202,10 @@ const formatGameDate = (
 ) => {
   const [year, month, day] = date.slice(0, 10).split("-").map(Number);
   if (!year || !month || !day) return date;
-  return new Intl.DateTimeFormat("en-US", { ...options, timeZone: "UTC" }).format(
-    new Date(Date.UTC(year, month - 1, day)),
-  );
+  return new Intl.DateTimeFormat("en-US", {
+    ...options,
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, month - 1, day)));
 };
 
 /** "Jun 12 – Jul 10, 2027" from the announced game dates, or null with none. */
@@ -208,7 +216,11 @@ const getSeasonRange = (teams: BaseballTeam[]) => {
   const first = dates[0];
   const last = dates[dates.length - 1];
   if (first === last) {
-    return formatGameDate(first, { month: "long", day: "numeric", year: "numeric" });
+    return formatGameDate(first, {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
   }
 
   const sameYear = first.slice(0, 4) === last.slice(0, 4);
@@ -217,7 +229,11 @@ const getSeasonRange = (teams: BaseballTeam[]) => {
     day: "numeric",
     ...(sameYear ? {} : { year: "numeric" }),
   });
-  const end = formatGameDate(last, { month: "short", day: "numeric", year: "numeric" });
+  const end = formatGameDate(last, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
   return `${start} – ${end}`;
 };
 
@@ -228,7 +244,9 @@ const haversineMiles = (a: LatLon, b: LatLon) => {
   const dLon = toRadians(b.lon - a.lon);
   const h =
     Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRadians(a.lat)) * Math.cos(toRadians(b.lat)) * Math.sin(dLon / 2) ** 2;
+    Math.cos(toRadians(a.lat)) *
+      Math.cos(toRadians(b.lat)) *
+      Math.sin(dLon / 2) ** 2;
   return 2 * EARTH_RADIUS_MILES * Math.asin(Math.sqrt(h));
 };
 
@@ -243,7 +261,10 @@ const teamsNearPoint = (
   radius = ZIP_SEARCH_RADIUS_MILES,
 ): NearbyResult => {
   const withDistance = teams
-    .map((team) => ({ team, distance: haversineMiles(point, team.coordinates) }))
+    .map((team) => ({
+      team,
+      distance: haversineMiles(point, team.coordinates),
+    }))
     .sort((a, b) => a.distance - b.distance);
 
   const inRange = withDistance.filter((entry) => entry.distance <= radius);

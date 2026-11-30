@@ -111,11 +111,7 @@ export function TaskDetails({
       {(section === "all" || section === "work") && (
         <DetailGroup
           card={pageLayout}
-          header={
-            <MetaLabel as="h2">
-              Task work
-            </MetaLabel>
-          }
+          header={<MetaLabel as="h2">Task work</MetaLabel>}
         >
           <TaskChecklistPanel
             items={checklist.items}

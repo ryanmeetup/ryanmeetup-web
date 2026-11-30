@@ -11,5 +11,10 @@ export default defineConfig([
     // Packages have no pages directory for the rule to resolve links against.
     rules: { "@next/next/no-html-link-for-pages": "off" },
   },
-  globalIgnores(["apps/**", "**/node_modules/**", "**/.next*/**", "**/dist/**"]),
+  globalIgnores([
+    "apps/**",
+    "**/node_modules/**",
+    "**/.next*/**",
+    "**/dist/**",
+  ]),
 ]);

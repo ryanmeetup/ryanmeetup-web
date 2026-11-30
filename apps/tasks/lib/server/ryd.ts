@@ -385,15 +385,20 @@ export async function countUnhandledRydSubmitters(
   admin: SupabaseClient,
   options: RydGoogleReadOptions = {},
 ): Promise<number | null> {
-  const [settings, integration, linksResult, dismissedKeys] =
-    await Promise.all([
+  const [settings, integration, linksResult, dismissedKeys] = await Promise.all(
+    [
       loadRydSettings(admin),
       loadRydGoogleIntegration(),
       readRydLinks(admin),
       loadDismissedKeys(admin),
-    ]);
+    ],
+  );
   if (linksResult.error) throw linksResult.error;
-  const { sheet, submissions } = await loadSheet(integration, settings, options);
+  const { sheet, submissions } = await loadSheet(
+    integration,
+    settings,
+    options,
+  );
   if (sheet.status !== "ok") return null;
   const handled = new Set([
     ...dismissedKeys,

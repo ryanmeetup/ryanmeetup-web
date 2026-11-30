@@ -204,7 +204,10 @@ export function ChangelogEntryPageClient({
               )}
               className="group rounded-xl border border-black/10 bg-white/60 p-4 text-right transition hover:border-black/25 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-white/25 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
             >
-              <MetaLabel as="span" className="flex items-center justify-end gap-2">
+              <MetaLabel
+                as="span"
+                className="flex items-center justify-end gap-2"
+              >
                 Next release <FiArrowRight aria-hidden />
               </MetaLabel>
               <span className="mt-2 block text-sm font-semibold group-hover:underline">

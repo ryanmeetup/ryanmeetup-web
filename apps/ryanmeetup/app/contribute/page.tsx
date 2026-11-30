@@ -129,11 +129,7 @@ const ContributePage = async () => {
         </Text>
       </section>
 
-      <Card
-        variant="soft"
-        size="lg"
-        className="shadow-drop lg:p-10"
-      >
+      <Card variant="soft" size="lg" className="shadow-drop lg:p-10">
         <div className="space-y-4">
           <Heading className="text-3xl title sm:text-4xl" size="h2">
             Team & Skills
@@ -171,11 +167,7 @@ const ContributePage = async () => {
 
       <Divider margins="xl" />
 
-      <Card
-        variant="soft"
-        size="lg"
-        className="shadow-drop lg:p-10"
-      >
+      <Card variant="soft" size="lg" className="shadow-drop lg:p-10">
         <div className="space-y-6">
           <Heading className="text-3xl title sm:text-4xl" size="h2">
             Ways to Contribute

@@ -10,8 +10,7 @@ import type { ButtonHTMLAttributes, ComponentProps } from "react";
 
 export type DropdownPanelProps = ComponentProps<typeof Popover>;
 
-export type DropdownPanelButtonProps =
-  ButtonHTMLAttributes<HTMLButtonElement>;
+export type DropdownPanelButtonProps = ButtonHTMLAttributes<HTMLButtonElement>;
 
 export type DropdownPanelContentProps = Omit<
   ComponentProps<typeof PopoverPanel>,

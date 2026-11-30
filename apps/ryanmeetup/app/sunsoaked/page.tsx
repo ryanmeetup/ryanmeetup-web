@@ -5,7 +5,8 @@ const { metadata, RedirectPage } = createRedirectPage({
   url: "https://partiful.com/e/D0rd5gMOOWdwcXclkYro",
   metadata: {
     title: "Sun Soaked",
-    description: "RSVP to Ryan Meetup × Sun Soaked in Huntington Beach on September 12, 2026.",
+    description:
+      "RSVP to Ryan Meetup × Sun Soaked in Huntington Beach on September 12, 2026.",
     canonical: "/sunsoaked",
     image: {
       url: "/logos/sunny.png",

@@ -1,6 +1,6 @@
 // Components
-import NextLink from 'next/link';
-import { InstanceWordmark } from '@/components/global';
+import NextLink from "next/link";
+import { InstanceWordmark } from "@/components/global";
 
 export function TaskHeaderBrand() {
   return (

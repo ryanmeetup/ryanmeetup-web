@@ -34,10 +34,7 @@ describe("task list assignee filters", () => {
       [ryan],
     );
     expect(resolved.includedAssigneeTaskIds).toEqual(["shared"]);
-    expect(resolved.excludedAssigneeTaskIds).toEqual([
-      "shared",
-      "ryan-only",
-    ]);
+    expect(resolved.excludedAssigneeTaskIds).toEqual(["shared", "ryan-only"]);
     expect(resolved.assignedWithoutIncludedAssignee).toEqual(["ryan-only"]);
   });
 });

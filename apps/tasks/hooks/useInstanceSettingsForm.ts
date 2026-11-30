@@ -43,9 +43,9 @@ export function useInstanceSettingsForm({
 }) {
   const keys = fields.map((field) => field.key);
   const [draft, setDraft] = useState(() => draftForKeys(keys, overrides));
-  const [errors, setErrors] = useState<Partial<Record<InstanceTextKey, string>>>(
-    {},
-  );
+  const [errors, setErrors] = useState<
+    Partial<Record<InstanceTextKey, string>>
+  >({});
   const [saving, setSaving] = useState(false);
 
   const setField = useCallback((key: InstanceTextKey, value: string) => {

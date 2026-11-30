@@ -19,9 +19,7 @@ export function TaskPriorityBadge({
   size?: "compact" | "default";
 }) {
   const sizeClasses =
-    size === "compact"
-      ? "px-1.5 py-0.5 sm:px-2"
-      : "px-2 py-1";
+    size === "compact" ? "px-1.5 py-0.5 sm:px-2" : "px-2 py-1";
 
   return (
     <span

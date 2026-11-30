@@ -184,9 +184,7 @@ type Sponsor = {
   backerTier?: "community-backer" | "operations-partner" | "sustaining-partner";
   backerDescription?: string;
   partnershipType?:
-    | "Recurring Sponsor"
-    | "Featured Brand Partner"
-    | "Community Supporter";
+    "Recurring Sponsor" | "Featured Brand Partner" | "Community Supporter";
   darkModeImage: ContentfulImage;
   lightModeImage: ContentfulImage;
 };

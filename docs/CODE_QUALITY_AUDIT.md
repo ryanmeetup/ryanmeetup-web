@@ -216,12 +216,12 @@ production calls.
 
 The largest frontend hotspots are:
 
-| File | Approximate size | Responsibilities mixed together |
-| --- | ---: | --- |
-| `apps/tasks/components/calendar/CalendarPageClient.tsx` | 1,540 lines | Workspace state, month navigation, recurrence, Google loading and publishing, CRUD, filters, local storage, responsive calendar rendering, and multiple dialogs |
-| `apps/tasks/components/categories/CategoriesModal.tsx` | 1,250 lines | Create/edit state, access rules, owners, tags, colors, links, attachments, archive/delete, search, and complete modal rendering |
-| `apps/tasks/components/projects/ProjectsModal.tsx` | 1,086 lines | Create/edit state, access rules, owners, favorites, attachments, archive/delete, search, and rendering |
-| `apps/tasks/components/access/AccessPageClient.tsx` | 836 lines | Invitations, profile removal, group CRUD, membership, sorting, pagination, responsive team views, previews, and many dialogs |
+| File                                                    | Approximate size | Responsibilities mixed together                                                                                                                                 |
+| ------------------------------------------------------- | ---------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/tasks/components/calendar/CalendarPageClient.tsx` |      1,540 lines | Workspace state, month navigation, recurrence, Google loading and publishing, CRUD, filters, local storage, responsive calendar rendering, and multiple dialogs |
+| `apps/tasks/components/categories/CategoriesModal.tsx`  |      1,250 lines | Create/edit state, access rules, owners, tags, colors, links, attachments, archive/delete, search, and complete modal rendering                                 |
+| `apps/tasks/components/projects/ProjectsModal.tsx`      |      1,086 lines | Create/edit state, access rules, owners, favorites, attachments, archive/delete, search, and rendering                                                          |
+| `apps/tasks/components/access/AccessPageClient.tsx`     |        836 lines | Invitations, profile removal, group CRUD, membership, sorting, pagination, responsive team views, previews, and many dialogs                                    |
 
 File length alone is not the problem. These files combine state machines,
 network orchestration, normalization, optimistic updates, and several visual

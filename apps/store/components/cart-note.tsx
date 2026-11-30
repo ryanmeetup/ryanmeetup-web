@@ -10,7 +10,13 @@ import { useCart } from "./cart-provider";
  * field loses focus, and checkout waits for a save still pending. Shopify shows
  * it on the order; nothing here promises it reaches the package.
  */
-export function CartNote({ compact = false, className = "" }: { compact?: boolean; className?: string }) {
+export function CartNote({
+  compact = false,
+  className = "",
+}: {
+  compact?: boolean;
+  className?: string;
+}) {
   const { note, noteChanged, saveNote, setNote } = useCart();
   const id = useId();
   const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
@@ -45,8 +51,16 @@ export function CartNote({ compact = false, className = "" }: { compact?: boolea
         }}
         onBlur={() => void save()}
       />
-      <Text id={`${id}-status`} aria-live="polite" className="mt-2 text-xs text-black/70 dark:text-white/70">
-        {status === "saving" ? "Saving…" : status === "saved" ? "Saved. Ryan sees it with your order." : "Ryan sees it with your order."}
+      <Text
+        id={`${id}-status`}
+        aria-live="polite"
+        className="mt-2 text-xs text-black/70 dark:text-white/70"
+      >
+        {status === "saving"
+          ? "Saving…"
+          : status === "saved"
+            ? "Saved. Ryan sees it with your order."
+            : "Ryan sees it with your order."}
       </Text>
     </div>
   );

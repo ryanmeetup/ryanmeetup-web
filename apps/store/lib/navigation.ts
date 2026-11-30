@@ -1,7 +1,25 @@
 import { createElement } from "react";
 import type { NavRoute } from "@ryanmeetup/ui";
 import { FiInfo, FiMail, FiTag } from "react-icons/fi";
-import { FaAddressCard, FaBaby, FaBagShopping, FaBoxesStacked, FaBurger, FaFlag, FaHeart, FaHouse, FaIdBadge, FaMugHot, FaRecordVinyl, FaShirt, FaStar, FaStore, FaTableCellsLarge, FaThumbtack, FaUsers } from "react-icons/fa6";
+import {
+  FaAddressCard,
+  FaBaby,
+  FaBagShopping,
+  FaBoxesStacked,
+  FaBurger,
+  FaFlag,
+  FaHeart,
+  FaHouse,
+  FaIdBadge,
+  FaMugHot,
+  FaRecordVinyl,
+  FaShirt,
+  FaStar,
+  FaStore,
+  FaTableCellsLarge,
+  FaThumbtack,
+  FaUsers,
+} from "react-icons/fa6";
 import { PiBaseballCapFill, PiHoodieFill } from "react-icons/pi";
 import type { IconType } from "react-icons";
 import { getCatalogCollection, getCollectionPath } from "./catalog-collections";
@@ -43,7 +61,8 @@ export const storeNavigation = [
   {
     href: "/reviews",
     label: "Reviews",
-    description: "What Ryans (and the people who love them) say about the goods.",
+    description:
+      "What Ryans (and the people who love them) say about the goods.",
     icon: FaStar,
   },
   {
@@ -54,15 +73,27 @@ export const storeNavigation = [
   },
 ] as const;
 
-export type StoreMenu = Extract<(typeof storeNavigation)[number], { menu: string }>["menu"];
+export type StoreMenu = Extract<
+  (typeof storeNavigation)[number],
+  { menu: string }
+>["menu"];
 
 /** Canonical page paths own their menu; duplicate shortcut links do not. */
-export function getStoreNavigationSelection(pathname: string, productSection: string | null) {
+export function getStoreNavigationSelection(
+  pathname: string,
+  productSection: string | null,
+) {
   // Only products need a page-supplied department. Ignore a departing product's
   // claim on other routes while React cleans up its effect during navigation.
-  const path = pathname.startsWith("/products/") && productSection ? productSection : pathname;
-  const menu = storeNavigation.find((item) => "menu" in item &&
-    (path === `/${item.menu}` || path.startsWith(`/${item.menu}/`)));
+  const path =
+    pathname.startsWith("/products/") && productSection
+      ? productSection
+      : pathname;
+  const menu = storeNavigation.find(
+    (item) =>
+      "menu" in item &&
+      (path === `/${item.menu}` || path.startsWith(`/${item.menu}/`)),
+  );
   return { path, menu: menu && "menu" in menu ? menu.menu : null };
 }
 
@@ -96,13 +127,20 @@ const garmentIcons: Record<string, IconType> = {
   flags: FaFlag,
 };
 
-export type StoreMenuCollection = Pick<CollectionSummary, "handle" | "title" | "description">;
+export type StoreMenuCollection = Pick<
+  CollectionSummary,
+  "handle" | "title" | "description"
+>;
 
 /** RY-Ds and featured Shopify collections, then Shop All; type pages have their own links. */
-export function getCollectionMenuRoutes(collections: StoreMenuCollection[]): NavRoute[] {
+export function getCollectionMenuRoutes(
+  collections: StoreMenuCollection[],
+): NavRoute[] {
   const shopAll = getCatalogCollection("all");
   const ryd = findGarment("accessories", "ryd");
-  const featured = collections.filter(({ handle }) => handle !== "ryd" && !getCatalogCollection(handle));
+  const featured = collections.filter(
+    ({ handle }) => handle !== "ryd" && !getCatalogCollection(handle),
+  );
   return [
     ...(ryd ? [ryd] : []),
     ...featured,
@@ -122,17 +160,22 @@ export type StockedGarments = Record<string, readonly string[]> | null;
  * A type page's garment groupings, each linking to its own page, then the whole type page.
  * Pass `stocked` to leave out groupings with nothing in them, such as a sold-out door mat.
  */
-export function getDepartmentMenuRoutes(department: string, stocked: StockedGarments = null): NavRoute[] {
+export function getDepartmentMenuRoutes(
+  department: string,
+  stocked: StockedGarments = null,
+): NavRoute[] {
   const page = getCatalogCollection(department);
   if (!page) return [];
   const inStock = stocked?.[department];
   return [
-    ...(garmentsByDepartment[department] ?? []).filter(({ handle }) => !inStock || inStock.includes(handle)).map(({ handle, title, description }) => ({
-      href: getGarmentPath(department, handle),
-      text: title,
-      description,
-      icon: getGarmentIcon(department, handle),
-    })),
+    ...(garmentsByDepartment[department] ?? [])
+      .filter(({ handle }) => !inStock || inStock.includes(handle))
+      .map(({ handle, title, description }) => ({
+        href: getGarmentPath(department, handle),
+        text: title,
+        description,
+        icon: getGarmentIcon(department, handle),
+      })),
     {
       href: getCollectionPath(department),
       text: `Shop All ${page.title}`,
@@ -142,10 +185,20 @@ export function getDepartmentMenuRoutes(department: string, stocked: StockedGarm
   ];
 }
 
-export function getGarmentIcon(department: string, handle: string, className = "shrink-0") {
-  return createElement(garmentIcons[handle] ?? collectionIcons[department] ?? FaBoxesStacked, { "aria-hidden": true, className });
+export function getGarmentIcon(
+  department: string,
+  handle: string,
+  className = "shrink-0",
+) {
+  return createElement(
+    garmentIcons[handle] ?? collectionIcons[department] ?? FaBoxesStacked,
+    { "aria-hidden": true, className },
+  );
 }
 
 export function getStoreCollectionIcon(handle: string) {
-  return createElement(collectionIcons[handle] ?? FaBoxesStacked, { "aria-hidden": true, className: "shrink-0" });
+  return createElement(collectionIcons[handle] ?? FaBoxesStacked, {
+    "aria-hidden": true,
+    className: "shrink-0",
+  });
 }

@@ -22,14 +22,20 @@ const config = () => {
   const space = process.env.CONTENTFUL_SPACE_ID?.trim();
   const token = process.env.CONTENTFUL_MANAGEMENT_TOKEN?.trim();
   if (!space || !token) {
-    throw new Error("CONTENTFUL_SPACE_ID and CONTENTFUL_MANAGEMENT_TOKEN are required");
+    throw new Error(
+      "CONTENTFUL_SPACE_ID and CONTENTFUL_MANAGEMENT_TOKEN are required",
+    );
   }
   return { space, token };
 };
 
 const cma = async <T>(
   path: string,
-  init: { method?: string; body?: unknown; headers?: Record<string, string> } = {},
+  init: {
+    method?: string;
+    body?: unknown;
+    headers?: Record<string, string>;
+  } = {},
 ): Promise<T> => {
   const { space, token } = config();
   const response = await fetch(
@@ -97,7 +103,10 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  * Upload the cover image from its Partiful URL and publish the asset, so the
  * draft entry links to an image the site can show once the entry is published.
  */
-const createCoverAsset = async (title: string, image: NonNullable<EventDraft["image"]>) => {
+const createCoverAsset = async (
+  title: string,
+  image: NonNullable<EventDraft["image"]>,
+) => {
   const created = await cma<CmaAsset>("/assets", {
     method: "POST",
     body: {
@@ -128,7 +137,9 @@ const createCoverAsset = async (title: string, image: NonNullable<EventDraft["im
       return id;
     }
   }
-  throw new Error(`Contentful did not finish processing the cover for "${title}"`);
+  throw new Error(
+    `Contentful did not finish processing the cover for "${title}"`,
+  );
 };
 
 /** Create an unpublished `event` entry; empty optional values are left out. */

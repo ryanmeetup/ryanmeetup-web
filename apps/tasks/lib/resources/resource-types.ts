@@ -7,12 +7,7 @@ export type ResourceLink = {
 export type ProjectLink = ResourceLink;
 
 export type ProjectStatus =
-  | "discovery"
-  | "queued"
-  | "active"
-  | "complete"
-  | "paused"
-  | "dropped";
+  "discovery" | "queued" | "active" | "complete" | "paused" | "dropped";
 
 export type Category = {
   id: string;

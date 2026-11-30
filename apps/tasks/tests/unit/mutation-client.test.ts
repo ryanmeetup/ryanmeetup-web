@@ -1,8 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  mutate,
-  parseMutationResponse,
-} from "@/lib/mutation-client";
+import { mutate, parseMutationResponse } from "@/lib/mutation-client";
 
 describe("mutation responses", () => {
   afterEach(() => {
@@ -46,9 +43,9 @@ describe("mutation responses", () => {
   });
 
   it("adds JSON content type without overwriting caller headers", async () => {
-    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      Response.json({ saved: true }),
-    );
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(Response.json({ saved: true }));
 
     await mutate("/api/example", {
       method: "POST",
@@ -68,9 +65,9 @@ describe("mutation responses", () => {
   });
 
   it("lets the runtime set a multipart boundary for FormData", async () => {
-    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      Response.json({ saved: true }),
-    );
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(Response.json({ saved: true }));
     const body = new FormData();
     body.set("name", "Ryan");
 

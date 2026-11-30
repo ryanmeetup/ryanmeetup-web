@@ -26,7 +26,10 @@ const authorized = (request: NextRequest) => {
  */
 export async function GET(request: NextRequest) {
   if (!authorized(request)) {
-    return Response.json({ error: "Unauthorized." }, { status: 401, headers: noStore });
+    return Response.json(
+      { error: "Unauthorized." },
+      { status: 401, headers: noStore },
+    );
   }
   const dryRun = request.nextUrl.searchParams.get("dryRun") === "1";
 

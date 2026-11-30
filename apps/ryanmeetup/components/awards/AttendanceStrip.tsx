@@ -109,7 +109,9 @@ const AttendanceStrip = (props: AttendanceStripProps) => {
               </>
             }
           >
-            <span className={`${cellShape} ${cellStyles[getCellState(cell)]}`} />
+            <span
+              className={`${cellShape} ${cellStyles[getCellState(cell)]}`}
+            />
           </Tooltip>
         ))}
       </div>

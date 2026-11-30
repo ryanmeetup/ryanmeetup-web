@@ -141,22 +141,33 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
           error?: string;
         };
         if (!response.ok || body.lat === undefined || body.lon === undefined) {
-          setGeocode({ zip: urlZip, error: body.error ?? "We couldn't find that code." });
+          setGeocode({
+            zip: urlZip,
+            error: body.error ?? "We couldn't find that code.",
+          });
           return;
         }
-        setGeocode({ zip: urlZip, point: { lat: body.lat, lon: body.lon }, label: body.label });
+        setGeocode({
+          zip: urlZip,
+          point: { lat: body.lat, lon: body.lon },
+          label: body.label,
+        });
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         console.error(error);
-        setGeocode({ zip: urlZip, error: "Location search isn't available right now." });
+        setGeocode({
+          zip: urlZip,
+          error: "Location search isn't available right now.",
+        });
       });
 
     return () => controller.abort();
   }, [urlZip]);
 
   // Only trust a lookup for the zip that's actually in the URL.
-  const activeGeocode = geocode?.zip === urlZip && isValidZip(urlZip) ? geocode : null;
+  const activeGeocode =
+    geocode?.zip === urlZip && isValidZip(urlZip) ? geocode : null;
   const pendingQuery = getSearchQuery(searchInput);
   const typedPartialZip = pendingQuery === null;
   const isPending =
@@ -182,7 +193,10 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
     if (activeGeocode?.point) {
       return teamsNearPoint(filtered, activeGeocode.point);
     }
-    return { results: sortByDate(filtered).map((entry) => ({ team: entry })), outOfRange: false };
+    return {
+      results: sortByDate(filtered).map((entry) => ({ team: entry })),
+      outOfRange: false,
+    };
   }, [activeGeocode, city, date, state, team, teams, textQuery]);
 
   const parsedPerPage = Number.parseInt(perPageParam, 10);
@@ -224,7 +238,8 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
       return `Near ${getStateName(state)}`;
     }
     if (city !== ALL && toCitySlug(entry.city) !== city) {
-      const label = cityOptions.find((option) => option.value === city)?.label ?? city;
+      const label =
+        cityOptions.find((option) => option.value === city)?.label ?? city;
       return `Near ${label}`;
     }
     return undefined;
@@ -314,27 +329,44 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
             onChange={setDate}
           />
           {hasFilters && (
-            <ClearFiltersButton onClick={clearFilters} className="col-span-2 justify-self-start" />
+            <ClearFiltersButton
+              onClick={clearFilters}
+              className="col-span-2 justify-self-start"
+            />
           )}
         </div>
 
         {zipStatus && (
-          <p role="status" className="text-sm text-black/70 xl:basis-full dark:text-white/70">
+          <p
+            role="status"
+            className="text-sm text-black/70 xl:basis-full dark:text-white/70"
+          >
             {zipStatus}
           </p>
         )}
       </div>
 
       <div className="grid gap-6 xl:grid-cols-2 xl:items-start">
-        <PendingResults pending={isPending} label="Finding nearby teams" surface="page">
+        <PendingResults
+          pending={isPending}
+          label="Finding nearby teams"
+          surface="page"
+        >
           {results.length === 0 ? (
             <EmptyState message="No teams match those filters yet." />
           ) : (
             <div id="find-results" className="scroll-mt-28 space-y-4">
-              <ul className="space-y-4" aria-label={`${results.length} ${results.length === 1 ? "team" : "teams"}`}>
+              <ul
+                className="space-y-4"
+                aria-label={`${results.length} ${results.length === 1 ? "team" : "teams"}`}
+              >
                 {pagedResults.map(({ team: entry, distance }) => (
                   <li key={entry.slug}>
-                    <TeamCard team={entry} distance={distance} servesNote={servesNoteFor(entry)} />
+                    <TeamCard
+                      team={entry}
+                      distance={distance}
+                      servesNote={servesNoteFor(entry)}
+                    />
                   </li>
                 ))}
               </ul>

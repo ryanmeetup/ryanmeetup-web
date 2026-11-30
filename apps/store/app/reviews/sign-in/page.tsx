@@ -34,13 +34,22 @@ type Props = { searchParams: Promise<{ problem?: string }> };
 /** Where a failed review sign-in lands, instead of a raw error response. */
 export default async function SignInProblemPage({ searchParams }: Props) {
   const { problem } = await searchParams;
-  const { title, body } = copy[problem === "blocked" || problem === "unavailable" || problem === "busy" ? problem : "expired"];
+  const { title, body } =
+    copy[
+      problem === "blocked" || problem === "unavailable" || problem === "busy"
+        ? problem
+        : "expired"
+    ];
   return (
     <main className="store-container py-12 sm:py-16">
       <div className="mx-auto max-w-3xl space-y-4">
-        <Heading size="h1" className="text-4xl sm:text-5xl">{title}</Heading>
+        <Heading size="h1" className="text-4xl sm:text-5xl">
+          {title}
+        </Heading>
         <Text>{body}</Text>
-        <Button.Link href="/" size="md" className="w-full sm:w-auto">Back to the store</Button.Link>
+        <Button.Link href="/" size="md" className="w-full sm:w-auto">
+          Back to the store
+        </Button.Link>
       </div>
     </main>
   );

@@ -51,9 +51,9 @@ test("completed projects leave Current for Closed, with no archive step", async 
   await expect(
     results.getByText("Finished launch", { exact: true }),
   ).toBeVisible();
-  await expect(
-    results.getByRole("button", { name: /^Archive / }),
-  ).toHaveCount(0);
+  await expect(results.getByRole("button", { name: /^Archive / })).toHaveCount(
+    0,
+  );
   await expect(filters.getByRole("button", { name: "Archived" })).toHaveCount(
     0,
   );
@@ -64,9 +64,7 @@ test("old archived links open the Closed view", async ({ page, baseURL }) => {
   await page.goto("/projects?project-status=archived");
 
   await expect(
-    page
-      .getByLabel("Filter projects")
-      .getByRole("button", { name: "Closed" }),
+    page.getByLabel("Filter projects").getByRole("button", { name: "Closed" }),
   ).toHaveAttribute("aria-pressed", "true");
 });
 

@@ -21,16 +21,16 @@ try {
   const sqlPath = path.join(directory, "ryd-contract.sql");
   // Keep function creation and every simulated drift inside the test rollback.
   const definition = migration.slice(
-    migration.indexOf("create or replace function public.ryd_contract_health()"),
+    migration.indexOf(
+      "create or replace function public.ryd_contract_health()",
+    ),
     migration.indexOf("notify pgrst"),
   );
   await writeFile(
     sqlPath,
     fixture
       .replace("-- APPLY_RYD_CONTRACT_MIGRATION", () => definition)
-      .replace("-- APPLY_RYD_READ_ACCESS_MIGRATION", () =>
-        definition,
-      ),
+      .replace("-- APPLY_RYD_READ_ACCESS_MIGRATION", () => definition),
   );
   const result = spawnSync(
     "supabase",

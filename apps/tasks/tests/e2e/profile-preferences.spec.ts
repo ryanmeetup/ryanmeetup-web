@@ -75,13 +75,19 @@ test("uses a changed form layout for New task without a hard refresh", async ({
     has: page.getByRole("heading", { name: "Preferences" }),
   });
   await expect(preferences).toHaveAttribute("aria-busy", "true");
-  await expect(page.getByRole("status").filter({ hasText: "Saving preferences" })).toBeVisible();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Saving preferences" }),
+  ).toBeVisible();
   await expect(page.getByRole("button", { name: "Rows" })).toBeDisabled();
-  await expect(page.getByText("Form layout set to Always a full page.")).toHaveCount(0);
+  await expect(
+    page.getByText("Form layout set to Always a full page."),
+  ).toHaveCount(0);
   finishSave();
 
   await expect(preferences).toHaveAttribute("aria-busy", "false");
-  await expect(page.getByText("Form layout set to Always a full page.")).toBeVisible();
+  await expect(
+    page.getByText("Form layout set to Always a full page."),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Create new" }).click();
   const newTask = page.getByRole("menuitem", { name: "New task" });
   await expect(newTask).toHaveCount(1);
@@ -98,11 +104,15 @@ test("confirms a browser preference immediately", async ({ page }) => {
   await page.getByRole("button", { name: "Rows" }).click();
   await page.getByRole("option", { name: "25" }).click();
 
-  await expect(page.getByText("Default rows per page set to 25.")).toBeVisible();
+  await expect(
+    page.getByText("Default rows per page set to 25."),
+  ).toBeVisible();
   await expect(page.getByRole("button", { name: "Rows" })).toContainText("25");
 });
 
-test("aligns preference selectors to matching card bottoms", async ({ page }) => {
+test("aligns preference selectors to matching card bottoms", async ({
+  page,
+}) => {
   await signIn(page);
   await page.goto("/profile");
 
@@ -152,8 +162,7 @@ test("keeps equal page margins around profile fields on mobile", async ({
   expect(Math.abs(leftMargin - rightMargin)).toBeLessThanOrEqual(1);
 
   const preferencesLeftMargin = preferencesBox.x;
-  const preferencesRightMargin =
-    390 - preferencesBox.x - preferencesBox.width;
+  const preferencesRightMargin = 390 - preferencesBox.x - preferencesBox.width;
   expect(preferencesLeftMargin).toBeGreaterThanOrEqual(16);
   expect(
     Math.abs(preferencesLeftMargin - preferencesRightMargin),

@@ -21,26 +21,72 @@
     }
   },
   "tools": [
-    { "name": "get_workspace_overview", "description": "Read workspace catalogs, data counts, and integration summary." },
-    { "name": "search_workspace", "description": "Search tasks, notes, projects, categories, and contacts." },
-    { "name": "list_tasks", "description": "List and filter tasks, including archived work when requested." },
-    { "name": "get_task", "description": "Read one task with comments, checklist, activity, and attachment metadata." },
+    {
+      "name": "get_workspace_overview",
+      "description": "Read workspace catalogs, data counts, and integration summary."
+    },
+    {
+      "name": "search_workspace",
+      "description": "Search tasks, notes, projects, categories, and contacts."
+    },
+    {
+      "name": "list_tasks",
+      "description": "List and filter tasks, including archived work when requested."
+    },
+    {
+      "name": "get_task",
+      "description": "Read one task with comments, checklist, activity, and attachment metadata."
+    },
     { "name": "list_notes", "description": "List workspace notes." },
     { "name": "get_note", "description": "Read one note and its comments." },
-    { "name": "list_comments", "description": "List task and note comments with their author and parent context." },
+    {
+      "name": "list_comments",
+      "description": "List task and note comments with their author and parent context."
+    },
     { "name": "list_activity", "description": "Read task activity history." },
-    { "name": "list_calendar_events", "description": "Read workspace calendar events." },
+    {
+      "name": "list_calendar_events",
+      "description": "Read workspace calendar events."
+    },
     { "name": "list_projects", "description": "List projects." },
-    { "name": "get_project", "description": "Read a project with tasks, owners, grants, and attachments." },
+    {
+      "name": "get_project",
+      "description": "Read a project with tasks, owners, grants, and attachments."
+    },
     { "name": "list_categories", "description": "List work categories." },
-    { "name": "get_category", "description": "Read a category with tasks, owners, grants, and attachments." },
-    { "name": "list_contacts", "description": "Read the contacts directory and its people." },
-    { "name": "get_work_metrics", "description": "Calculate throughput, aging, workload, and cycle-time evidence." },
-    { "name": "list_governance_activity", "description": "Read owner-only audit and access-control records." },
-    { "name": "get_ryd_sales_insights", "description": "Profile RY-D buyers and revenue by name, email type, gifts, and form answers." },
-    { "name": "list_ryd_orders", "description": "List RY-D orders with verification status and linked form answers." }
+    {
+      "name": "get_category",
+      "description": "Read a category with tasks, owners, grants, and attachments."
+    },
+    {
+      "name": "list_contacts",
+      "description": "Read the contacts directory and its people."
+    },
+    {
+      "name": "get_work_metrics",
+      "description": "Calculate throughput, aging, workload, and cycle-time evidence."
+    },
+    {
+      "name": "list_governance_activity",
+      "description": "Read owner-only audit and access-control records."
+    },
+    {
+      "name": "get_ryd_sales_insights",
+      "description": "Profile RY-D buyers and revenue by name, email type, gifts, and form answers."
+    },
+    {
+      "name": "list_ryd_orders",
+      "description": "List RY-D orders with verification status and linked form answers."
+    }
   ],
-  "keywords": ["tasks", "notes", "productivity", "analytics", "sales", "read-only"],
+  "keywords": [
+    "tasks",
+    "notes",
+    "productivity",
+    "analytics",
+    "sales",
+    "read-only"
+  ],
   "compatibility": {
     "claude_desktop": ">=1.0.0",
     "platforms": ["darwin", "win32", "linux"],

@@ -1,8 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import type {
-  Category,
-  CategoryOwner,
-} from "@/lib/resources/resource-types";
+import type { Category, CategoryOwner } from "@/lib/resources/resource-types";
 import type { TaskCategory } from "@/lib/tasks/task-types";
 import type {
   AccessPreview,

@@ -6,5 +6,13 @@ export default defineConfig([
   ...nextVitals,
   ...nextTypeScript,
   // Playwright and preview builds each use their own .next-* directory (see NEXT_DIST_DIR).
-  globalIgnores([".next/**", ".next-*/**", "out/**", "build/**", "test-results*/**", "playwright-report/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    ".next-*/**",
+    "out/**",
+    "build/**",
+    "test-results*/**",
+    "playwright-report/**",
+    "next-env.d.ts",
+  ]),
 ]);

@@ -6,7 +6,15 @@
 // in every worker, so requiring this from the config covers all of them.
 const path = require("node:path");
 
-const imageExtensions = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".svg"];
+const imageExtensions = [
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".gif",
+  ".webp",
+  ".avif",
+  ".svg",
+];
 
 for (const extension of imageExtensions) {
   require.extensions[extension] = (module, filename) => {

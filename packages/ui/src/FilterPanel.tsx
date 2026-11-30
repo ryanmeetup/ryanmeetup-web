@@ -79,7 +79,11 @@ const FilterPanel = ({
       )}
       {summary && (
         // Hidden from the name so the toggle stays "Filters"; it is the description instead.
-        <span id={summaryId} aria-hidden className={`${headerActions ? "" : "ml-auto"} whitespace-nowrap font-medium`}>
+        <span
+          id={summaryId}
+          aria-hidden
+          className={`${headerActions ? "" : "ml-auto"} whitespace-nowrap font-medium`}
+        >
           {summary}
         </span>
       )}

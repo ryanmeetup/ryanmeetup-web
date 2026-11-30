@@ -5,15 +5,23 @@ import { FiEdit2 } from "react-icons/fi";
 import { WriteReviewRoute } from "@/components/review-route";
 import { getCustomReviewAccessByProduct } from "@/lib/custom-review-access";
 import { decodeRouteHandle } from "@/lib/handles";
-import { buildPageMetadata, DEFAULT_IMAGE, toMetadataImage } from "@/lib/metadata";
+import {
+  buildPageMetadata,
+  DEFAULT_IMAGE,
+  toMetadataImage,
+} from "@/lib/metadata";
 import { StoreHomeIcon, StoreProductIcon } from "@/lib/navigation";
 import { reviewRouteHref } from "@/lib/review-links";
 import { getCanonicalProductHrefs, getProduct } from "@/lib/shopify";
 
 type Query = { order?: string | string[]; from?: string | string[] };
-type Props = { params: Promise<{ handle: string }>; searchParams: Promise<Query> };
+type Props = {
+  params: Promise<{ handle: string }>;
+  searchParams: Promise<Query>;
+};
 
-const single = (value: string | string[] | undefined) => typeof value === "string" ? value : undefined;
+const single = (value: string | string[] | undefined) =>
+  typeof value === "string" ? value : undefined;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const handle = decodeRouteHandle((await params).handle);
@@ -23,7 +31,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `Review ${product.title}`,
     description: `Tell the other Ryans how the ${product.title} fits, feels, and holds up.`,
     canonical: reviewRouteHref(product.handle),
-    image: product.featuredImage ? toMetadataImage(product.featuredImage, product.title) : DEFAULT_IMAGE,
+    image: product.featuredImage
+      ? toMetadataImage(product.featuredImage, product.title)
+      : DEFAULT_IMAGE,
     robots: { index: false, follow: false },
   });
 }
@@ -45,28 +55,60 @@ export default async function WriteReviewPage({ params, searchParams }: Props) {
   const order = single(query.order);
   const fromMine = single(query.from) === "mine";
   // A renamed product keeps the requested order and return.
-  if (product.handle !== handle) permanentRedirect(reviewRouteHref(product.handle, { order, from: fromMine ? "mine" : undefined }));
+  if (product.handle !== handle)
+    permanentRedirect(
+      reviewRouteHref(product.handle, {
+        order,
+        from: fromMine ? "mine" : undefined,
+      }),
+    );
   // A multi-design listing has no reviews of its own; each design does, on the listing page.
   if (product.designs) redirect(`/products/${product.handle}#reviews`);
 
-  const path = reviewRouteHref(product.handle, { order, from: fromMine ? "mine" : undefined });
+  const path = reviewRouteHref(product.handle, {
+    order,
+    from: fromMine ? "mine" : undefined,
+  });
   const [access, canonicalHref] = await Promise.all([
-    getCustomReviewAccessByProduct([product], path).then((entries) => entries[product.id]),
+    getCustomReviewAccessByProduct([product], path).then(
+      (entries) => entries[product.id],
+    ),
     getCanonicalProductHrefs([product]),
   ]);
   const productHref = canonicalHref(product);
   // One purchase in the named order is preselected; several in it leave the choice to the buyer.
-  const inOrder = order && access.status === "ready"
-    ? access.purchases.filter((purchase) => purchase.orderLabel?.replace(/^#/, "") === order.replace(/^#/, "")) : [];
+  const inOrder =
+    order && access.status === "ready"
+      ? access.purchases.filter(
+          (purchase) =>
+            purchase.orderLabel?.replace(/^#/, "") === order.replace(/^#/, ""),
+        )
+      : [];
 
   return (
     <main className="store-container space-y-8 py-10 sm:py-14">
       {/* The trail is where the form sits, whichever page opened it; Cancel and the confirmation retrace the buyer's steps. */}
-      <Breadcrumbs variant="compact" crumbs={[
-        { href: "/", title: "Store", icon: <StoreHomeIcon aria-hidden className="shrink-0" /> },
-        { href: productHref, title: product.title, icon: <StoreProductIcon aria-hidden className="shrink-0" /> },
-        { href: path, title: "Write a review", current: true, icon: <FiEdit2 aria-hidden className="shrink-0" /> },
-      ]} />
+      <Breadcrumbs
+        variant="compact"
+        crumbs={[
+          {
+            href: "/",
+            title: "Store",
+            icon: <StoreHomeIcon aria-hidden className="shrink-0" />,
+          },
+          {
+            href: productHref,
+            title: product.title,
+            icon: <StoreProductIcon aria-hidden className="shrink-0" />,
+          },
+          {
+            href: path,
+            title: "Write a review",
+            current: true,
+            icon: <FiEdit2 aria-hidden className="shrink-0" />,
+          },
+        ]}
+      />
       <WriteReviewRoute
         access={access}
         product={product}

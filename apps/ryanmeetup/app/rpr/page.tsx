@@ -5,7 +5,8 @@ const { metadata, RedirectPage } = createRedirectPage({
   url: "https://partiful.com/e/MsDK4dptZTsLD7Cod8LA",
   metadata: {
     title: "RSVP to Ready Player Ryan",
-    description: "RSVP to Ready Player Ryan in Orange, California on September 11, 2026.",
+    description:
+      "RSVP to Ready Player Ryan in Orange, California on September 11, 2026.",
     canonical: "/rpr",
     image: {
       url: "/dnb.PNG",
@@ -20,7 +21,7 @@ const { metadata, RedirectPage } = createRedirectPage({
       "ryan meetup california",
       "ryan meetup los angeles",
       "ryan meetup la",
-      "free ryan meetup"
+      "free ryan meetup",
     ],
   },
 });

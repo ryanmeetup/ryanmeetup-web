@@ -23,14 +23,25 @@ export type WallTile = {
 const STEP_MS = 4000;
 
 const prefersReducedMotion = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * A grid of photo tiles that each crossfade through their own photos. Pointing at or
  * focusing inside the wall (including whatever sits over it) pauses it, and reduced motion
  * keeps every tile on its first photo.
  */
-export function PhotoWall({ tiles, className, wrapperClassName, children }: { tiles: WallTile[]; className?: string; wrapperClassName?: string; children?: ReactNode }) {
+export function PhotoWall({
+  tiles,
+  className,
+  wrapperClassName,
+  children,
+}: {
+  tiles: WallTile[];
+  className?: string;
+  wrapperClassName?: string;
+  children?: ReactNode;
+}) {
   const [active, setActive] = useState(() => tiles.map(() => 0));
   // How far each tile has got, so later photos load just before they're needed, not with the page.
   const [reached, setReached] = useState(() => tiles.map(() => 0));
@@ -41,7 +52,12 @@ export function PhotoWall({ tiles, className, wrapperClassName, children }: { ti
     // with six photos shows them all in the same lap as a tile with two.
     const cycling = tiles
       .flatMap((tile, index) =>
-        tile.photos.length > 1 ? tile.photos.map((_, turn) => ({ index, at: (turn + 0.5) / tile.photos.length })) : [],
+        tile.photos.length > 1
+          ? tile.photos.map((_, turn) => ({
+              index,
+              at: (turn + 0.5) / tile.photos.length,
+            }))
+          : [],
       )
       .sort((a, b) => a.at - b.at || a.index - b.index)
       .map(({ index }) => index);
@@ -50,8 +66,18 @@ export function PhotoWall({ tiles, className, wrapperClassName, children }: { ti
     const timer = window.setInterval(() => {
       const tile = cycling[turn % cycling.length];
       turn += 1;
-      setActive((current) => current.map((photo, index) => (index === tile ? (photo + 1) % tiles[index].photos.length : photo)));
-      setReached((current) => current.map((count, index) => (index === tile ? Math.min(count + 1, tiles[index].photos.length - 1) : count)));
+      setActive((current) =>
+        current.map((photo, index) =>
+          index === tile ? (photo + 1) % tiles[index].photos.length : photo,
+        ),
+      );
+      setReached((current) =>
+        current.map((count, index) =>
+          index === tile
+            ? Math.min(count + 1, tiles[index].photos.length - 1)
+            : count,
+        ),
+      );
     }, STEP_MS);
     return () => window.clearInterval(timer);
   }, [tiles, paused]);
@@ -61,16 +87,24 @@ export function PhotoWall({ tiles, className, wrapperClassName, children }: { ti
       className={`relative ${wrapperClassName ?? ""}`}
       // Only a real mouse pauses on hover: a tap fires an enter with no leave, which would stop
       // the wall for good on a phone.
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") setPaused(true); }}
-      onPointerLeave={(event) => { if (event.pointerType === "mouse") setPaused(false); }}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setPaused(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") setPaused(false);
+      }}
       onFocus={() => setPaused(true)}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setPaused(false);
       }}
     >
       <div className={className}>
         {tiles.map(({ photos, className: tileClassName, sizes }, tileIndex) => (
-          <div key={photos[0].src} className={`relative overflow-hidden ${tileClassName}`}>
+          <div
+            key={photos[0].src}
+            className={`relative overflow-hidden ${tileClassName}`}
+          >
             {photos.map(({ src, alt, objectPosition }, photoIndex) => {
               // Mount the photo on screen and the one after it, so the next fade has something loaded.
               if (photoIndex > reached[tileIndex] + 1) return null;

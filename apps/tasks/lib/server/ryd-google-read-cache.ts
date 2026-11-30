@@ -46,12 +46,16 @@ export function createRydGoogleReadCache<T>({
         // Evict only completed reads: changing settings must not interrupt a
         // different request. At capacity a new read runs without retention.
         if (entries.size >= maxEntries) {
-          const oldest = [...entries].find(([, candidate]) => candidate.settled);
+          const oldest = [...entries].find(
+            ([, candidate]) => candidate.settled,
+          );
           if (oldest) remove(...oldest);
         }
         const created: Entry = {
           controller: new AbortController(),
-          promise: Promise.resolve().then(() => load(created.controller.signal)),
+          promise: Promise.resolve().then(() =>
+            load(created.controller.signal),
+          ),
           settled: false,
           waiters: 0,
           expiresAt: 0,

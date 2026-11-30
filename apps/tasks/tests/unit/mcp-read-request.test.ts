@@ -33,7 +33,9 @@ describe("MCP read request parsing", () => {
 
   it("caps the request body before parsing it", async () => {
     const result = await readMcpRequest(
-      request(JSON.stringify({ action: "list_tasks", padding: "x".repeat(33_000) })),
+      request(
+        JSON.stringify({ action: "list_tasks", padding: "x".repeat(33_000) }),
+      ),
     );
     expect("response" in result && result.response.status).toBe(413);
   });

@@ -39,9 +39,6 @@ describe("editTaskDraft", () => {
     });
     expect(changedDraft.start_date).toBe(task.start_date);
     expect(changedDraft.due_time).toBe(task.due_time);
-    expect(changedDraft.assignee_ids).toEqual([
-      "assignee-1",
-      "assignee-2",
-    ]);
+    expect(changedDraft.assignee_ids).toEqual(["assignee-1", "assignee-2"]);
   });
 });

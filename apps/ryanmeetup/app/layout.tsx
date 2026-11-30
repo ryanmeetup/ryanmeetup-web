@@ -28,7 +28,12 @@ export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: "Wanna meet other Ryans? Join the Ryan Meetup!",
   applicationName: SITE_NAME,
-  openGraph: { siteName: SITE_NAME, locale: "en_US", type: "website", images: [defaultImage] },
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: "en_US",
+    type: "website",
+    images: [defaultImage],
+  },
   twitter: { card: "summary_large_image", images: [defaultImage.url] },
   keywords: [
     "ryan gathering",

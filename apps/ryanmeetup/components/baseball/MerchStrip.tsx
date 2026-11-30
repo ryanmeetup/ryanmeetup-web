@@ -22,7 +22,13 @@ type MerchStripProps = {
   limit?: number;
 };
 
-const formatPrice = ({ amount, currencyCode }: { amount: string; currencyCode: string }) =>
+const formatPrice = ({
+  amount,
+  currencyCode,
+}: {
+  amount: string;
+  currencyCode: string;
+}) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: currencyCode,
@@ -70,7 +76,9 @@ const MerchStrip = ({
                       />
                     ) : null}
                   </div>
-                  <p className="mt-3 text-sm font-semibold text-black dark:text-white">{product.title}</p>
+                  <p className="mt-3 text-sm font-semibold text-black dark:text-white">
+                    {product.title}
+                  </p>
                   <p className="text-sm text-black/70 dark:text-white/70">
                     {formatPrice(product.price)}
                   </p>
@@ -86,13 +94,20 @@ const MerchStrip = ({
                   <p className="mt-3 text-sm font-semibold text-black dark:text-white">
                     {placeholder.title}
                   </p>
-                  <p className="text-sm text-black/70 dark:text-white/70">Coming soon</p>
+                  <p className="text-sm text-black/70 dark:text-white/70">
+                    Coming soon
+                  </p>
                 </a>
               </li>
             ))}
       </ul>
       <div className="lg:hidden">
-        <Button.Link href={collectionHref} variant="outline" fullWidth className="sm:w-auto">
+        <Button.Link
+          href={collectionHref}
+          variant="outline"
+          fullWidth
+          className="sm:w-auto"
+        >
           Shop the collection
         </Button.Link>
       </div>

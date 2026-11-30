@@ -42,7 +42,11 @@ export function AccountProvisioningError() {
           >
             Sign out
           </Button>
-          <Button size="md" leftIcon={<FiRefreshCw />} onClick={() => router.refresh()}>
+          <Button
+            size="md"
+            leftIcon={<FiRefreshCw />}
+            onClick={() => router.refresh()}
+          >
             Try again
           </Button>
         </div>

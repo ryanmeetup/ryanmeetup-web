@@ -30,8 +30,7 @@ export default async function EditCategoryPage({
   redirectAccessPreviewAway(query, backHref);
 
   if (await isWorkspaceDemo()) {
-    if (!demoData.categories.some((category) => category.id === id))
-      notFound();
+    if (!demoData.categories.some((category) => category.id === id)) notFound();
     return (
       <CategoryEditorPageClient
         initialData={demoData}

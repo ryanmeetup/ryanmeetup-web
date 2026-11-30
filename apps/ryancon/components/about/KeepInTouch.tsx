@@ -8,10 +8,7 @@ const KeepInTouch = () => {
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-10 xl:py-10">
       <div className="lg:col-span-4">
-        <Heading
-          className="text-3xl title sm:text-4xl lg:text-5xl"
-          size="h2"
-        >
+        <Heading className="text-3xl title sm:text-4xl lg:text-5xl" size="h2">
           Keep in touch with the Ryans.
         </Heading>
       </div>

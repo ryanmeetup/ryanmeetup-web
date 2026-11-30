@@ -107,18 +107,12 @@ const sortByEventDateLabel = <T extends { eventDate?: string }>(
 const formatEventCount = (count: number, label = "event") =>
   `${count} ${label}${count === 1 ? "" : "s"}`;
 
-const splitEventsByTime = (
-  events: RyanEvent[],
-  now = Date.now(),
-) => ({
+const splitEventsByTime = (events: RyanEvent[], now = Date.now()) => ({
   upcoming: events.filter((event) => isEventUpcoming(event.date, now)),
   past: events.filter((event) => !isEventUpcoming(event.date, now)),
 });
 
-const sortEventsByDate = (
-  events: RyanEvent[],
-  order: "asc" | "desc" = "asc",
-) =>
+const sortEventsByDate = (events: RyanEvent[], order: "asc" | "desc" = "asc") =>
   [...events].sort((a, b) =>
     order === "asc"
       ? toEndOfDayTime(a.date) - toEndOfDayTime(b.date)

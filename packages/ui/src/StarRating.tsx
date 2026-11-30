@@ -7,41 +7,64 @@ import { getFieldLabelClasses } from "./fieldStyles";
 
 const stars = [1, 2, 3, 4, 5];
 const confettiColors = ["#fbbf24", "#f59e0b", "#fde68a", "#ee1a25"];
-const sparklePath = "polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%)";
+const sparklePath =
+  "polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%)";
 const centered = "translate(-50%, -50%)";
 
 type Effect = {
   count: number;
   piece: (index: number) => { className: string; style?: CSSProperties };
-  animate: (index: number, count: number) => [Keyframe[], KeyframeAnimationOptions];
+  animate: (
+    index: number,
+    count: number,
+  ) => [Keyframe[], KeyframeAnimationOptions];
 };
 
 /** One reaction per whole-star rating, building from a drizzle to confetti. */
 const effects: Record<number, Effect> = {
   1: {
     count: 3,
-    piece: () => ({ className: "h-2 w-0.5 rounded-full bg-slate-400 dark:bg-slate-500" }),
+    piece: () => ({
+      className: "h-2 w-0.5 rounded-full bg-slate-400 dark:bg-slate-500",
+    }),
     animate: (index) => {
       const x = (index - 1) * 8;
       return [
         [
           { transform: `${centered} translate(${x}px, 6px)`, opacity: 0 },
-          { transform: `${centered} translate(${x}px, 14px)`, opacity: 1, offset: 0.3 },
+          {
+            transform: `${centered} translate(${x}px, 14px)`,
+            opacity: 1,
+            offset: 0.3,
+          },
           { transform: `${centered} translate(${x}px, 30px)`, opacity: 0 },
         ],
-        { duration: 700, delay: index * 120, easing: "ease-in", fill: "forwards" },
+        {
+          duration: 700,
+          delay: index * 120,
+          easing: "ease-in",
+          fill: "forwards",
+        },
       ];
     },
   },
   2: {
     count: 5,
-    piece: () => ({ className: "size-2 rounded-full bg-black/25 dark:bg-white/30" }),
+    piece: () => ({
+      className: "size-2 rounded-full bg-black/25 dark:bg-white/30",
+    }),
     animate: (index, count) => {
       const x = (index - (count - 1) / 2) * 9;
       return [
         [
-          { transform: `${centered} translate(${x * 0.3}px, 12px) scale(0.5)`, opacity: 0.9 },
-          { transform: `${centered} translate(${x * 2}px, ${4 - Math.random() * 6}px) scale(1.4)`, opacity: 0 },
+          {
+            transform: `${centered} translate(${x * 0.3}px, 12px) scale(0.5)`,
+            opacity: 0.9,
+          },
+          {
+            transform: `${centered} translate(${x * 2}px, ${4 - Math.random() * 6}px) scale(1.4)`,
+            opacity: 0,
+          },
         ],
         { duration: 750, easing: "ease-out", fill: "forwards" },
       ];
@@ -49,18 +72,28 @@ const effects: Record<number, Effect> = {
   },
   3: {
     count: 2,
-    piece: () => ({ className: "size-8 rounded-full border-2 border-amber-400" }),
+    piece: () => ({
+      className: "size-8 rounded-full border-2 border-amber-400",
+    }),
     animate: (index) => [
       [
         { transform: `${centered} scale(0.7)`, opacity: 0.8 },
         { transform: `${centered} scale(1.7)`, opacity: 0 },
       ],
-      { duration: 650, delay: index * 150, easing: "ease-out", fill: "forwards" },
+      {
+        duration: 650,
+        delay: index * 150,
+        easing: "ease-out",
+        fill: "forwards",
+      },
     ],
   },
   4: {
     count: 4,
-    piece: (index) => ({ className: `${index % 2 ? "size-2" : "size-3"} bg-amber-400`, style: { clipPath: sparklePath } }),
+    piece: (index) => ({
+      className: `${index % 2 ? "size-2" : "size-3"} bg-amber-400`,
+      style: { clipPath: sparklePath },
+    }),
     animate: (index) => {
       const angle = Math.PI / 4 + (index * Math.PI) / 2;
       const x = Math.cos(angle) * 22;
@@ -69,17 +102,27 @@ const effects: Record<number, Effect> = {
       return [
         [
           { transform: `${at} scale(0) rotate(0deg)`, opacity: 1 },
-          { transform: `${at} scale(1.2) rotate(45deg)`, opacity: 1, offset: 0.45 },
+          {
+            transform: `${at} scale(1.2) rotate(45deg)`,
+            opacity: 1,
+            offset: 0.45,
+          },
           { transform: `${at} scale(0) rotate(90deg)`, opacity: 0 },
         ],
-        { duration: 700, delay: index * 70, easing: "ease-in-out", fill: "forwards" },
+        {
+          duration: 700,
+          delay: index * 70,
+          easing: "ease-in-out",
+          fill: "forwards",
+        },
       ];
     },
   },
   5: {
     count: 12,
     piece: (index) => ({
-      className: index % 3 ? "h-1.5 w-1 rounded-[1px]" : "size-1.5 rounded-full",
+      className:
+        index % 3 ? "h-1.5 w-1 rounded-[1px]" : "size-1.5 rounded-full",
       style: { backgroundColor: confettiColors[index % confettiColors.length] },
     }),
     animate: (index, count) => {
@@ -90,9 +133,16 @@ const effects: Record<number, Effect> = {
       return [
         [
           { transform: `${centered} rotate(0deg)`, opacity: 1 },
-          { transform: `${centered} translate(${x}px, ${y + 10}px) rotate(${Math.random() * 360}deg)`, opacity: 0 },
+          {
+            transform: `${centered} translate(${x}px, ${y + 10}px) rotate(${Math.random() * 360}deg)`,
+            opacity: 0,
+          },
         ],
-        { duration: 650 + Math.random() * 200, easing: "cubic-bezier(0.2, 0.7, 0.4, 1)", fill: "forwards" },
+        {
+          duration: 650 + Math.random() * 200,
+          easing: "cubic-bezier(0.2, 0.7, 0.4, 1)",
+          fill: "forwards",
+        },
       ];
     },
   },
@@ -106,15 +156,27 @@ function RatingBurst({ rating }: { rating: number }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const pieces = Array.from(ref.current?.children ?? []) as HTMLElement[];
-    const animations = pieces.map((piece, index) => piece.animate(...effect.animate(index, pieces.length)));
+    const animations = pieces.map((piece, index) =>
+      piece.animate(...effect.animate(index, pieces.length)),
+    );
     return () => animations.forEach((animation) => animation.cancel());
   }, [effect]);
 
   return (
-    <span ref={ref} className="pointer-events-none absolute inset-0" aria-hidden="true">
+    <span
+      ref={ref}
+      className="pointer-events-none absolute inset-0"
+      aria-hidden="true"
+    >
       {Array.from({ length: effect.count }, (_, index) => {
         const { className, style } = effect.piece(index);
-        return <span key={index} className={`absolute left-1/2 top-1/2 opacity-0 ${className}`} style={style} />;
+        return (
+          <span
+            key={index}
+            className={`absolute left-1/2 top-1/2 opacity-0 ${className}`}
+            style={style}
+          />
+        );
       })}
     </span>
   );
@@ -141,7 +203,11 @@ export type RatingStarsProps = {
 export function RatingStars({ rating, className = "" }: RatingStarsProps) {
   const value = Number.isFinite(rating) ? Math.min(5, Math.max(0, rating)) : 0;
   return (
-    <span role="img" aria-label={`${value} out of 5 stars`} className={`inline-flex gap-0.5 ${className}`}>
+    <span
+      role="img"
+      aria-label={`${value} out of 5 stars`}
+      className={`inline-flex gap-0.5 ${className}`}
+    >
       {stars.map((star) => (
         <span key={star} className="size-[1em] shrink-0">
           <RatingStar fill={Math.min(1, Math.max(0, value - star + 1))} />
@@ -163,11 +229,22 @@ export type StarRatingProps = {
 };
 
 /** Each star has two native radio targets for half and whole values. */
-export function StarRating({ label, name, value, onChange, step = 0.5, required = false, disabled = false, className = "" }: StarRatingProps) {
+export function StarRating({
+  label,
+  name,
+  value,
+  onChange,
+  step = 0.5,
+  required = false,
+  disabled = false,
+  className = "",
+}: StarRatingProps) {
   const id = useId();
   const [preview, setPreview] = useState<number | null>(null);
   const [justRated, setJustRated] = useState(false);
-  const [burst, setBurst] = useState<{ star: number; key: number } | null>(null);
+  const [burst, setBurst] = useState<{ star: number; key: number } | null>(
+    null,
+  );
   const displayed = preview ?? value ?? 0;
 
   useEffect(() => {
@@ -186,22 +263,40 @@ export function StarRating({ label, name, value, onChange, step = 0.5, required 
       className={`min-w-0 ${disabled ? "opacity-60" : ""} ${className}`}
     >
       <legend id={`${id}-label`} className={getFieldLabelClasses()}>
-        {label}{required && <span className="shrink-0 text-red-500" aria-hidden="true">*</span>}
+        {label}
+        {required && (
+          <span className="shrink-0 text-red-500" aria-hidden="true">
+            *
+          </span>
+        )}
       </legend>
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <div className="flex shrink-0 gap-1" onPointerLeave={() => setPreview(null)}>
+        <div
+          className="flex shrink-0 gap-1"
+          onPointerLeave={() => setPreview(null)}
+        >
           {stars.map((star) => (
-            <span key={star} className="relative flex size-11 items-center justify-center rounded-lg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-black/50 dark:has-[:focus-visible]:outline-white/60">
-              <span className={`pointer-events-none size-8 motion-safe:transition-transform motion-safe:duration-200 ${justRated && value !== null && star <= Math.ceil(value) ? "motion-safe:scale-125" : preview !== null && star === Math.ceil(preview) ? "motion-safe:scale-110 drop-shadow-[0_0_6px_rgb(251_191_36_/_0.6)]" : ""}`}>
-                <RatingStar fill={Math.min(1, Math.max(0, displayed - star + 1))} />
+            <span
+              key={star}
+              className="relative flex size-11 items-center justify-center rounded-lg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-black/50 dark:has-[:focus-visible]:outline-white/60"
+            >
+              <span
+                className={`pointer-events-none size-8 motion-safe:transition-transform motion-safe:duration-200 ${justRated && value !== null && star <= Math.ceil(value) ? "motion-safe:scale-125" : preview !== null && star === Math.ceil(preview) ? "motion-safe:scale-110 drop-shadow-[0_0_6px_rgb(251_191_36_/_0.6)]" : ""}`}
+              >
+                <RatingStar
+                  fill={Math.min(1, Math.max(0, displayed - star + 1))}
+                />
               </span>
-              {burst?.star === star && <RatingBurst key={burst.key} rating={burst.star} />}
+              {burst?.star === star && (
+                <RatingBurst key={burst.key} rating={burst.star} />
+              )}
               {(step === 1 ? [star] : [star - 0.5, star]).map((rating) => (
                 <label
                   key={rating}
                   className={`absolute inset-y-0 ${step === 1 ? "inset-x-0" : rating === star ? "right-0 w-1/2" : "left-0 w-1/2"} ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}
                   onPointerEnter={(event) => {
-                    if (!disabled && event.pointerType === "mouse") setPreview(rating);
+                    if (!disabled && event.pointerType === "mouse")
+                      setPreview(rating);
                   }}
                 >
                   <input
@@ -212,19 +307,49 @@ export function StarRating({ label, name, value, onChange, step = 0.5, required 
                     required={required}
                     disabled={disabled}
                     className={`absolute inset-0 m-0 size-full opacity-0 ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}
-                    onChange={() => { setPreview(null); setJustRated(true); setBurst({ star: Math.ceil(rating), key: Date.now() }); onChange(rating); }}
+                    onChange={() => {
+                      setPreview(null);
+                      setJustRated(true);
+                      setBurst({ star: Math.ceil(rating), key: Date.now() });
+                      onChange(rating);
+                    }}
                   />
-                  <span className="sr-only">{rating} {rating === 1 ? "star" : "stars"}</span>
+                  <span className="sr-only">
+                    {rating} {rating === 1 ? "star" : "stars"}
+                  </span>
                 </label>
               ))}
             </span>
           ))}
         </div>
-        <span className="inline-flex items-center gap-1.5 text-sm font-semibold tabular-nums text-black/70 dark:text-white/70" aria-hidden="true">
-          {preview === null && value ? <><FiCheck className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />Rated {value} out of 5</> : displayed ? `${displayed} out of 5` : "Choose a rating"}
+        <span
+          className="inline-flex items-center gap-1.5 text-sm font-semibold tabular-nums text-black/70 dark:text-white/70"
+          aria-hidden="true"
+        >
+          {preview === null && value ? (
+            <>
+              <FiCheck className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              Rated {value} out of 5
+            </>
+          ) : displayed ? (
+            `${displayed} out of 5`
+          ) : (
+            "Choose a rating"
+          )}
         </span>
       </div>
-      <p id={`${id}-hint`} className={step === 1 ? "sr-only" : "mt-1 text-sm text-black/70 dark:text-white/70"}>{step === 1 ? "Choose one to five stars. Use the arrow keys to change your rating." : "Choose a star. Use its left half for a half star."}</p>
+      <p
+        id={`${id}-hint`}
+        className={
+          step === 1
+            ? "sr-only"
+            : "mt-1 text-sm text-black/70 dark:text-white/70"
+        }
+      >
+        {step === 1
+          ? "Choose one to five stars. Use the arrow keys to change your rating."
+          : "Choose a star. Use its left half for a half star."}
+      </p>
     </fieldset>
   );
 }

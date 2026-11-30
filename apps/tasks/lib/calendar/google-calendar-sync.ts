@@ -43,11 +43,7 @@ export function workspaceGoogleEventBody(
   const endDate = event.ends_at.slice(0, 10);
   const summary = event.title;
   const description = event.description ?? undefined;
-  const rule = recurrenceRuleString(
-    event.recurrence,
-    startDate,
-    event.all_day,
-  );
+  const rule = recurrenceRuleString(event.recurrence, startDate, event.all_day);
   // An event that no longer repeats has to send an empty rule list, or Google
   // keeps the series it was published with.
   const recurrence = rule ? [rule] : [];

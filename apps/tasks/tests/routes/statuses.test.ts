@@ -4,9 +4,7 @@ const privilegedContext = vi.fn();
 const auditPrivilegedAction = vi.fn();
 const recordWorkspaceActivity = vi.fn();
 vi.mock("@/lib/server/privileged-api", async (importOriginal) => ({
-  ...(await importOriginal<
-    typeof import("@/lib/server/privileged-api")
-  >()),
+  ...(await importOriginal<typeof import("@/lib/server/privileged-api")>()),
   privilegedContext,
   auditPrivilegedAction,
   recordWorkspaceActivity,

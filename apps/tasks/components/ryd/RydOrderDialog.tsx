@@ -379,10 +379,7 @@ export function RydOrderDialog({
           className="min-h-0 min-w-0 space-y-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:focus-visible:ring-white/40 lg:overflow-y-auto lg:overscroll-contain lg:py-6 lg:pr-1 lg:[scrollbar-gutter:stable]"
         >
           <div className="flex flex-wrap items-center gap-3">
-            <MetaLabel
-              id="ryd-submissions-heading"
-              as="h3"
-            >
+            <MetaLabel id="ryd-submissions-heading" as="h3">
               {shown.linked ? "Linked" : "From the form"}
             </MetaLabel>
             {!shown.linked && order.suggestion && (

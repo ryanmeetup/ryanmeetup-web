@@ -134,12 +134,12 @@ or property prefixes and `rmtOnly` entries.
 
 ## Phases
 
-| Phase | Outcome | Depends on |
-| --- | --- | --- |
-| 1. Decouple membership | Explicit Tasks membership, backfill, invite-as-grant. No visible change on either instance. | Shared migration and a PRD SQL Editor handoff |
-| 2. Harden for strangers | Function and grant audit, scoped app access replacing the store secret, RLS tests for a plain account, explicit store staff grants | Phase 1 |
-| 3. Accounts host | Public signup, profile, Shopify linking, sessions across `*.ryanmeetup.com` | Phase 2 |
-| 4. Properties adopt | Store account pages, RyanCon registration, owners elevating accounts from `/admin/access` | Phase 3 |
+| Phase                   | Outcome                                                                                                                            | Depends on                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 1. Decouple membership  | Explicit Tasks membership, backfill, invite-as-grant. No visible change on either instance.                                        | Shared migration and a PRD SQL Editor handoff |
+| 2. Harden for strangers | Function and grant audit, scoped app access replacing the store secret, RLS tests for a plain account, explicit store staff grants | Phase 1                                       |
+| 3. Accounts host        | Public signup, profile, Shopify linking, sessions across `*.ryanmeetup.com`                                                        | Phase 2                                       |
+| 4. Properties adopt     | Store account pages, RyanCon registration, owners elevating accounts from `/admin/access`                                          | Phase 3                                       |
 
 Phase 1 is worth doing early even while signup stays closed. It removes the
 risk that flipping the Supabase signup setting silently admits the public to

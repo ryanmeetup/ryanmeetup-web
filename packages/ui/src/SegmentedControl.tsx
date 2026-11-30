@@ -34,7 +34,8 @@ const trackClasses = {
 
 const squareSegment =
   "rounded-md px-3 py-2 text-sm/4 [&_svg]:size-4 focus-visible:ring-black/10 dark:focus-visible:ring-white/10";
-const squareIdle = "text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white";
+const squareIdle =
+  "text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white";
 const squareActive =
   "bg-black/10 text-black shadow-sm ring-1 ring-inset ring-black/10 hover:bg-black/15 dark:bg-white dark:text-black dark:ring-0 dark:hover:bg-white";
 

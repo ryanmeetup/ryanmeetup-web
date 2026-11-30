@@ -36,16 +36,35 @@ const TextMarquee = ({
     {!decorative && (
       <ul className="sr-only">
         {/* Phrases may repeat on purpose, and the run never reorders, so position is the identity. */}
-        {items.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}
+        {items.map((item, index) => (
+          <li key={`${index}-${item}`}>{item}</li>
+        ))}
       </ul>
     )}
     {/* Reduced motion swaps the scroll for the phrases stacked once, so none sit off screen. */}
-    <ul aria-hidden className={clsx("hidden flex-col items-center gap-1.5 px-4 text-center leading-tight text-balance motion-reduce:flex", itemClassName)}>
-      {items.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}
+    <ul
+      aria-hidden
+      className={clsx(
+        "hidden flex-col items-center gap-1.5 px-4 text-center leading-tight text-balance motion-reduce:flex",
+        itemClassName,
+      )}
+    >
+      {items.map((item, index) => (
+        <li key={`${index}-${item}`}>{item}</li>
+      ))}
     </ul>
     <div className="motion-reduce:hidden">
-      <Marquee speed={speed} direction={direction} gradient={false} autoFill pauseOnHover>
-        <span aria-hidden className={clsx("flex items-center whitespace-nowrap", itemClassName)}>
+      <Marquee
+        speed={speed}
+        direction={direction}
+        gradient={false}
+        autoFill
+        pauseOnHover
+      >
+        <span
+          aria-hidden
+          className={clsx("flex items-center whitespace-nowrap", itemClassName)}
+        >
           {items.map((item, index) => (
             <Fragment key={`${index}-${item}`}>
               <span>{item}</span>

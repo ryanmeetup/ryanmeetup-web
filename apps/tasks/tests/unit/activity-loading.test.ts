@@ -41,7 +41,9 @@ function renderRows(loading: boolean, showProject = true) {
 }
 
 function firstSkeletonRowCells(markup: string) {
-  const start = markup.indexOf('<tr aria-hidden="true" data-activity-skeleton=""');
+  const start = markup.indexOf(
+    '<tr aria-hidden="true" data-activity-skeleton=""',
+  );
   const row = markup.slice(start, markup.indexOf("</tr>", start));
   return row.match(/<td/g)?.length;
 }

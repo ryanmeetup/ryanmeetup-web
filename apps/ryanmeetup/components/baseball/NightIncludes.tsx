@@ -7,7 +7,10 @@ const INCLUDES: { icon: ReactNode; text: string }[] = [
     icon: <FiUsers aria-hidden />,
     text: "Dedicated seating for Ryans (and Ryan family/friends)",
   },
-  { icon: <FiStar aria-hidden />, text: "An exclusive Ryan experience on the field" },
+  {
+    icon: <FiStar aria-hidden />,
+    text: "An exclusive Ryan experience on the field",
+  },
   { icon: <FiTag aria-hidden />, text: "Official Ryan Meetup nametags" },
   { icon: <FiGift aria-hidden />, text: "9 innings of Ryan fun and surprises" },
 ];

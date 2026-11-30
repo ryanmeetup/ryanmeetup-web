@@ -1,0 +1,7 @@
+# Prettier also skips everything in .gitignore.
+package-lock.json
+**/.next*/
+**/coverage/
+**/playwright-report/
+**/test-results/
+apps/tasks/supabase/.temp/

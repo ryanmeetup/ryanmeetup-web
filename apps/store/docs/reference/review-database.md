@@ -34,32 +34,32 @@ SQL lives in `apps/tasks/supabase/migrations`. Every Store filename uses the
 `apps/tasks/supabase/migration-scopes.json`. Do not create a second migration
 history under the Store or rewrite applied SQL.
 
-| Version | Capability | RMT history, November 20 |
-| --- | --- | --- |
-| `20261120130000` | Encrypted buyer authorization/session storage | Applied |
-| `20261120140000` | Reviews, revisions, replies, audit and public reads | Applied |
-| `20261120160000` | Owner moderation and queue | Applied |
-| `20261120170000` | Official replies and staff projection v2 | Applied |
-| `20261120180000` | Buyer paging, scoped lookups and version-checked writes | Applied |
-| `20261120190000` | Revoke every session for a buyer | Applied |
-| `20261120200000` | Required review title | Applied |
-| `20261120210000` | Unverified product reviews and verification projections | Applied |
-| `20261120220000` | Private photo drafts/bucket and idempotent staging | Applied |
-| `20261120230000` | Upload budget, protected claims and atomic attachments | Applied |
-| `20261121000000` | Private current-selection and preview reads | Applied |
-| `20261121010000` | Rejected queue, publish-anyway and product filter; staff v4 | Applied |
-| `20261121020000` | Audited permanent review deletion | Applied |
-| `20261121030000` | Owner photo decisions/previews, staff v5 and revocable public images | Applied |
-| `20261121040000` | Buyer-facing rejection reasons until resubmission | Applied |
-| `20261121050000` | Bounded latest public reviews across the shop | Applied |
-| `20261121060000` | Paged public review feed across the shop | Applied |
-| `20261121070000` | Photo rejection reasons for staff and the buyer | Applied |
-| `20261121120000` | Shared review write budgets | Applied |
-| `20261121130000` | Approval publishes undecided photos | Applied |
-| `20261121140000` | Half-star ratings | Applied |
-| `20261121150000` | Etsy review import: `source`, untitled imports, import RPC and `source` in projections | Applied; 148 Etsy reviews imported November 21 |
-| `20261121160000` | Numbered public review pages: `store_public_review_search` (filters, sort, search, total, focus) and the shared `store_public_review_json` projection | Applied November 21 |
-| `20261121180000` | Daily cleanup: `store_review_cleanup` deletes expired sign-in, budget and photo rows and lists photo objects to remove | Applied November 21 |
+| Version          | Capability                                                                                                                                            | RMT history, November 20                       |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `20261120130000` | Encrypted buyer authorization/session storage                                                                                                         | Applied                                        |
+| `20261120140000` | Reviews, revisions, replies, audit and public reads                                                                                                   | Applied                                        |
+| `20261120160000` | Owner moderation and queue                                                                                                                            | Applied                                        |
+| `20261120170000` | Official replies and staff projection v2                                                                                                              | Applied                                        |
+| `20261120180000` | Buyer paging, scoped lookups and version-checked writes                                                                                               | Applied                                        |
+| `20261120190000` | Revoke every session for a buyer                                                                                                                      | Applied                                        |
+| `20261120200000` | Required review title                                                                                                                                 | Applied                                        |
+| `20261120210000` | Unverified product reviews and verification projections                                                                                               | Applied                                        |
+| `20261120220000` | Private photo drafts/bucket and idempotent staging                                                                                                    | Applied                                        |
+| `20261120230000` | Upload budget, protected claims and atomic attachments                                                                                                | Applied                                        |
+| `20261121000000` | Private current-selection and preview reads                                                                                                           | Applied                                        |
+| `20261121010000` | Rejected queue, publish-anyway and product filter; staff v4                                                                                           | Applied                                        |
+| `20261121020000` | Audited permanent review deletion                                                                                                                     | Applied                                        |
+| `20261121030000` | Owner photo decisions/previews, staff v5 and revocable public images                                                                                  | Applied                                        |
+| `20261121040000` | Buyer-facing rejection reasons until resubmission                                                                                                     | Applied                                        |
+| `20261121050000` | Bounded latest public reviews across the shop                                                                                                         | Applied                                        |
+| `20261121060000` | Paged public review feed across the shop                                                                                                              | Applied                                        |
+| `20261121070000` | Photo rejection reasons for staff and the buyer                                                                                                       | Applied                                        |
+| `20261121120000` | Shared review write budgets                                                                                                                           | Applied                                        |
+| `20261121130000` | Approval publishes undecided photos                                                                                                                   | Applied                                        |
+| `20261121140000` | Half-star ratings                                                                                                                                     | Applied                                        |
+| `20261121150000` | Etsy review import: `source`, untitled imports, import RPC and `source` in projections                                                                | Applied; 148 Etsy reviews imported November 21 |
+| `20261121160000` | Numbered public review pages: `store_public_review_search` (filters, sort, search, total, focus) and the shared `store_public_review_json` projection | Applied November 21                            |
+| `20261121180000` | Daily cleanup: `store_review_cleanup` deletes expired sign-in, budget and photo rows and lists photo objects to remove                                | Applied November 21                            |
 
 The timestamp-shaped versions are identifiers, not evidence of deployment time.
 Photo publication was applied to RMT and verified for private-bucket and

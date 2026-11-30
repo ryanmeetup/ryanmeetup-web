@@ -22,7 +22,9 @@ const RydInfo = () => {
 
       <section className="space-y-4 text-base text-white/80 lg:text-lg">
         <Text>
-          Each purchase includes a customized anodized aluminum card that was designed by Ryan and produced by Ryan — just for you, Ryan. Feast your eyes on your unique RY-D.  
+          Each purchase includes a customized anodized aluminum card that was
+          designed by Ryan and produced by Ryan — just for you, Ryan. Feast your
+          eyes on your unique RY-D.
         </Text>
 
         <Text>
@@ -36,7 +38,13 @@ const RydInfo = () => {
         </Heading>
 
         <Text>
-          We&apos;re proud to be partnering with fellow Ryan, Ryan Toney, and his team at <NextLink className={hrefStyles} href='https://www.pmapparel.com/'>P&M Apparel</NextLink> (based in Polk City, IA) to produce and fulfill these premium, everyday-carry cards.
+          We&apos;re proud to be partnering with fellow Ryan, Ryan Toney, and
+          his team at{" "}
+          <NextLink className={hrefStyles} href="https://www.pmapparel.com/">
+            P&M Apparel
+          </NextLink>{" "}
+          (based in Polk City, IA) to produce and fulfill these premium,
+          everyday-carry cards.
         </Text>
 
         <div className="text-white/70 tracking-wide font-medium mt-8">
@@ -44,7 +52,8 @@ const RydInfo = () => {
           <span className="relative group font-bold text-white hover:underline">
             $35 USD
           </span>
-          ; includes free shipping across the US. Additional rates may apply for international shipping.
+          ; includes free shipping across the US. Additional rates may apply for
+          international shipping.
         </div>
       </section>
 

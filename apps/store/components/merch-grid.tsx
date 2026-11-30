@@ -4,8 +4,17 @@ import type { ReactNode } from "react";
 // Two up on phones, widening as the shelf does.
 const shelf = "grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 const phone = { 1: "grid-cols-1", 2: "grid-cols-2" } as const;
-const desktop = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3" } as const;
-const wide = { 1: "xl:grid-cols-1", 2: "xl:grid-cols-2", 3: "xl:grid-cols-3", 4: "xl:grid-cols-4" } as const;
+const desktop = {
+  1: "lg:grid-cols-1",
+  2: "lg:grid-cols-2",
+  3: "lg:grid-cols-3",
+} as const;
+const wide = {
+  1: "xl:grid-cols-1",
+  2: "xl:grid-cols-2",
+  3: "xl:grid-cols-3",
+  4: "xl:grid-cols-4",
+} as const;
 
 /**
  * The fewest columns that still fit `count` cards in the minimum number of rows `max` allows,
@@ -33,7 +42,13 @@ function evenColumns(count: number) {
  * columns and gaps stay identical everywhere. The product page keeps its own single column.
  * `evenRows` picks columns from the item count so no row is left noticeably short.
  */
-export function MerchGrid({ items, evenRows = false, phoneLimit, className = "", label }: {
+export function MerchGrid({
+  items,
+  evenRows = false,
+  phoneLimit,
+  className = "",
+  label,
+}: {
   items: { key: string; card: ReactNode }[];
   evenRows?: boolean;
   /** Cards past this many are hidden below `lg`, so a short shelf stays short on phones. */
@@ -43,8 +58,18 @@ export function MerchGrid({ items, evenRows = false, phoneLimit, className = "",
   label?: string;
 }) {
   return (
-    <ul aria-label={label} className={`grid gap-3 sm:gap-5 ${evenRows ? evenColumns(items.length) : shelf} ${className}`}>
-      {items.map(({ key, card }, index) => <li key={key} className={`min-w-0 ${phoneLimit !== undefined && index >= phoneLimit ? "max-lg:hidden" : ""}`}>{card}</li>)}
+    <ul
+      aria-label={label}
+      className={`grid gap-3 sm:gap-5 ${evenRows ? evenColumns(items.length) : shelf} ${className}`}
+    >
+      {items.map(({ key, card }, index) => (
+        <li
+          key={key}
+          className={`min-w-0 ${phoneLimit !== undefined && index >= phoneLimit ? "max-lg:hidden" : ""}`}
+        >
+          {card}
+        </li>
+      ))}
     </ul>
   );
 }

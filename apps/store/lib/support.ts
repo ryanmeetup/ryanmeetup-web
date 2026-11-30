@@ -6,9 +6,17 @@ import { validateEmail } from "@ryanmeetup/utils";
 export const SITE_BUG_TOPIC = "site-bug";
 export const PRODUCT_RETURN_TOPIC = "product-return";
 
-export type SupportPrefill = { order: string; email: string; topic: string; page: string; product: string };
+export type SupportPrefill = {
+  order: string;
+  email: string;
+  topic: string;
+  page: string;
+  product: string;
+};
 
-type SupportQuery = Partial<Record<"order" | "email" | "topic" | "from" | "product", string | string[]>>;
+type SupportQuery = Partial<
+  Record<"order" | "email" | "topic" | "from" | "product", string | string[]>
+>;
 
 /**
  * Reads `?order=` and `?email=` from a "Need help with this order?" link in a Shopify
@@ -16,7 +24,8 @@ type SupportQuery = Partial<Record<"order" | "email" | "topic" | "from" | "produ
  * Anything malformed is dropped rather than shown back to the customer.
  */
 export function parseSupportPrefill(query: SupportQuery): SupportPrefill {
-  const first = (value?: string | string[]) => (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
+  const first = (value?: string | string[]) =>
+    (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
   const order = first(query.order).replace(/^#/, "");
   const email = first(query.email);
   const from = first(query.from);
@@ -28,7 +37,12 @@ export function parseSupportPrefill(query: SupportQuery): SupportPrefill {
     topic: [SITE_BUG_TOPIC, PRODUCT_RETURN_TOPIC].includes(topic) ? topic : "",
     // Only a path on this site, so the field never echoes someone else's URL.
     page: /^\/(?!\/)[^\s]{0,199}$/.test(from) ? from : "",
-    product: topic === PRODUCT_RETURN_TOPIC && product.length <= 300 && !/[\u0000-\u001f\u007f]/u.test(product) ? product : "",
+    product:
+      topic === PRODUCT_RETURN_TOPIC &&
+      product.length <= 300 &&
+      !/[\u0000-\u001f\u007f]/u.test(product)
+        ? product
+        : "",
   };
 }
 
@@ -46,12 +60,18 @@ export function getBugReportHref(from?: string) {
 
 /** Shopify Admin's order list for this shop, or null when the domain isn't a myshopify one. Server only. */
 export function getAdminOrdersUrl(domain = process.env.SHOPIFY_STORE_DOMAIN) {
-  const handle = domain?.replace(/^https?:\/\//, "").match(/^([a-z0-9-]+)\.myshopify\.com\/?$/i)?.[1];
+  const handle = domain
+    ?.replace(/^https?:\/\//, "")
+    .match(/^([a-z0-9-]+)\.myshopify\.com\/?$/i)?.[1];
   return handle ? `https://admin.shopify.com/store/${handle}/orders` : null;
 }
 
 /** An Admin order search by order number, or by the customer's email when there isn't one. */
-export function getAdminOrderSearchUrl(adminOrdersUrl: string, orderNumber: string, email: string) {
+export function getAdminOrderSearchUrl(
+  adminOrdersUrl: string,
+  orderNumber: string,
+  email: string,
+) {
   const query = orderNumber.trim().replace(/^#/, "") || email.trim();
   return `${adminOrdersUrl}?query=${encodeURIComponent(query)}`;
 }

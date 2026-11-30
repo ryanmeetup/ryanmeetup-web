@@ -156,14 +156,14 @@ test user.
 The callback names why it failed in the URL it returns to, which is the fastest
 way to tell a misconfigured client from a rejected grant:
 
-| `/calendar?google=` | Meaning |
-| --- | --- |
-| `connected` | The refresh token was stored. |
-| `unavailable` | Credentials missing, malformed token key, or not yet redeployed. |
-| `invalid` | State or cookie mismatch, usually a redirect URI that does not match the client. |
-| `auth` | The signed-in user is not an onboarded owner. |
-| `refresh-token` | Google returned no refresh token to store. |
-| `failed` | The token exchange or the database write threw; the reason is in the server log. |
+| `/calendar?google=` | Meaning                                                                          |
+| ------------------- | -------------------------------------------------------------------------------- |
+| `connected`         | The refresh token was stored.                                                    |
+| `unavailable`       | Credentials missing, malformed token key, or not yet redeployed.                 |
+| `invalid`           | State or cookie mismatch, usually a redirect URI that does not match the client. |
+| `auth`              | The signed-in user is not an onboarded owner.                                    |
+| `refresh-token`     | Google returned no refresh token to store.                                       |
+| `failed`            | The token exchange or the database write threw; the reason is in the server log. |
 
 Owners can always view and manage the connection. Other users see neither the
 Google events nor the connection card unless their effective access-group

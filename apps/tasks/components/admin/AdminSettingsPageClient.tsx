@@ -174,9 +174,7 @@ export function AdminSettingsPageClient({
           editLabel="Edit identity"
         >
           <dl className="grid max-w-3xl gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-            <MetaLabel as="dt">
-              Wordmark
-            </MetaLabel>
+            <MetaLabel as="dt">Wordmark</MetaLabel>
             <dd>
               {settings.logoPath ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -192,9 +190,7 @@ export function AdminSettingsPageClient({
               )}
             </dd>
 
-            <MetaLabel as="dt">
-              Description
-            </MetaLabel>
+            <MetaLabel as="dt">Description</MetaLabel>
             <dd className="text-sm text-black/70 dark:text-white/70">
               {settings.description}
             </dd>
@@ -244,9 +240,7 @@ export function AdminSettingsPageClient({
           editLabel="Edit features"
         >
           <dl className="grid max-w-3xl gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-            <MetaLabel as="dt">
-              RY-D Verification
-            </MetaLabel>
+            <MetaLabel as="dt">RY-D Verification</MetaLabel>
             <dd className="text-sm text-black/70 dark:text-white/70">
               {settings.rydEnabled ? "On" : "Off"}
             </dd>

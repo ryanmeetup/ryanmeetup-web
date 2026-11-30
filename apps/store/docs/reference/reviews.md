@@ -14,20 +14,19 @@ no effect. Ryan chose retirement without exporting or importing the old reviews;
 Judge.me is not a recovery path. Ryan confirmed it uninstalled, and Shop's
 competing review-request emails turned off, on November 21, 2026.
 
-| Area | Current implementation |
-| --- | --- |
-| Buyer authentication | Confidential Shopify Customer Account client, PKCE/state/nonce, verified ID tokens, encrypted persistence, renewal, ordinary logout and account switching. |
-| Purchase verification | Owned exact-line checks, bounded order discovery, current-session rechecks and Shopify-derived names. Customer API is pinned to 2026-10. |
-| Submission | Half-star ratings from 0.5 to 5, required title/body, signed-in verified and unverified feedback, duplicate protection, pending revisions. |
-| Buyer management | `/reviews/mine`, twenty-row keyset paging, rejection guidance, edit/withdraw, uncertain-write recovery, account isolation and recent-purchase suggestions. |
-| Staff moderation | Owner-only Tasks `/store-reviews`, waiting badge, product and pending/published/hidden/rejected/all filters, paging, approve/reject/hide/restore, publish rejected text, replies and audited permanent deletion. |
-| Public reviews | Approved active text, verified-purchase and verified-Etsy-purchase badges (Etsy reviews imported through `scripts/import-etsy-reviews.ts`), replies, complete product totals, star-rating and source filters, date/rating sorting, text search on `/reviews`, numbered server-side pages and product JSON-LD. |
-| Photos | Server normalization, private staging, upload budget, atomic revision associations, buyer selection/upload/remove/retry and authenticated blob previews. Owner previews and independent decisions; only approved media on active published text is served through revocable Store routes. |
-| Database | Canonical Store migrations are RMT-only; the [database guide](review-database.md) records applied versions. |
-| Operations | Fixed, sanitized Store backend failure events; feature gates; session-revocation RPCs; isolated tests and CI definitions. |
+| Area                  | Current implementation                                                                                                                                                                                                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Buyer authentication  | Confidential Shopify Customer Account client, PKCE/state/nonce, verified ID tokens, encrypted persistence, renewal, ordinary logout and account switching.                                                                                                                                                    |
+| Purchase verification | Owned exact-line checks, bounded order discovery, current-session rechecks and Shopify-derived names. Customer API is pinned to 2026-10.                                                                                                                                                                      |
+| Submission            | Half-star ratings from 0.5 to 5, required title/body, signed-in verified and unverified feedback, duplicate protection, pending revisions.                                                                                                                                                                    |
+| Buyer management      | `/reviews/mine`, twenty-row keyset paging, rejection guidance, edit/withdraw, uncertain-write recovery, account isolation and recent-purchase suggestions.                                                                                                                                                    |
+| Staff moderation      | Owner-only Tasks `/store-reviews`, waiting badge, product and pending/published/hidden/rejected/all filters, paging, approve/reject/hide/restore, publish rejected text, replies and audited permanent deletion.                                                                                              |
+| Public reviews        | Approved active text, verified-purchase and verified-Etsy-purchase badges (Etsy reviews imported through `scripts/import-etsy-reviews.ts`), replies, complete product totals, star-rating and source filters, date/rating sorting, text search on `/reviews`, numbered server-side pages and product JSON-LD. |
+| Photos                | Server normalization, private staging, upload budget, atomic revision associations, buyer selection/upload/remove/retry and authenticated blob previews. Owner previews and independent decisions; only approved media on active published text is served through revocable Store routes.                     |
+| Database              | Canonical Store migrations are RMT-only; the [database guide](review-database.md) records applied versions.                                                                                                                                                                                                   |
+| Operations            | Fixed, sanitized Store backend failure events; feature gates; session-revocation RPCs; isolated tests and CI definitions.                                                                                                                                                                                     |
 
-The code and prior docs record production's move to custom reviews on November
-20. That record does not establish that every live authentication, purchase,
+The code and prior docs record production's move to custom reviews on November 20. That record does not establish that every live authentication, purchase,
 media or recovery case has been tested. See [operations](../how-to/review-operations.md)
 for the evidence to collect rather than treating unrecorded checks as passed.
 
@@ -162,14 +161,14 @@ collection-pause, rehearsal and recovery procedures.
 
 ## Guide ownership and verification
 
-| Guide | Owns |
-| --- | --- |
-| [Database](review-database.md) | RMT ownership, migration inventory, grants and database validation. |
-| [Shopify authentication](review-authentication.md) | Client settings, encryption, sessions, login/logout/switch and renewal. |
-| [Purchase eligibility](review-purchase-verification.md) | Exact-line rules, bounded reads, unverified fallback and suggestions. |
-| [Media](review-media.md) | Processing, staging, attachment, private previews, staff decisions and revocable public delivery. |
-| [Moderation](review-moderation.md) | Tasks owner UI/API, decisions, replies and policy deletion. |
-| [Operations](../how-to/review-operations.md) | Diagnostics, release rehearsal, collection gates and recovery. |
+| Guide                                                   | Owns                                                                                              |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Database](review-database.md)                          | RMT ownership, migration inventory, grants and database validation.                               |
+| [Shopify authentication](review-authentication.md)      | Client settings, encryption, sessions, login/logout/switch and renewal.                           |
+| [Purchase eligibility](review-purchase-verification.md) | Exact-line rules, bounded reads, unverified fallback and suggestions.                             |
+| [Media](review-media.md)                                | Processing, staging, attachment, private previews, staff decisions and revocable public delivery. |
+| [Moderation](review-moderation.md)                      | Tasks owner UI/API, decisions, replies and policy deletion.                                       |
+| [Operations](../how-to/review-operations.md)            | Diagnostics, release rehearsal, collection gates and recovery.                                    |
 
 Shared contracts are in `packages/reviews/src`. Store orchestration lives in
 `lib/custom-review-access.ts`, `lib/custom-review-submission.ts`,

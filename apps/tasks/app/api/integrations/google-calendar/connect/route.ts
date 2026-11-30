@@ -10,7 +10,9 @@ export async function GET(request: Request) {
   const authorization = await authorize({ owner: true, onboarded: true });
   if ("response" in authorization) return authorization.response;
   if (!isGoogleCalendarConfigured())
-    return NextResponse.redirect(new URL("/calendar?google=unavailable", request.url));
+    return NextResponse.redirect(
+      new URL("/calendar?google=unavailable", request.url),
+    );
 
   const oauth = createGoogleOAuthRequest(request);
   const response = NextResponse.redirect(oauth.url);

@@ -110,9 +110,7 @@ export function ActivityRows({
       <div className="@min-[64rem]:hidden" aria-busy={loading}>
         {showMobileHeader && (
           <div className="border-b border-black/10 bg-black/[0.025] px-4 py-3 dark:border-white/10 dark:bg-white/[0.025]">
-            <MetaLabel size="2xs">
-              Activity
-            </MetaLabel>
+            <MetaLabel size="2xs">Activity</MetaLabel>
           </div>
         )}
         <div className="divide-y divide-black/10 dark:divide-white/10">

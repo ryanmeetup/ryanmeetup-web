@@ -51,9 +51,7 @@ export function GuestWelcomePage({
         />
         <div className="grid gap-4 md:grid-cols-2">
           <Card className="space-y-2">
-            <MetaLabel as="h2">
-              What happens next
-            </MetaLabel>
+            <MetaLabel as="h2">What happens next</MetaLabel>
             <p className="text-sm leading-6 text-black/70 dark:text-white/70">
               As pages are shared with you, they show up in the sidebar and
               you&apos;ll start there instead of here. Nothing to install,

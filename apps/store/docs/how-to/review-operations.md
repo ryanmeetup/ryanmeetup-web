@@ -12,24 +12,24 @@ Keep deployment-specific evidence private and dated. The
 [database](../reference/review-database.md) records the migration inventory. Local tests and
 an applied migration list do not establish a working live buyer lifecycle.
 
-| Evidence | What to record |
-| --- | --- |
-| Owners and deployments | Store/Tasks commits, fresh deployment URLs/times, responsible release/observation/recovery owners. |
-| Isolation | Supported synthetic-data buyer/owner test target. Store permits RMT or nonproduction loopback; Tasks expects a pinned HTTPS project origin. A combined isolated target needs deliberate configuration. Preview must not use production RMT as its test database. |
-| Shopify | Intended confidential client, exact HTTPS callback/origin/root logout registration, protected customer/order permissions and redacted live results. |
-| Database and objects | RMT migration/schema verification, private SQL and object snapshot locations, restore result, cutoff versions/totals and reconciliation. Store extensions never target PRD. |
-| Scope and observation | Text/photo scope, entry points, buyer verification rules, availability/latency/failure signals, observation window, thresholds, escalation owner and pause/resume criteria. |
+| Evidence               | What to record                                                                                                                                                                                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Owners and deployments | Store/Tasks commits, fresh deployment URLs/times, responsible release/observation/recovery owners.                                                                                                                                                               |
+| Isolation              | Supported synthetic-data buyer/owner test target. Store permits RMT or nonproduction loopback; Tasks expects a pinned HTTPS project origin. A combined isolated target needs deliberate configuration. Preview must not use production RMT as its test database. |
+| Shopify                | Intended confidential client, exact HTTPS callback/origin/root logout registration, protected customer/order permissions and redacted live results.                                                                                                              |
+| Database and objects   | RMT migration/schema verification, private SQL and object snapshot locations, restore result, cutoff versions/totals and reconciliation. Store extensions never target PRD.                                                                                      |
+| Scope and observation  | Text/photo scope, entry points, buyer verification rules, availability/latency/failure signals, observation window, thresholds, escalation owner and pause/resume criteria.                                                                                      |
 
 ## Collection controls
 
-| Setting | Effect |
-| --- | --- |
-| Store `STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED=false` | Stops start/callback and ordinary session loading, including existing-session writes and My reviews reads/edits/withdrawals. Public approved text and photos remain available with storage configured. |
-| Store `STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED=true` | Enables configured buyer flows, subject to current session/purchase/backend checks. Photo attachments follow their own collection setting below. |
-| Store `STORE_REVIEW_PHOTOS_ENABLED` unset, blank or `true` | Default. Makes photo attachments available in product reviews, Ready to Review and My reviews edits, with configured RMT storage and buyer sign-in. |
-| Store `STORE_REVIEW_PHOTOS_ENABLED=false` | Stops upload/discard/context/selection/preview operations and nonempty photo selections in writes. Text-only edits retain private selections; an explicit empty edit array may remove them. Already-approved public images remain available independently of this collection flag. |
-| Tasks `STORE_REVIEWS_CUSTOMER_AUTH_ENABLED=false` | Stops configured staff queue, decision/reply/photo/deletion reads or writes independently of Store collection and other Tasks data. |
-| Old Judge.me/provider settings | Ignored. They cannot restore a legacy reader or provide recovery. Judge.me was uninstalled on November 21. |
+| Setting                                                    | Effect                                                                                                                                                                                                                                                                             |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Store `STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED=false`       | Stops start/callback and ordinary session loading, including existing-session writes and My reviews reads/edits/withdrawals. Public approved text and photos remain available with storage configured.                                                                             |
+| Store `STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED=true`        | Enables configured buyer flows, subject to current session/purchase/backend checks. Photo attachments follow their own collection setting below.                                                                                                                                   |
+| Store `STORE_REVIEW_PHOTOS_ENABLED` unset, blank or `true` | Default. Makes photo attachments available in product reviews, Ready to Review and My reviews edits, with configured RMT storage and buyer sign-in.                                                                                                                                |
+| Store `STORE_REVIEW_PHOTOS_ENABLED=false`                  | Stops upload/discard/context/selection/preview operations and nonempty photo selections in writes. Text-only edits retain private selections; an explicit empty edit array may remove them. Already-approved public images remain available independently of this collection flag. |
+| Tasks `STORE_REVIEWS_CUSTOMER_AUTH_ENABLED=false`          | Stops configured staff queue, decision/reply/photo/deletion reads or writes independently of Store collection and other Tasks data.                                                                                                                                                |
+| Old Judge.me/provider settings                             | Ignored. They cannot restore a legacy reader or provide recovery. Judge.me was uninstalled on November 21.                                                                                                                                                                         |
 
 Retain database, client and encryption configuration during a pause. Ordinary
 review logout can still revoke its Store session; **switch account** needs the
@@ -72,7 +72,12 @@ Search Store server logs for `store_review_operation_failed`. The event has
 exactly four fields:
 
 ```json
-{"event":"store_review_operation_failed","operation":"reviews.page","failure":"storage_error","code":"PGRST202"}
+{
+  "event": "store_review_operation_failed",
+  "operation": "reviews.page",
+  "failure": "storage_error",
+  "code": "PGRST202"
+}
 ```
 
 `operation` is a fixed backend command: public paging, buyer paging/individual
@@ -82,11 +87,11 @@ attachment failures inside submit/edit are covered; standalone photo calls are
 not. Expected `exists`, `forbidden`, `conflict`, `closed`, `invalid_photos` and
 `not_found` outcomes are not storage failures.
 
-| Failure | Meaning |
-| --- | --- |
-| `storage_error` | Supabase client error, including transport errors normalized by that client. |
-| `invalid_response` | Decoded result failed strict contract or scope checks. |
-| `unexpected_error` | Exception outside the expected storage-error wrapper. |
+| Failure            | Meaning                                                                      |
+| ------------------ | ---------------------------------------------------------------------------- |
+| `storage_error`    | Supabase client error, including transport errors normalized by that client. |
+| `invalid_response` | Decoded result failed strict contract or scope checks.                       |
+| `unexpected_error` | Exception outside the expected storage-error wrapper.                        |
 
 `code` is from the fixed allowlist in
 [`review-diagnostics.ts`](../../lib/review-diagnostics.ts), null when missing/empty,
@@ -95,17 +100,17 @@ are called codes. Never add command payloads, raw errors/messages/details,
 review text, buyer/order/review IDs, sessions, credentials or connection URLs.
 A throwing log sink must not replace the caller's original safe failure.
 
-| Code family | First investigation; not a proven root cause |
-| --- | --- |
-| `PGRST202`, `42883` | RPC signature/migration state and schema cache. |
-| `PGRST204`, `PGRST205`, `42703`, `42P01` | Tables/columns, schema visibility and deployed contract. |
-| `PGRST203` | RPC overload/signature ambiguity. |
-| `42501`, `PGRST301`, `PGRST302` | Server credentials/grants and intended RMT connection, without printing secrets or borrowing PRD credentials. |
-| `PGRST000`–`PGRST003`, `08000`, `08003`, `08006` | Database/pool connectivity. |
-| `53300`, `53400`, `57014` | Capacity, configured limits and cancellations. |
-| `23502`, `23503`, `23505`, `23514`, `22P02`, `22023` | Input/schema contract; ordinary duplicates should be domain outcomes. |
-| `40001`, `40P01` | Concurrency; refresh before deciding whether a write can be repeated. |
-| `57P01`, `XX000`, null, unrecognized | Service health and isolated private reproduction. |
+| Code family                                          | First investigation; not a proven root cause                                                                  |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `PGRST202`, `42883`                                  | RPC signature/migration state and schema cache.                                                               |
+| `PGRST204`, `PGRST205`, `42703`, `42P01`             | Tables/columns, schema visibility and deployed contract.                                                      |
+| `PGRST203`                                           | RPC overload/signature ambiguity.                                                                             |
+| `42501`, `PGRST301`, `PGRST302`                      | Server credentials/grants and intended RMT connection, without printing secrets or borrowing PRD credentials. |
+| `PGRST000`–`PGRST003`, `08000`, `08003`, `08006`     | Database/pool connectivity.                                                                                   |
+| `53300`, `53400`, `57014`                            | Capacity, configured limits and cancellations.                                                                |
+| `23502`, `23503`, `23505`, `23514`, `22P02`, `22023` | Input/schema contract; ordinary duplicates should be domain outcomes.                                         |
+| `40001`, `40P01`                                     | Concurrency; refresh before deciding whether a write can be repeated.                                         |
+| `57P01`, `XX000`, null, unrecognized                 | Service health and isolated private reproduction.                                                             |
 
 This event excludes unavailable/missing configuration, auth/Shopify lookups,
 Tasks moderation, standalone media calls, browser networking, latency and

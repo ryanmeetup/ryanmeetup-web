@@ -8,6 +8,7 @@ export const runtime = "nodejs";
 export function POST(request: Request) {
   return handleReviewSuggestionAction(request, {
     loadSession: () => getCustomerAccountSession(request),
-    storage: getReviewSuggestionStorage(), findRecent: findRecentReviewablePurchases,
+    storage: getReviewSuggestionStorage(),
+    findRecent: findRecentReviewablePurchases,
   });
 }

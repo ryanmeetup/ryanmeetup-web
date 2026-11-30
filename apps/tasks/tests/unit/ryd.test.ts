@@ -19,10 +19,7 @@ import {
   rydOrderExportCsv,
 } from "@/lib/ryd/orders";
 import { rydCardDraft } from "@/lib/ryd/card";
-import {
-  formIdFrom,
-  parseRydFormResponses,
-} from "@/lib/ryd/form-responses";
+import { formIdFrom, parseRydFormResponses } from "@/lib/ryd/form-responses";
 
 // Synthetic rows shaped like the fulfillment export. No real customer appears.
 const ORDER_CSV = [
@@ -119,9 +116,9 @@ describe("parseRydOrderCsv", () => {
       [
         "Name,Sales Order,Organization Name,Order Number,Order Date,Email,Bill First Name,Bill Last Name,Distribution,Product Name,Options Detail,Item Qty,Order Total",
         '="RY-Ds - Batched 10/20/2026",="0012",Ryan Meet Up,1001,10/20/2026 10:12:33 AM,Jamie@Test.dev,Jamie,Perez,Shipping,Anodized Aluminum RY-D,"[First Name : Ryan] [Last Name : Pêrez] [Location : Fresno Ca] [Full Birthday : 04/07/1999]",1,$36.75',
-        "=\"RY-Ds\",=\"0013\",Ryan Meet Up,1002,10/20/2026 11:00:00 AM,ryan@test.dev,Ryan,Two,Shipping,Anodized Aluminum RY-D,[First Name : Ryan],1,$73.50",
-        "=\"RY-Ds\",=\"0013\",Ryan Meet Up,1002,10/20/2026 11:00:00 AM,ryan@test.dev,Ryan,Two,Shipping,Anodized Aluminum RY-D,[First Name : Ryann],1,$73.50",
-        "=\"RY-Ds\",=\"0014\",Ryan Meet Up,1003,10/20/2026 11:30:00 AM,ryan3@test.dev,Ryan,Three,Shipping,Anodized Aluminum RY-D,[First Name : Ryan],2,$73.50",
+        '="RY-Ds",="0013",Ryan Meet Up,1002,10/20/2026 11:00:00 AM,ryan@test.dev,Ryan,Two,Shipping,Anodized Aluminum RY-D,[First Name : Ryan],1,$73.50',
+        '="RY-Ds",="0013",Ryan Meet Up,1002,10/20/2026 11:00:00 AM,ryan@test.dev,Ryan,Two,Shipping,Anodized Aluminum RY-D,[First Name : Ryann],1,$73.50',
+        '="RY-Ds",="0014",Ryan Meet Up,1003,10/20/2026 11:30:00 AM,ryan3@test.dev,Ryan,Three,Shipping,Anodized Aluminum RY-D,[First Name : Ryan],2,$73.50',
       ].join("\n"),
     );
     if (!parsed.ok) throw new Error(parsed.error);
@@ -145,9 +142,7 @@ describe("parseRydOrderCsv", () => {
     expect(rydOrderCell(parsed.orders[0].raw, "total")).toBe("$36.75");
     expect(rydOrderCell(parsed.orders[0].raw, "email")).toBe("Jamie@Test.dev");
     // The card comes from the options, not the buyer who paid.
-    expect(
-      rydCardDraft(parsed.orders[0].raw, parsed.orders[0]).card,
-    ).toEqual({
+    expect(rydCardDraft(parsed.orders[0].raw, parsed.orders[0]).card).toEqual({
       firstName: "Ryan",
       lastName: "Pêrez",
       location: "Fresno, CA",
@@ -216,7 +211,9 @@ describe("rydImportSummaryText", () => {
         duplicateCount: 0,
         cardDetailsCount: 3,
       }),
-    ).toBe("1 new order added, 4 already in the queue, 3 of those picked up card details.");
+    ).toBe(
+      "1 new order added, 4 already in the queue, 3 of those picked up card details.",
+    );
   });
 
   it("leaves card details out when none were filled", () => {

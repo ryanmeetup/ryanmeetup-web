@@ -64,7 +64,10 @@ export function validateAttachmentFile(file: unknown) {
 
 export function parseAttachmentReorder(input: unknown) {
   if (!input || typeof input !== "object")
-    return { error: "An attachment and position are required.", status: 400 } as const;
+    return {
+      error: "An attachment and position are required.",
+      status: 400,
+    } as const;
   const body = input as Record<string, unknown>;
   const resource = attachmentResource(body.categoryId, body.projectId);
   if ("error" in resource) return resource;
@@ -74,13 +77,19 @@ export function parseAttachmentReorder(input: unknown) {
       ? body.sortOrder
       : null;
   if (!id || sortOrder === null)
-    return { error: "An attachment and position are required.", status: 400 } as const;
+    return {
+      error: "An attachment and position are required.",
+      status: 400,
+    } as const;
   return { resource, id, sortOrder };
 }
 
 export function parseNoteAttachmentUpdate(input: unknown) {
   if (!input || typeof input !== "object")
-    return { error: "A note and its changes are required.", status: 400 } as const;
+    return {
+      error: "A note and its changes are required.",
+      status: 400,
+    } as const;
   const body = input as Record<string, unknown>;
   const resource = attachmentResource(body.categoryId, body.projectId);
   if ("error" in resource) return resource;

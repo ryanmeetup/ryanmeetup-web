@@ -32,7 +32,15 @@ export function RyanMeetupFooter({
       sections={[
         ...sections,
         ...(followColumn
-          ? [{ title: "Follow us", links: ryanMeetupSocialLinks.map(({ href, label }) => ({ href, label })) }]
+          ? [
+              {
+                title: "Follow us",
+                links: ryanMeetupSocialLinks.map(({ href, label }) => ({
+                  href,
+                  label,
+                })),
+              },
+            ]
           : []),
         {
           title: "Built with",

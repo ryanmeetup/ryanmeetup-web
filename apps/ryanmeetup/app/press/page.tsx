@@ -2,10 +2,7 @@
 import { Layout } from "@/components/navigation";
 import { Blurb, Button, Divider, sitePaddingX } from "@ryanmeetup/ui";
 import { FeaturedIn, PressFeed } from "@/components/press";
-import {
-  FaBookOpen as LearnMore,
-  FaEnvelope as Email,
-} from "react-icons/fa6";
+import { FaBookOpen as LearnMore, FaEnvelope as Email } from "react-icons/fa6";
 
 // Types
 import type { Article as RyanArticle, Outlet } from "@/lib/types";
@@ -97,10 +94,7 @@ const PressPage = async () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <div className={`pt-8 ${sitePaddingX}`}>
-        <Blurb
-          fullHeadline="RYAN MEETUP"
-          smallHeadline="RYAN MEETUP"
-        >
+        <Blurb fullHeadline="RYAN MEETUP" smallHeadline="RYAN MEETUP">
           <p className="mb-6 text-center text-lg italic text-black/70 dark:text-white/70">
             has been proudly featured in:
           </p>

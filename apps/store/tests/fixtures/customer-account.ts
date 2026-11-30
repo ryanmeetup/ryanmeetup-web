@@ -12,7 +12,8 @@ export const customerAccountConfig: CustomerAccountConfig = {
 
 export const customerAccountMetadata = {
   issuer: "https://shopify.com/authentication/123456",
-  authorization_endpoint: "https://shopify.com/authentication/123456/oauth/authorize",
+  authorization_endpoint:
+    "https://shopify.com/authentication/123456/oauth/authorize",
   token_endpoint: "https://shopify.com/authentication/123456/oauth/token",
   end_session_endpoint: "https://shopify.com/authentication/123456/logout",
   jwks_uri: "https://shopify.com/authentication/123456/.well-known/jwks.json",
@@ -22,9 +23,16 @@ export const customerAccountMetadata = {
 
 /** Complete synthetic server environment; never configure a live deployment with it. */
 export const customerAccountEnvironment = {
-  STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED: "true", VERCEL_ENV: "preview",
-  SHOPIFY_STORE_DOMAIN: customerAccountConfig.shopDomain, SHOPIFY_CUSTOMER_ACCOUNT_SHOP_ID: customerAccountConfig.shopId,
-  SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID: customerAccountConfig.clientId, SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET: customerAccountConfig.clientSecret,
-  SHOPIFY_CUSTOMER_ACCOUNT_REDIRECT_URI: customerAccountConfig.redirectUri, ...fakeSupabaseEnvironment, STORE_CUSTOMER_ACCOUNT_ENCRYPTION_KEY_ID: "test",
-  STORE_CUSTOMER_ACCOUNT_ENCRYPTION_KEYS: JSON.stringify({ test: Buffer.alloc(32, 7).toString("base64url") }),
+  STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED: "true",
+  VERCEL_ENV: "preview",
+  SHOPIFY_STORE_DOMAIN: customerAccountConfig.shopDomain,
+  SHOPIFY_CUSTOMER_ACCOUNT_SHOP_ID: customerAccountConfig.shopId,
+  SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_ID: customerAccountConfig.clientId,
+  SHOPIFY_CUSTOMER_ACCOUNT_CLIENT_SECRET: customerAccountConfig.clientSecret,
+  SHOPIFY_CUSTOMER_ACCOUNT_REDIRECT_URI: customerAccountConfig.redirectUri,
+  ...fakeSupabaseEnvironment,
+  STORE_CUSTOMER_ACCOUNT_ENCRYPTION_KEY_ID: "test",
+  STORE_CUSTOMER_ACCOUNT_ENCRYPTION_KEYS: JSON.stringify({
+    test: Buffer.alloc(32, 7).toString("base64url"),
+  }),
 };

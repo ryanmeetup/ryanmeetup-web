@@ -394,7 +394,7 @@ bounded group, so conflicting claims or audit failures roll back all its links.
   members of selected groups, members with workspace-wide access, and all
   onboarded members of an open project are eligible.
 - Task-related tables ask their read question as `task_id in (select id from
-  public.tasks)` rather than by calling `can_view_task` per row. That is the
+public.tasks)` rather than by calling `can_view_task` per row. That is the
   same rule — the `tasks` SELECT policy is `can_view_task` — resolved once per
   statement instead of once per row, and it keeps the canonical check in one
   place. `reachable_category_ids` and `tasks_with_unreachable_categories` are

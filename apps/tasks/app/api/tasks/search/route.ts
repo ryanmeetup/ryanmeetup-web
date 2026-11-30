@@ -64,7 +64,9 @@ export async function GET(request: Request) {
   // Work that has left the board is still work someone can be looking for, and
   // a task key that resolves to an archived task used to find nothing at all.
   const [result, archivedResult] = await Promise.all([
-    matching(false).order("updated_at", { ascending: false }).limit(SEARCH_LIMIT),
+    matching(false)
+      .order("updated_at", { ascending: false })
+      .limit(SEARCH_LIMIT),
     matching(true)
       .order("completed_at", { ascending: false, nullsFirst: false })
       .limit(ARCHIVED_SEARCH_LIMIT),
@@ -74,9 +76,14 @@ export async function GET(request: Request) {
       error: "Tasks could not be searched. Try again.",
     });
   if (archivedResult.error)
-    return databaseFailure(request, "tasks.search-archived", archivedResult.error, {
-      error: "Tasks could not be searched. Try again.",
-    });
+    return databaseFailure(
+      request,
+      "tasks.search-archived",
+      archivedResult.error,
+      {
+        error: "Tasks could not be searched. Try again.",
+      },
+    );
 
   const tasks = result.data ?? [];
   const archivedTasks = archivedResult.data ?? [];

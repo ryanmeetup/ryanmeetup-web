@@ -10,12 +10,12 @@ The store is headless. Shoppers browse, review, and fill their cart on
 `store.ryanmeetup.com`; Shopify only takes over for the parts that have to run on
 Shopify:
 
-| Lives on this app | Hosted by Shopify, styled in Admin | Never shown |
-| --- | --- | --- |
-| Catalog, product pages, sorting, sale prices | Checkout and payment | The Online Store theme at `checkout.ryanmeetup.com` (and `ryan-meetup-store.myshopify.com`) |
-| Cart and cart drawer (Shopify's cart API) | Order confirmation and order status pages | |
-| Reviews (stored in RMT) | Customer accounts (`shopify.com/71870054511/account`) | |
-| About, Contact, policy pages | Notification emails | |
+| Lives on this app                            | Hosted by Shopify, styled in Admin                    | Never shown                                                                                 |
+| -------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Catalog, product pages, sorting, sale prices | Checkout and payment                                  | The Online Store theme at `checkout.ryanmeetup.com` (and `ryan-meetup-store.myshopify.com`) |
+| Cart and cart drawer (Shopify's cart API)    | Order confirmation and order status pages             |                                                                                             |
+| Reviews (stored in RMT)                      | Customer accounts (`shopify.com/71870054511/account`) |                                                                                             |
+| About, Contact, policy pages                 | Notification emails                                   |                                                                                             |
 
 Three things keep Shopify's plain theme out of sight: the theme redirect, the
 email links, and the checkout branding below.
@@ -102,9 +102,9 @@ clicks, but pointing them here directly skips the hop.
    - Order confirmation, Order edited, Order invoice, Order canceled, Refund;
    - Shipping confirmation, Shipping update, Out for delivery, Delivered;
    - Abandoned checkout.
-   Leave `{{ order_status_url }}` (the **View your order** button) and
-   `{{ url }}` in Abandoned checkout alone: those open Shopify's order status
-   page and the shopper's saved checkout, which is where they should go.
+     Leave `{{ order_status_url }}` (the **View your order** button) and
+     `{{ url }}` in Abandoned checkout alone: those open Shopify's order status
+     page and the shopper's saved checkout, which is where they should go.
 4. **Preview** and **Send test email** for Order confirmation and Shipping
    confirmation, then click every link in the test email.
 

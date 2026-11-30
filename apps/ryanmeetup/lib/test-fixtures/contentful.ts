@@ -1,7 +1,10 @@
 import type { ContentfulClientApi } from "contentful";
 
 type Client = ContentfulClientApi<undefined>;
-export type ContentfulReader = Pick<Client, "getEntries" | "getEntry" | "getContentType">;
+export type ContentfulReader = Pick<
+  Client,
+  "getEntries" | "getEntry" | "getContentType"
+>;
 
 /**
  * The Contentful client Playwright's server uses instead of the live space.

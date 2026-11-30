@@ -185,15 +185,11 @@ export function EmailDetailModal({
         <div className="space-y-5">
           <dl className="grid gap-3 rounded-xl border border-black/10 bg-black/[0.025] p-4 text-sm dark:border-white/10 dark:bg-white/[0.025] sm:grid-cols-2">
             <div>
-              <MetaLabel as="dt">
-                From
-              </MetaLabel>
+              <MetaLabel as="dt">From</MetaLabel>
               <dd className="mt-1 break-all">{detail.from}</dd>
             </div>
             <div>
-              <MetaLabel as="dt">
-                To
-              </MetaLabel>
+              <MetaLabel as="dt">To</MetaLabel>
               <dd className="mt-1 break-all">
                 {detail.recipients.join(", ") || "Unavailable"}
               </dd>
@@ -213,9 +209,7 @@ export function EmailDetailModal({
               </dd>
             </div>
             <div>
-              <MetaLabel as="dt">
-                Status
-              </MetaLabel>
+              <MetaLabel as="dt">Status</MetaLabel>
               <dd className="mt-1">
                 <EmailStatusBadge status={detail.lastEvent} />
               </dd>

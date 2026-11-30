@@ -10,12 +10,20 @@ test("missing pages offer a way back to meetups", async ({ page }) => {
   const response = await page.goto("/missing-ryan-page");
   expect(response?.status()).toBe(404);
   const main = page.getByRole("main");
-  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Wrong turn.Right Ryans.");
-  await expect(main.getByRole("link", { name: "Meetup home", exact: true })).toHaveAttribute("href", "/");
-  await expect(main.getByRole("link", { name: "Contact Ryan Meetup", exact: true })).toHaveAttribute("href", "/contact");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText(
+    "Wrong turn.Right Ryans.",
+  );
+  await expect(
+    main.getByRole("link", { name: "Meetup home", exact: true }),
+  ).toHaveAttribute("href", "/");
+  await expect(
+    main.getByRole("link", { name: "Contact Ryan Meetup", exact: true }),
+  ).toHaveAttribute("href", "/contact");
   await main.getByRole("link", { name: "Find a meetup", exact: true }).click();
   await expect(page).toHaveURL(/\/events$/);
-  await expect(page.getByRole("heading", { name: /Wrong turn\.\s*Right Ryans\./ })).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: /Wrong turn\.\s*Right Ryans\./ }),
+  ).toHaveCount(0);
 });
 
 const contentRoutes = [
@@ -98,25 +106,45 @@ test.describe("content pages", () => {
 });
 
 test.describe("page metadata", () => {
-  test("pages pass a short title and the layout adds the site name", async ({ page }) => {
+  test("pages pass a short title and the layout adds the site name", async ({
+    page,
+  }) => {
     await page.goto("/contact");
     await expect(page).toHaveTitle("Contact Us | Ryan Meetup");
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://ryanmeetup.com/contact");
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Contact Us");
-    await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute("content", /^https:\/\/ryanmeetup\.com\//);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://ryanmeetup.com/contact",
+    );
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+      "content",
+      "Contact Us",
+    );
+    await expect(
+      page.locator('meta[property="og:image"]').first(),
+    ).toHaveAttribute("content", /^https:\/\/ryanmeetup\.com\//);
   });
 
-  test("the home page title is not repeated by the template", async ({ page }) => {
+  test("the home page title is not repeated by the template", async ({
+    page,
+  }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle("Ryan Meetup | Events for People Named Ryan");
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://ryanmeetup.com");
+    await expect(page).toHaveTitle(
+      "Ryan Meetup | Events for People Named Ryan",
+    );
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://ryanmeetup.com",
+    );
   });
 
   test("a missing page has no canonical address", async ({ page }) => {
     await page.goto("/missing-ryan-page");
     await expect(page).toHaveTitle("Page not found | Ryan Meetup");
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      /noindex/,
+    );
   });
 });
 

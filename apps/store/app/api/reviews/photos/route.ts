@@ -12,14 +12,22 @@ export const maxDuration = 30;
 
 function handle(request: Request) {
   const enabled = reviewPhotosEnabled();
-  return handleReviewPhoto(request, { enabled, staging: enabled ? getReviewPhotoStaging() : null,
-    loadSession: () => getCustomerAccountSession(request), findPurchases: findReviewablePurchases, findProductTitle: getProductTitleById });
+  return handleReviewPhoto(request, {
+    enabled,
+    staging: enabled ? getReviewPhotoStaging() : null,
+    loadSession: () => getCustomerAccountSession(request),
+    findPurchases: findReviewablePurchases,
+    findProductTitle: getProductTitleById,
+  });
 }
 export const POST = handle;
 export const DELETE = handle;
 
 export function GET(request: Request) {
   const enabled = reviewPhotosEnabled();
-  return handleReviewPhotoRead(request, "preview", { enabled, reader: enabled ? getReviewPhotoReader() : null,
-    loadSession: () => getCustomerAccountSession(request) });
+  return handleReviewPhotoRead(request, "preview", {
+    enabled,
+    reader: enabled ? getReviewPhotoReader() : null,
+    loadSession: () => getCustomerAccountSession(request),
+  });
 }

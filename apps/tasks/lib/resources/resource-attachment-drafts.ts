@@ -121,7 +121,9 @@ export function createFileDraft({
   };
 }
 
-export function isResourceAttachment(value: unknown): value is ResourceAttachment {
+export function isResourceAttachment(
+  value: unknown,
+): value is ResourceAttachment {
   if (!value || typeof value !== "object") return false;
   const item = value as Partial<ResourceAttachment>;
   return (

@@ -51,7 +51,8 @@ export function Pagination({
   const end = Math.min(currentPage * pageSize, totalCount);
   const atStart = currentPage === 1;
   const atEnd = !hasMore && (totalCount === 0 || currentPage === totalPages);
-  const countLabel = !hasMore && totalCount === 1 ? itemLabelSingular : itemLabel;
+  const countLabel =
+    !hasMore && totalCount === 1 ? itemLabelSingular : itemLabel;
 
   return (
     <nav
@@ -63,7 +64,8 @@ export function Pagination({
       )}
     >
       <p className="text-black/70 dark:text-white/70">
-        Showing {start}–{end}{!hasMore && ` of ${totalCount}`} {countLabel}
+        Showing {start}–{end}
+        {!hasMore && ` of ${totalCount}`} {countLabel}
       </p>
       <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-start">
         <DropdownSelect
@@ -77,7 +79,8 @@ export function Pagination({
           }))}
         />
         <span className="whitespace-nowrap px-1 text-xs text-black/70 dark:text-white/70">
-          Page {currentPage}{!hasMore && ` of ${totalPages}`}
+          Page {currentPage}
+          {!hasMore && ` of ${totalPages}`}
         </span>
         <IconButton
           className="max-sm:hidden disabled:cursor-not-allowed disabled:opacity-40 sm:inline-flex"
@@ -103,14 +106,16 @@ export function Pagination({
         >
           <FiChevronRight />
         </IconButton>
-        {!hasMore && <IconButton
-          className="max-sm:hidden disabled:cursor-not-allowed disabled:opacity-40 sm:inline-flex"
-          label="Last page"
-          disabled={disabled || atEnd}
-          onClick={() => onPageChange(totalPages)}
-        >
-          <FiChevronsRight />
-        </IconButton>}
+        {!hasMore && (
+          <IconButton
+            className="max-sm:hidden disabled:cursor-not-allowed disabled:opacity-40 sm:inline-flex"
+            label="Last page"
+            disabled={disabled || atEnd}
+            onClick={() => onPageChange(totalPages)}
+          >
+            <FiChevronsRight />
+          </IconButton>
+        )}
       </div>
     </nav>
   );

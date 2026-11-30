@@ -28,7 +28,15 @@ const state = async (request: APIRequestContext) =>
   (await request.get(`${fixtureOrigin}/__ryd/state`)).json();
 async function reset(
   request: APIRequestContext,
-  options: { enabled?: boolean; role?: string; ambiguousForm?: boolean; legacyBatch?: boolean; legalName?: string; evidenceFiles?: string[]; uploadReminder?: boolean } = {},
+  options: {
+    enabled?: boolean;
+    role?: string;
+    ambiguousForm?: boolean;
+    legacyBatch?: boolean;
+    legalName?: string;
+    evidenceFiles?: string[];
+    uploadReminder?: boolean;
+  } = {},
 ) {
   expect(
     (
@@ -76,7 +84,8 @@ async function signIn(page: Page) {
 
 async function expandBulkActions(page: Page) {
   const toggle = page.getByRole("button", { name: /^Bulk actions/ });
-  if (await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
+  if ((await toggle.getAttribute("aria-expanded")) === "false")
+    await toggle.click();
 }
 
 test("dismisses the upload-day reminder until the next upload day", async ({
@@ -86,10 +95,14 @@ test("dismisses the upload-day reminder until the next upload day", async ({
   await reset(request, { uploadReminder: true });
   await signIn(page);
   await page.goto("/ryd");
-  const reminder = page.getByRole("status").filter({ hasText: "It's upload day." });
+  const reminder = page
+    .getByRole("status")
+    .filter({ hasText: "It's upload day." });
   await expect(reminder).toBeVisible();
 
-  await reminder.getByRole("button", { name: "Dismiss upload reminder", exact: true }).click();
+  await reminder
+    .getByRole("button", { name: "Dismiss upload reminder", exact: true })
+    .click();
   await expect(reminder).toHaveCount(0);
   await page.reload();
   await expect(
@@ -115,8 +128,13 @@ test("keeps order reviews bounded with collapsible, independently scrolling deta
   await reset(request);
   await signIn(page);
   await page.goto("/ryd");
-  await page.getByRole("button", { name: "Upload orders", exact: true }).click();
-  const upload = page.getByRole("dialog", { name: "Upload orders", exact: true });
+  await page
+    .getByRole("button", { name: "Upload orders", exact: true })
+    .click();
+  const upload = page.getByRole("dialog", {
+    name: "Upload orders",
+    exact: true,
+  });
   await upload.getByLabel("Order CSV", { exact: false }).setInputFiles({
     name: "synthetic-ryd.csv",
     mimeType: "text/csv",
@@ -124,61 +142,116 @@ test("keeps order reviews bounded with collapsible, independently scrolling deta
   });
   await upload.getByRole("button", { name: "Upload", exact: true }).click();
   await expect(upload).toHaveCount(0);
-  await page.getByRole("button", { name: "Review Ryan Fixture", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Review Ryan Fixture", exact: true })
+    .click();
 
   const review = page.getByRole("dialog");
-  const sidebar = review.getByRole("region", { name: "Order details", exact: true });
-  const evidence = review.getByRole("region", { name: "From the form", exact: true });
-  const orderToggle = sidebar.getByRole("button", { name: "Order", exact: true });
+  const sidebar = review.getByRole("region", {
+    name: "Order details",
+    exact: true,
+  });
+  const evidence = review.getByRole("region", {
+    name: "From the form",
+    exact: true,
+  });
+  const orderToggle = sidebar.getByRole("button", {
+    name: "Order",
+    exact: true,
+  });
   const cardToggle = sidebar.getByRole("button", { name: "Card", exact: true });
-  const notesToggle = sidebar.getByRole("button", { name: "Notes", exact: true });
+  const notesToggle = sidebar.getByRole("button", {
+    name: "Notes",
+    exact: true,
+  });
   const verify = review.getByRole("button", { name: "Verify", exact: true });
   await expect(orderToggle).toHaveAttribute("aria-expanded", "true");
   await expect(cardToggle).toHaveAttribute("aria-expanded", "true");
   await expect(notesToggle).toHaveAttribute("aria-expanded", "false");
 
-  const widths = testInfo.project.name === "chromium-mobile" ? [390] : [640, 768, 1024, 1280, 1536];
+  const widths =
+    testInfo.project.name === "chromium-mobile"
+      ? [390]
+      : [640, 768, 1024, 1280, 1536];
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
-    await expect(review.getByRole("button", { name: "Close dialog", exact: true })).toBeInViewport();
-    for (const name of ["Cancel order", "Needs more info", "Verify", "Save card"])
-      await expect(review.getByRole("button", { name, exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(
+      review.getByRole("button", { name: "Close dialog", exact: true }),
+    ).toBeInViewport();
+    for (const name of [
+      "Cancel order",
+      "Needs more info",
+      "Verify",
+      "Save card",
+    ])
+      await expect(
+        review.getByRole("button", { name, exact: true }),
+      ).toBeInViewport({ ratio: 1 });
     if (width >= 1024) {
-      await expect.poll(() => sidebar.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+      await expect
+        .poll(() =>
+          sidebar.evaluate(
+            (element) => element.scrollHeight > element.clientHeight,
+          ),
+        )
+        .toBe(true);
       const evidenceTop = (await evidence.boundingBox())!.y;
       await sidebar.focus();
       await page.keyboard.press("End");
-      await expect.poll(() => sidebar.evaluate((element) =>
-        Math.abs(element.scrollHeight - element.clientHeight - element.scrollTop) < 1,
-      )).toBe(true);
+      await expect
+        .poll(() =>
+          sidebar.evaluate(
+            (element) =>
+              Math.abs(
+                element.scrollHeight - element.clientHeight - element.scrollTop,
+              ) < 1,
+          ),
+        )
+        .toBe(true);
       expect((await evidence.boundingBox())!.y).toBe(evidenceTop);
-      await page.screenshot({ path: testInfo.outputPath(`order-review-scrolled-${width}.png`) });
+      await page.screenshot({
+        path: testInfo.outputPath(`order-review-scrolled-${width}.png`),
+      });
       await sidebar.press("Home");
-      await expect.poll(() => sidebar.evaluate((element) => element.scrollTop)).toBe(0);
+      await expect
+        .poll(() => sidebar.evaluate((element) => element.scrollTop))
+        .toBe(0);
     }
-    await page.screenshot({ path: testInfo.outputPath(`order-review-${width}.png`) });
+    await page.screenshot({
+      path: testInfo.outputPath(`order-review-${width}.png`),
+    });
   }
 
   const actionsTop = (await verify.boundingBox())!.y;
   await cardToggle.click();
   await expect(cardToggle).toHaveAttribute("aria-expanded", "false");
-  await expect(sidebar.getByRole("textbox", { name: "First name", exact: false })).toHaveCount(0);
+  await expect(
+    sidebar.getByRole("textbox", { name: "First name", exact: false }),
+  ).toHaveCount(0);
   await orderToggle.focus();
   await page.keyboard.press("Enter");
   await expect(orderToggle).toHaveAttribute("aria-expanded", "false");
   await notesToggle.click();
-  await sidebar.getByRole("textbox", { name: "Note", exact: true }).fill("Checked the uploaded evidence.");
+  await sidebar
+    .getByRole("textbox", { name: "Note", exact: true })
+    .fill("Checked the uploaded evidence.");
   await notesToggle.click();
   await notesToggle.click();
-  await expect(sidebar.getByRole("textbox", { name: "Note", exact: true })).toHaveValue("Checked the uploaded evidence.");
+  await expect(
+    sidebar.getByRole("textbox", { name: "Note", exact: true }),
+  ).toHaveValue("Checked the uploaded evidence.");
   expect((await verify.boundingBox())!.y).toBe(actionsTop);
   await cardToggle.click();
   await review.getByLabel("Location", { exact: false }).fill("Brooklyn, NY");
   await review.getByLabel("Ryan since", { exact: false }).fill("1999");
   await cardToggle.click();
   await cardToggle.click();
-  await expect(review.getByLabel("Location", { exact: false })).toHaveValue("Brooklyn, NY");
-  await expect(review.getByLabel("Ryan since", { exact: false })).toHaveValue("1999");
+  await expect(review.getByLabel("Location", { exact: false })).toHaveValue(
+    "Brooklyn, NY",
+  );
+  await expect(review.getByLabel("Ryan since", { exact: false })).toHaveValue(
+    "1999",
+  );
   await expect(verify).toBeEnabled();
 });
 
@@ -189,8 +262,13 @@ test("explains unavailable review actions on hover and keyboard focus", async ({
   await reset(request);
   await signIn(page);
   await page.goto("/ryd");
-  await page.getByRole("button", { name: "Upload orders", exact: true }).click();
-  const upload = page.getByRole("dialog", { name: "Upload orders", exact: true });
+  await page
+    .getByRole("button", { name: "Upload orders", exact: true })
+    .click();
+  const upload = page.getByRole("dialog", {
+    name: "Upload orders",
+    exact: true,
+  });
   await upload.getByLabel("Order CSV", { exact: false }).setInputFiles({
     name: "synthetic-ryd.csv",
     mimeType: "text/csv",
@@ -198,13 +276,19 @@ test("explains unavailable review actions on hover and keyboard focus", async ({
   });
   await upload.getByRole("button", { name: "Upload", exact: true }).click();
   await expect(upload).toHaveCount(0);
-  await page.getByRole("button", { name: "Review Ryan Fixture", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Review Ryan Fixture", exact: true })
+    .click();
 
   const review = page.getByRole("dialog");
   const verify = review.getByRole("button", { name: "Verify", exact: true });
-  const unavailable = review.getByRole("group", { name: "Verify unavailable", exact: true });
+  const unavailable = review.getByRole("group", {
+    name: "Verify unavailable",
+    exact: true,
+  });
   const tooltip = page.getByRole("tooltip");
-  const incomplete = "Complete or correct these card fields: Location, Ryan since. Every line is required to verify.";
+  const incomplete =
+    "Complete or correct these card fields: Location, Ryan since. Every line is required to verify.";
   await expect(verify).toBeDisabled();
   await unavailable.hover();
   await expect(tooltip).toHaveText(incomplete);
@@ -212,24 +296,33 @@ test("explains unavailable review actions on hover and keyboard focus", async ({
 
   // The disabled native button stays inert; its wrapper is a keyboard stop.
   await page.mouse.move(0, 0);
-  await review.getByRole("button", { name: "Needs more info", exact: true }).focus();
+  await review
+    .getByRole("button", { name: "Needs more info", exact: true })
+    .focus();
   await page.keyboard.press("Tab");
   await expect(unavailable).toBeFocused();
   await expect(tooltip).toHaveText(incomplete);
   await page.keyboard.press("Enter");
   await expect(verify).toBeDisabled();
-  expect((await state(request)).calls.map((call: { name: string }) => call.name)).toEqual(["ryd_import_orders"]);
+  expect(
+    (await state(request)).calls.map((call: { name: string }) => call.name),
+  ).toEqual(["ryd_import_orders"]);
 
-  const widths = testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
+  const widths =
+    testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await expect(tooltip).toBeInViewport({ ratio: 1 });
-    await page.screenshot({ path: testInfo.outputPath(`review-tooltip-${width}.png`) });
+    await page.screenshot({
+      path: testInfo.outputPath(`review-tooltip-${width}.png`),
+    });
   }
 
   await review.getByLabel("Location", { exact: false }).fill("Brooklyn, NY");
   await unavailable.hover();
-  await expect(tooltip).toHaveText("Complete or correct these card fields: Ryan since. Every line is required to verify.");
+  await expect(tooltip).toHaveText(
+    "Complete or correct these card fields: Ryan since. Every line is required to verify.",
+  );
   await review.getByLabel("Ryan since", { exact: false }).fill("1899");
   await unavailable.hover();
   await expect(verify).toBeDisabled();
@@ -237,20 +330,35 @@ test("explains unavailable review actions on hover and keyboard focus", async ({
   await review.getByLabel("Ryan since", { exact: false }).fill("1999");
   await expect(verify).toBeEnabled();
   await verify.hover();
-  await expect(tooltip).toHaveText("Verify this order and approve the card exactly as shown.");
-  await expect(verify).toHaveAccessibleDescription("Verify this order and approve the card exactly as shown.");
+  await expect(tooltip).toHaveText(
+    "Verify this order and approve the card exactly as shown.",
+  );
+  await expect(verify).toHaveAccessibleDescription(
+    "Verify this order and approve the card exactly as shown.",
+  );
 
   await review.getByRole("button", { name: "Save card", exact: true }).hover();
-  await expect(tooltip).toHaveText("Save the card details without verifying the order. Unfinished cards can be saved.");
+  await expect(tooltip).toHaveText(
+    "Save the card details without verifying the order. Unfinished cards can be saved.",
+  );
   await verify.click();
   await expect(review).toHaveCount(0);
   await page.goto("/ryd?status=verified");
-  await page.getByRole("button", { name: "Review Ryan Fixture", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Review Ryan Fixture", exact: true })
+    .click();
   await review.getByLabel("Location", { exact: false }).fill("");
-  const saveCard = review.getByRole("button", { name: "Save card", exact: true });
+  const saveCard = review.getByRole("button", {
+    name: "Save card",
+    exact: true,
+  });
   await expect(saveCard).toBeDisabled();
-  await review.getByRole("group", { name: "Save card unavailable", exact: true }).hover();
-  await expect(tooltip).toHaveText("Complete or correct these card fields: Location. Every line is required to verify.");
+  await review
+    .getByRole("group", { name: "Save card unavailable", exact: true })
+    .hover();
+  await expect(tooltip).toHaveText(
+    "Complete or correct these card fields: Location. Every line is required to verify.",
+  );
 });
 
 test("previews evidence images above the review and preserves unsaved changes", async ({
@@ -261,71 +369,153 @@ test("previews evidence images above the review and preserves unsaved changes", 
   const imageFile = "synthetic-image-801";
   const pdfFile = "synthetic-document-801";
   const image = await readFile("public/crumbled.png");
-  await page.setViewportSize({ width: testInfo.project.name === "chromium-mobile" ? 390 : 1536, height: 900 });
+  await page.setViewportSize({
+    width: testInfo.project.name === "chromium-mobile" ? 390 : 1536,
+    height: 900,
+  });
   await page.route(`**/api/ryd/evidence/${imageFile}`, (route) =>
     route.fulfill({ contentType: "image/png", body: image }),
   );
   await page.route(`**/api/ryd/evidence/${pdfFile}`, (route) =>
-    route.fulfill({ contentType: "application/pdf", body: "%PDF-1.7\nsynthetic file" }),
+    route.fulfill({
+      contentType: "application/pdf",
+      body: "%PDF-1.7\nsynthetic file",
+    }),
   );
   await reset(request, { evidenceFiles: [imageFile, pdfFile] });
   await signIn(page);
   await page.goto("/ryd");
-  await page.getByRole("button", { name: "Upload orders", exact: true }).click();
-  const upload = page.getByRole("dialog", { name: "Upload orders", exact: true });
+  await page
+    .getByRole("button", { name: "Upload orders", exact: true })
+    .click();
+  const upload = page.getByRole("dialog", {
+    name: "Upload orders",
+    exact: true,
+  });
   await upload.getByLabel("Order CSV", { exact: false }).setInputFiles({
-    name: "synthetic-ryd.csv", mimeType: "text/csv", buffer: Buffer.from(csv),
+    name: "synthetic-ryd.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(csv),
   });
   await upload.getByRole("button", { name: "Upload", exact: true }).click();
   await expect(upload).toHaveCount(0);
-  await page.getByRole("button", { name: "Review Ryan Fixture", exact: true }).click();
-  const review = page.getByRole("dialog", { name: "Ryan Fixture Pending", exact: true });
+  await page
+    .getByRole("button", { name: "Review Ryan Fixture", exact: true })
+    .click();
+  const review = page.getByRole("dialog", {
+    name: "Ryan Fixture Pending",
+    exact: true,
+  });
   await review.getByLabel("Location", { exact: false }).fill("Brooklyn, NY");
   await review.getByRole("button", { name: "Notes", exact: true }).click();
-  await review.getByLabel("Note", { exact: true }).fill("Keep this unsaved note.");
-  const trigger = review.getByRole("button", { name: "Preview uploaded image 1", exact: true });
-  await expect(review.getByRole("status", { name: "Loading uploaded file 1", exact: true })).toHaveCount(0);
-  await expect(review.getByRole("link", { name: "Open uploaded file 2 in a new tab", exact: true })).toHaveAttribute("href", `/api/ryd/evidence/${pdfFile}`);
-  const sidebar = review.getByRole("region", { name: "Order details", exact: true });
+  await review
+    .getByLabel("Note", { exact: true })
+    .fill("Keep this unsaved note.");
+  const trigger = review.getByRole("button", {
+    name: "Preview uploaded image 1",
+    exact: true,
+  });
+  await expect(
+    review.getByRole("status", {
+      name: "Loading uploaded file 1",
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  await expect(
+    review.getByRole("link", {
+      name: "Open uploaded file 2 in a new tab",
+      exact: true,
+    }),
+  ).toHaveAttribute("href", `/api/ryd/evidence/${pdfFile}`);
+  const sidebar = review.getByRole("region", {
+    name: "Order details",
+    exact: true,
+  });
   const scrollTop = await sidebar.evaluate((element) => element.scrollTop);
 
   await trigger.click();
-  const preview = page.getByRole("dialog", { name: "Uploaded image 1", exact: true });
-  const fullImage = preview.getByRole("img", { name: "Uploaded image 1", exact: true });
-  await expect.poll(() => fullImage.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
-  const widths = testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
+  const preview = page.getByRole("dialog", {
+    name: "Uploaded image 1",
+    exact: true,
+  });
+  const fullImage = preview.getByRole("img", {
+    name: "Uploaded image 1",
+    exact: true,
+  });
+  await expect
+    .poll(() =>
+      fullImage.evaluate((element: HTMLImageElement) => element.naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  const widths =
+    testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
-    await expect(preview.getByRole("button", { name: "Close preview", exact: true })).toBeInViewport({ ratio: 1 });
-    await page.screenshot({ path: testInfo.outputPath(`evidence-preview-${width}.png`) });
+    await expect(
+      preview.getByRole("button", { name: "Close preview", exact: true }),
+    ).toBeInViewport({ ratio: 1 });
+    await page.screenshot({
+      path: testInfo.outputPath(`evidence-preview-${width}.png`),
+    });
   }
   await page.keyboard.press("Escape");
   await expect(preview).toHaveCount(0);
   await expect(trigger).toBeFocused();
-  await expect(review.getByLabel("Location", { exact: false })).toHaveValue("Brooklyn, NY");
-  await expect(review.getByLabel("Note", { exact: true })).toHaveValue("Keep this unsaved note.");
+  await expect(review.getByLabel("Location", { exact: false })).toHaveValue(
+    "Brooklyn, NY",
+  );
+  await expect(review.getByLabel("Note", { exact: true })).toHaveValue(
+    "Keep this unsaved note.",
+  );
   if (testInfo.project.name !== "chromium-mobile")
-    expect(await sidebar.evaluate((element) => element.scrollTop)).toBe(scrollTop);
+    expect(await sidebar.evaluate((element) => element.scrollTop)).toBe(
+      scrollTop,
+    );
 
   await trigger.click();
-  await expect.poll(() => fullImage.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
-  await preview.getByRole("button", { name: "Close preview", exact: true }).click();
+  await expect
+    .poll(() =>
+      fullImage.evaluate((element: HTMLImageElement) => element.naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  await preview
+    .getByRole("button", { name: "Close preview", exact: true })
+    .click();
   await expect(preview).toHaveCount(0);
-  await expect(review.getByLabel("Note", { exact: true })).toHaveValue("Keep this unsaved note.");
+  await expect(review.getByLabel("Note", { exact: true })).toHaveValue(
+    "Keep this unsaved note.",
+  );
 
   await reset(request, { evidenceFiles: [imageFile, pdfFile] });
   await page.goto("/ryd?view=unmatched&layout=table");
-  await page.getByRole("button", { name: "Preview uploaded image 1", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Preview uploaded image 1", exact: true })
+    .click();
   await expect(fullImage).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(preview).toHaveCount(0);
-  await page.getByRole("button", { name: "View responses from Ryan Fixture", exact: true }).click();
-  const responses = page.getByRole("dialog", { name: "Responses from Ryan Fixture", exact: true });
-  await responses.getByRole("button", { name: "Preview uploaded image 1", exact: true }).click();
+  await page
+    .getByRole("button", {
+      name: "View responses from Ryan Fixture",
+      exact: true,
+    })
+    .click();
+  const responses = page.getByRole("dialog", {
+    name: "Responses from Ryan Fixture",
+    exact: true,
+  });
+  await responses
+    .getByRole("button", { name: "Preview uploaded image 1", exact: true })
+    .click();
   await expect(fullImage).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(preview).toHaveCount(0);
-  await expect(responses.getByRole("heading", { name: "Responses from Ryan Fixture", exact: true })).toBeVisible();
+  await expect(
+    responses.getByRole("heading", {
+      name: "Responses from Ryan Fixture",
+      exact: true,
+    }),
+  ).toBeVisible();
   expect(page.context().pages()).toHaveLength(1);
 });
 
@@ -396,9 +586,13 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
     card_ryan_since: "1999",
   });
   await page.goto("/ryd?status=verified");
-  await expect(page.getByRole("button", { name: "Ready to send 1", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("button", { name: "Ready to send 1", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expandBulkActions(page);
-  await page.getByRole("checkbox", { name: "Select Ryan Fixture", exact: true }).check();
+  await page
+    .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
+    .check();
   await page
     .getByRole("button", { name: "Generate email & CSV (1)", exact: true })
     .click();
@@ -411,49 +605,93 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
     exact: true,
   });
   await expect(downloadLink).toHaveAttribute("href", /^blob:/);
-  expect(await downloadedCsv(page, downloadLink)).toContain("801,Ryan,Fixture,ryan.fixture@example.test,36,✅");
-  const mail = await send.getByRole("link", { name: "Open email", exact: true }).getAttribute("href");
+  expect(await downloadedCsv(page, downloadLink)).toContain(
+    "801,Ryan,Fixture,ryan.fixture@example.test,36,✅",
+  );
+  const mail = await send
+    .getByRole("link", { name: "Open email", exact: true })
+    .getAttribute("href");
   expect(decodeURIComponent(mail!)).toContain("801 · Ryan Fixture");
   expect((await state(request)).snapshot).toBeNull();
   expect((await state(request)).orders[0].cleared_batch_id).toBeNull();
-  await expect(send.getByRole("button", { name: "Confirm email sent", exact: true })).toHaveCount(0);
+  await expect(
+    send.getByRole("button", { name: "Confirm email sent", exact: true }),
+  ).toHaveCount(0);
   await send.getByRole("button", { name: "Close", exact: true }).click();
   await page.reload();
-  await expect(page.getByRole("button", { name: "Resume fulfillment batch", exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Resume fulfillment batch", exact: true }),
+  ).toHaveCount(0);
   await expandBulkActions(page);
-  await page.getByRole("checkbox", { name: "Select Ryan Fixture", exact: true }).check();
-  await page.getByRole("button", { name: "Generate email & CSV (1)", exact: true }).click();
+  await page
+    .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
+    .check();
+  await page
+    .getByRole("button", { name: "Generate email & CSV (1)", exact: true })
+    .click();
   await expect(downloadLink).toHaveAttribute("href", /^blob:/);
   await send.getByRole("button", { name: "Close", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Ready to send 1", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Mark sent to fulfillment", exact: true }).click();
-  const handoff = page.getByRole("dialog", { name: "Mark sent to fulfillment", exact: true });
-  await handoff.getByRole("button", { name: "Mark sent to fulfillment", exact: true }).click();
-  await expect(handoff.getByRole("status").filter({ hasText: "orders confirmed saved" })).toContainText("1 of 1 orders confirmed saved");
+  await expect(
+    page.getByRole("button", { name: "Ready to send 1", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page
+    .getByRole("button", { name: "Mark sent to fulfillment", exact: true })
+    .click();
+  const handoff = page.getByRole("dialog", {
+    name: "Mark sent to fulfillment",
+    exact: true,
+  });
+  await handoff
+    .getByRole("button", { name: "Mark sent to fulfillment", exact: true })
+    .click();
+  await expect(
+    handoff.getByRole("status").filter({ hasText: "orders confirmed saved" }),
+  ).toContainText("1 of 1 orders confirmed saved");
   await handoff.getByRole("button", { name: "Close", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Sent to fulfillment 1", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("button", { name: "Sent to fulfillment 1", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   expect((await state(request)).orders[0].production_sent_at).not.toBeNull();
-  await expect(page.getByText(/^Sent to fulfillment [A-Z][a-z]{2} \d{1,2}$/).filter({ visible: true })).toBeVisible();
+  await expect(
+    page
+      .getByText(/^Sent to fulfillment [A-Z][a-z]{2} \d{1,2}$/)
+      .filter({ visible: true }),
+  ).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("manual-handoff.png") });
   // A sent card is read-only until it's unlocked, and unlocking keeps the stage.
-  await page.getByRole("button", { name: "Review Ryan Fixture", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Review Ryan Fixture", exact: true })
+    .click();
   const sentReview = page.getByRole("dialog");
   const location = sentReview.getByLabel("Location", { exact: false });
   await expect(location).toBeDisabled();
   await expect(location).toHaveCSS("cursor", "not-allowed");
-  const unlock = sentReview.getByRole("button", { name: "Unlock card", exact: true });
+  const unlock = sentReview.getByRole("button", {
+    name: "Unlock card",
+    exact: true,
+  });
   await unlock.hover();
-  await expect(page.getByRole("tooltip")).toContainText("Locked because this order went to fulfillment");
+  await expect(page.getByRole("tooltip")).toContainText(
+    "Locked because this order went to fulfillment",
+  );
   await unlock.click();
   // Locking again drops the unsaved edit.
   await location.fill("Nowhere");
-  await sentReview.getByRole("button", { name: "Lock card", exact: true }).click();
+  await sentReview
+    .getByRole("button", { name: "Lock card", exact: true })
+    .click();
   await expect(location).toBeDisabled();
   await expect(location).not.toHaveValue("Nowhere");
-  await sentReview.getByRole("button", { name: "Unlock card", exact: true }).click();
+  await sentReview
+    .getByRole("button", { name: "Unlock card", exact: true })
+    .click();
   await location.fill("Queens, NY");
-  await sentReview.getByRole("button", { name: "Save card", exact: true }).click();
-  await expect(page.getByText(/^Card saved\. It's still sent to fulfillment/)).toBeVisible();
+  await sentReview
+    .getByRole("button", { name: "Save card", exact: true })
+    .click();
+  await expect(
+    page.getByText(/^Card saved\. It's still sent to fulfillment/),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(sentReview).toHaveCount(0);
   expect((await state(request)).orders[0]).toMatchObject({
@@ -466,15 +704,26 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await page
     .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
     .check();
-  await page.getByRole("button", { name: "Mark in production", exact: true }).click();
-  const making = page.getByRole("dialog", { name: "Mark in production", exact: true });
-  await making.getByRole("button", { name: "Mark in production", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Mark in production", exact: true })
+    .click();
+  const making = page.getByRole("dialog", {
+    name: "Mark in production",
+    exact: true,
+  });
+  await making
+    .getByRole("button", { name: "Mark in production", exact: true })
+    .click();
   await expect(
     making.getByRole("status").filter({ hasText: "orders confirmed saved" }),
   ).toContainText("1 of 1 orders confirmed saved");
   await making.getByRole("button", { name: "Close", exact: true }).click();
   await expect(page).toHaveURL(/production=in-production/);
-  await expect(page.getByText(/^In production [A-Z][a-z]{2} \d{1,2}$/).filter({ visible: true })).toBeVisible();
+  await expect(
+    page
+      .getByText(/^In production [A-Z][a-z]{2} \d{1,2}$/)
+      .filter({ visible: true }),
+  ).toBeVisible();
   expect((await state(request)).orders[0].production_started_at).not.toBeNull();
   await expandBulkActions(page);
   await page
@@ -496,16 +745,23 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
     done_at: expect.any(String),
   });
   expect(finished.calls.map((call: { name: string }) => call.name)).toEqual([
-    "ryd_import_orders", "ryd_link_submissions", "ryd_review_order",
-    "ryd_generate_fulfillment", "ryd_generate_fulfillment",
+    "ryd_import_orders",
+    "ryd_link_submissions",
+    "ryd_review_order",
+    "ryd_generate_fulfillment",
+    "ryd_generate_fulfillment",
     // Sent, then the unlocked card fix, then in production, then done.
-    "ryd_move_production", "ryd_review_order", "ryd_move_production",
+    "ryd_move_production",
+    "ryd_review_order",
+    "ryd_move_production",
     "ryd_move_production",
   ]);
-
 });
 
-test("ignores a previously saved email and generates fresh selected files without changing stages", async ({ page, request }, testInfo) => {
+test("ignores a previously saved email and generates fresh selected files without changing stages", async ({
+  page,
+  request,
+}, testInfo) => {
   await reset(request, { legacyBatch: true });
   await signIn(page);
   const imported = await page.request.post("/api/ryd/imports", {
@@ -516,11 +772,11 @@ test("ignores a previously saved email and generates fresh selected files withou
         mimeType: "text/csv",
         buffer: Buffer.from(
           "OrderId,BillFirstName,BillLastName,BillEmail\r\n" +
-          "801,Ryan,New,new@example.test\r\n" +
-          "802,Ryan,Production,production@example.test\r\n" +
-          "803,Ryan,Done,done@example.test\r\n" +
-          "804,Ryan,Pending,pending@example.test\r\n" +
-          "805,Ryan,Unselected,unselected@example.test\r\n",
+            "801,Ryan,New,new@example.test\r\n" +
+            "802,Ryan,Production,production@example.test\r\n" +
+            "803,Ryan,Done,done@example.test\r\n" +
+            "804,Ryan,Pending,pending@example.test\r\n" +
+            "805,Ryan,Unselected,unselected@example.test\r\n",
         ),
       },
     },
@@ -539,148 +795,316 @@ test("ignores a previously saved email and generates fresh selected files withou
   expect(moved.ok()).toBeTruthy();
   await page.goto("/ryd?status=verified&production=not-started");
   await expandBulkActions(page);
-  await page.getByRole("checkbox", { name: "Select Ryan New", exact: true }).check();
-  await page.getByRole("button", { name: "Generate email & CSV (1)", exact: true }).click();
-  const send = page.getByRole("dialog", { name: "Fulfillment email & CSV", exact: true });
-  await expect(send.getByRole("link", { name: "Download CSV", exact: true })).toBeVisible();
-  await expect(send.getByText("A different draft", { exact: false })).toHaveCount(0);
-  await expect(send.getByRole("button", { name: /Replace|Cancel this batch|Confirm email sent/ })).toHaveCount(0);
+  await page
+    .getByRole("checkbox", { name: "Select Ryan New", exact: true })
+    .check();
+  await page
+    .getByRole("button", { name: "Generate email & CSV (1)", exact: true })
+    .click();
+  const send = page.getByRole("dialog", {
+    name: "Fulfillment email & CSV",
+    exact: true,
+  });
+  await expect(
+    send.getByRole("link", { name: "Download CSV", exact: true }),
+  ).toBeVisible();
+  await expect(
+    send.getByText("A different draft", { exact: false }),
+  ).toHaveCount(0);
+  await expect(
+    send.getByRole("button", {
+      name: /Replace|Cancel this batch|Confirm email sent/,
+    }),
+  ).toHaveCount(0);
   const oldDraft = (await state(request)).snapshot;
-  const widths = testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
-  const download = send.getByRole("link", { name: "Download CSV", exact: true });
+  const widths =
+    testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
+  const download = send.getByRole("link", {
+    name: "Download CSV",
+    exact: true,
+  });
   await expect(download).toBeVisible();
   const file = await downloadedCsv(page, download);
   expect(file.trim().split(/\r?\n/)).toEqual([
     "OrderId,BillFirstName,BillLastName,BillEmail,Verified?",
     "801,Ryan,New,new@example.test,✅",
   ]);
-  const draft = decodeURIComponent((await send.getByRole("link", { name: "Open email", exact: true }).getAttribute("href"))!);
+  const draft = decodeURIComponent(
+    (await send
+      .getByRole("link", { name: "Open email", exact: true })
+      .getAttribute("href"))!,
+  );
   expect(draft).toContain("801 · Order placed by Ryan New");
-  for (const name of ["Ryan Production", "Ryan Done", "Ryan Pending", "Ryan Unselected"]) expect(draft).not.toContain(name);
+  for (const name of [
+    "Ryan Production",
+    "Ryan Done",
+    "Ryan Pending",
+    "Ryan Unselected",
+  ])
+    expect(draft).not.toContain(name);
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
-    await page.screenshot({ path: testInfo.outputPath(`new-batch-${width}.png`) });
+    await page.screenshot({
+      path: testInfo.outputPath(`new-batch-${width}.png`),
+    });
   }
   await send.getByRole("button", { name: "Close", exact: true }).click();
   expect((await state(request)).snapshot).toEqual(oldDraft);
-  expect((await state(request)).orders.find((order: { order_id: string }) => order.order_id === "801").cleared_batch_id).toBeNull();
-  const verified = await page.request.patch("/api/ryd/orders/804", { data: { status: "verified", card: approvedCard } });
+  expect(
+    (await state(request)).orders.find(
+      (order: { order_id: string }) => order.order_id === "801",
+    ).cleared_batch_id,
+  ).toBeNull();
+  const verified = await page.request.patch("/api/ryd/orders/804", {
+    data: { status: "verified", card: approvedCard },
+  });
   expect(verified.ok()).toBeTruthy();
   await page.goto("/ryd?status=verified");
   await expandBulkActions(page);
-  await page.getByRole("checkbox", { name: "Select all 3", exact: true }).check();
-  await page.getByRole("button", { name: "Generate email & CSV (3)", exact: true }).click();
-  await expect(send.getByRole("link", { name: "Download CSV", exact: true })).toBeVisible();
+  await page
+    .getByRole("checkbox", { name: "Select all 3", exact: true })
+    .check();
+  await page
+    .getByRole("button", { name: "Generate email & CSV (3)", exact: true })
+    .click();
+  await expect(
+    send.getByRole("link", { name: "Download CSV", exact: true }),
+  ).toBeVisible();
   const calls = (await state(request)).calls;
-  expect(calls.at(-1)).toMatchObject({ name: "ryd_generate_fulfillment", body: { requested_orders: expect.arrayContaining(["801", "804", "805"]) } });
+  expect(calls.at(-1)).toMatchObject({
+    name: "ryd_generate_fulfillment",
+    body: { requested_orders: expect.arrayContaining(["801", "804", "805"]) },
+  });
   expect((await state(request)).snapshot).toEqual(oldDraft);
-
 });
 
-test("generates a selected batch across pages while respecting the ready filter", async ({ page, request }, testInfo) => {
+test("generates a selected batch across pages while respecting the ready filter", async ({
+  page,
+  request,
+}, testInfo) => {
   await reset(request);
   await signIn(page);
-  const rows = Array.from({ length: 12 }, (_, i) => `${801 + i},Ryan,Ready${i},ready${i}@example.test`);
-  const imported = await page.request.post("/api/ryd/imports", { multipart: {
-    operationId: "00000000-0000-4000-8000-000000000831",
-    file: { name: "selection.csv", mimeType: "text/csv", buffer: Buffer.from(
-      "OrderId,BillFirstName,BillLastName,BillEmail\r\n" + rows.join("\r\n") + "\r\n900,Ryan,Existing,existing@example.test\r\n",
-    ) },
-  } });
+  const rows = Array.from(
+    { length: 12 },
+    (_, i) => `${801 + i},Ryan,Ready${i},ready${i}@example.test`,
+  );
+  const imported = await page.request.post("/api/ryd/imports", {
+    multipart: {
+      operationId: "00000000-0000-4000-8000-000000000831",
+      file: {
+        name: "selection.csv",
+        mimeType: "text/csv",
+        buffer: Buffer.from(
+          "OrderId,BillFirstName,BillLastName,BillEmail\r\n" +
+            rows.join("\r\n") +
+            "\r\n900,Ryan,Existing,existing@example.test\r\n",
+        ),
+      },
+    },
+  });
   expect(imported.ok()).toBeTruthy();
-  await verifyOrders(page, [...Array.from({ length: 12 }, (_, i) => String(801 + i)), "900"]);
-  expect((await page.request.post("/api/ryd/production", { data: {
-    operationId: "00000000-0000-4000-8000-000000000832",
-    moves: [{ orderId: "900", from: "not-started", to: "sent-to-fulfillment" }],
-  } })).ok()).toBeTruthy();
+  await verifyOrders(page, [
+    ...Array.from({ length: 12 }, (_, i) => String(801 + i)),
+    "900",
+  ]);
+  expect(
+    (
+      await page.request.post("/api/ryd/production", {
+        data: {
+          operationId: "00000000-0000-4000-8000-000000000832",
+          moves: [
+            { orderId: "900", from: "not-started", to: "sent-to-fulfillment" },
+          ],
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
   await page.goto("/ryd?status=verified&pageSize=10");
   await expect(page.locator("table tbody tr")).toHaveCount(10);
   await expandBulkActions(page);
-  await expect(page.getByRole("button", { name: "Generate email & CSV (0)", exact: true })).toBeDisabled();
-  await page.getByRole("checkbox", { name: "Select all 12", exact: true }).check();
-  await expect(page.getByRole("checkbox", { name: "12 of 12 selected", exact: true })).toBeChecked();
-  const widths = testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
+  await expect(
+    page.getByRole("button", { name: "Generate email & CSV (0)", exact: true }),
+  ).toBeDisabled();
+  await page
+    .getByRole("checkbox", { name: "Select all 12", exact: true })
+    .check();
+  await expect(
+    page.getByRole("checkbox", { name: "12 of 12 selected", exact: true }),
+  ).toBeChecked();
+  const widths =
+    testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
-    const generate = page.getByRole("button", { name: "Generate email & CSV (12)", exact: true });
+    const generate = page.getByRole("button", {
+      name: "Generate email & CSV (12)",
+      exact: true,
+    });
     await generate.scrollIntoViewIfNeeded();
     await expect(generate).toBeInViewport();
-    await page.screenshot({ path: testInfo.outputPath(`ready-selection-${width}.png`) });
+    await page.screenshot({
+      path: testInfo.outputPath(`ready-selection-${width}.png`),
+    });
   }
-  await page.getByRole("button", { name: "Generate email & CSV (12)", exact: true }).click();
-  const send = page.getByRole("dialog", { name: "Fulfillment email & CSV", exact: true });
-  const download = send.getByRole("link", { name: "Download CSV", exact: true });
+  await page
+    .getByRole("button", { name: "Generate email & CSV (12)", exact: true })
+    .click();
+  const send = page.getByRole("dialog", {
+    name: "Fulfillment email & CSV",
+    exact: true,
+  });
+  const download = send.getByRole("link", {
+    name: "Download CSV",
+    exact: true,
+  });
   await expect(download).toBeVisible();
   const file = await downloadedCsv(page, download);
   expect(file.trim().split(/\r?\n/)).toHaveLength(13);
-  const draft = decodeURIComponent((await send.getByRole("link", { name: "Open email", exact: true }).getAttribute("href"))!);
-  for (let i = 0; i < 12; i++) expect(draft).toContain(`${801 + i} · Order placed by Ryan Ready${i}`);
+  const draft = decodeURIComponent(
+    (await send
+      .getByRole("link", { name: "Open email", exact: true })
+      .getAttribute("href"))!,
+  );
+  for (let i = 0; i < 12; i++)
+    expect(draft).toContain(`${801 + i} · Order placed by Ryan Ready${i}`);
   expect(draft).not.toContain("Ryan Existing");
   const prepared = await state(request);
   expect(prepared.snapshot).toBeNull();
-  expect(prepared.calls.at(-1)).toMatchObject({ name: "ryd_generate_fulfillment", body: { requested_orders: expect.arrayContaining(["801", "812"]) } });
+  expect(prepared.calls.at(-1)).toMatchObject({
+    name: "ryd_generate_fulfillment",
+    body: { requested_orders: expect.arrayContaining(["801", "812"]) },
+  });
 });
 
-test("generates the linked Ryan recipient and rerolls a fresh gift email", async ({ page, request }, testInfo) => {
-  await reset(request, { legalName: "Brooke Ericson on behalf of Ryan Ericson" });
+test("generates the linked Ryan recipient and rerolls a fresh gift email", async ({
+  page,
+  request,
+}, testInfo) => {
+  await reset(request, {
+    legalName: "Brooke Ericson on behalf of Ryan Ericson",
+  });
   await signIn(page);
-  expect((await page.request.post("/api/ryd/imports", { multipart: {
-    operationId: "00000000-0000-4000-8000-000000000841",
-    file: { name: "gift.csv", mimeType: "text/csv", buffer: Buffer.from(
-      "OrderId,BillFirstName,BillLastName,BillEmail\r\n801,Brooke,Ericson,ryan.fixture@example.test\r\n",
-    ) },
-  } })).ok()).toBeTruthy();
+  expect(
+    (
+      await page.request.post("/api/ryd/imports", {
+        multipart: {
+          operationId: "00000000-0000-4000-8000-000000000841",
+          file: {
+            name: "gift.csv",
+            mimeType: "text/csv",
+            buffer: Buffer.from(
+              "OrderId,BillFirstName,BillLastName,BillEmail\r\n801,Brooke,Ericson,ryan.fixture@example.test\r\n",
+            ),
+          },
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
   await verifyOrders(page, ["801"]);
-  expect((await page.request.post("/api/ryd/orders/801/links", { data: {
-    submissionKeys: ["synthetic-response-801"], source: "manual",
-  } })).ok()).toBeTruthy();
+  expect(
+    (
+      await page.request.post("/api/ryd/orders/801/links", {
+        data: {
+          submissionKeys: ["synthetic-response-801"],
+          source: "manual",
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
   await page.goto("/ryd?status=verified");
   await expandBulkActions(page);
-  await page.getByRole("checkbox", { name: "Select Brooke Ericson", exact: true }).check();
-  await page.getByRole("button", { name: "Generate email & CSV (1)", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "Fulfillment email & CSV", exact: true });
+  await page
+    .getByRole("checkbox", { name: "Select Brooke Ericson", exact: true })
+    .check();
+  await page
+    .getByRole("button", { name: "Generate email & CSV (1)", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", {
+    name: "Fulfillment email & CSV",
+    exact: true,
+  });
   const email = dialog.getByRole("link", { name: "Open email", exact: true });
   await expect(email).toBeVisible();
   const first = decodeURIComponent((await email.getAttribute("href"))!);
   expect(first).toContain("801 · Ryan Ericson (ordered by Brooke Ericson)");
   expect(first).not.toContain("801 · Brooke Ericson");
-  expect(await downloadedCsv(page, dialog.getByRole("link", { name: "Download CSV", exact: true }))).toContain("801,Brooke,Ericson");
-  await request.post(`${fixtureOrigin}/__ryd/form-name`, { data: { legalName: "Brooke Ericson on behalf of Ryan Updated" } });
-  await dialog.getByRole("button", { name: "Regenerate email & CSV", exact: true }).click();
+  expect(
+    await downloadedCsv(
+      page,
+      dialog.getByRole("link", { name: "Download CSV", exact: true }),
+    ),
+  ).toContain("801,Brooke,Ericson");
+  await request.post(`${fixtureOrigin}/__ryd/form-name`, {
+    data: { legalName: "Brooke Ericson on behalf of Ryan Updated" },
+  });
+  await dialog
+    .getByRole("button", { name: "Regenerate email & CSV", exact: true })
+    .click();
   await expect(email).toHaveAttribute("href", /Ryan%20Updated/);
-  expect(decodeURIComponent((await email.getAttribute("href"))!)).toContain("801 · Ryan Updated (ordered by Brooke Ericson)");
-  await page.screenshot({ path: testInfo.outputPath("regenerated-gift-email.png") });
-  expect((await state(request)).orders[0]).toMatchObject({ cleared_batch_id: null, production_sent_at: null, done_at: null });
+  expect(decodeURIComponent((await email.getAttribute("href"))!)).toContain(
+    "801 · Ryan Updated (ordered by Brooke Ericson)",
+  );
+  await page.screenshot({
+    path: testInfo.outputPath("regenerated-gift-email.png"),
+  });
+  expect((await state(request)).orders[0]).toMatchObject({
+    cleared_batch_id: null,
+    production_sent_at: null,
+    done_at: null,
+  });
   expect((await state(request)).snapshot).toBeNull();
 });
 
-test("tucks away long-done orders until someone asks for them", async ({ page, request }) => {
+test("tucks away long-done orders until someone asks for them", async ({
+  page,
+  request,
+}) => {
   await reset(request);
   await signIn(page);
   const imported = await page.request.post("/api/ryd/imports", {
     multipart: {
       operationId: "00000000-0000-4000-8000-000000000831",
-      file: { name: "older-done.csv", mimeType: "text/csv", buffer: Buffer.from(csv) },
+      file: {
+        name: "older-done.csv",
+        mimeType: "text/csv",
+        buffer: Buffer.from(csv),
+      },
     },
   });
   expect(imported.ok()).toBeTruthy();
   await verifyOrders(page, ["801"]);
-  expect((await page.request.post("/api/ryd/production", {
-    data: {
-      operationId: "00000000-0000-4000-8000-000000000832",
-      moves: [{ orderId: "801", from: "not-started", to: "done" }],
-    },
-  })).ok()).toBeTruthy();
-  await request.post(`${fixtureOrigin}/__ryd/age-done`, { data: { orderId: "801" } });
+  expect(
+    (
+      await page.request.post("/api/ryd/production", {
+        data: {
+          operationId: "00000000-0000-4000-8000-000000000832",
+          moves: [{ orderId: "801", from: "not-started", to: "done" }],
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
+  await request.post(`${fixtureOrigin}/__ryd/age-done`, {
+    data: { orderId: "801" },
+  });
 
   await page.goto("/ryd?status=verified&production=done");
-  await expect(page.getByText(/Done counts cover the last 30 days\. .*older orders? (is|are) finished/)).toBeVisible();
-  const showOlder = page.getByRole("button", { name: "Show older", exact: true });
-  const loaded = page.waitForResponse((response) => response.url().endsWith("/api/ryd?done=all"));
+  await expect(
+    page.getByText(
+      /Done counts cover the last 30 days\. .*older orders? (is|are) finished/,
+    ),
+  ).toBeVisible();
+  const showOlder = page.getByRole("button", {
+    name: "Show older",
+    exact: true,
+  });
+  const loaded = page.waitForResponse((response) =>
+    response.url().endsWith("/api/ryd?done=all"),
+  );
   await showOlder.click();
   expect((await loaded).ok()).toBeTruthy();
   await expect(showOlder).toBeHidden();
-  await expect(page.getByText(/Done counts cover the last 30 days/)).toBeHidden();
+  await expect(
+    page.getByText(/Done counts cover the last 30 days/),
+  ).toBeHidden();
 });
 
 test("keeps RY-D orders readable and actionable without sideways scrolling", async ({
@@ -690,89 +1114,150 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
   await reset(request);
   await signIn(page);
   const longName = "Courtney Sutherland-With-A-Very-Long-Surname";
-  const longEmail = "courtney.sutherland.with.a.long.email.address@example.test";
-  expect((await page.request.post("/api/ryd/imports", {
-    multipart: {
-      operationId: "00000000-0000-4000-8000-000000000831",
-      file: {
-        name: "mobile-orders.csv",
-        mimeType: "text/csv",
-        buffer: Buffer.from(
-          "OrderId,BillFirstName,BillLastName,BillEmail\r\n" +
-          `801,Courtney,Sutherland-With-A-Very-Long-Surname,${longEmail}\r\n` +
-          "802,Ryan,Fixture,ryan.fixture@example.test\r\n",
-        ),
-      },
-    },
-  })).ok()).toBeTruthy();
+  const longEmail =
+    "courtney.sutherland.with.a.long.email.address@example.test";
+  expect(
+    (
+      await page.request.post("/api/ryd/imports", {
+        multipart: {
+          operationId: "00000000-0000-4000-8000-000000000831",
+          file: {
+            name: "mobile-orders.csv",
+            mimeType: "text/csv",
+            buffer: Buffer.from(
+              "OrderId,BillFirstName,BillLastName,BillEmail\r\n" +
+                `801,Courtney,Sutherland-With-A-Very-Long-Surname,${longEmail}\r\n` +
+                "802,Ryan,Fixture,ryan.fixture@example.test\r\n",
+            ),
+          },
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
   await page.goto("/ryd");
   const bulk = page.getByRole("button", { name: /^Bulk actions/ });
   await expect(bulk).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByRole("button", { name: "Email selected", exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Email selected", exact: true }),
+  ).toHaveCount(0);
   const compact = page.getByRole("list", { name: "Orders", exact: true });
   const table = page.getByRole("table", { name: "Orders", exact: true });
   for (const width of [360, 390, 640, 1024, 1280, 1536]) {
     await page.setViewportSize({ width, height: 900 });
-    const results = await table.isVisible() ? table : compact;
+    const results = (await table.isVisible()) ? table : compact;
     await expect(results).toBeVisible();
-    const review = results.getByRole("button", { name: `Review ${longName}`, exact: true });
+    const review = results.getByRole("button", {
+      name: `Review ${longName}`,
+      exact: true,
+    });
     await review.scrollIntoViewIfNeeded();
     await expect(review).toBeInViewport({ ratio: 1 });
-    expect(await results.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    expect(
+      await results.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      ),
+    ).toBe(true);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
     if (width < 1280) await expect(compact).toBeVisible();
     if (width === 1536) await expect(table).toBeVisible();
-    await bulk.evaluate((element) => element.scrollIntoView({ block: "center" }));
+    await bulk.evaluate((element) =>
+      element.scrollIntoView({ block: "center" }),
+    );
     await expect(bulk).toHaveAttribute("aria-expanded", "false");
-    await page.screenshot({ path: testInfo.outputPath(`ryd-orders-${width}.png`) });
+    await page.screenshot({
+      path: testInfo.outputPath(`ryd-orders-${width}.png`),
+    });
   }
   await page.setViewportSize({ width: 390, height: 900 });
   const order = compact.getByRole("listitem").filter({ hasText: longEmail });
-  await expect(order.getByRole("link", { name: longEmail, exact: true })).toBeVisible();
+  await expect(
+    order.getByRole("link", { name: longEmail, exact: true }),
+  ).toBeVisible();
   await expect(order.getByText("Pending", { exact: true })).toBeVisible();
-  await expect(order.getByText("Card unfinished", { exact: true })).toBeVisible();
+  await expect(
+    order.getByText("Card unfinished", { exact: true }),
+  ).toBeVisible();
   await expect(order.getByText("#801", { exact: true })).toBeVisible();
-  await order.getByRole("checkbox", { name: `Select ${longName}`, exact: true }).check();
+  await order
+    .getByRole("checkbox", { name: `Select ${longName}`, exact: true })
+    .check();
   await expect(bulk).toContainText("1 selected");
   await expect(bulk).toHaveAttribute("aria-expanded", "false");
   await bulk.press("Enter");
   await expect(bulk).toHaveAttribute("aria-expanded", "true");
-  const selectAll = page.getByRole("checkbox", { name: "1 of 2 selected", exact: true });
+  const selectAll = page.getByRole("checkbox", {
+    name: "1 of 2 selected",
+    exact: true,
+  });
   await expect(selectAll).toBeVisible();
   await expect(selectAll).toHaveJSProperty("indeterminate", true);
-  await expect(page.getByRole("button", { name: "Email selected (1)", exact: true })).toBeEnabled();
+  await expect(
+    page.getByRole("button", { name: "Email selected (1)", exact: true }),
+  ).toBeEnabled();
   await bulk.evaluate((element) => element.scrollIntoView({ block: "center" }));
-  await expect(page.getByRole("button", { name: "Verify", exact: true })).toBeInViewport();
+  await expect(
+    page.getByRole("button", { name: "Verify", exact: true }),
+  ).toBeInViewport();
   await page.screenshot({ path: testInfo.outputPath("ryd-bulk-expanded.png") });
   await bulk.click();
   await expect(bulk).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByRole("button", { name: "Email selected (1)", exact: true })).toHaveCount(0);
-  await expect(order.getByRole("checkbox", { name: `Select ${longName}`, exact: true })).toBeChecked();
+  await expect(
+    page.getByRole("button", { name: "Email selected (1)", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    order.getByRole("checkbox", { name: `Select ${longName}`, exact: true }),
+  ).toBeChecked();
   await bulk.press("Space");
   await expect(selectAll).toBeVisible();
   await selectAll.check();
   await expect(bulk).toContainText("2 selected");
   await bulk.click();
   await page.getByRole("button", { name: "Sort orders", exact: false }).click();
-  await page.getByRole("option", { name: "Z to A by surname", exact: true }).click();
+  await page
+    .getByRole("option", { name: "Z to A by surname", exact: true })
+    .click();
   await expect(page).toHaveURL(/sort=name-desc(?:&|$)/);
-  await expect(compact.getByRole("listitem")).toHaveText([/Courtney Sutherland/, /Ryan Fixture/]);
+  await expect(compact.getByRole("listitem")).toHaveText([
+    /Courtney Sutherland/,
+    /Ryan Fixture/,
+  ]);
   await page.reload();
   await expect(bulk).toHaveAttribute("aria-expanded", "false");
-  await expect(page.getByRole("button", { name: "Sort orders", exact: false })).toContainText("Z to A by surname");
+  await expect(
+    page.getByRole("button", { name: "Sort orders", exact: false }),
+  ).toContainText("Z to A by surname");
   await page.getByRole("button", { name: "Sort orders", exact: false }).click();
   await page.getByRole("option", { name: "Queue order", exact: true }).click();
   await expect(page).not.toHaveURL(/[?&]sort=/);
-  await order.getByRole("button", { name: `Review ${longName}`, exact: true }).click();
-  await expect(page.getByRole("dialog").getByRole("textbox", { name: "First name", exact: false })).toBeVisible();
+  await order
+    .getByRole("button", { name: `Review ${longName}`, exact: true })
+    .click();
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("textbox", { name: "First name", exact: false }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Close dialog", exact: true }).click();
   await page.goto("/ryd?view=follow-up");
   const followUp = page.getByRole("list", { name: "Follow-up", exact: true });
-  await followUp.getByRole("button", { name: `Email ${longName}`, exact: true }).click();
-  await expect(page.getByRole("dialog", { name: "Email Courtney", exact: true }).getByRole("heading", { name: "Email Courtney", exact: true })).toBeVisible();
+  await followUp
+    .getByRole("button", { name: `Email ${longName}`, exact: true })
+    .click();
+  await expect(
+    page
+      .getByRole("dialog", { name: "Email Courtney", exact: true })
+      .getByRole("heading", { name: "Email Courtney", exact: true }),
+  ).toBeVisible();
 });
 
-test("sorts the production column by stage and sent date", async ({ page, request }, testInfo) => {
+test("sorts the production column by stage and sent date", async ({
+  page,
+  request,
+}, testInfo) => {
   await reset(request);
   await signIn(page);
   const imported = await page.request.post("/api/ryd/imports", {
@@ -783,41 +1268,60 @@ test("sorts the production column by stage and sent date", async ({ page, reques
         mimeType: "text/csv",
         buffer: Buffer.from(
           "OrderId,BillFirstName,BillLastName,BillEmail\r\n" +
-          "801,Ryan,Waiting,waiting@example.test\r\n" +
-          "802,Ryan,Sent,sent@example.test\r\n" +
-          "803,Ryan,Done,done@example.test\r\n",
+            "801,Ryan,Waiting,waiting@example.test\r\n" +
+            "802,Ryan,Sent,sent@example.test\r\n" +
+            "803,Ryan,Done,done@example.test\r\n",
         ),
       },
     },
   });
   expect(imported.ok()).toBeTruthy();
   await verifyOrders(page, ["801", "802", "803"]);
-  expect((await page.request.post("/api/ryd/production", {
-    data: {
-      operationId: "00000000-0000-4000-8000-000000000822",
-      moves: [
-        { orderId: "802", from: "not-started", to: "sent-to-fulfillment" },
-        { orderId: "803", from: "not-started", to: "done" },
-      ],
-    },
-  })).ok()).toBeTruthy();
+  expect(
+    (
+      await page.request.post("/api/ryd/production", {
+        data: {
+          operationId: "00000000-0000-4000-8000-000000000822",
+          moves: [
+            { orderId: "802", from: "not-started", to: "sent-to-fulfillment" },
+            { orderId: "803", from: "not-started", to: "done" },
+          ],
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
   await page.goto("/ryd?status=verified&production=all");
   const table = page.getByRole("table", { name: "Orders", exact: true });
   const compact = page.getByRole("list", { name: "Orders", exact: true });
-  const sort = page.getByRole("button", { name: "Sort by progress", exact: true });
+  const sort = page.getByRole("button", {
+    name: "Sort by progress",
+    exact: true,
+  });
   const header = page.getByRole("columnheader").filter({ has: sort });
   async function chooseSort(choice: string, descending: boolean | null) {
     if (await table.isVisible()) {
       await sort.click();
       await page.getByRole("menuitem", { name: choice, exact: true }).click();
-      await expect(header).toHaveAttribute("aria-sort", descending === null ? "none" : descending ? "descending" : "ascending");
+      await expect(header).toHaveAttribute(
+        "aria-sort",
+        descending === null ? "none" : descending ? "descending" : "ascending",
+      );
     } else {
-      await page.getByRole("button", { name: "Sort orders", exact: false }).click();
-      await page.getByRole("option", { name: choice === "Clear sort" ? "Queue order" : choice, exact: true }).click();
+      await page
+        .getByRole("button", { name: "Sort orders", exact: false })
+        .click();
+      await page
+        .getByRole("option", {
+          name: choice === "Clear sort" ? "Queue order" : choice,
+          exact: true,
+        })
+        .click();
     }
   }
   async function expectOrder(names: RegExp[]) {
-    const rows = await table.isVisible() ? table.locator("tbody tr") : compact.getByRole("listitem");
+    const rows = (await table.isVisible())
+      ? table.locator("tbody tr")
+      : compact.getByRole("listitem");
     await expect(rows).toHaveText(names);
   }
   await chooseSort("Ready to send first", false);
@@ -833,19 +1337,26 @@ test("sorts the production column by stage and sent date", async ({ page, reques
   await expectOrder([/Ryan Done/, /Ryan Sent/, /Ryan Waiting/]);
   await chooseSort("Oldest sent first", false);
   await expect(page).toHaveURL(/sort=production-sent(?:&|$)/);
-  const widths = testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
+  const widths =
+    testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     if (await table.isVisible()) {
       await sort.click();
       await expect(page.getByRole("menu")).toHaveCSS("opacity", "1");
       await expect(page.getByRole("menu")).toBeInViewport();
-      await expect(page.getByRole("menuitem", { name: "Newest sent first", exact: true })).toBeInViewport();
+      await expect(
+        page.getByRole("menuitem", { name: "Newest sent first", exact: true }),
+      ).toBeInViewport();
     } else {
-      await page.getByRole("button", { name: "Sort orders", exact: false }).click();
+      await page
+        .getByRole("button", { name: "Sort orders", exact: false })
+        .click();
       await expect(page.getByRole("listbox")).toBeInViewport();
     }
-    await page.screenshot({ path: testInfo.outputPath(`production-sort-${width}.png`) });
+    await page.screenshot({
+      path: testInfo.outputPath(`production-sort-${width}.png`),
+    });
     await page.keyboard.press("Escape");
   }
   await chooseSort("Clear sort", null);
@@ -860,36 +1371,66 @@ test("shows ambiguous identity mapping and distinguishes buyer and review form l
   await reset(request, { ambiguousForm: true });
   await signIn(page);
   await page.goto("/ryd");
-  const notice = page.getByRole("status").filter({ hasText: "possible legal-name questions" });
+  const notice = page
+    .getByRole("status")
+    .filter({ hasText: "possible legal-name questions" });
   await expect(notice).toContainText("2 possible email questions");
   const queue = await (await page.request.get("/api/ryd")).json();
   expect(queue.sheet.status).toBe("ok");
   expect(queue.sheet.warnings).toHaveLength(2);
   expect(queue.submissions[0]).toMatchObject({ legalName: "", email: "" });
-  expect(queue.submissions[0].otherAnswers).toEqual(expect.arrayContaining([
-    { question: "Legal name", answer: "Ryan Fixture" },
-    { question: "Full name", answer: "Ryan Other" },
-    { question: "Alternative email", answer: "other@example.test" },
-  ]));
+  expect(queue.submissions[0].otherAnswers).toEqual(
+    expect.arrayContaining([
+      { question: "Legal name", answer: "Ryan Fixture" },
+      { question: "Full name", answer: "Ryan Other" },
+      { question: "Alternative email", answer: "other@example.test" },
+    ]),
+  );
   await notice.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: testInfo.outputPath("mapping-warning.png"), fullPage: true });
+  await page.screenshot({
+    path: testInfo.outputPath("mapping-warning.png"),
+    fullPage: true,
+  });
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  const settings = page.getByRole("dialog", { name: "RY-D settings", exact: true });
-  const buyer = settings.getByRole("link", { name: "buyer verification link", exact: true });
-  const editor = settings.getByRole("link", { name: "Open review form editor", exact: true });
-  await expect(buyer).toHaveAttribute("href", "https://ryanmeetup.com/ryd/verify");
-  await expect(editor).toHaveAttribute("href", `https://docs.google.com/forms/d/${"f".repeat(30)}/edit`);
-  await expect(settings.getByText("This setting changes only", { exact: false })).toBeVisible();
+  const settings = page.getByRole("dialog", {
+    name: "RY-D settings",
+    exact: true,
+  });
+  const buyer = settings.getByRole("link", {
+    name: "buyer verification link",
+    exact: true,
+  });
+  const editor = settings.getByRole("link", {
+    name: "Open review form editor",
+    exact: true,
+  });
+  await expect(buyer).toHaveAttribute(
+    "href",
+    "https://ryanmeetup.com/ryd/verify",
+  );
+  await expect(editor).toHaveAttribute(
+    "href",
+    `https://docs.google.com/forms/d/${"f".repeat(30)}/edit`,
+  );
+  await expect(
+    settings.getByText("This setting changes only", { exact: false }),
+  ).toBeVisible();
   const form = settings.getByLabel("RY-dentification form", { exact: false });
   await form.fill("g".repeat(30));
-  await expect(editor).toHaveAttribute("href", `https://docs.google.com/forms/d/${"g".repeat(30)}/edit`);
-  const widths = testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
+  await expect(editor).toHaveAttribute(
+    "href",
+    `https://docs.google.com/forms/d/${"g".repeat(30)}/edit`,
+  );
+  const widths =
+    testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await editor.scrollIntoViewIfNeeded();
     await expect(buyer).toBeInViewport();
     await expect(editor).toBeInViewport();
-    await page.screenshot({ path: testInfo.outputPath(`settings-links-${width}.png`) });
+    await page.screenshot({
+      path: testInfo.outputPath(`settings-links-${width}.png`),
+    });
   }
   await buyer.focus();
   await page.keyboard.press("Tab");
@@ -900,12 +1441,20 @@ test("shows ambiguous identity mapping and distinguishes buyer and review form l
   expect((await state(request)).calls).toEqual([]);
 });
 
-test("decides selected orders together after confirming missing evidence", async ({ page, request }, testInfo) => {
+test("decides selected orders together after confirming missing evidence", async ({
+  page,
+  request,
+}, testInfo) => {
   await reset(request);
   await signIn(page);
   await page.goto("/ryd");
-  await page.getByRole("button", { name: "Upload orders", exact: true }).click();
-  const upload = page.getByRole("dialog", { name: "Upload orders", exact: true });
+  await page
+    .getByRole("button", { name: "Upload orders", exact: true })
+    .click();
+  const upload = page.getByRole("dialog", {
+    name: "Upload orders",
+    exact: true,
+  });
   // Chipply's export, card options and all; 803 has no birthday year.
   await upload.getByLabel("Order CSV", { exact: false }).setInputFiles({
     name: "synthetic-bulk.csv",
@@ -919,64 +1468,141 @@ test("decides selected orders together after confirming missing evidence", async
   });
   await upload.getByRole("button", { name: "Upload", exact: true }).click();
   await expect(upload).toHaveCount(0);
-  await expect(page.getByText("Card unfinished").filter({ visible: true })).toHaveCount(1);
+  await expect(
+    page.getByText("Card unfinished").filter({ visible: true }),
+  ).toHaveCount(1);
   await expandBulkActions(page);
-  await page.getByRole("checkbox", { name: "Select all 3", exact: true }).check();
+  await page
+    .getByRole("checkbox", { name: "Select all 3", exact: true })
+    .check();
   await page.getByRole("button", { name: "Verify", exact: true }).click();
-  const confirm = page.getByRole("dialog", { name: "Verify 2 orders?", exact: true });
+  const confirm = page.getByRole("dialog", {
+    name: "Verify 2 orders?",
+    exact: true,
+  });
   await expect(confirm).toContainText("1 has nothing on the form.");
-  await expect(confirm).toContainText("1 with an unfinished card stays selected.");
-  await page.screenshot({ path: testInfo.outputPath("bulk-review.png"), fullPage: true });
+  await expect(confirm).toContainText(
+    "1 with an unfinished card stays selected.",
+  );
+  await page.screenshot({
+    path: testInfo.outputPath("bulk-review.png"),
+    fullPage: true,
+  });
   await confirm.getByRole("button", { name: "Verify", exact: true }).click();
   await expect(confirm).toHaveCount(0);
   const saved = await state(request);
-  expect(saved.orders.map((order: { order_id: string; status: string }) => [order.order_id, order.status])).toEqual([
+  expect(
+    saved.orders.map((order: { order_id: string; status: string }) => [
+      order.order_id,
+      order.status,
+    ]),
+  ).toEqual([
     ["801", "verified"],
     ["802", "verified"],
     ["803", "pending"],
   ]);
-  expect(saved.orders[1]).toMatchObject({ card_location: "Chicago", card_ryan_since: "1988" });
-  expect(saved.calls.filter((call: { name: string }) => call.name === "ryd_review_order")).toHaveLength(0);
-  expect(saved.calls.filter((call: { name: string }) => call.name === "ryd_review_orders")).toHaveLength(1);
-  await expect(page.getByRole("checkbox", { name: "Select Jamie Perez", exact: true })).toBeChecked();
+  expect(saved.orders[1]).toMatchObject({
+    card_location: "Chicago",
+    card_ryan_since: "1988",
+  });
+  expect(
+    saved.calls.filter(
+      (call: { name: string }) => call.name === "ryd_review_order",
+    ),
+  ).toHaveLength(0);
+  expect(
+    saved.calls.filter(
+      (call: { name: string }) => call.name === "ryd_review_orders",
+    ),
+  ).toHaveLength(1);
+  await expect(
+    page.getByRole("checkbox", { name: "Select Jamie Perez", exact: true }),
+  ).toBeChecked();
 });
 
-test("keeps stale bulk reviews selected while saving the remaining orders", async ({ page, request }) => {
+test("keeps stale bulk reviews selected while saving the remaining orders", async ({
+  page,
+  request,
+}) => {
   await reset(request);
   await signIn(page);
-  expect((await page.request.post("/api/ryd/imports", { multipart: {
-    operationId: "00000000-0000-4000-8000-000000000851",
-    file: { name: "stale-review.csv", mimeType: "text/csv", buffer: Buffer.from(
-      "OrderId,BillFirstName,BillLastName,BillEmail,Options Detail\r\n" +
-      '801,Ryan,Fixture,ryan.fixture@example.test,"[First Name : Ryan] [Last Name : Fixture] [Location : Brooklyn] [Full Birthday : 04/07/1999]"\r\n' +
-      '802,Ryan,Second,second@example.test,"[First Name : Ryan] [Last Name : Second] [Location : Chicago] [Full Birthday : 1988-01-02]"\r\n',
-    ) },
-  } })).ok()).toBeTruthy();
+  expect(
+    (
+      await page.request.post("/api/ryd/imports", {
+        multipart: {
+          operationId: "00000000-0000-4000-8000-000000000851",
+          file: {
+            name: "stale-review.csv",
+            mimeType: "text/csv",
+            buffer: Buffer.from(
+              "OrderId,BillFirstName,BillLastName,BillEmail,Options Detail\r\n" +
+                '801,Ryan,Fixture,ryan.fixture@example.test,"[First Name : Ryan] [Last Name : Fixture] [Location : Brooklyn] [Full Birthday : 04/07/1999]"\r\n' +
+                '802,Ryan,Second,second@example.test,"[First Name : Ryan] [Last Name : Second] [Location : Chicago] [Full Birthday : 1988-01-02]"\r\n',
+            ),
+          },
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
   await page.goto("/ryd");
   await expandBulkActions(page);
-  await page.getByRole("checkbox", { name: "Select all 2", exact: true }).check();
+  await page
+    .getByRole("checkbox", { name: "Select all 2", exact: true })
+    .check();
   await page.getByRole("button", { name: "Verify", exact: true }).click();
-  const confirm = page.getByRole("dialog", { name: "Verify 2 orders?", exact: true });
-  await page.route("**/api/ryd/decisions", async (route) => {
-    await request.post(`${fixtureOrigin}/__ryd/order-revision`, { data: { orderId: "802" } });
-    await route.continue();
-  }, { times: 1 });
+  const confirm = page.getByRole("dialog", {
+    name: "Verify 2 orders?",
+    exact: true,
+  });
+  await page.route(
+    "**/api/ryd/decisions",
+    async (route) => {
+      await request.post(`${fixtureOrigin}/__ryd/order-revision`, {
+        data: { orderId: "802" },
+      });
+      await route.continue();
+    },
+    { times: 1 },
+  );
   await confirm.getByRole("button", { name: "Verify", exact: true }).click();
   await expect(confirm).toHaveCount(0);
   const saved = await state(request);
-  expect(saved.orders.map((order: { status: string }) => order.status)).toEqual(["verified", "pending"]);
-  expect(saved.calls.filter((call: { name: string }) => call.name === "ryd_review_orders")).toHaveLength(1);
-  await expect(page.getByRole("checkbox", { name: "Select Ryan Second", exact: true })).toBeChecked();
-  await expect(page.getByText("This order changed while you were reviewing it. Refresh and review it again.", { exact: true })).toBeVisible();
+  expect(saved.orders.map((order: { status: string }) => order.status)).toEqual(
+    ["verified", "pending"],
+  );
+  expect(
+    saved.calls.filter(
+      (call: { name: string }) => call.name === "ryd_review_orders",
+    ),
+  ).toHaveLength(1);
+  await expect(
+    page.getByRole("checkbox", { name: "Select Ryan Second", exact: true }),
+  ).toBeChecked();
+  await expect(
+    page.getByText(
+      "This order changed while you were reviewing it. Refresh and review it again.",
+      { exact: true },
+    ),
+  ).toBeVisible();
 });
 
-test("imports an order CSV dropped onto the upload field and refuses other files", async ({ page, request }, testInfo) => {
+test("imports an order CSV dropped onto the upload field and refuses other files", async ({
+  page,
+  request,
+}, testInfo) => {
   await reset(request);
   await signIn(page);
   await page.goto("/ryd");
-  await page.getByRole("button", { name: "Upload orders", exact: true }).click();
-  const upload = page.getByRole("dialog", { name: "Upload orders", exact: true });
-  await expect(upload.getByText("Drag a file here or click to choose", { exact: true })).toBeVisible();
+  await page
+    .getByRole("button", { name: "Upload orders", exact: true })
+    .click();
+  const upload = page.getByRole("dialog", {
+    name: "Upload orders",
+    exact: true,
+  });
+  await expect(
+    upload.getByText("Drag a file here or click to choose", { exact: true }),
+  ).toBeVisible();
   // The prompt text changes while dragging, so hold the zone by its input.
   const zone = upload.locator("label:has(input[type=file])");
   const drop = async (name: string, type: string, contents: string) => {
@@ -993,57 +1619,130 @@ test("imports an order CSV dropped onto the upload field and refuses other files
   };
   await drop("orders.xlsx", "application/vnd.ms-excel", "nope");
   await expect(upload.getByRole("alert")).toContainText("That isn't a CSV.");
-  await expect(upload.getByRole("button", { name: "Upload", exact: true })).toBeDisabled();
+  await expect(
+    upload.getByRole("button", { name: "Upload", exact: true }),
+  ).toBeDisabled();
   await drop("synthetic-dropped.csv", "text/csv", csv);
-  await expect(upload.getByText("synthetic-dropped.csv", { exact: true })).toBeVisible();
+  await expect(
+    upload.getByText("synthetic-dropped.csv", { exact: true }),
+  ).toBeVisible();
   await expect(upload.getByRole("alert")).toHaveCount(0);
   await page.screenshot({ path: testInfo.outputPath("dropped-upload.png") });
   await upload.getByRole("button", { name: "Upload", exact: true }).click();
   await expect(upload).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Review Ryan Fixture", exact: true })).toBeVisible();
-  expect((await state(request)).calls.map((call: { name: string }) => call.name)).toEqual(["ryd_import_orders"]);
+  await expect(
+    page.getByRole("button", { name: "Review Ryan Fixture", exact: true }),
+  ).toBeVisible();
+  expect(
+    (await state(request)).calls.map((call: { name: string }) => call.name),
+  ).toEqual(["ryd_import_orders"]);
 });
 
-test("cancels selected orders after drafting fulfillment's refund request and the buyers' notice", async ({ page, request }, testInfo) => {
+test("cancels selected orders after drafting fulfillment's refund request and the buyers' notice", async ({
+  page,
+  request,
+}, testInfo) => {
   await reset(request);
   await signIn(page);
-  expect((await page.request.post("/api/ryd/imports", { multipart: {
-    operationId: "00000000-0000-4000-8000-000000000851",
-    file: { name: "cancel.csv", mimeType: "text/csv", buffer: Buffer.from(
-      "OrderId,BillFirstName,BillLastName,BillEmail\r\n" +
-      "802,Ryan,Second,second@example.test\r\n" +
-      "803,Ryan,Third,third@example.test\r\n",
-    ) },
-  } })).ok()).toBeTruthy();
+  expect(
+    (
+      await page.request.post("/api/ryd/imports", {
+        multipart: {
+          operationId: "00000000-0000-4000-8000-000000000851",
+          file: {
+            name: "cancel.csv",
+            mimeType: "text/csv",
+            buffer: Buffer.from(
+              "OrderId,BillFirstName,BillLastName,BillEmail\r\n" +
+                "802,Ryan,Second,second@example.test\r\n" +
+                "803,Ryan,Third,third@example.test\r\n",
+            ),
+          },
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
   await page.goto("/ryd");
   await expandBulkActions(page);
-  await page.getByRole("checkbox", { name: "Select all 2", exact: true }).check();
-  await page.getByRole("button", { name: "Cancel orders", exact: true }).click();
-  const dialog = page.getByRole("dialog", { name: "Cancel 2 orders", exact: true });
-  const request_ = dialog.getByRole("region", { name: "1. Ask fulfillment to cancel and refund", exact: true });
+  await page
+    .getByRole("checkbox", { name: "Select all 2", exact: true })
+    .check();
+  await page
+    .getByRole("button", { name: "Cancel orders", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", {
+    name: "Cancel 2 orders",
+    exact: true,
+  });
+  const request_ = dialog.getByRole("region", {
+    name: "1. Ask fulfillment to cancel and refund",
+    exact: true,
+  });
   await expect(request_).toContainText("To fulfillment@example.test");
-  await expect(request_).toContainText("802 · Ryan Second (second@example.test)");
-  const fulfillmentDraft = decodeURIComponent((await request_.getByRole("link", { name: "Open draft", exact: true }).getAttribute("href"))!);
-  expect(fulfillmentDraft).toMatch(/^mailto:fulfillment@example\.test\?subject=RY-D orders to cancel and refund: 2/);
-  const buyers = dialog.getByRole("region", { name: "2. Tell the buyers: nothing sent", exact: true });
-  const buyerDraft = decodeURIComponent((await buyers.getByRole("link", { name: "Open draft", exact: true }).getAttribute("href"))!);
-  expect(buyerDraft).toMatch(/^mailto:\?bcc=second@example\.test,third@example\.test&subject=Your RY-D order has been cancelled and refunded/);
-  await page.screenshot({ path: testInfo.outputPath("cancel-orders.png"), fullPage: true });
-  expect((await state(request)).orders.map((order: { status: string }) => order.status)).toEqual(["pending", "pending"]);
-  await dialog.getByRole("button", { name: "Mark 2 orders cancelled", exact: true }).click();
+  await expect(request_).toContainText(
+    "802 · Ryan Second (second@example.test)",
+  );
+  const fulfillmentDraft = decodeURIComponent(
+    (await request_
+      .getByRole("link", { name: "Open draft", exact: true })
+      .getAttribute("href"))!,
+  );
+  expect(fulfillmentDraft).toMatch(
+    /^mailto:fulfillment@example\.test\?subject=RY-D orders to cancel and refund: 2/,
+  );
+  const buyers = dialog.getByRole("region", {
+    name: "2. Tell the buyers: nothing sent",
+    exact: true,
+  });
+  const buyerDraft = decodeURIComponent(
+    (await buyers
+      .getByRole("link", { name: "Open draft", exact: true })
+      .getAttribute("href"))!,
+  );
+  expect(buyerDraft).toMatch(
+    /^mailto:\?bcc=second@example\.test,third@example\.test&subject=Your RY-D order has been cancelled and refunded/,
+  );
+  await page.screenshot({
+    path: testInfo.outputPath("cancel-orders.png"),
+    fullPage: true,
+  });
+  expect(
+    (await state(request)).orders.map(
+      (order: { status: string }) => order.status,
+    ),
+  ).toEqual(["pending", "pending"]);
+  await dialog
+    .getByRole("button", { name: "Mark 2 orders cancelled", exact: true })
+    .click();
   await expect(dialog).toHaveCount(0);
-  expect((await state(request)).orders.map((order: { status: string }) => order.status)).toEqual(["rejected", "rejected"]);
+  expect(
+    (await state(request)).orders.map(
+      (order: { status: string }) => order.status,
+    ),
+  ).toEqual(["rejected", "rejected"]);
   await page.goto("/ryd?status=rejected");
-  await expect(page.getByRole("button", { name: "Review Ryan Second", exact: true })).toBeVisible();
-  await expect(page.locator("tbody tr", { hasText: "Ryan Second" })).toContainText("Cancelled");
+  await expect(
+    page.getByRole("button", { name: "Review Ryan Second", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.locator("tbody tr", { hasText: "Ryan Second" }),
+  ).toContainText("Cancelled");
 });
 
-test("emails every selected pending buyer in one Bcc draft and marks them contacted", async ({ page, request }) => {
+test("emails every selected pending buyer in one Bcc draft and marks them contacted", async ({
+  page,
+  request,
+}) => {
   await reset(request);
   await signIn(page);
   await page.goto("/ryd");
-  await page.getByRole("button", { name: "Upload orders", exact: true }).click();
-  const upload = page.getByRole("dialog", { name: "Upload orders", exact: true });
+  await page
+    .getByRole("button", { name: "Upload orders", exact: true })
+    .click();
+  const upload = page.getByRole("dialog", {
+    name: "Upload orders",
+    exact: true,
+  });
   await upload.getByLabel("Order CSV", { exact: false }).setInputFiles({
     name: "synthetic-pending.csv",
     mimeType: "text/csv",
@@ -1057,9 +1756,16 @@ test("emails every selected pending buyer in one Bcc draft and marks them contac
   await expect(upload).toHaveCount(0);
   await page.goto("/ryd?status=pending");
   await expandBulkActions(page);
-  await page.getByRole("checkbox", { name: "Select all 2", exact: true }).check();
-  await page.getByRole("button", { name: "Email selected (2)", exact: true }).click();
-  const remind = page.getByRole("dialog", { name: "Email 2 selected", exact: true });
+  await page
+    .getByRole("checkbox", { name: "Select all 2", exact: true })
+    .check();
+  await page
+    .getByRole("button", { name: "Email selected (2)", exact: true })
+    .click();
+  const remind = page.getByRole("dialog", {
+    name: "Email 2 selected",
+    exact: true,
+  });
   const draft = remind.getByRole("link", { name: "Open draft", exact: true });
   await expect(draft).toHaveCount(1);
   const href = decodeURIComponent((await draft.getAttribute("href"))!);
@@ -1070,21 +1776,41 @@ test("emails every selected pending buyer in one Bcc draft and marks them contac
   await remind.getByRole("button", { name: "Close", exact: true }).click();
   await expect(remind).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Mark contacted", exact: true }).click();
-  const contacted = page.getByRole("dialog", { name: "Mark 2 contacted", exact: true });
-  await expect(contacted.getByRole("link", { name: "Open draft" })).toHaveCount(0);
-  await contacted.getByRole("button", { name: "Mark group 1 as contacted", exact: true }).click();
-  await expect(contacted.getByRole("button", { name: "Contact recorded" })).toBeDisabled();
+  await page
+    .getByRole("button", { name: "Mark contacted", exact: true })
+    .click();
+  const contacted = page.getByRole("dialog", {
+    name: "Mark 2 contacted",
+    exact: true,
+  });
+  await expect(contacted.getByRole("link", { name: "Open draft" })).toHaveCount(
+    0,
+  );
+  await contacted
+    .getByRole("button", { name: "Mark group 1 as contacted", exact: true })
+    .click();
+  await expect(
+    contacted.getByRole("button", { name: "Contact recorded" }),
+  ).toBeDisabled();
   await contacted.getByRole("button", { name: "Close", exact: true }).click();
-  await expect(page.getByText(/^Last contacted /).filter({ visible: true })).toHaveCount(2);
+  await expect(
+    page.getByText(/^Last contacted /).filter({ visible: true }),
+  ).toHaveCount(2);
   const saved = await state(request);
-  expect(saved.calls.filter((call: { name: string }) => call.name === "ryd_record_reminders")).toHaveLength(1);
+  expect(
+    saved.calls.filter(
+      (call: { name: string }) => call.name === "ryd_record_reminders",
+    ),
+  ).toHaveLength(1);
 });
 
 test.describe("weekly upload reminder", () => {
   test.use({ locale: "de-DE", timezoneId: "Asia/Tokyo" });
 
-  test("saves the weekly upload reminder and displays its workspace-local time", async ({ page, request }, testInfo) => {
+  test("saves the weekly upload reminder and displays its workspace-local time", async ({
+    page,
+    request,
+  }, testInfo) => {
     const hydrationErrors: string[] = [];
     const recordHydrationError = (message: string) => {
       if (/hydration|hydrating|react\.dev\/errors\/418/i.test(message))
@@ -1096,34 +1822,60 @@ test.describe("weekly upload reminder", () => {
     await signIn(page);
     await page.goto("/ryd");
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    const settings = page.getByRole("dialog", { name: "RY-D settings", exact: true });
-    await settings.getByRole("checkbox", { name: "Weekly upload reminder", exact: false }).check();
+    const settings = page.getByRole("dialog", {
+      name: "RY-D settings",
+      exact: true,
+    });
+    await settings
+      .getByRole("checkbox", { name: "Weekly upload reminder", exact: false })
+      .check();
     await settings.getByRole("button", { name: "Day", exact: false }).click();
     await page.getByRole("option", { name: "Wednesday", exact: true }).click();
     await settings.getByRole("button", { name: "Time", exact: false }).click();
     await page.getByRole("option", { name: "9 AM", exact: true }).click();
-    const widths = testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
+    const widths =
+      testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
-      await settings.getByRole("button", { name: "Time", exact: false }).scrollIntoViewIfNeeded();
-      await page.screenshot({ path: testInfo.outputPath(`reminder-settings-${width}.png`) });
+      await settings
+        .getByRole("button", { name: "Time", exact: false })
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({
+        path: testInfo.outputPath(`reminder-settings-${width}.png`),
+      });
     }
-    await settings.getByRole("button", { name: "Save settings", exact: true }).click();
+    await settings
+      .getByRole("button", { name: "Save settings", exact: true })
+      .click();
     await expect(settings).toHaveCount(0);
     const queue = await (await page.request.get("/api/ryd")).json();
-    expect(queue.settings.uploadReminder).toEqual({ enabled: true, weekday: 3, hour: 9 });
-    const banner = page.getByRole("status").filter({ hasText: "It's upload day." });
-    await expect(banner).toContainText("Nothing has been uploaded since Wednesday at 9 AM.");
+    expect(queue.settings.uploadReminder).toEqual({
+      enabled: true,
+      weekday: 3,
+      hour: 9,
+    });
+    const banner = page
+      .getByRole("status")
+      .filter({ hasText: "It's upload day." });
+    await expect(banner).toContainText(
+      "Nothing has been uploaded since Wednesday at 9 AM.",
+    );
     // A full reload renders the due banner on the server before hydrating it.
     await page.reload();
-    await expect(banner).toContainText("Nothing has been uploaded since Wednesday at 9 AM.");
+    await expect(banner).toContainText(
+      "Nothing has been uploaded since Wednesday at 9 AM.",
+    );
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    await expect(settings.getByRole("heading", { name: "RY-D settings", exact: true })).toBeVisible();
+    await expect(
+      settings.getByRole("heading", { name: "RY-D settings", exact: true }),
+    ).toBeVisible();
     await settings.getByRole("button", { name: "Cancel", exact: true }).click();
     await expect(settings).toHaveCount(0);
     expect(hydrationErrors).toEqual([]);
     await banner.scrollIntoViewIfNeeded();
-    await page.screenshot({ path: testInfo.outputPath("upload-reminder-banner.png") });
+    await page.screenshot({
+      path: testInfo.outputPath("upload-reminder-banner.png"),
+    });
   });
 });
 
@@ -1208,7 +1960,9 @@ test("a partner guest lands on RY-D with only its navigation", async ({
   const nav = page
     .getByRole("navigation", { name: "Main navigation" })
     .filter({ visible: true });
-  await expect(nav.getByRole("link", { name: "RY-D Verification" })).toBeVisible();
+  await expect(
+    nav.getByRole("link", { name: "RY-D Verification" }),
+  ).toBeVisible();
   for (const name of ["Dashboard", "Tasks", "Activity"])
     await expect(nav.getByRole("link", { name, exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "New task" })).toHaveCount(0);
@@ -1235,10 +1989,16 @@ test("a partner downloads selected cards without moving them", async ({
   await signIn(page);
   // Signing in lands on the dashboard, which sends a partner to RY-D.
   await expect(page).toHaveURL(/\/ryd$/);
-  await page.getByRole("button", { name: "Upload orders", exact: true }).click();
-  const upload = page.getByRole("dialog", { name: "Upload orders", exact: true });
+  await page
+    .getByRole("button", { name: "Upload orders", exact: true })
+    .click();
+  const upload = page.getByRole("dialog", {
+    name: "Upload orders",
+    exact: true,
+  });
   // Chipply's export: Windows-1252 bytes, Excel text wrappers, and a gift.
-  const header = "OrderId,BillFirstName,BillLastName,BillEmail,Options Detail\r\n";
+  const header =
+    "OrderId,BillFirstName,BillLastName,BillEmail,Options Detail\r\n";
   const row =
     '="607227",Jamie,Perez,ryan.fixture@example.test,"[First Name : Ryan] [Last Name : P\u00e9rez] [Location : Cleveland Ohio] [Full Birthday : 07/14/76]"\r\n';
   await upload.getByLabel("Order CSV", { exact: false }).setInputFiles({
@@ -1253,12 +2013,20 @@ test("a partner downloads selected cards without moving them", async ({
   const cardWarning = page.getByRole("img", { name: /^Card needs Ryan since/ });
   await expect(cardWarning).toBeVisible();
   await page.getByRole("button", { name: "Card", exact: false }).click();
-  await page.getByRole("option", { name: "Missing a line (1)", exact: true }).click();
+  await page
+    .getByRole("option", { name: "Missing a line (1)", exact: true })
+    .click();
   await expect(page).toHaveURL(/[?&]card=unfinished/);
-  await expect(page.getByRole("checkbox", { name: "Select Jamie Perez", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Review Jamie Perez", exact: true }).click();
+  await expect(
+    page.getByRole("checkbox", { name: "Select Jamie Perez", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Review Jamie Perez", exact: true })
+    .click();
   const review = page.getByRole("dialog");
-  await expect(review.getByLabel("Last name", { exact: false })).toHaveValue("Pérez");
+  await expect(review.getByLabel("Last name", { exact: false })).toHaveValue(
+    "Pérez",
+  );
   await expect(review.getByText("Birthday as entered: 07/14/76")).toBeVisible();
   await review.getByRole("button", { name: "Use 1976", exact: true }).click();
   await review.getByRole("button", { name: "Verify", exact: true }).click();
@@ -1266,19 +2034,29 @@ test("a partner downloads selected cards without moving them", async ({
 
   // Finished, so the card filter no longer lists it.
   await page.goto("/ryd?status=verified&card=unfinished");
-  await expect(page.getByRole("checkbox", { name: "Select Jamie Perez", exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("checkbox", { name: "Select Jamie Perez", exact: true }),
+  ).toHaveCount(0);
   await page.goto("/ryd?status=verified");
   await expect(cardWarning).toHaveCount(0);
   await expandBulkActions(page);
-  await page.getByRole("checkbox", { name: "Select Jamie Perez", exact: true }).check();
+  await page
+    .getByRole("checkbox", { name: "Select Jamie Perez", exact: true })
+    .check();
   const [download] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: "Download cards CSV (1)", exact: true }).click(),
+    page
+      .getByRole("button", { name: "Download cards CSV (1)", exact: true })
+      .click(),
   ]);
-  expect(download.suggestedFilename()).toMatch(/^ry-d-cards-\d{4}-\d{2}-\d{2}\.csv$/);
-  const contents = Buffer.concat(await (await download.createReadStream()).toArray()).toString("utf8");
+  expect(download.suggestedFilename()).toMatch(
+    /^ry-d-cards-\d{4}-\d{2}-\d{2}\.csv$/,
+  );
+  const contents = Buffer.concat(
+    await (await download.createReadStream()).toArray(),
+  ).toString("utf8");
   expect(contents).toBe(
-    "\uFEFFOrder ID#,First & Last,Location,Date\r\n607227,Ryan Pérez,\"Cleveland, OH\",1976\r\n",
+    '\uFEFFOrder ID#,First & Last,Location,Date\r\n607227,Ryan Pérez,"Cleveland, OH",1976\r\n',
   );
   // Downloading is read-only: the order stays ready to send.
   expect((await state(request)).orders[0]).toMatchObject({
@@ -1286,7 +2064,9 @@ test("a partner downloads selected cards without moving them", async ({
     cleared_batch_id: null,
     production_sent_at: null,
   });
-  await expect(page.getByRole("button", { name: "Ready to send 1", exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Ready to send 1", exact: true }),
+  ).toBeVisible();
 });
 
 for (const role of ["operator", "owner"])

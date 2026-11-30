@@ -4,5 +4,7 @@ import { JsonLd } from "./json-ld";
 
 /** Also renders on the server when used inside the interactive product group. */
 export function ProductSchema(props: ProductSchemaInput) {
-  return <JsonLd id="product-structured-data" data={buildProductSchema(props)} />;
+  return (
+    <JsonLd id="product-structured-data" data={buildProductSchema(props)} />
+  );
 }

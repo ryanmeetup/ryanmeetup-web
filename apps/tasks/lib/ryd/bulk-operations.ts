@@ -16,10 +16,7 @@ export const RYD_DECISION_BODY_BYTES = 512 * 1024;
 export const RYD_MAILTO_LIMIT = 1900;
 const OPERATION_PLACEHOLDER = "00000000-0000-4000-8000-000000000000";
 export type RydProductionAction =
-  | "fulfillment"
-  | "production"
-  | "done"
-  | "back";
+  "fulfillment" | "production" | "done" | "back";
 export type RydProductionMove = {
   orderId: string;
   from: RydFulfillmentStage | "not-started";

@@ -13,5 +13,6 @@ export const reviewSignInRel = "nofollow";
 export const signInExplanation = {
   title: "Sign in with Shopify",
   body: "We'll send you to Shopify to sign in with your email. Already signed in to Shopify on this device? You'll come straight back as that account.",
-  newHere: "New here? Any email works, and Shopify sets up your account with a one-time code.",
+  newHere:
+    "New here? Any email works, and Shopify sets up your account with a one-time code.",
 } as const;

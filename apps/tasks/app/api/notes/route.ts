@@ -29,11 +29,7 @@ export async function POST(request: Request) {
     input.categoryId == null || input.categoryId === ""
       ? null
       : input.categoryId;
-  if (
-    !title ||
-    !body ||
-    (categoryId !== null && !isUuid(categoryId))
-  )
+  if (!title || !body || (categoryId !== null && !isUuid(categoryId)))
     return NextResponse.json(
       {
         error:
@@ -92,8 +88,7 @@ export async function PATCH(request: Request) {
     if (!title)
       return NextResponse.json(
         {
-          error:
-            "Add a note title of 200 characters or fewer before saving.",
+          error: "Add a note title of 200 characters or fewer before saving.",
         },
         { status: 400 },
       );

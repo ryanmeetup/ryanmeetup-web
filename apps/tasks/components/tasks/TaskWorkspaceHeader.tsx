@@ -488,9 +488,7 @@ export function TaskWorkspaceHeader({
               >
                 <div className="min-w-0">
                   <div className="mb-1 flex min-h-8 items-center">
-                    <MetaLabel size="2xs">
-                      Owners
-                    </MetaLabel>
+                    <MetaLabel size="2xs">Owners</MetaLabel>
                   </div>
                   <div className="flex min-h-8 min-w-0 items-center gap-3">
                     <PeopleStack
@@ -508,9 +506,7 @@ export function TaskWorkspaceHeader({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="mb-1 flex min-h-8 items-center gap-1">
-                    <MetaLabel size="2xs">
-                      Project context
-                    </MetaLabel>
+                    <MetaLabel size="2xs">Project context</MetaLabel>
                     <IconButton
                       label="Manage project context"
                       size="sm"
@@ -524,17 +520,13 @@ export function TaskWorkspaceHeader({
                   <div className="flex flex-wrap items-start gap-x-5 gap-y-3">
                     {selectedProject.links.length > 0 && (
                       <div className="flex min-w-0 flex-col gap-1.5">
-                        <MetaLabel size="2xs">
-                          Links
-                        </MetaLabel>
+                        <MetaLabel size="2xs">Links</MetaLabel>
                         <ResourceLinks links={selectedProject.links} />
                       </div>
                     )}
                     {projectAttachmentsPending ? (
                       <div className="flex min-w-0 flex-col gap-1.5">
-                        <MetaLabel size="2xs">
-                          Notes &amp; files
-                        </MetaLabel>
+                        <MetaLabel size="2xs">Notes &amp; files</MetaLabel>
                         <ResourceChipsSkeleton
                           count={projectAttachmentCount}
                           label="Loading project attachments"
@@ -544,9 +536,7 @@ export function TaskWorkspaceHeader({
                       <>
                         {projectAttachments.notes.length > 0 && (
                           <div className="flex min-w-0 flex-col gap-1.5">
-                            <MetaLabel size="2xs">
-                              Notes
-                            </MetaLabel>
+                            <MetaLabel size="2xs">Notes</MetaLabel>
                             <ResourceAttachmentsPreview
                               notes={projectAttachments.notes}
                               files={[]}
@@ -555,9 +545,7 @@ export function TaskWorkspaceHeader({
                         )}
                         {projectAttachments.files.length > 0 && (
                           <div className="flex min-w-0 flex-col gap-1.5">
-                            <MetaLabel size="2xs">
-                              Files
-                            </MetaLabel>
+                            <MetaLabel size="2xs">Files</MetaLabel>
                             <ResourceAttachmentsPreview
                               notes={[]}
                               files={projectAttachments.files}

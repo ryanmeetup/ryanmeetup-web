@@ -79,10 +79,7 @@ const MapPage = async ({ searchParams }: MapPageProps) => {
     resolvedSearchParams?.owned,
     true,
   );
-  const showChapters = parseBooleanParam(
-    resolvedSearchParams?.chapters,
-    true,
-  );
+  const showChapters = parseBooleanParam(resolvedSearchParams?.chapters, true);
 
   return (
     <Layout fullscreen>
