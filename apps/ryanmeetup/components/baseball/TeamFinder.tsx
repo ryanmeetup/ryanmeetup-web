@@ -10,7 +10,7 @@ import {
   SearchInput,
   SectionHeader,
 } from "@ryanmeetup/ui";
-import { useQueryParamState } from "@ryanmeetup/hooks";
+import { useDebouncedQueryParam, useQueryParamState } from "@ryanmeetup/hooks";
 
 import type { BaseballTeam } from "@/lib/types";
 import {
@@ -80,20 +80,27 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
   const [team, setTeamParam] = useQueryParamState("team", ALL);
   const [date, setDateParam] = useQueryParamState("date", ALL);
   const [legacyZip, setLegacyZip] = useQueryParamState("zip");
-  const [urlQuery, setUrlQueryParam] = useQueryParamState("q");
+  const {
+    query: searchInput,
+    setQuery: setSearchInput,
+    urlQuery,
+    setUrlQuery: setUrlQueryParam,
+    commit: applySearch,
+    isPending: searchPending,
+  } = useDebouncedQueryParam({
+    debounceMs: SEARCH_DEBOUNCE_MS,
+    initialValue: legacyZip,
+    // A half-typed zip or postal code stays out of the URL.
+    toUrlValue: getSearchQuery,
+    onCommit: resetPage,
+  });
   const setState = withPageReset(setStateParam);
   const setCity = withPageReset(setCityParam);
   const setTeam = withPageReset(setTeamParam);
   const setDate = withPageReset(setDateParam);
-  const [searchInput, setSearchInput] = useState(urlQuery || legacyZip);
   const [geocode, setGeocode] = useState<GeocodeResult | null>(null);
   const urlZip = isValidZip(urlQuery) ? normalizeZip(urlQuery) : "";
   const textQuery = urlZip ? "" : urlQuery;
-
-  const applySearch = (query: string) => {
-    setUrlQueryParam(query);
-    resetPage();
-  };
 
   // Links from before search moved to `q` used `?zip=`; fold them in so
   // those bookmarks keep working.
@@ -102,29 +109,6 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
     if (!urlQuery) setUrlQueryParam(legacyZip);
     setLegacyZip("");
   }, [legacyZip, setLegacyZip, setUrlQueryParam, urlQuery]);
-
-  // Keep the field in step with the URL when it changes elsewhere (back
-  // button, Clear filters, a shared link), without trimming what the reader
-  // is mid-way through typing. Adjusted during render, not in an effect, so
-  // the field never paints one frame behind the URL.
-  const [syncedQuery, setSyncedQuery] = useState(urlQuery);
-  if (syncedQuery !== urlQuery) {
-    setSyncedQuery(urlQuery);
-    if (getSearchQuery(searchInput) !== urlQuery) setSearchInput(urlQuery);
-  }
-
-  // The field updates on every keystroke; the URL and the results follow
-  // once the reader stops typing.
-  useEffect(() => {
-    const next = getSearchQuery(searchInput);
-    if (next === null || next === urlQuery) return;
-
-    const timer = window.setTimeout(() => {
-      setUrlQueryParam(next);
-      setPageParam("1");
-    }, SEARCH_DEBOUNCE_MS);
-    return () => window.clearTimeout(timer);
-  }, [searchInput, setPageParam, setUrlQueryParam, urlQuery]);
 
   useEffect(() => {
     if (!isValidZip(urlZip)) return;
@@ -168,11 +152,8 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
   // Only trust a lookup for the zip that's actually in the URL.
   const activeGeocode =
     geocode?.zip === urlZip && isValidZip(urlZip) ? geocode : null;
-  const pendingQuery = getSearchQuery(searchInput);
-  const typedPartialZip = pendingQuery === null;
-  const isPending =
-    (pendingQuery !== null && pendingQuery !== urlQuery) ||
-    (isValidZip(urlZip) && !activeGeocode);
+  const typedPartialZip = getSearchQuery(searchInput) === null;
+  const isPending = searchPending || (isValidZip(urlZip) && !activeGeocode);
 
   const stateOptions = useMemo(() => getStateOptions(teams), [teams]);
   const cityOptions = useMemo(() => getCityOptions(teams), [teams]);
@@ -230,7 +211,6 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
     setTeam(ALL);
     setDate(ALL);
     applySearch("");
-    setSearchInput("");
   };
 
   const servesNoteFor = (entry: BaseballTeam) => {
@@ -276,7 +256,7 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
           aria-label="Find a team near you"
           onSubmit={(event) => {
             event.preventDefault();
-            if (pendingQuery !== null) applySearch(pendingQuery);
+            applySearch();
           }}
           className="w-full max-w-md xl:w-md xl:flex-none"
         >
@@ -284,7 +264,7 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
             label="Search teams"
             name="q"
             autoComplete="off"
-            placeholder="Search by team or city..."
+            placeholder="Search by team, venue, city, state, or zip/postal code..."
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
             inputClassName={FILTER_HEIGHT}

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useQueryParamState } from "./useQueryParamState";
+import { useMemo } from "react";
+import { useDebouncedQueryParam } from "./useDebouncedQueryParam";
 
 type SearchFilterOptions<T> = {
   data: T[];
@@ -10,27 +10,17 @@ type SearchFilterOptions<T> = {
   debounceMs?: number;
 };
 
+/**
+ * `useDebouncedQueryParam` plus a case-insensitive substring filter. A search
+ * that needs its own matching, or holds partial input out of the URL, uses
+ * `useDebouncedQueryParam` directly.
+ */
 const useSearchFilter = <T>(options: SearchFilterOptions<T>) => {
   const { data, buildHaystack, queryParam = "q", debounceMs = 300 } = options;
-  const [urlQuery, setUrlQuery] = useQueryParamState(queryParam);
-  const [query, setQuery] = useState(urlQuery);
-  // Back/forward or a shared link moves the URL; the input follows it during
-  // render instead of painting the old text for a frame.
-  const [syncedUrlQuery, setSyncedUrlQuery] = useState(urlQuery);
-  if (syncedUrlQuery !== urlQuery) {
-    setSyncedUrlQuery(urlQuery);
-    setQuery(urlQuery);
-  }
-
-  useEffect(() => {
-    if (query === urlQuery) return;
-
-    const timer = window.setTimeout(() => {
-      setUrlQuery(query);
-    }, debounceMs);
-
-    return () => window.clearTimeout(timer);
-  }, [debounceMs, query, setUrlQuery, urlQuery]);
+  const { query, setQuery, urlQuery, isPending } = useDebouncedQueryParam({
+    queryParam,
+    debounceMs,
+  });
 
   const filtered = useMemo(() => {
     const needle = urlQuery.trim().toLowerCase();
@@ -38,7 +28,7 @@ const useSearchFilter = <T>(options: SearchFilterOptions<T>) => {
     return data.filter((item) => buildHaystack(item).includes(needle));
   }, [data, buildHaystack, urlQuery]);
 
-  return { query, setQuery, filtered, isPending: query !== urlQuery };
+  return { query, setQuery, filtered, isPending };
 };
 
 export { useSearchFilter };
