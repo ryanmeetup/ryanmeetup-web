@@ -179,6 +179,10 @@ small props or copy.
 - Use `import type` for type-only dependencies.
 - Keep package manifests accurate. A package must declare every external
   runtime dependency it imports.
+- Name a file after what it exports: components in PascalCase
+  (`ProductCard.tsx`), hooks as `useThing.ts`, and other modules in
+  `lib/` or `utils/` in kebab-case (`supabase-errors.ts`). macOS ignores case
+  but CI does not, so match an import to the file name exactly.
 
 ## Shared Package Integration
 
