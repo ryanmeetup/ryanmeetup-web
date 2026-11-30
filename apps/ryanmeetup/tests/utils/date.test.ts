@@ -5,11 +5,10 @@ import {
   sortEventsByDate,
   splitEventsByTime,
 } from "@/utils/date";
+import type { RyanEvent } from "@/lib/types";
 
-const createEvent = (date: string) =>
-  ({
-    date,
-  }) as unknown as { date: string };
+// The date helpers only read `date`; the rest of the event is irrelevant here.
+const createEvent = (date: string) => ({ date }) as RyanEvent;
 
 test.describe("date utils", () => {
   test("formatEventCount pluralizes correctly", () => {
@@ -23,9 +22,9 @@ test.describe("date utils", () => {
       createEvent("2024-05-01"),
       createEvent("2024-06-01"),
       createEvent("2024-07-01"),
-    ] as unknown as { date: string }[];
+    ];
 
-    const { upcoming, past } = splitEventsByTime(events as any, now);
+    const { upcoming, past } = splitEventsByTime(events, now);
     expect(past).toHaveLength(1);
     expect(upcoming).toHaveLength(2);
   });
@@ -35,7 +34,7 @@ test.describe("date utils", () => {
       createEvent("2024-06-10"),
       createEvent("2024-06-01"),
       createEvent("2024-06-20"),
-    ] as any[];
+    ];
 
     const asc = sortEventsByDate(events, "asc").map((e) => e.date);
     const desc = sortEventsByDate(events, "desc").map((e) => e.date);

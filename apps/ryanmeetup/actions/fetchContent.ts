@@ -22,8 +22,7 @@ const fetchEvents = unstable_cache(
   async () => {
     const data = await client.getEntries({
       content_type: "event",
-      // @ts-ignore
-      order: "-fields.date",
+      order: ["-fields.date"],
     });
 
     return data.items.map((entry) => entry.fields);
@@ -46,8 +45,7 @@ const fetchArticles = unstable_cache(
   async () => {
     const data = await client.getEntries({
       content_type: "article",
-      // @ts-ignore
-      order: "-fields.publishDate",
+      order: ["-fields.publishDate"],
     });
 
     return data.items.map((entry) => entry.fields);
@@ -60,8 +58,7 @@ const fetchMedia = unstable_cache(
   async () => {
     const data = await client.getEntries({
       content_type: "gallery",
-      // @ts-ignore
-      order: "-fields.date",
+      order: ["-fields.date"],
     });
 
     return data.items;
@@ -114,8 +111,7 @@ const fetchFarthestRyans = unstable_cache(
   async () => {
     const data = await client.getEntries({
       content_type: "farthest",
-      // @ts-ignore
-      order: "-fields.date",
+      order: ["-fields.date"],
     });
 
     return data.items.map((entry) => entry.fields);
@@ -128,8 +124,7 @@ const fetchChampionRyans = unstable_cache(
   async () => {
     const data = await client.getEntries({
       content_type: "champion",
-      // @ts-ignore
-      order: "-fields.date",
+      order: ["-fields.date"],
     });
 
     return data.items.map((entry) => entry.fields);
@@ -208,8 +203,7 @@ const fetchOutlets = unstable_cache(
   async () => {
     const data = await client.getEntries({
       content_type: "outlets",
-      // @ts-ignore
-      order: "sys.updatedAt",
+      order: ["sys.updatedAt"],
     });
 
     return data.items.map((entry) => entry.fields);
@@ -242,8 +236,7 @@ const fetchFlyers = unstable_cache(
   async () => {
     const data = await client.getEntries({
       content_type: "flyer",
-      // @ts-ignore
-      order: "-fields.date",
+      order: ["-fields.date"],
     });
 
     return data.items.map((entry) => entry.fields);
@@ -259,8 +252,7 @@ const fetchBaseballTeams = unstable_cache(
   async () => {
     const data = await client.getEntries({
       content_type: "baseballTeam",
-      // @ts-ignore -- the SDK's order typing only accepts sys fields without a content type generic.
-      order: "fields.gameDate",
+      order: ["fields.gameDate"],
       limit: 1000,
     });
 
