@@ -2,11 +2,19 @@
 
 import * as contentful from "contentful";
 import { unstable_cache } from "next/cache";
+import {
+  createFixtureContentfulClient,
+  type ContentfulReader,
+} from "@/lib/test-fixtures/contentful";
 
-const client = contentful.createClient({
-  space: process.env.CONTENTFUL_SPACE_ID as string,
-  accessToken: process.env.CONTENTFUL_ACCESS_TOKEN as string,
-});
+// Playwright's server never reads the live space, whatever .env.local holds.
+const client: ContentfulReader =
+  process.env.E2E_TESTS === "true"
+    ? createFixtureContentfulClient()
+    : contentful.createClient({
+        space: process.env.CONTENTFUL_SPACE_ID as string,
+        accessToken: process.env.CONTENTFUL_ACCESS_TOKEN as string,
+      });
 
 const CMS_REVALIDATE_SECONDS = 600;
 
