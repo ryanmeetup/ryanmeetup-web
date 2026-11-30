@@ -210,23 +210,17 @@ test("review reminders keep dismiss and restore usable at mobile and desktop bou
         ),
       ).toBe(true);
       await showTheme();
-      await page
-        .getByRole("region", { name: /^Ready to Review/ })
-        .screenshot({
-          path: testInfo.outputPath(
-            `reminders-dismissed-${theme}-${width}.png`,
-          ),
-        });
+      await page.getByRole("region", { name: /^Ready to Review/ }).screenshot({
+        path: testInfo.outputPath(`reminders-dismissed-${theme}-${width}.png`),
+      });
       await restore.click();
       await expect(
         page.getByRole("button", { name: /^Dismiss review reminder/ }),
       ).toBeVisible();
       await showTheme();
-      await page
-        .getByRole("region", { name: /^Ready to Review/ })
-        .screenshot({
-          path: testInfo.outputPath(`reminders-ready-${theme}-${width}.png`),
-        });
+      await page.getByRole("region", { name: /^Ready to Review/ }).screenshot({
+        path: testInfo.outputPath(`reminders-ready-${theme}-${width}.png`),
+      });
     }
   }
 });
@@ -674,11 +668,9 @@ test("an empty list points back to the shop", async ({
     await expect(
       page.getByRole("link", { name: "Browse the shop", exact: true }),
     ).toHaveAttribute("href", "/");
-    await page
-      .locator("main")
-      .screenshot({
-        path: screenshotPath(`store-my-reviews-empty-${theme}.png`),
-      });
+    await page.locator("main").screenshot({
+      path: screenshotPath(`store-my-reviews-empty-${theme}.png`),
+    });
   }
 });
 test("signed in, My reviews offers recent purchases to review and reviews them in place", async ({

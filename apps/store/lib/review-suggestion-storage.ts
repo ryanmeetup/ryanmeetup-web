@@ -40,15 +40,13 @@ export function createReviewSuggestionStorage(
       if (!isSuggestionLineId(lineId)) throw new Error("Invalid suggestion");
       const query =
         action === "dismiss"
-          ? database
-              .from(table)
-              .upsert(
-                { shop_id: shopId, customer_subject: subject, line_id: lineId },
-                {
-                  onConflict: "shop_id,customer_subject,line_id",
-                  ignoreDuplicates: true,
-                },
-              )
+          ? database.from(table).upsert(
+              { shop_id: shopId, customer_subject: subject, line_id: lineId },
+              {
+                onConflict: "shop_id,customer_subject,line_id",
+                ignoreDuplicates: true,
+              },
+            )
           : database
               .from(table)
               .delete()

@@ -77,16 +77,14 @@ export async function signIn(page: Page, baseURL: string, subject = "buyer-a") {
   // secure origin so its __Host- invariants are checked before local navigation.
   const cookieOrigin = new URL(baseURL);
   cookieOrigin.protocol = "https:";
-  await page
-    .context()
-    .addCookies([
-      {
-        name: "__Host-store-customer-session",
-        value: created.id,
-        url: cookieOrigin.origin,
-        secure: true,
-        httpOnly: true,
-        sameSite: "Lax",
-      },
-    ]);
+  await page.context().addCookies([
+    {
+      name: "__Host-store-customer-session",
+      value: created.id,
+      url: cookieOrigin.origin,
+      secure: true,
+      httpOnly: true,
+      sameSite: "Lax",
+    },
+  ]);
 }

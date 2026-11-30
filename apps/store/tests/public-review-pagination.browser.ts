@@ -145,11 +145,9 @@ test("a review link never exposes content missing from the public pages", async 
 }) => {
   await page.goto(`/products/name-tag-shirt${reviewAnchor(999)}`);
   await expect(
-    page
-      .getByRole("status")
-      .filter({
-        hasText: "This review is no longer available on this product page.",
-      }),
+    page.getByRole("status").filter({
+      hasText: "This review is no longer available on this product page.",
+    }),
   ).toBeVisible();
   await expect(cards(page)).toHaveCount(25);
   await expect(page.locator(reviewAnchor(999))).toHaveCount(0);
@@ -525,11 +523,9 @@ test("review controls fit mobile and desktop boundaries", async ({
           .boundingBox();
         expect(bounds!.width).toBeGreaterThan(300);
       }
-      await page
-        .locator("#reviews")
-        .screenshot({
-          path: testInfo.outputPath(`review-controls-${theme}-${width}.png`),
-        });
+      await page.locator("#reviews").screenshot({
+        path: testInfo.outputPath(`review-controls-${theme}-${width}.png`),
+      });
     }
   }
 });

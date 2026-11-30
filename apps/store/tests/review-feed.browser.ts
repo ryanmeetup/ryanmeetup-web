@@ -236,13 +236,9 @@ test("shop review controls and paging fit both themes at mobile and desktop boun
           expect(bounds!.width).toBeGreaterThan(300);
         }
       }
-      await page
-        .locator("main")
-        .screenshot({
-          path: testInfo.outputPath(
-            `shop-review-controls-${theme}-${width}.png`,
-          ),
-        });
+      await page.locator("main").screenshot({
+        path: testInfo.outputPath(`shop-review-controls-${theme}-${width}.png`),
+      });
       await pager(page).scrollIntoViewIfNeeded();
       await pager(page).screenshot({
         path: testInfo.outputPath(`shop-review-pager-${theme}-${width}.png`),

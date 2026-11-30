@@ -101,12 +101,10 @@ export async function recordOrderActivity(
   const rows = orderActivityRows(shopId, order);
   if (!rows) throw new Error("The order webhook payload could not be read.");
   if (rows.length) {
-    const { error } = await db
-      .from(table)
-      .upsert(rows, {
-        onConflict: "shop_id,kind,source_key",
-        ignoreDuplicates: true,
-      });
+    const { error } = await db.from(table).upsert(rows, {
+      onConflict: "shop_id,kind,source_key",
+      ignoreDuplicates: true,
+    });
     if (error)
       throw new Error(
         `Recording order activity failed (${error.code ?? "unknown"}).`,
@@ -174,12 +172,10 @@ export async function recordCartAdd(
     source_key: cartActivityKey(cartId, productId),
     occurred_at: new Date().toISOString(),
   };
-  const { error } = await db
-    .from(table)
-    .upsert([row], {
-      onConflict: "shop_id,kind,source_key",
-      ignoreDuplicates: true,
-    });
+  const { error } = await db.from(table).upsert([row], {
+    onConflict: "shop_id,kind,source_key",
+    ignoreDuplicates: true,
+  });
   if (error)
     console.error(`Recording a cart add failed (${error.code ?? "unknown"}).`);
 }

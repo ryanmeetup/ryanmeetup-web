@@ -215,10 +215,8 @@ for (const theme of ["light", "dark"])
           () => document.documentElement.scrollWidth <= window.innerWidth,
         ),
       ).toBe(true);
-      await page
-        .locator("main")
-        .screenshot({
-          path: testInfo.outputPath(`return-form-${theme}-${width}.png`),
-        });
+      await page.locator("main").screenshot({
+        path: testInfo.outputPath(`return-form-${theme}-${width}.png`),
+      });
     });
   }
