@@ -66,40 +66,11 @@ const signInPrompt = (
   />
 );
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ preview?: string | string[] }>;
-}) {
+export default async function Page() {
   const request = await currentRequest("/reviews/mine");
   const backend = getReviewBackend();
   const suggestionStorage = getReviewSuggestionStorage();
   const session = getCustomerAccountSession(request);
-  // Local dev only: sign-in can't complete on localhost, so a signed-out
-  // visitor (or ?preview=) sees sample data with a scenario switcher. The
-  // NODE_ENV check is inlined at build time, so production drops this branch.
-  // Test servers run against the synthetic Supabase fixture and keep the real flow.
-  if (
-    process.env.NODE_ENV === "development" &&
-    process.env.SUPABASE_SECRET_KEY !== "synthetic-supabase-secret"
-  ) {
-    const { preview } = await searchParams;
-    const signedIn =
-      (await session.catch(() => null))?.status === "authenticated";
-    if (preview !== undefined || !signedIn) {
-      const { MyReviewsDevPreview } =
-        await import("@/components/MyReviewsDevPreview");
-      const { isSampleScenario } = await import("@/lib/my-reviews-samples");
-      return (
-        <Shell>
-          <MyReviewsDevPreview
-            scenario={isSampleScenario(preview) ? preview : "everything"}
-            signedOut={signInPrompt}
-          />
-        </Shell>
-      );
-    }
-  }
   const [result, suggestions] = await Promise.all([
     loadMyReviewPage(null, {
       loadSession: () => session,
@@ -141,7 +112,6 @@ export default async function Page({
         }
         initial={result.status === "ready" ? result.view : null}
         suggestions={result.status === "ready" ? suggestions : null}
-        editRoutes
       />
     </Shell>
   );

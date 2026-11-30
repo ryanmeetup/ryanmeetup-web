@@ -2,7 +2,7 @@
  * Local preview of /reviews/mine with sample data, for clicking through every
  * view by hand. Run `npm run preview:my-reviews` from apps/store.
  *
- * It starts the synthetic Supabase/Shopify fixture the browser suite uses, a
+ * It starts the synthetic Supabase and Shopify fixtures the browser suites use, a
  * dev server pointed only at it, and a Chromium window already signed in as a
  * synthetic buyer. A scenario page switches between views. Unlike the
  * dev-only mock that /reviews/mine shows a signed-out visitor on localhost,
@@ -19,14 +19,15 @@ import { createCustomerAuthBackend } from "../lib/customer-account/backend";
 import { customerAccountIssuer } from "../lib/customer-account/config";
 import { createCustomerAccountStorage } from "../lib/customer-account/storage";
 import type { BuyerReview } from "@ryanmeetup/reviews";
-import { demoProductId, demoProducts } from "../lib/demo-data";
 import {
   SAMPLE_SCENARIOS,
   isSampleScenario,
   sampleScenario,
   type SampleScenario,
   type SamplePurchase,
-} from "../lib/my-reviews-samples";
+} from "../tests/fixtures/my-reviews-samples";
+import { fixtureProduct, fixtureProductId } from "../tests/fixtures/catalog";
+import { fakeShopify } from "../tests/fixtures/fake-shopify";
 import {
   customerAccountConfig,
   customerAccountEnvironment,
@@ -38,6 +39,7 @@ const root = path.resolve(__dirname, "..");
 const storePort = Number(process.env.PREVIEW_PORT ?? 3133);
 const fixturePort = Number(process.env.PREVIEW_FIXTURE_PORT ?? 54361);
 const controlPort = Number(process.env.PREVIEW_CONTROL_PORT ?? 3134);
+const shopify = fakeShopify(Number(process.env.PREVIEW_SHOPIFY_PORT ?? 54384));
 const store = `http://localhost:${storePort}`;
 const fixture = `http://127.0.0.1:${fixturePort}`;
 const control = `http://localhost:${controlPort}`;
@@ -72,10 +74,9 @@ function order(purchase: SamplePurchase) {
   const line = page.order.lineItems.nodes[0];
   Object.assign(line, {
     id: `gid://shopify/LineItem/${n}1`,
-    productId: demoProductId(purchase.handle),
+    productId: fixtureProductId(purchase.handle),
     variantId: `gid://shopify/ProductVariant/${n}2`,
-    name: demoProducts.find((product) => product.handle === purchase.handle)!
-      .title,
+    name: fixtureProduct(purchase.handle).title,
     variantTitle: purchase.variant,
     quantity: purchase.quantity,
     refundableQuantity: purchase.quantity,
@@ -239,6 +240,13 @@ async function main() {
     "fixture",
   );
   await waitFor(`${fixture}/health`);
+  start(
+    process.execPath,
+    ["tests/fixtures/fake-shopify-server.mjs"],
+    { ...process.env, ...shopify.server.env },
+    "shop",
+  );
+  await waitFor(shopify.server.url);
 
   console.log(
     `Starting the store preview on ${store} (first compile takes a minute)…`,
@@ -252,12 +260,12 @@ async function main() {
       SUPABASE_URL: fixture,
       MY_REVIEWS_FIXTURE: "1",
       NEXT_DIST_DIR: ".next-preview",
-      SHOPIFY_STOREFRONT_API_TOKEN: "",
+      ...shopify.env,
       SHOPIFY_PRIVATE_ACCESS_TOKEN: "",
       SHOPIFY_ADMIN_CLIENT_ID: "",
       SHOPIFY_ADMIN_CLIENT_SECRET: "",
       STORE_REVIEW_PHOTOS_ENABLED: "false",
-      NODE_OPTIONS: `--import=${path.join(root, "tests/fixtures/my-reviews-preload.mjs")}`,
+      NODE_OPTIONS: `${shopify.preload} --import=${path.join(root, "tests/fixtures/my-reviews-preload.mjs")}`,
     },
     "store",
   );

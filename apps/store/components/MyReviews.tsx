@@ -55,13 +55,7 @@ import {
   SectionTitle,
   reviewSectionToggle,
 } from "./ReviewSuggestions";
-import { useMyReviews, type MyReviewsClient } from "./useMyReviews";
-import type {
-  CustomReviewResult,
-  CustomReviewSubmission,
-} from "./CustomReviewComposer";
-import type { ReviewSuggestion } from "@/lib/review-suggestions";
-import type { ChangeReviewSuggestion } from "./useReviewSuggestions";
+import { useMyReviews } from "./useMyReviews";
 
 type Tone = "info" | "success" | "danger" | "warning" | "neutral";
 type StatusStyle = { label: string; note: string; tone: Tone; icon: IconType };
@@ -256,24 +250,11 @@ function RejectionReason({
 export function MyReviews({
   initial,
   suggestions,
-  client,
-  submitReview,
-  changeSuggestion,
-  editRoutes = false,
 }: {
   initial: MyReviewView | null;
   suggestions?: Suggestions | null;
-  /** Link phones to the edit and write routes. The dev preview leaves them off: its sample reviews exist only in memory. */
-  editRoutes?: boolean;
-  /** Dev-only mock transports; the live API is used when omitted. */
-  client?: MyReviewsClient;
-  submitReview?: (
-    item: ReviewSuggestion,
-    review: CustomReviewSubmission,
-  ) => Promise<CustomReviewResult>;
-  changeSuggestion?: ChangeReviewSuggestion;
 }) {
-  const mine = useMyReviews(initial, client);
+  const mine = useMyReviews(initial);
   const editing = mine.editing;
   const currentSuggestions =
     mine.view?.viewerKey === initial?.viewerKey ? suggestions : null;
@@ -290,9 +271,7 @@ export function MyReviews({
             mine.view.photosEnabled ? mine.view.viewerKey : undefined
           }
           onReviewed={(notice) => void mine.reloadWith(notice)}
-          submitReview={submitReview}
-          changeSuggestion={changeSuggestion}
-          routes={editRoutes}
+          routes
         />
       )}
       <section aria-labelledby="your-reviews">
@@ -526,9 +505,8 @@ export function MyReviews({
                                 Withdraw
                               </Button>
                             )}
-                            {/* With edit routes, a phone opens the editor as its own page and a wider screen keeps the dialog. */}
-                            {editRoutes &&
-                              review.status !== "hidden" &&
+                            {/* A phone opens the editor as its own page; a wider screen keeps the dialog. */}
+                            {review.status !== "hidden" &&
                               review.status !== "withdrawn" && (
                                 <Button.Link
                                   href={`/reviews/mine/${review.id}/edit`}
@@ -549,7 +527,7 @@ export function MyReviews({
                                   size="sm"
                                   variant="secondary"
                                   fullWidth
-                                  className={`sm:w-auto ${editRoutes ? surfaceTriggerClassNames.dialog : ""}`}
+                                  className={`sm:w-auto ${surfaceTriggerClassNames.dialog}`}
                                   aria-label={`Edit your review of ${review.item.productTitle}`}
                                   disabled={mine.pending}
                                   leftIcon={<FiEdit2 aria-hidden />}

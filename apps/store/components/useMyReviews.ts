@@ -7,23 +7,9 @@ import {
   fetchMyReviews,
   MyReviewRequestError,
 } from "@/lib/my-reviews-client";
-import type { MyReviewChange } from "@/lib/my-reviews-client";
 import type { MyReviewView } from "@/lib/my-review-view";
 
-/** How the list loads and changes. The dev-only mock on /reviews/mine swaps in an in-memory one. */
-export type MyReviewsClient = {
-  fetch: (cursor?: string | null) => Promise<MyReviewView>;
-  change: (change: MyReviewChange) => Promise<void>;
-};
-const liveClient: MyReviewsClient = {
-  fetch: fetchMyReviews,
-  change: changeMyReview,
-};
-
-export function useMyReviews(
-  initial: MyReviewView | null,
-  client: MyReviewsClient = liveClient,
-) {
+export function useMyReviews(initial: MyReviewView | null) {
   const [view, setView] = useState(initial);
   const [editing, setEditing] = useState<BuyerReview | null>(null);
   const [withdrawing, setWithdrawing] = useState<BuyerReview | null>(null);
@@ -41,9 +27,9 @@ export function useMyReviews(
     setError("");
     setMessage("");
     try {
-      let next = await client.fetch(more ? view?.page.nextCursor : null);
+      let next = await fetchMyReviews(more ? view?.page.nextCursor : null);
       const append = more && view && next.viewerKey === view.viewerKey;
-      if (more && view && !append) next = await client.fetch();
+      if (more && view && !append) next = await fetchMyReviews();
       setView(
         append
           ? {
@@ -113,7 +99,7 @@ export function useMyReviews(
     setMessage("");
     let outcome: "saved" | "conflict" | "unknown" = "unknown";
     try {
-      await client.change(
+      await changeMyReview(
         submission
           ? {
               action: "edit",
@@ -147,7 +133,7 @@ export function useMyReviews(
             : "Withdrawn. It is no longer on the product page or in rating totals.",
         );
       try {
-        setView(await client.fetch());
+        setView(await fetchMyReviews());
         if (outcome === "conflict")
           setError(
             "This review changed. Your reviews have been refreshed; check the latest text before deciding again.",

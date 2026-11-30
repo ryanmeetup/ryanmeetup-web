@@ -3,15 +3,15 @@ import type {
   BuyerReviewStatus,
   ReviewNameStyle,
 } from "@ryanmeetup/reviews";
-import { demoProductId, demoProducts } from "./demo-data";
-import { getProductHref } from "./product-groups";
-import type { MyReviewProduct } from "./my-review-view";
-import type { ReviewSuggestion } from "./review-suggestions";
+import { fixtureProduct, fixtureProductId, fixtureProducts } from "./catalog";
+import { getProductHref } from "../../lib/product-groups";
+import type { MyReviewProduct } from "../../lib/my-review-view";
+import type { ReviewSuggestion } from "../../lib/review-suggestions";
 
 /**
- * Sample buyer reviews and purchases for previewing /reviews/mine by hand:
- * the dev-only mock on that page and `npm run preview:my-reviews` both use
- * them. Synthetic data only; nothing here is a real buyer or order.
+ * Sample buyer reviews and purchases for previewing /reviews/mine by hand
+ * with `npm run preview:my-reviews`, on the fixture shop's products.
+ * Synthetic data only; nothing here is a real buyer or order.
  */
 
 export const SAMPLE_BUYER = { firstName: "Ryan", lastName: "Example" };
@@ -30,11 +30,6 @@ const iso = (now: number, daysAgo: number) =>
 const uuid = (n: number) =>
   `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const numeric = (gid: string) => gid.split("/").pop()!;
-function demo(handle: string) {
-  const found = demoProducts.find((product) => product.handle === handle);
-  if (!found) throw new Error(`No demo product ${handle}`);
-  return found;
-}
 
 type Sample = {
   n: number;
@@ -57,8 +52,8 @@ function review(now: number, sample: Sample): BuyerReview {
   const item =
     "handle" in sample
       ? {
-          productId: numeric(demoProductId(sample.handle)),
-          productTitle: demo(sample.handle).title,
+          productId: numeric(fixtureProductId(sample.handle)),
+          productTitle: fixtureProduct(sample.handle).title,
           variantTitle: sample.variant ?? null,
         }
       : {
@@ -188,7 +183,7 @@ const longText: Sample[] = [
 ];
 
 function many(): Sample[] {
-  const handles = demoProducts.map((product) => product.handle);
+  const handles = fixtureProducts.map((product) => product.handle);
   const statuses: BuyerReviewStatus[] = [
     "pending",
     "published",
@@ -307,12 +302,12 @@ export function sampleScenario(
   }
 }
 
-/** Storefront cards for the demo products, as the page's `products` map; every demo product when `reviews` is omitted. */
+/** Storefront cards for the fixture products, as the page's `products` map; every fixture product when `reviews` is omitted. */
 export function sampleProducts(
   reviews?: BuyerReview[],
 ): Record<string, MyReviewProduct> {
   return Object.fromEntries(
-    demoProducts.flatMap((product) => {
+    fixtureProducts.flatMap((product) => {
       const id = numeric(product.id);
       return !reviews || reviews.some((item) => item.item.productId === id)
         ? [
@@ -341,12 +336,12 @@ export function sampleSuggestions(
   now = Date.now(),
 ): ReviewSuggestion[] {
   return items.map((purchase) => {
-    const product = demo(purchase.handle);
+    const product = fixtureProduct(purchase.handle);
     const optionNames = product.options.map((option) => option.name);
     const values = purchase.variant.split(" / ");
     return {
       lineId: String(purchase.orderNumber * 10 + 1),
-      productId: demoProductId(purchase.handle),
+      productId: fixtureProductId(purchase.handle),
       productTitle: product.title,
       label: `Order #${purchase.orderNumber} · ${purchase.variant}`,
       options:
