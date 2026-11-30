@@ -1,0 +1,62 @@
+name: Workspace tests
+
+# Covers what the Tasks and store workflows don't: lint for every workspace,
+# the UI kit's and Tasks MCP's unit tests, and the Ryan Meetup site's
+# Playwright suite, which runs on fixtures and needs no credentials.
+on:
+  pull_request:
+    paths:
+      - "apps/ryanmeetup/**"
+      - "apps/ryancon/**"
+      - "apps/tasks-mcp/**"
+      - "packages/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/workspace-tests.yml"
+  push:
+    branches: [main]
+
+concurrency:
+  group: workspace-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint every workspace
+        run: npm run lint
+      - name: Test the UI kit
+        run: npm test --workspace=@ryanmeetup/ui
+      - name: Type-check and test Tasks MCP
+        run: npm run typecheck --workspace=@ryanmeetup/tasks-mcp && npm test --workspace=@ryanmeetup/tasks-mcp
+
+  ryanmeetup-e2e:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/ryanmeetup
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        working-directory: .
+      - run: npx playwright install --with-deps chromium
+      - name: Test the Ryan Meetup site against fixtures
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ryanmeetup-e2e-results
+          path: apps/ryanmeetup/test-results
+          retention-days: 7
