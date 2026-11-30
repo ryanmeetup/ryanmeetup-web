@@ -123,6 +123,13 @@ controls, disclosures, navigation, and footer compositions.
   `NEXT_PUBLIC_E2E_TESTS=true` in the browser. CMS-dependent routes must use the
   deterministic fixtures in `lib/test-fixtures` only when the corresponding
   test flag is enabled.
+- With `E2E_TESTS=true`, `actions/fetchContent.ts` reads a fixture Contentful
+  space (`lib/test-fixtures/cms.ts`) instead of the live one, so tests never
+  need CMS credentials or depend on what the space holds today. Keep its
+  entries shaped like the SDK's output: resolved assets, Date fields as ISO
+  strings, and the display formats editors use (`9/25/2026`,
+  `Sat, Dec 5, 2026 @ 6:00 PM EST`). `tests/cms-content.spec.ts` checks what
+  each CMS-backed page shows for that content.
 - Add or update fixtures when changing CMS-dependent rendering. Fixtures must
   mirror the relevant production shape closely enough to exercise the real UI.
 - Update `tests/pages.spec.ts` when adding or removing public content routes or

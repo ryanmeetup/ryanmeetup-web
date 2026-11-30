@@ -1,7 +1,7 @@
 "use server";
 
 import * as contentful from "contentful";
-import { unstable_cache } from "next/cache";
+import { unstable_cache as nextCache } from "next/cache";
 import {
   createFixtureContentfulClient,
   type ContentfulReader,
@@ -17,6 +17,11 @@ const client: ContentfulReader =
       });
 
 const CMS_REVALIDATE_SECONDS = 600;
+
+// Fixture reads are already in memory; caching them would only let a dev
+// server keep serving fixtures from before an edit.
+const unstable_cache: typeof nextCache =
+  process.env.E2E_TESTS === "true" ? (read) => read : nextCache;
 
 const fetchEvents = unstable_cache(
   async () => {
