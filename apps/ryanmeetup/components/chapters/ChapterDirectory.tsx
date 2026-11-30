@@ -27,17 +27,18 @@ const ChapterDirectory = (props: ChapterDirectoryProps) => {
   const [isPending, startTransition] = useTransition();
   const [showSkeleton, setShowSkeleton] = useState(false);
 
+  // Quick filters never flash a skeleton; one shows only after 150ms pending.
   useEffect(() => {
-    if (!isPending) {
-      setShowSkeleton(false);
-      return;
-    }
+    if (!isPending) return;
 
     const timer = window.setTimeout(() => {
       setShowSkeleton(true);
     }, 150);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      setShowSkeleton(false);
+    };
   }, [isPending]);
 
   const normalizedUpcoming = useMemo(

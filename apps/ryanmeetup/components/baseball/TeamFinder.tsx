@@ -105,12 +105,13 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
 
   // Keep the field in step with the URL when it changes elsewhere (back
   // button, Clear filters, a shared link), without trimming what the reader
-  // is mid-way through typing.
-  useEffect(() => {
-    setSearchInput((current) =>
-      getSearchQuery(current) === urlQuery ? current : urlQuery,
-    );
-  }, [urlQuery]);
+  // is mid-way through typing. Adjusted during render, not in an effect, so
+  // the field never paints one frame behind the URL.
+  const [syncedQuery, setSyncedQuery] = useState(urlQuery);
+  if (syncedQuery !== urlQuery) {
+    setSyncedQuery(urlQuery);
+    if (getSearchQuery(searchInput) !== urlQuery) setSearchInput(urlQuery);
+  }
 
   // The field updates on every keystroke; the URL and the results follow
   // once the reader stops typing.

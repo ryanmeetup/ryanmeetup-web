@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
 // Componenets
 import NextLink from "next/link";
@@ -12,6 +12,22 @@ import { usePathname } from "next/navigation";
 
 // Types
 import type { ReactNode } from "react";
+
+const subscribeToStorage = (onChange: () => void) => {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+};
+
+// A dismissal hides the CTA until it is older than the dismissal window.
+// Blocked storage counts as never dismissed.
+const wasDismissedRecently = (key: string, durationMs: number) => {
+  try {
+    const dismissedAt = Number(window.localStorage.getItem(key) ?? 0);
+    return dismissedAt > 0 && Date.now() - dismissedAt < durationMs;
+  } catch {
+    return false;
+  }
+};
 
 type FloatingCtaTheme = {
   panel?: string;
@@ -88,26 +104,16 @@ const FloatingCta = (props: FloatingCtaProps) => {
   const isCampaignActive = useCampaignActive({ expiresAt });
   const pathname = usePathname();
   const dismissKey = useMemo(() => `floatingCtaDismissedAt:${id}`, [id]);
-  const [isVisible, setIsVisible] = useState(false);
+  const [dismissedHere, setDismissedHere] = useState(false);
+  // Hidden on the server, which cannot see the visitor's dismissal.
+  const dismissedEarlier = useSyncExternalStore(
+    subscribeToStorage,
+    () => wasDismissedRecently(dismissKey, dismissDurationMs),
+    () => true,
+  );
+  const isVisible = !dismissedHere && !dismissedEarlier;
   const hasDetailLinks = details?.some((detail) => detail.href) ?? false;
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    try {
-      const stored = window.localStorage.getItem(dismissKey);
-      const dismissedAt = stored ? Number(stored) : 0;
-      if (dismissedAt && Date.now() - dismissedAt < dismissDurationMs) {
-        setIsVisible(false);
-      } else {
-        if (dismissedAt) {
-          window.localStorage.removeItem(dismissKey);
-        }
-        setIsVisible(true);
-      }
-    } catch {
-      setIsVisible(true);
-    }
-  }, [dismissDurationMs, dismissKey]);
 
   if (!isCampaignActive || !isVisible || hiddenRoutes.includes(pathname)) {
     return null;
@@ -317,8 +323,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
         <button
           type="button"
           onClick={() => {
-            setIsVisible(false);
-            if (typeof window === "undefined") return;
+            setDismissedHere(true);
             try {
               window.localStorage.setItem(dismissKey, Date.now().toString());
             } catch {
