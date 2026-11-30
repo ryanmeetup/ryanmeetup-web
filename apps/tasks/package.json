@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:database:ryd-contract": "node scripts/test-ryd-contract.mjs",
     "test:database:guest": "supabase test db tests/database/guest-access.sql",
