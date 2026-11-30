@@ -32,10 +32,19 @@ export type SiteMobileMenuProps = {
   cta?: SiteCallToAction;
 };
 
-const rowStyles = (active: boolean) =>
+// One card per top-level route, whether it is a link or a group of links.
+const cardStyles = (active: boolean) =>
   active
-    ? "border-black/30 bg-black/5 text-black dark:border-white/40 dark:bg-white/10 dark:text-white"
-    : "border-black/10 bg-white text-black hover:border-black/20 hover:bg-black/5 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:border-white/30 dark:hover:bg-white/10";
+    ? "border-black/30 bg-black/5 dark:border-white/40 dark:bg-white/10"
+    : "border-black/10 bg-white dark:border-white/10 dark:bg-white/5";
+const focusRing =
+  "focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:focus-visible:ring-white/30";
+const rowStyles = (active: boolean) =>
+  `${cardStyles(active)} ${focusRing} text-black dark:text-white ${
+    active
+      ? ""
+      : "hover:border-black/20 hover:bg-black/5 dark:hover:border-white/30 dark:hover:bg-white/10"
+  }`;
 
 function RouteLabel({ route }: { route: NavRoute }) {
   return (
@@ -141,9 +150,17 @@ export function SiteMobileMenu({ routes, cta }: SiteMobileMenuProps) {
                       ) : (
                         <Disclosure key={route.text}>
                           {({ open: expanded }) => (
-                            <div className="rounded-2xl border border-black/10 bg-black/[0.02] p-2 dark:border-white/10 dark:bg-white/[0.04]">
+                            // The group is a single card like a link row; its
+                            // links unfold inside it rather than in a second frame.
+                            <div
+                              className={`rounded-xl border shadow-sm transition ${cardStyles(
+                                route.subroutes?.some((subroute) =>
+                                  isRouteActive(pathname, subroute.href),
+                                ) ?? false,
+                              )}`}
+                            >
                               <DisclosureButton
-                                className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-3 text-left text-sm font-semibold tracking-wide shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] motion-reduce:transform-none ${rowStyles(false)}`}
+                                className={`flex w-full items-center justify-between gap-3 ${expanded ? "rounded-t-xl" : "rounded-xl"} px-3 py-2.5 text-left text-sm font-semibold tracking-wide text-black transition hover:bg-black/5 dark:text-white dark:hover:bg-white/10 ${focusRing}`}
                               >
                                 <RouteLabel route={route} />
                                 <ChevronDown
@@ -153,7 +170,7 @@ export function SiteMobileMenu({ routes, cta }: SiteMobileMenuProps) {
                               </DisclosureButton>
                               <AnimatedDisclosurePanel
                                 open={expanded}
-                                className="mt-3 flex flex-wrap gap-2 border-t border-black/10 pt-3 dark:border-white/10"
+                                className="mx-3 flex flex-wrap gap-2 border-t border-black/10 py-3 dark:border-white/10"
                               >
                                 {route.subroutes?.map((subroute) => (
                                   <Link
