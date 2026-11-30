@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { demoProductId } from "../lib/demo-data";
+import { fixtureProductId } from "./fixtures/catalog";
 import {
   configure,
   reset,
@@ -10,14 +10,14 @@ import {
 import { customerPurchasePage } from "./fixtures/customer-purchase";
 import { screenshotPath } from "./fixtures/screenshots";
 
-// A signed-in synthetic buyer with one shipped purchase of the demo tee.
+// A signed-in synthetic buyer with one shipped purchase of the fixture tee.
 const productPath = "/products/ryan-meetup-tee#reviews";
 
 async function buyTee(request: Parameters<typeof reset>[0]) {
   const purchase = customerPurchasePage();
   purchase.order.customer.id = "gid://shopify/Customer/123";
   purchase.order.lineItems.nodes[0].productId =
-    demoProductId("ryan-meetup-tee");
+    fixtureProductId("ryan-meetup-tee");
   await configure(request, { purchase });
 }
 
@@ -159,7 +159,7 @@ for (const theme of ["light", "dark"]) {
           purchase: expect.objectContaining({
             orderId: "100",
             lineId: "101",
-            productId: demoProductId("ryan-meetup-tee").split("/").at(-1),
+            productId: fixtureProductId("ryan-meetup-tee").split("/").at(-1),
           }),
           submission: {
             rating: 5,
@@ -383,7 +383,7 @@ test("a signed-in buyer without a matching order writes an unverified review", a
       purchase: {
         orderId: null,
         lineId: null,
-        productId: demoProductId("ryan-meetup-tee").split("/").at(-1),
+        productId: fixtureProductId("ryan-meetup-tee").split("/").at(-1),
         variantId: null,
         productTitle: "Official Ryan Meetup Tee",
         variantTitle: null,

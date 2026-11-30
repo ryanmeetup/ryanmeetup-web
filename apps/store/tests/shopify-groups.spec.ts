@@ -284,15 +284,32 @@ test("a spotlight collection picks the featured drop and stays out of the collec
 });
 
 test("without Shopify collections the home page tiles the type pages", async () => {
-  delete process.env.SHOPIFY_STORE_DOMAIN;
+  mockCatalog();
+  const shop = globalThis.fetch;
+  // The same shop with every collection removed.
+  globalThis.fetch = async (input, init) =>
+    String(init?.body).includes("CollectionMemberships")
+      ? Response.json({
+          data: {
+            collections: {
+              edges: [],
+              pageInfo: { endCursor: null, hasNextPage: false },
+            },
+          },
+        })
+      : shop(input, init);
   const home = await getHomeCatalog();
   expect(home.collections.map(({ collection }) => collection.handle)).toEqual([
     "apparel",
     "accessories",
   ]);
   expect(home.collections.every(({ image }) => image)).toBe(true);
-  // The demo catalog's five listings all fit under the six-card limit.
-  expect(home.favorites.products).toHaveLength(5);
+  // With no Best Sellers collection, every listing is a favorite, best seller
+  // first: the three name tag designs share one listing, then the tee.
+  expect(home.favorites.products.map(({ handle }) => handle)).toEqual([
+    "name-tag-shirt",
+    "ryan-meetup-tee",
+  ]);
 });
 
 test("shop all lists every product once and breaks it up into the home page's collection sections", async () => {

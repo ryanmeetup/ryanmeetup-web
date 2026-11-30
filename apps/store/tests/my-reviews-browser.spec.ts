@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { demoProductId } from "../lib/demo-data";
+import { fixtureProductId } from "./fixtures/catalog";
 import {
   configure,
   fixture,
@@ -21,7 +21,7 @@ function reminderPurchase(orderId = "100", lineId = "101") {
   purchase.order.name = `#${orderId}`;
   purchase.order.lineItems.nodes[0].id = `gid://shopify/LineItem/${lineId}`;
   purchase.order.lineItems.nodes[0].productId =
-    demoProductId("ryan-meetup-tee");
+    fixtureProductId("ryan-meetup-tee");
   purchase.order.fulfillments.nodes[0].fulfillmentLineItems.nodes[0].lineItem.id = `gid://shopify/LineItem/${lineId}`;
   return purchase;
 }
@@ -232,7 +232,7 @@ test("published reviews link to their exact public review, including a waiting e
   const snapshot = await state(request);
   const records = snapshot.records;
   for (const record of records)
-    record.value.item.productId = demoProductId("ryans-dad-name-tag-shirt")
+    record.value.item.productId = fixtureProductId("ryans-dad-name-tag-shirt")
       .split("/")
       .at(-1)!;
   await reset(request, { records, keepSessions: true });
@@ -682,8 +682,8 @@ test("signed in, My reviews offers recent purchases to review and reviews them i
   const purchase = customerPurchasePage();
   purchase.order.customer.id = "gid://shopify/Customer/123";
   purchase.order.lineItems.nodes[0].productId =
-    demoProductId("ryan-meetup-tee");
-  // The demo tee's options are Size then Color, so its variant title lists them in that order.
+    fixtureProductId("ryan-meetup-tee");
+  // The fixture tee's options are Size then Color, so its variant title lists them in that order.
   purchase.order.lineItems.nodes[0].variantTitle = "M / White";
   await configure(request, { purchase });
   await signIn(page, baseURL!);
@@ -819,7 +819,7 @@ test("Ready to review and Your reviews each fold away under a real heading", asy
   const purchase = customerPurchasePage();
   purchase.order.customer.id = "gid://shopify/Customer/123";
   purchase.order.lineItems.nodes[0].productId =
-    demoProductId("ryan-meetup-tee");
+    fixtureProductId("ryan-meetup-tee");
   purchase.order.lineItems.nodes[0].variantTitle = "M / White";
   await configure(request, { purchase });
   await signIn(page, baseURL!);

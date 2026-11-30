@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Locator } from "@playwright/test";
 import sharp from "sharp";
-import { demoProductId } from "../lib/demo-data";
+import { fixtureProductId } from "./fixtures/catalog";
 import { configure, reset, signIn, state } from "./fixtures/buyer-browser";
 import { customerPurchasePage } from "./fixtures/customer-purchase";
 
@@ -21,7 +21,7 @@ test.beforeEach(async ({ request }) => {
   const purchase = customerPurchasePage();
   purchase.order.customer.id = "gid://shopify/Customer/123";
   purchase.order.lineItems.nodes[0].productId =
-    demoProductId("ryan-meetup-tee");
+    fixtureProductId("ryan-meetup-tee");
   await configure(request, { purchase });
 });
 

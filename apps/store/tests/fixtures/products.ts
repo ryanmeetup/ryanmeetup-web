@@ -1,15 +1,9 @@
-import { demoProductId, demoProducts } from "../../lib/demo-data";
 import type { Product, StoreImage } from "../../lib/types";
+import { fixtureProduct } from "./catalog";
 
-export const ryan = demoProducts.find(
-  (product) => product.handle === "ryan-name-tag-shirt",
-)!;
-export const dad = demoProducts.find(
-  (product) => product.handle === "ryans-dad-name-tag-shirt",
-)!;
-export const tee = demoProducts.find(
-  (product) => product.handle === "ryan-meetup-tee",
-)!;
+export const ryan = fixtureProduct("ryan-name-tag-shirt");
+export const dad = fixtureProduct("ryans-dad-name-tag-shirt");
+export const tee = fixtureProduct("ryan-meetup-tee");
 
 const superImage = (color: string, view: string): StoreImage => ({
   ...tee.featuredImage!,
@@ -87,7 +81,7 @@ const momImage = {
 // A new Shopify product that has no entry in the storefront's group configuration.
 export const mom: Product = {
   ...dad,
-  id: demoProductId("ryans-mom-nametag-shirt"),
+  id: "gid://shopify/Product/90000000007",
   handle: "ryans-mom-nametag-shirt",
   title: "Ryan's Mom Nametag Shirt",
   description: "A name tag shirt for Ryan’s mom.",
@@ -96,7 +90,7 @@ export const mom: Product = {
   images: [momImage],
   variants: dad.variants.map((variant, index) => ({
     ...variant,
-    id: `gid://shopify/ProductVariant/demo-ryans-mom-${index}`,
+    id: `gid://shopify/ProductVariant/fixture-ryans-mom-${index}`,
     image: momImage,
   })),
 };
