@@ -16,11 +16,11 @@ import { contactHrefs } from "@/utils/contact";
 import { fetchArticles, fetchOutlets } from "@/actions/fetchContent";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Press",
+  title: "Press",
   description: "Read all about the Ryan Meetup in the news.",
-  canonical: "https://ryanmeetup.com/press",
+  canonical: "/press",
   image: {
-    url: "https://ryanmeetup.com/meta/press.jpg",
+    url: "/meta/press.jpg",
     width: 2188,
     height: 1458,
   },

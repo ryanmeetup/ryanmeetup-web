@@ -4,11 +4,11 @@ import { createRedirectPage } from "@/utils/redirect";
 const { metadata, RedirectPage } = createRedirectPage({
   url: "https://chat.whatsapp.com/LeI37a2AlMk0OmMfhXPNvq",
   metadata: {
-    title: "Ryan Meetup - WhatsApp",
+    title: "WhatsApp",
     description: "Join the official Ryan Meetup WhatsApp group.",
-    canonical: "https://ryanmeetup.com/whatsapp",
+    canonical: "/whatsapp",
     image: {
-      url: "https://ryanmeetup.com/group-photos/ryankickoff.png",
+      url: "/group-photos/ryankickoff.png",
       width: 1600,
       height: 800,
     },

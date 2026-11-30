@@ -13,11 +13,11 @@ import { fetchLocations } from "@/actions/fetchContent";
 import { getMapFixtures } from "@/lib/test-fixtures/map";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Map",
+  title: "Map",
   description: "Ryan Meetup around the world.",
-  canonical: "https://ryanmeetup.com/map",
+  canonical: "/map",
   image: {
-    url: "https://ryanmeetup.com/meta/map.png",
+    url: "/meta/map.png",
     width: 1355,
     height: 692,
   },

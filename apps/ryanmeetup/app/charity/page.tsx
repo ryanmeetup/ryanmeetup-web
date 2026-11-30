@@ -11,13 +11,13 @@ import { buildPageMetadata } from "@/utils/metadata";
 import { fetchDonations } from "@/actions/fetchContent";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Charity",
+  title: "Charity",
   description:
     "Ryan Meetup has raised money for various charitable organizations over the years.",
-  canonical: "https://ryanmeetup.com/charity",
+  canonical: "/charity",
   siteName: "Ryan Meetup - Charity",
   image: {
-    url: "https://ryanmeetup.com/meta/charity.jpg",
+    url: "/meta/charity.jpg",
     width: 2188,
     height: 1458,
   },

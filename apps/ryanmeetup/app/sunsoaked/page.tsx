@@ -4,11 +4,11 @@ import { createRedirectPage } from "@/utils/redirect";
 const { metadata, RedirectPage } = createRedirectPage({
   url: "https://partiful.com/e/D0rd5gMOOWdwcXclkYro",
   metadata: {
-    title: "Ryan Meetup - Sun Soaked",
+    title: "Sun Soaked",
     description: "RSVP to Ryan Meetup × Sun Soaked in Huntington Beach on September 12, 2026.",
-    canonical: "https://ryanmeetup.com/sunsoaked",
+    canonical: "/sunsoaked",
     image: {
-      url: "https://ryanmeetup.com/logos/sunny.png",
+      url: "/logos/sunny.png",
       width: 3362,
       height: 1200,
     },

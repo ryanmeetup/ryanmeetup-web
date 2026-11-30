@@ -31,11 +31,11 @@ const firstValue = (value?: string | string[]) =>
   typeof value === "string" ? value : "";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Contact Us",
+  title: "Contact Us",
   description: "Get in contact with one of the Ryans here.",
-  canonical: "https://ryanmeetup.com/contact",
+  canonical: "/contact",
   image: {
-    url: "https://ryanmeetup.com/group-photos/ryankickoff.png",
+    url: "/group-photos/ryankickoff.png",
     width: 1600,
     height: 800,
   },

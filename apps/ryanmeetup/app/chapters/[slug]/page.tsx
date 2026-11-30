@@ -50,9 +50,9 @@ export async function generateMetadata({
       : null;
 
     return buildPageMetadata({
-      title: `Ryan Meetup - ${city} Chapter`,
+      title: `${city} Chapter`,
       description: `Keep up to date with Ryan Meetups in ${city}, ${state}.`,
-      canonical: `https://ryanmeetup.com/chapters/${resolvedParams.slug}`,
+      canonical: `/chapters/${resolvedParams.slug}`,
       image: {
         url: chapterImageUrl,
         width: chapterImageSize?.width ?? 4112,

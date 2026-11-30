@@ -12,11 +12,11 @@ import { buildPageMetadata } from "@/utils/metadata";
 import type { ReactNode } from "react";
 
 export const metadata = buildPageMetadata({
-  title: "Donate to the Ryan Meetup",
+  title: "Donate",
   description: "Donate to the Ryan Meetup to help keep events funded.",
-  canonical: "https://ryanmeetup.com/donate",
+  canonical: "/donate",
   image: {
-    url: "https://ryanmeetup.com/meta/donate.webp",
+    url: "/meta/donate.webp",
     width: 1000,
     height: 714,
   },

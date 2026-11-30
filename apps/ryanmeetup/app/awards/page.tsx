@@ -27,13 +27,13 @@ import { contactHrefs } from "@/utils/contact";
 import { MIN_EVENTS_TO_QUALIFY } from "@/utils/streaks";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Awards",
+  title: "Awards",
   description:
     "The Hall of Ryans honors farthest traveling Ryans, Ryan Meetup champions, and more.",
-  canonical: "https://ryanmeetup.com/awards",
+  canonical: "/awards",
   siteName: "Ryan Meetup - Awards",
   image: {
-    url: "https://ryanmeetup.com/trophy.png",
+    url: "/trophy.png",
     width: 1000,
     height: 667,
   },

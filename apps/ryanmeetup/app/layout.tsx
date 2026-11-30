@@ -3,7 +3,8 @@ import { BryanChecker } from "@/components/global";
 import { ThemeProvider, ThemeScript, ToastHost } from "@ryanmeetup/ui";
 
 // Types
-import { buildPageMetadata, SITE_URL } from "@/utils/metadata";
+import type { Metadata } from "next";
+import { SITE_NAME, SITE_URL } from "@/utils/metadata";
 
 // Utilities
 import { Inter } from "next/font/google";
@@ -12,16 +13,23 @@ import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata = buildPageMetadata({
-  title: "Ryan Meetup",
+const defaultImage = {
+  url: "/group-photos/rockies.jpg",
+  width: 3490,
+  height: 2328,
+  alt: "Ryan Meetup group photo",
+};
+
+// Site-wide defaults only. Nested fields are replaced, not merged, so a canonical
+// or og:url here would be inherited by every page that sets none, including the
+// 404 page. Pages pass a short title; the browser tab adds the site name.
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: "Wanna meet other Ryans? Join the Ryan Meetup!",
-  canonical: SITE_URL,
-  image: {
-    url: "/group-photos/rockies.jpg",
-    width: 3490,
-    height: 2328,
-    alt: "Ryan Meetup group photo",
-  },
+  applicationName: SITE_NAME,
+  openGraph: { siteName: SITE_NAME, locale: "en_US", type: "website", images: [defaultImage] },
+  twitter: { card: "summary_large_image", images: [defaultImage.url] },
   keywords: [
     "ryan gathering",
     "ryan meetup",
@@ -66,7 +74,7 @@ export const metadata = buildPageMetadata({
     "meet other ryans",
     "ryan meetup organization",
   ],
-});
+};
 
 export default function RootLayout({
   children,

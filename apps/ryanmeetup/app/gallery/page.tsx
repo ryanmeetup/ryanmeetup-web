@@ -14,11 +14,11 @@ import { fetchMedia } from "@/actions/fetchContent";
 import { sortByEventDateLabel } from "@/utils/date";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Gallery",
+  title: "Gallery",
   description: "View photos from previous Ryan Meetups.",
-  canonical: "https://ryanmeetup.com/gallery",
+  canonical: "/gallery",
   image: {
-    url: "https://ryanmeetup.com/group-photos/rytober.webp",
+    url: "/group-photos/rytober.webp",
     width: 1000,
     height: 667,
   },

@@ -4,11 +4,11 @@ import { createRedirectPage } from "@/utils/redirect";
 const { metadata, RedirectPage } = createRedirectPage({
   url: "https://ryanmeetup.kit.com/49a74eff6b",
   metadata: {
-    title: "Ryan Meetup - Newsletter",
+    title: "Newsletter",
     description: "Subscribe to the official Ryan Meetup newsletter.",
-    canonical: "https://ryanmeetup.com/newsletter",
+    canonical: "/newsletter",
     image: {
-      url: "https://ryanmeetup.com/meta/newsletter.png",
+      url: "/meta/newsletter.png",
       width: 1760,
       height: 912,
     },

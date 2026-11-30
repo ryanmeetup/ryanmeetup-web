@@ -46,12 +46,12 @@ export async function generateMetadata() {
   const sponsors = await fetchSponsors();
 
   return buildPageMetadata({
-    title: "Ryan Meetup - Sponsors",
+    title: "Sponsors",
     description:
       "Meet the brands and community supporters helping Ryan Meetup bring Ryans together online and in person.",
-    canonical: "https://ryanmeetup.com/sponsors",
+    canonical: "/sponsors",
     image: {
-      url: "https://ryanmeetup.com/meta/sponsors.jpg",
+      url: "/meta/sponsors.jpg",
       width: 1534,
       height: 763,
     },

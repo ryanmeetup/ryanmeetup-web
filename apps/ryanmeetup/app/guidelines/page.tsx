@@ -4,11 +4,11 @@ import { createRedirectPage } from "@/utils/redirect";
 const { metadata, RedirectPage } = createRedirectPage({
   url: "https://docs.google.com/document/d/1P6fcP5mrHKMhzQ5lckbxo94JMEoHIogvLKhZ3wks8Z8/edit?tab=t.0#heading=h.l91gr6ixwskv",
   metadata: {
-    title: "Ryan Meetup - Guidelines",
+    title: "Guidelines",
     description: "Guidelines for starting your own chapter of the Ryan Meetup.",
-    canonical: "https://ryanmeetup.com/guidelines",
+    canonical: "/guidelines",
     image: {
-      url: "https://ryanmeetup.com/group-photos/ryankickoff.png",
+      url: "/group-photos/ryankickoff.png",
       width: 1600,
       height: 800,
     },

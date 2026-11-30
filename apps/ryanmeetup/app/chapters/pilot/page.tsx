@@ -4,11 +4,11 @@ import { createRedirectPage } from "@/utils/redirect";
 const { metadata, RedirectPage } = createRedirectPage({
   url: "https://docs.google.com/document/d/1iJb9DYWPmT8mWeUMw3Da9qCpyPRtDPkfP5w6F4HapqA/edit?tab=t.0",
   metadata: {
-    title: "Ryan Meetup - Chapter Pilot",
+    title: "Chapter Pilot",
     description: "Learn about the Ryan Meetup chapter pilot program.",
-    canonical: "https://ryanmeetup.com/chapters/pilot",
+    canonical: "/chapters/pilot",
     image: {
-      url: "https://ryanmeetup.com/meta/chapters.jpg",
+      url: "/meta/chapters.jpg",
       width: 1600,
       height: 900,
     },

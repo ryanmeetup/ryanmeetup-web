@@ -3,19 +3,14 @@ import { Layout } from "@/components/navigation";
 import { PageNotFound } from "@/components/global";
 
 // Types
-import { buildPageMetadata, SITE_URL } from "@/utils/metadata";
+import type { Metadata } from "next";
 
-export const metadata = buildPageMetadata({
-  title: "Page not found | Ryan Meetup",
+// No canonical or og:url: a missing page has no address of its own, and pointing
+// either at the home page reads as a soft 404. Next.js adds noindex itself.
+export const metadata: Metadata = {
+  title: "Page not found",
   description: "We couldn’t find this page. Find a meetup or head back to Ryan Meetup.",
-  canonical: SITE_URL,
-  robots: { index: false, follow: true },
-  image: {
-    url: "https://ryanmeetup.com/group-photos/ryanroundup.png",
-    width: 3284,
-    height: 2189,
-  },
-});
+};
 
 const NotFoundPage = () => {
   return (

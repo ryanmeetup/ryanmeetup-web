@@ -6,9 +6,9 @@ const { metadata, RedirectPage } = createRedirectPage({
   metadata: {
     title: "RSVP to Ready Player Ryan",
     description: "RSVP to Ready Player Ryan in Orange, California on September 11, 2026.",
-    canonical: "https://ryanmeetup.com/rpr",
+    canonical: "/rpr",
     image: {
-      url: "https://ryanmeetup.com/dnb.PNG",
+      url: "/dnb.PNG",
       width: 4168,
       height: 2340,
     },

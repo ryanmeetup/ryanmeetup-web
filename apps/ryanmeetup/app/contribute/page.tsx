@@ -31,11 +31,11 @@ import { buildPageMetadata } from "@/utils/metadata";
 import { contactHrefs } from "@/utils/contact";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Contribute",
+  title: "Contribute",
   description: "Learn how you can contribute to the Ryan Meetup.",
-  canonical: "https://ryanmeetup.com/contribute",
+  canonical: "/contribute",
   image: {
-    url: "https://ryanmeetup.com/group-photos/ryankickoff.png",
+    url: "/group-photos/ryankickoff.png",
     width: 1600,
     height: 800,
   },

@@ -26,7 +26,8 @@ import type {
   Testimonial,
   Charity,
 } from "@/lib/types";
-import { buildPageMetadata } from "@/utils/metadata";
+import type { Metadata } from "next";
+import { buildPageMetadata, SITE_URL } from "@/utils/metadata";
 
 // Utilities
 import {
@@ -40,17 +41,21 @@ import {
 } from "@/actions/fetchContent";
 import { formatCount } from "@/utils/stats";
 
-export const metadata = buildPageMetadata({
-  title: "Ryan Meetup | Events for People Named Ryan",
-  description:
-    "Ryan Meetup is a community and meetup series for people named Ryan. Find upcoming Ryan events, join local chapters, and RSVP today.",
-  canonical: "https://ryanmeetup.com",
-  image: {
-    url: "https://ryanmeetup.com/group-photos/rockies.jpg",
-    width: 3490,
-    height: 2328,
-  },
-});
+export const metadata = {
+  ...buildPageMetadata({
+    title: "Ryan Meetup | Events for People Named Ryan",
+    description:
+      "Ryan Meetup is a community and meetup series for people named Ryan. Find upcoming Ryan events, join local chapters, and RSVP today.",
+    canonical: "/",
+    image: {
+      url: "/group-photos/rockies.jpg",
+      width: 3490,
+      height: 2328,
+    },
+  }),
+  // The site name already leads; the layout's template would repeat it.
+  title: { absolute: "Ryan Meetup | Events for People Named Ryan" },
+} satisfies Metadata;
 
 const HomePage = async () => {
   const faqs = (await fetchFAQs()) as FrequentlyAskedQuestion[];
@@ -129,19 +134,14 @@ const HomePage = async () => {
       {
         "@type": "Organization",
         name: "Ryan Meetup",
-        url: "https://ryanmeetup.com",
-        logo: "https://ryanmeetup.com/meta/sponsors.jpg",
+        url: SITE_URL,
+        logo: `${SITE_URL}/meta/sponsors.jpg`,
         sameAs: ryanMeetupSameAs,
       },
       {
         "@type": "WebSite",
         name: "Ryan Meetup",
-        url: "https://ryanmeetup.com",
-        potentialAction: {
-          "@type": "SearchAction",
-          target: "https://ryanmeetup.com/events",
-          "query-input": "required name=search_term_string",
-        },
+        url: SITE_URL,
       },
       {
         "@type": "FAQPage",

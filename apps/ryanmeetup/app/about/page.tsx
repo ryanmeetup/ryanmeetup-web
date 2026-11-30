@@ -9,11 +9,11 @@ import { BenefitsSection } from "@/components/home";
 import { buildPageMetadata } from "@/utils/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - About",
+  title: "About",
   description: "Learn how the Ryan Meetup got its start.",
-  canonical: "https://ryanmeetup.com/about",
+  canonical: "/about",
   image: {
-    url: "https://ryanmeetup.com/group-photos/ryankickoff.png",
+    url: "/group-photos/ryankickoff.png",
     width: 1600,
     height: 800,
   },

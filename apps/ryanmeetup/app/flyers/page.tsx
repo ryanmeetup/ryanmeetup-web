@@ -11,12 +11,12 @@ import { fetchFlyers } from "@/actions/fetchContent";
 import { EventFlyer, Flyer } from "@/lib/types";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Flyers",
+  title: "Flyers",
   description:
     "Download our official Ryan Meetup flyers here and help bring the Ryan Meetup to your city!",
-  canonical: "https://ryanmeetup.com/flyers",
+  canonical: "/flyers",
   image: {
-    url: "https://ryanmeetup.com/group-photos/ryankickoff.png",
+    url: "/group-photos/ryankickoff.png",
     width: 1600,
     height: 800,
   },

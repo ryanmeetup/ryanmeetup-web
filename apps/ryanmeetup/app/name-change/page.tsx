@@ -15,12 +15,12 @@ import { FaCanadianMapleLeaf, FaFlagUsa } from "react-icons/fa6";
 import { buildPageMetadata } from "@/utils/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Name Change",
+  title: "Name Change",
   description:
     "Download name change paperwork by state. All 50 states in one place.",
-  canonical: "https://ryanmeetup.com/name-change",
+  canonical: "/name-change",
   image: {
-    url: "https://ryanmeetup.com/meta/name-change.jpg",
+    url: "/meta/name-change.jpg",
     width: 1341,
     height: 958,
   },

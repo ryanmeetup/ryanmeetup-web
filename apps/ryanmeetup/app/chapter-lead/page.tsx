@@ -4,11 +4,11 @@ import { createRedirectPage } from "@/utils/redirect";
 const { metadata, RedirectPage } = createRedirectPage({
   url: "https://form.typeform.com/to/TZkv7rua",
   metadata: {
-    title: "Ryan Meetup - Chapter Lead Form",
+    title: "Chapter Lead Form",
     description: "First-step form for prospective Ryan Meetup chapter leads.",
-    canonical: "https://ryanmeetup.com/chapter-lead",
+    canonical: "/chapter-lead",
     image: {
-      url: "https://ryanmeetup.com/meta/chapters.jpg",
+      url: "/meta/chapters.jpg",
       width: 1600,
       height: 900,
     },

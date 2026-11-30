@@ -14,11 +14,11 @@ import { buildPageMetadata } from "@/utils/metadata";
 import { IoCalendarNumber as Calendar } from "react-icons/io5";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Upcoming Events",
+  title: "Upcoming Events",
   description: "See upcoming Ryan Meetups.",
-  canonical: "https://ryanmeetup.com/events/upcoming",
+  canonical: "/events/upcoming",
   image: {
-    url: "https://ryanmeetup.com/group-photos/rockies.jpg",
+    url: "/group-photos/rockies.jpg",
     width: 3490,
     height: 2328,
   },

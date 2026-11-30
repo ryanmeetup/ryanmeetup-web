@@ -58,9 +58,12 @@ controls, disclosures, navigation, and footer compositions.
   surface, and update redirect coverage when changing one.
 - Every public content page must export metadata through
   `buildPageMetadata` from `@/utils/metadata`; dynamic pages must use
-  `generateMetadata` with the same helper. Supply an accurate title,
-  description, canonical URL, and social image dimensions. Prefer `SITE_URL`
-  over repeating the production origin in new code.
+  `generateMetadata` with the same helper. Supply an accurate description,
+  social image dimensions, a short title ("Contact Us", not "Ryan Meetup -
+  Contact Us"; the root layout's template appends the site name), and the
+  canonical and image as site paths (`"/contact"`), which the helper resolves
+  against `SITE_URL`. Use `SITE_URL` for any other absolute URL, such as
+  structured data, rather than repeating the production origin.
 - Preserve meaningful structured data when changing event or other SEO-heavy
   pages. Serialize trusted application data with `JSON.stringify`; do not build
   JSON-LD through string concatenation.

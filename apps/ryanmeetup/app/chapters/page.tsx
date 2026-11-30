@@ -10,7 +10,7 @@ import type {
   RyanChapter,
   RyanEvent,
 } from "@/lib/types";
-import { buildPageMetadata } from "@/utils/metadata";
+import { buildPageMetadata, SITE_URL } from "@/utils/metadata";
 
 // Utilities
 import { fetchChapters, fetchFAQs, fetchEvents } from "@/actions/fetchContent";
@@ -18,12 +18,12 @@ import { getChaptersFixture } from "@/lib/test-fixtures/chapters";
 import { isEventUpcoming } from "@/utils/date";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Chapters",
+  title: "Chapters",
   description:
     "Introducing Ryan Meetup chapters - a new way to keep connected with your local Ryans, and continue building that sense of community even closer to home.",
-  canonical: "https://ryanmeetup.com/chapters",
+  canonical: "/chapters",
   image: {
-    url: "https://ryanmeetup.com/meta/chapters.jpg",
+    url: "/meta/chapters.jpg",
     width: 2188,
     height: 1458,
   },
@@ -89,7 +89,7 @@ const ChaptersPage = async ({
             item: {
               "@type": "Organization",
               name: `${chapter.city} Ryan Meetup Chapter`,
-              url: `https://ryanmeetup.com/chapters/${chapter.slug}`,
+              url: `${SITE_URL}/chapters/${chapter.slug}`,
             },
           }),
         ),

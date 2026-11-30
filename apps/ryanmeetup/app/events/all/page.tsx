@@ -17,11 +17,11 @@ import { buildPageMetadata } from "@/utils/metadata";
 import { fetchEvents } from "@/actions/fetchContent";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - All Events",
+  title: "All Events",
   description: "All Ryan Meetup events in one place.",
-  canonical: "https://ryanmeetup.com/events/all",
+  canonical: "/events/all",
   image: {
-    url: "https://ryanmeetup.com/group-photos/rockies.jpg",
+    url: "/group-photos/rockies.jpg",
     width: 3490,
     height: 2328,
   },

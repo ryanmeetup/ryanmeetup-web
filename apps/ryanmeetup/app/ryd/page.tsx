@@ -22,9 +22,9 @@ export const metadata = buildPageMetadata({
   title: "Buy Membership Card",
   description:
     "You've always been a member, and now you have the card to prove it.",
-  canonical: "https://ryanmeetup.com/ryd",
+  canonical: "/ryd",
   image: {
-    url: "https://ryanmeetup.com/meta/cards.png",
+    url: "/meta/cards.png",
     width: 4032,
     height: 3024,
   },

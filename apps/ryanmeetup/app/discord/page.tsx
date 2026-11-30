@@ -4,11 +4,11 @@ import { createRedirectPage } from "@/utils/redirect";
 const { metadata, RedirectPage } = createRedirectPage({
   url: "https://discord.gg/8rPPQMtZCp",
   metadata: {
-    title: "Ryan Meetup - Discord",
+    title: "Discord",
     description: "Join the Ryan Meetup Discord server!",
-    canonical: "https://ryanmeetup.com/discord",
+    canonical: "/discord",
     image: {
-      url: "https://ryanmeetup.com/group-photos/ryankickoff.png",
+      url: "/group-photos/ryankickoff.png",
       width: 1600,
       height: 800,
     },

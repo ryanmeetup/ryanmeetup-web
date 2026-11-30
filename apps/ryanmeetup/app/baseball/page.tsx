@@ -33,7 +33,7 @@ import {
   getBaseballMerchFixture,
 } from "@/lib/test-fixtures/baseball";
 import { getSeasonRange } from "@/utils/baseball";
-import { buildPageMetadata, SITE_URL } from "@/utils/metadata";
+import { buildPageMetadata } from "@/utils/metadata";
 import { STORE_URL } from "@/lib/store";
 
 const MERCH_COLLECTION_HANDLE = "baseball-classic";
@@ -52,12 +52,12 @@ const MERCH_PLACEHOLDERS: MerchPlaceholder[] = [1, 2, 3, 4].map((slot) => ({
 // sitemap and navigation. To launch, drop `robots` here, add "/baseball" to
 // app/sitemap.ts and tests/pages.spec.ts, and link it from the nav.
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Ryan Baseball Classic",
+  title: "Ryan Baseball Classic",
   description:
     "Find a Ryan Baseball Classic game near you, get tickets, and gear up with Classic merch.",
-  canonical: `${SITE_URL}/baseball`,
+  canonical: "/baseball",
   image: {
-    url: `${SITE_URL}/meta/baseball.png`,
+    url: "/meta/baseball.png",
     width: 944,
     height: 521,
     alt: "Map of Ryan Baseball Classic teams across the United States and Canada",

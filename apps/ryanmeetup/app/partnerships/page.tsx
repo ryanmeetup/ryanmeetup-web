@@ -40,12 +40,12 @@ import type { CollaborationTypeSlug } from "@/lib/sponsorship-program";
 import { buildPageMetadata } from "@/utils/metadata";
 
 export const partnershipMetadata = buildPageMetadata({
-  title: "Ryan Meetup - Brand Collaborations & Event Sponsorships",
+  title: "Brand Collaborations & Event Sponsorships",
   description:
     "Bring Ryan Meetup a brand idea and we will scope it together—event sponsorships and custom brand collaborations.",
-  canonical: "https://ryanmeetup.com/sponsors/partnerships",
+  canonical: "/sponsors/partnerships",
   image: {
-    url: "https://ryanmeetup.com/meta/sponsors.jpg",
+    url: "/meta/sponsors.jpg",
     width: 1534,
     height: 763,
   },

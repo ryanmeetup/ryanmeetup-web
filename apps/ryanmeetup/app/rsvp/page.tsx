@@ -19,9 +19,9 @@ export const metadata = buildPageMetadata({
   title: "Ryan Meetup Returns to California | RSVP",
   description:
     "Ryan Meetup returns to California September 11–12, 2026. RSVP for Ready Player Ryan in Orange and Ryan Meetup × Sun Soaked in Huntington Beach.",
-  canonical: "https://ryanmeetup.com/rsvp",
+  canonical: "/rsvp",
   image: {
-    url: "https://ryanmeetup.com/logos/sunny.png",
+    url: "/logos/sunny.png",
     width: 3362,
     height: 1200,
   },

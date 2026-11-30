@@ -13,18 +13,18 @@ import NextLink from "next/link";
 
 // Types
 import type { RyanEvent } from "@/lib/types";
-import { buildPageMetadata } from "@/utils/metadata";
+import { buildPageMetadata, SITE_URL } from "@/utils/metadata";
 
 // Utilities
 import { fetchEvents } from "@/actions/fetchContent";
 import { getTestEvents } from "@/lib/test-fixtures/events";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - Events",
+  title: "Events",
   description: "Keep up to date with Ryan Meetups near you!",
-  canonical: "https://ryanmeetup.com/events",
+  canonical: "/events",
   image: {
-    url: "https://ryanmeetup.com/group-photos/rockies.jpg",
+    url: "/group-photos/rockies.jpg",
     width: 3490,
     height: 2328,
   },
@@ -100,7 +100,7 @@ const EventsPage = async ({
     organizer: {
       "@type": "Organization",
       name: "Ryan Meetup",
-      url: "https://ryanmeetup.com",
+      url: SITE_URL,
     },
   }));
 

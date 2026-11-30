@@ -4,8 +4,7 @@ import {
   fetchEvents,
 } from "@/actions/fetchContent";
 import type { MetadataRoute } from "next";
-
-const BASE_URL = "https://ryanmeetup.com";
+import { SITE_URL } from "@/utils/metadata";
 
 const staticRoutes = [
   "",
@@ -29,7 +28,7 @@ const staticRoutes = [
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = staticRoutes.map((path) => ({
-    url: `${BASE_URL}${path}`,
+    url: `${SITE_URL}${path}`,
     lastModified: new Date(),
     changeFrequency: "weekly",
     priority: path === "" ? 1 : 0.7,
@@ -47,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       entries.push({
         url: event.href.startsWith("http")
           ? event.href
-          : `${BASE_URL}${event.href}`,
+          : `${SITE_URL}${event.href}`,
         lastModified: event.date ? new Date(event.date) : new Date(),
         changeFrequency: "weekly",
         priority: 0.8,
@@ -57,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     (chapters as { slug?: string; updatedAt?: string }[]).forEach((chapter) => {
       if (!chapter.slug) return;
       entries.push({
-        url: `${BASE_URL}/chapters/${chapter.slug}`,
+        url: `${SITE_URL}/chapters/${chapter.slug}`,
         lastModified: chapter.updatedAt
           ? new Date(chapter.updatedAt)
           : new Date(),
@@ -72,7 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         entries.push({
           url: article.href.startsWith("http")
             ? article.href
-            : `${BASE_URL}${article.href}`,
+            : `${SITE_URL}${article.href}`,
           lastModified: article.publishDate
             ? new Date(article.publishDate)
             : new Date(),

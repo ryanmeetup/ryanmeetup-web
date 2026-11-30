@@ -5,11 +5,11 @@ import { Heading } from "@ryanmeetup/ui";
 import { buildPageMetadata } from "@/utils/metadata";
 
 export const metadata = buildPageMetadata({
-  title: "Ryan Meetup - No Bryans Allowed!",
+  title: "No Bryans Allowed!",
   description: "No Bryans allowed at the Ryan Meetup!",
-  canonical: "https://ryanmeetup.com/goodbye",
+  canonical: "/goodbye",
   image: {
-    url: "https://ryanmeetup.com/group-photos/ryanroundup.png",
+    url: "/group-photos/ryanroundup.png",
     width: 3284,
     height: 2189,
   },
