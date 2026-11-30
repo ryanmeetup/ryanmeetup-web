@@ -15,41 +15,63 @@ import {
 import type { Money } from "@/lib/types";
 import { useDismissed } from "./use-dismissed";
 
-const PromotionContext = createContext<Promotion | null>(null);
+// The server's verdict on whether the sale is running, which every consumer
+// hydrates against before switching to the browser's clock.
+const ServerLiveContext = createContext(false);
 
-// Re-checks the clock each minute, so an open tab picks up the start and end of a sale.
+// One minute ticker shared by every consumer, so an open tab picks up the start and end
+// of a sale without each price badge running its own timer.
+const listeners = new Set<() => void>();
+let ticker: number | undefined;
 function subscribe(listener: () => void) {
-  const timer = window.setInterval(listener, 60_000);
-  return () => window.clearInterval(timer);
+  listeners.add(listener);
+  ticker ??= window.setInterval(
+    () => listeners.forEach((notify) => notify()),
+    60_000,
+  );
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) {
+      window.clearInterval(ticker);
+      ticker = undefined;
+    }
+  };
 }
 
 /**
- * Shares whether the sale is running. The server's clock decides the first render so
- * the banner is in the page from the start; the browser's clock then takes over, which
- * also corrects a page cached from before the sale began or after it ended.
+ * Shares the server's answer to whether the sale is running. The server's clock decides
+ * the first render so the banner is in the page from the start; the browser's clock then
+ * takes over, which also corrects a page cached from before the sale began or after it
+ * ended.
  */
 export function PromotionProvider({
   children,
-  live: serverLive,
+  live,
 }: {
   children: React.ReactNode;
   live: boolean;
 }) {
+  return (
+    <ServerLiveContext.Provider value={live}>
+      {children}
+    </ServerLiveContext.Provider>
+  );
+}
+
+/**
+ * The running sale, or null when there isn't one. Each caller reads the clock itself:
+ * a component that hydrates late, such as a streamed list of product cards, still
+ * hydrates against the server's answer, which a value passed down from the provider
+ * would already have replaced with the browser's.
+ */
+export function usePromotion() {
+  const serverLive = useContext(ServerLiveContext);
   const live = useSyncExternalStore(
     subscribe,
     () => isPromotionLive(currentPromotion, Date.now()),
     () => serverLive,
   );
-  return (
-    <PromotionContext.Provider value={live ? currentPromotion : null}>
-      {children}
-    </PromotionContext.Provider>
-  );
-}
-
-/** The running sale, or null when there isn't one. */
-export function usePromotion() {
-  return useContext(PromotionContext);
+  return live ? currentPromotion : null;
 }
 
 /**

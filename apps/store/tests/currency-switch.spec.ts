@@ -1,11 +1,7 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { currencyStorageKey } from "../lib/currency";
-import {
-  currentPromotion,
-  getSitewidePercentOff,
-  isPromotionLive,
-} from "../lib/promotion";
+import { currentPromotion } from "../lib/promotion";
 
 const rates = {
   date: "2026-11-04",
@@ -15,16 +11,15 @@ const currencyButton = { name: /currenc/i };
 const option = (page: Page, code: string) =>
   page.getByRole("menuitem", { name: new RegExp(`^${code}`) });
 
-// The server renders with the real date, so expectations follow any running
-// sitewide sale (such as Black RYDay) rather than freezing the browser clock.
-const percentOff = isPromotionLive(currentPromotion, Date.now())
-  ? getSitewidePercentOff(currentPromotion)
-  : null;
-/** A USD list price as badges show it, after any sitewide sale, at `rate`. */
-const shown = (usd: number, rate = 1) => {
-  const sale = percentOff ? Math.round(usd * (100 - percentOff)) / 100 : usd;
-  return (Math.round(sale * rate * 100) / 100).toFixed(2);
-};
+// Prices follow the browser's promotion clock once the page hydrates. Hold it a
+// day past any configured sale so these are list prices whatever today's date
+// is; sale pricing has its own tests.
+test.beforeEach(async ({ page }) => {
+  if (currentPromotion)
+    await page.clock.setFixedTime(
+      Date.parse(currentPromotion.endsAt) + 86_400_000,
+    );
+});
 
 test("homepage currency menus switch all badges without following links and remember the choice", async ({
   page,
@@ -80,7 +75,7 @@ test("homepage currency menus switch all badges without following links and reme
     .click();
   await expect(page).toHaveURL(/\/products\/ryan-meetup-tee$/);
   const price = page.getByRole("main").locator('[aria-live="polite"] > p');
-  await expect(price).toContainText(`≈€${shown(29, 0.9)} EUR`);
+  await expect(price).toContainText(`≈€26.10 EUR`);
   await expect(
     price.getByText("Approximate conversion · exact price at checkout"),
   ).toBeAttached();
@@ -91,7 +86,7 @@ test("homepage currency menus switch all badges without following links and reme
   expect(requests).toBe(1);
 
   await page.reload();
-  await expect(price).toContainText(`≈€${shown(29, 0.9)} EUR`);
+  await expect(price).toContainText(`≈€26.10 EUR`);
   expect(requests).toBe(2);
   expect(errors).toEqual([]);
 });
@@ -110,9 +105,7 @@ test("keyboard currency selection converts both sale prices and leaves cart mone
   await expect(option(page, "USD")).toHaveAttribute("data-focus");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
-  await expect(price).toContainText(
-    `≈€${shown(26, 0.9)} EUR, originally €28.80`,
-  );
+  await expect(price).toContainText(`≈€23.40 EUR, originally €28.80`);
   await expect(currency).toBeFocused();
   await expect(page.getByRole("menu")).toBeHidden();
   await page.keyboard.press("Enter");
@@ -120,9 +113,7 @@ test("keyboard currency selection converts both sale prices and leaves cart mone
   await page.keyboard.type("g");
   await expect(option(page, "GBP")).toHaveAttribute("data-focus");
   await page.keyboard.press("Enter");
-  await expect(price).toContainText(
-    `≈£${shown(26, 0.75)} GBP, originally £24.00`,
-  );
+  await expect(price).toContainText(`≈£19.50 GBP, originally £24.00`);
   await expect(currency).toBeFocused();
 
   await page
@@ -171,7 +162,7 @@ test("loading and failed requests keep the original amounts and allow retry", as
   await option(page, "EUR").click();
   await expect(currency).toHaveAttribute("aria-busy", "true");
   await expect(price).toHaveAttribute("aria-busy", "true");
-  await expect(price).toContainText(`$${shown(26)} USD, originally $32.00`);
+  await expect(price).toContainText(`$26.00 USD, originally $32.00`);
   release();
   await expect(
     page.getByText(
@@ -179,15 +170,13 @@ test("loading and failed requests keep the original amounts and allow retry", as
     ),
   ).toBeVisible();
   await expect(currency).not.toHaveAttribute("aria-busy");
-  await expect(price).toContainText(`$${shown(26)} USD, originally $32.00`);
+  await expect(price).toContainText(`$26.00 USD, originally $32.00`);
   expect(
     await page.evaluate((key) => localStorage.getItem(key), currencyStorageKey),
   ).toBeNull();
   await currency.click();
   await option(page, "EUR").click();
-  await expect(price).toContainText(
-    `≈€${shown(26, 0.9)} EUR, originally €28.80`,
-  );
+  await expect(price).toContainText(`≈€23.40 EUR, originally €28.80`);
 });
 
 test("an unsupported saved currency is ignored without requesting rates", async ({
@@ -204,7 +193,7 @@ test("an unsupported saved currency is ignored without requesting rates", async 
   });
   await page.goto("/products/ryan-society-cap");
   const price = page.getByRole("main").locator('[aria-live="polite"] > p');
-  await expect(price).toHaveText(`$${shown(26)} USD, originally $32.00`);
+  await expect(price).toHaveText(`$26.00 USD, originally $32.00`);
   // Scoped to the product's own price: related listings below carry their own badges.
   await expect(
     price.getByRole("button", { name: "Prices in USD. Choose a currency" }),
