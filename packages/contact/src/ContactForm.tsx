@@ -358,7 +358,8 @@ const ContactForm = ({
           />
           <FieldError>{errors.lastName?.message}</FieldError>
         </div>
-        <div className={fieldClass}>
+        {/* An address or subject clips in half a column; only the names pair up. */}
+        <div className={fullClass}>
           <Input
             label="Email Address"
             placeholder="ryan@ryanmeetup.com"
@@ -378,7 +379,7 @@ const ContactForm = ({
           />
           <FieldError>{errors.email?.message}</FieldError>
         </div>
-        <div className={fieldClass}>
+        <div className={fullClass}>
           <Input
             label="Subject"
             placeholder="Official Ryan Business"

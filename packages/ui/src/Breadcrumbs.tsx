@@ -76,7 +76,7 @@ const Breadcrumbs = ({
                     className={
                       compact
                         ? "whitespace-nowrap tracking-wide"
-                        : "whitespace-nowrap tracking-wide text-gray-700 group-hover:text-black dark:text-gray-400 dark:group-hover:text-white"
+                        : "whitespace-nowrap tracking-wide text-black/70 group-hover:text-black dark:text-white/70 dark:group-hover:text-white"
                     }
                   >
                     {crumb.title}
@@ -85,7 +85,7 @@ const Breadcrumbs = ({
               )}
 
               {index !== crumbs.length - 1 && (
-                <span aria-hidden className="shrink-0 text-gray-400">
+                <span aria-hidden className="shrink-0 text-black/50 dark:text-white/50">
                   /
                 </span>
               )}

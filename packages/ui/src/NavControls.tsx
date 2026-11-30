@@ -114,7 +114,7 @@ const NavMenu = ({
             {icon}
             {title}
             <ChevronDown
-              className={`h-3 w-3 fill-gray-700 transition dark:fill-gray-200 ${open ? "-rotate-180" : ""}`}
+              className={`h-3 w-3 fill-black/70 transition dark:fill-white/70 ${open ? "-rotate-180" : ""}`}
             />
           </PopoverButton>
           <Transition

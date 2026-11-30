@@ -20,7 +20,7 @@ const Divider = (props: DividerProps) => {
 
   return (
     <div
-      className={`${className} ${renderMargin(margins)} h-[1px] border-t border-gray-400 dark:border-gray-700`}
+      className={`${className} ${renderMargin(margins)} border-t border-black/10 dark:border-white/10`}
     />
   );
 };
