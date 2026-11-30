@@ -1,8 +1,12 @@
 import { defineConfig, devices } from "@playwright/test";
 import { customerAccountEnvironment } from "./tests/fixtures/customer-account";
+import { fakeShopify } from "./tests/fixtures/fake-shopify";
 
 const port = Number(process.env.PRODUCT_REVIEW_PORT ?? 3142);
 const fixturePort = Number(process.env.PRODUCT_REVIEW_FIXTURE_PORT ?? 54369);
+const shopify = fakeShopify(
+  Number(process.env.PRODUCT_REVIEW_SHOPIFY_PORT ?? 54383),
+);
 
 export default defineConfig({
   testDir: "./tests",
@@ -26,6 +30,7 @@ export default defineConfig({
       reuseExistingServer: false,
       env: { PRODUCT_REVIEW_FIXTURE_PORT: String(fixturePort) },
     },
+    shopify.server,
     {
       command: `npm run dev -- --port ${port}`,
       url: `http://localhost:${port}`,
@@ -40,7 +45,8 @@ export default defineConfig({
           process.env.PRODUCT_REVIEW_DIST_DIR ?? ".next-e2e/product-reviews",
         STORE_CUSTOMER_ACCOUNT_SIGN_IN_ENABLED: "",
         STORE_REVIEW_PHOTOS_ENABLED: "false",
-        SHOPIFY_STOREFRONT_API_TOKEN: "",
+        ...shopify.env,
+        NODE_OPTIONS: shopify.preload,
         SHOPIFY_CUSTOMER_ACCOUNT_SHOP_ID: "123456",
         // Return-request tests intercept delivery; never use the real email service.
         NEXT_PUBLIC_EMAIL_SERVICE_ID: "synthetic-service",

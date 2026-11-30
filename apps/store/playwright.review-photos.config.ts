@@ -1,9 +1,13 @@
 import { defineConfig, devices } from "@playwright/test";
 import path from "node:path";
 import { customerAccountEnvironment } from "./tests/fixtures/customer-account";
+import { fakeShopify } from "./tests/fixtures/fake-shopify";
 
 const port = Number(process.env.REVIEW_PHOTO_PORT ?? 3152);
 const fixturePort = Number(process.env.MY_REVIEWS_FIXTURE_PORT ?? 54379);
+const shopify = fakeShopify(
+  Number(process.env.REVIEW_PHOTO_SHOPIFY_PORT ?? 54382),
+);
 process.env.MY_REVIEWS_FIXTURE_PORT = String(fixturePort);
 export default defineConfig({
   testDir: "./tests",
@@ -19,6 +23,7 @@ export default defineConfig({
       reuseExistingServer: false,
       env: { FAKE_SUPABASE_PORT: String(fixturePort) },
     },
+    shopify.server,
     {
       command: `npm run dev -- --port ${port}`,
       url: `http://localhost:${port}`,
@@ -31,9 +36,9 @@ export default defineConfig({
         MY_REVIEWS_FIXTURE: "1",
         NEXT_DIST_DIR: ".next-e2e/review-photos",
         // Exercise the default attachment flow; blank overrides any local pause setting.
-        SHOPIFY_STOREFRONT_API_TOKEN: "",
+        ...shopify.env,
         STORE_REVIEW_PHOTOS_ENABLED: "",
-        NODE_OPTIONS: `--import=${path.resolve(__dirname, "tests/fixtures/my-reviews-preload.mjs")}`,
+        NODE_OPTIONS: `${shopify.preload} --import=${path.resolve(__dirname, "tests/fixtures/my-reviews-preload.mjs")}`,
       },
     },
   ],

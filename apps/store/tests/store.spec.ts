@@ -6,6 +6,11 @@ import {
   describeTierScope,
 } from "../lib/promotion";
 import { dad, superBlack } from "./fixtures/products";
+import { fakeShopify } from "./fixtures/fake-shopify";
+
+const fakeShopifyOrigin = fakeShopify(
+  Number(process.env.FAKE_SHOPIFY_PORT ?? 54380),
+).origin;
 import { screenshotPath } from "./fixtures/screenshots";
 
 test("cart links discover a new design through its Shopify tags", async ({
@@ -456,7 +461,7 @@ test("name tag gallery shows only the chosen style and its photos keep that styl
     JSON.parse(localStorage.getItem("ryan-store-cart")!),
   );
   expect(cart.lines[0].merchandise.id).toBe(
-    "gid://shopify/ProductVariant/demo-ryans-dad-name-tag-shirt-0",
+    "gid://shopify/ProductVariant/fixture-ryans-dad-name-tag-shirt-0",
   );
   await page.getByLabel("Style").click();
   await page.getByRole("option", { name: "Ryan", exact: true }).click();
@@ -560,8 +565,8 @@ test("name tag designs share one listing and add their own merchandise to the ca
       (line: { merchandise: { id: string } }) => line.merchandise.id,
     ),
   ).toEqual([
-    "gid://shopify/ProductVariant/demo-ryan-name-tag-shirt-0",
-    "gid://shopify/ProductVariant/demo-ryans-dad-name-tag-shirt-0",
+    "gid://shopify/ProductVariant/fixture-ryan-name-tag-shirt-0",
+    "gid://shopify/ProductVariant/fixture-ryans-dad-name-tag-shirt-0",
   ]);
   const main = page.getByRole("main");
   await expect(
@@ -606,7 +611,9 @@ test("customer can quick add a size from the product grid in the previewed color
     cart.lines.map(
       (line: { merchandise: { id: string } }) => line.merchandise.id,
     ),
-  ).toEqual(["gid://shopify/ProductVariant/demo-ryans-dad-name-tag-shirt-0"]);
+  ).toEqual([
+    "gid://shopify/ProductVariant/fixture-ryans-dad-name-tag-shirt-0",
+  ]);
 });
 
 test("customer can change the design from the quick add panel", async ({
@@ -636,7 +643,9 @@ test("customer can change the design from the quick add panel", async ({
     cart.lines.map(
       (line: { merchandise: { id: string } }) => line.merchandise.id,
     ),
-  ).toEqual(["gid://shopify/ProductVariant/demo-ryans-dad-name-tag-shirt-0"]);
+  ).toEqual([
+    "gid://shopify/ProductVariant/fixture-ryans-dad-name-tag-shirt-0",
+  ]);
 });
 
 test("name tag design URLs survive redirects, reloads, and browser history", async ({
@@ -692,8 +701,9 @@ test("an order note saves from the drawer and follows the cart to the cart page"
   await expect(pageNote).toHaveAttribute("maxlength", "500");
 });
 
-test("customer can browse a product and manage the preview cart", async ({
+test("customer can browse a product, manage the cart, and reach checkout", async ({
   page,
+  request,
 }) => {
   await page.goto("/products/ryan-meetup-tee");
   await expect(
@@ -715,9 +725,18 @@ test("customer can browse a product and manage the preview cart", async ({
     .getByRole("button", { name: "Increase Official Ryan Meetup Tee quantity" })
     .click();
   await expect(page.getByLabel("Quantity 2")).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Connect Shopify to checkout" }),
-  ).toBeDisabled();
+  // The change reached the shop's own cart, not just the page.
+  const cartId = await page.evaluate(
+    () => JSON.parse(localStorage.getItem("ryan-store-cart") ?? "{}").id,
+  );
+  const { carts } = await (
+    await request.get(`${fakeShopifyOrigin}/__state`)
+  ).json();
+  expect(
+    carts.find((cart: { id: string }) => cart.id === cartId)?.totalQuantity,
+  ).toBe(2);
+  await page.getByRole("link", { name: "Checkout" }).click();
+  await expect(page).toHaveTitle("Fixture checkout");
 });
 
 test("customer can shop from the hero", async ({ page }) => {
@@ -820,12 +839,15 @@ test("the home page opens doors to collections, spotlights one listing, and keep
   await expect(
     main.getByRole("link", { name: "Shop All", exact: true }),
   ).toHaveCount(0);
-  // The demo store has no policy or Markets, so the strip keeps only the always-true production line.
+  // Each line comes from the fixture shop: its shipping policy's production
+  // time and tracking sections, and the two countries its Markets offer.
   const shipping = main.getByRole("region", {
     name: "Shipping and production",
   });
   await expect(shipping.getByRole("listitem")).toHaveText([
-    /^Made to order:? ?Made for you, then it ships ?Shipping details$/,
+    /^Made to order:? ?2–7 business days to make, then it ships/,
+    /^Ships to 2 countries and regions:? ?Shipping costs shown at checkout/,
+    /^Tracking by email:? ?Sent as soon as it ships/,
   ]);
   await expect(
     shipping.getByRole("link", { name: "Shipping details" }),

@@ -1,9 +1,13 @@
 import { defineConfig, devices } from "@playwright/test";
 import path from "node:path";
 import { customerAccountEnvironment } from "./tests/fixtures/customer-account";
+import { fakeShopify } from "./tests/fixtures/fake-shopify";
 
 const port = Number(process.env.MY_REVIEWS_PORT ?? 3132);
 const fixturePort = Number(process.env.MY_REVIEWS_FIXTURE_PORT ?? 54359);
+const shopify = fakeShopify(
+  Number(process.env.MY_REVIEWS_SHOPIFY_PORT ?? 54381),
+);
 export default defineConfig({
   testDir: "./tests",
   testMatch: ["my-reviews-browser.spec.ts", "review-composer-browser.spec.ts"],
@@ -20,6 +24,7 @@ export default defineConfig({
       reuseExistingServer: false,
       env: { FAKE_SUPABASE_PORT: String(fixturePort) },
     },
+    shopify.server,
     {
       command: `npm run dev -- --port ${port}`,
       url: `http://localhost:${port}`,
@@ -31,9 +36,9 @@ export default defineConfig({
         SUPABASE_URL: `http://127.0.0.1:${fixturePort}`,
         MY_REVIEWS_FIXTURE: "1",
         NEXT_DIST_DIR: ".next-preview",
-        SHOPIFY_STOREFRONT_API_TOKEN: "",
+        ...shopify.env,
         STORE_REVIEW_PHOTOS_ENABLED: "false",
-        NODE_OPTIONS: `--import=${path.resolve(__dirname, "tests/fixtures/my-reviews-preload.mjs")}`,
+        NODE_OPTIONS: `${shopify.preload} --import=${path.resolve(__dirname, "tests/fixtures/my-reviews-preload.mjs")}`,
       },
     },
   ],

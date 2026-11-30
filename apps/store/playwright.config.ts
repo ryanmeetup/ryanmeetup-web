@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 // Lets specs render components that import images; see the helper.
 import "../../scripts/playwright-asset-imports.cjs";
+import { fakeShopify } from "./tests/fixtures/fake-shopify";
 
 // The e2e server runs on its own port, with its own build directory, so a run
 // never competes with the dev server on 3002. Next keeps its dev lock inside
@@ -14,6 +15,8 @@ const origin = `http://localhost:${port}`;
 const baseURL = process.env.STORE_BASE_URL || origin;
 // Review storage goes to a synthetic Supabase, never the RMT project in .env.local.
 const fakeSupabasePort = Number(process.env.FAKE_SUPABASE_PORT ?? 54360);
+// The catalog and carts come from a synthetic Storefront API, never the live shop.
+const shopify = fakeShopify(Number(process.env.FAKE_SHOPIFY_PORT ?? 54380));
 
 export default defineConfig({
   testDir: "./tests",
@@ -39,6 +42,7 @@ export default defineConfig({
           reuseExistingServer: false,
           env: { FAKE_SUPABASE_PORT: String(fakeSupabasePort) },
         },
+        shopify.server,
         {
           command: `npm run dev -- --port ${port}`,
           url: origin,
@@ -46,10 +50,9 @@ export default defineConfig({
           env: {
             ...process.env,
             NEXT_DIST_DIR: ".next-e2e",
-            // The suite runs against the demo catalog, never the live Shopify store
-            // in .env.local. Empty values win over .env files.
-            SHOPIFY_STORE_DOMAIN: "",
-            SHOPIFY_STOREFRONT_API_TOKEN: "",
+            // These win over the live shop in .env.local.
+            ...shopify.env,
+            NODE_OPTIONS: shopify.preload,
             SUPABASE_URL: `http://127.0.0.1:${fakeSupabasePort}`,
             SUPABASE_SECRET_KEY: "synthetic-supabase-secret",
             SHOPIFY_CUSTOMER_ACCOUNT_SHOP_ID: "123456",

@@ -1,0 +1,1066 @@
+{
+  "products": [
+    {
+      "id": "gid://shopify/Product/90978218071",
+      "handle": "ryan-meetup-tee",
+      "title": "Official Ryan Meetup Tee",
+      "description": "The uniform for meeting a suspiciously large number of people with your name.",
+      "descriptionHtml": "<p>The uniform for meeting a suspiciously large number of people with your name.</p>",
+      "availableForSale": true,
+      "createdAt": "2026-06-01T00:00:00Z",
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85",
+        "altText": "Official Ryan Meetup Tee",
+        "width": 1200,
+        "height": 1500
+      },
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85",
+          "altText": "Official Ryan Meetup Tee",
+          "width": 1200,
+          "height": 1500
+        }
+      ],
+      "options": [
+        {
+          "id": "ryan-meetup-tee-size",
+          "name": "Size",
+          "values": ["S", "M", "L", "XL", "2XL"],
+          "optionValues": [
+            {
+              "name": "S",
+              "swatch": null
+            },
+            {
+              "name": "M",
+              "swatch": null
+            },
+            {
+              "name": "L",
+              "swatch": null
+            },
+            {
+              "name": "XL",
+              "swatch": null
+            },
+            {
+              "name": "2XL",
+              "swatch": null
+            }
+          ]
+        },
+        {
+          "id": "ryan-meetup-tee-color",
+          "name": "Color",
+          "values": ["Black"],
+          "optionValues": [
+            {
+              "name": "Black",
+              "swatch": null
+            }
+          ]
+        }
+      ],
+      "priceRange": {
+        "minVariantPrice": {
+          "amount": "29.00",
+          "currencyCode": "USD"
+        }
+      },
+      "productType": "Apparel",
+      "category": {
+        "name": "T-Shirts",
+        "ancestors": [
+          {
+            "name": "Clothing Tops"
+          },
+          {
+            "name": "Clothing"
+          }
+        ]
+      },
+      "tags": ["apparel", "black"],
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-meetup-tee-0",
+          "title": "S / Black",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Official Ryan Meetup Tee",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "29.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "S"
+            },
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-meetup-tee-1",
+          "title": "M / Black",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Official Ryan Meetup Tee",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "29.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "M"
+            },
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-meetup-tee-2",
+          "title": "L / Black",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Official Ryan Meetup Tee",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "29.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "L"
+            },
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-meetup-tee-3",
+          "title": "XL / Black",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Official Ryan Meetup Tee",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "29.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "XL"
+            },
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-meetup-tee-4",
+          "title": "2XL / Black",
+          "availableForSale": false,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Official Ryan Meetup Tee",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "29.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "2XL"
+            },
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ]
+        }
+      ],
+      "updatedAt": "2026-06-01T00:00:00Z"
+    },
+    {
+      "id": "gid://shopify/Product/93128312815",
+      "handle": "hello-my-name-is-ryan-sweatshirt",
+      "title": "Hello, My Name Is Ryan Sweatshirt",
+      "description": "Warm, comfortable, and a decisive end to the introductions portion of the evening.",
+      "descriptionHtml": "<p>Warm, comfortable, and a decisive end to the introductions portion of the evening.</p>",
+      "availableForSale": true,
+      "createdAt": "2026-08-15T00:00:00Z",
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85",
+        "altText": "Hello, My Name Is Ryan Sweatshirt",
+        "width": 1200,
+        "height": 1500
+      },
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85",
+          "altText": "Hello, My Name Is Ryan Sweatshirt",
+          "width": 1200,
+          "height": 1500
+        }
+      ],
+      "options": [
+        {
+          "id": "hello-my-name-is-ryan-sweatshirt-size",
+          "name": "Size",
+          "values": ["S", "M", "L", "XL", "2XL"],
+          "optionValues": [
+            {
+              "name": "S",
+              "swatch": null
+            },
+            {
+              "name": "M",
+              "swatch": null
+            },
+            {
+              "name": "L",
+              "swatch": null
+            },
+            {
+              "name": "XL",
+              "swatch": null
+            },
+            {
+              "name": "2XL",
+              "swatch": null
+            }
+          ]
+        },
+        {
+          "id": "hello-my-name-is-ryan-sweatshirt-color",
+          "name": "Color",
+          "values": ["Cream"],
+          "optionValues": [
+            {
+              "name": "Cream",
+              "swatch": null
+            }
+          ]
+        }
+      ],
+      "priceRange": {
+        "minVariantPrice": {
+          "amount": "54.00",
+          "currencyCode": "USD"
+        }
+      },
+      "productType": "Apparel",
+      "category": {
+        "name": "Sweatshirts",
+        "ancestors": [
+          {
+            "name": "Clothing Tops"
+          },
+          {
+            "name": "Clothing"
+          }
+        ]
+      },
+      "tags": ["apparel", "cream"],
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/fixture-hello-my-name-is-ryan-sweatshirt-0",
+          "title": "S / Cream",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Hello, My Name Is Ryan Sweatshirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "54.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "S"
+            },
+            {
+              "name": "Color",
+              "value": "Cream"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-hello-my-name-is-ryan-sweatshirt-1",
+          "title": "M / Cream",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Hello, My Name Is Ryan Sweatshirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "54.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "M"
+            },
+            {
+              "name": "Color",
+              "value": "Cream"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-hello-my-name-is-ryan-sweatshirt-2",
+          "title": "L / Cream",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Hello, My Name Is Ryan Sweatshirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "54.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "L"
+            },
+            {
+              "name": "Color",
+              "value": "Cream"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-hello-my-name-is-ryan-sweatshirt-3",
+          "title": "XL / Cream",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Hello, My Name Is Ryan Sweatshirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "54.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "XL"
+            },
+            {
+              "name": "Color",
+              "value": "Cream"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-hello-my-name-is-ryan-sweatshirt-4",
+          "title": "2XL / Cream",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Hello, My Name Is Ryan Sweatshirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "54.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "2XL"
+            },
+            {
+              "name": "Color",
+              "value": "Cream"
+            }
+          ]
+        }
+      ],
+      "updatedAt": "2026-08-15T00:00:00Z"
+    },
+    {
+      "id": "gid://shopify/Product/93371383193",
+      "handle": "ryan-society-cap",
+      "title": "Ryan Society Cap",
+      "description": "A low-profile cap for high-profile Ryans and their approved non-Ryan guests.",
+      "descriptionHtml": "<p>A low-profile cap for high-profile Ryans and their approved non-Ryan guests.</p>",
+      "availableForSale": true,
+      "createdAt": "2026-07-10T00:00:00Z",
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=1200&q=85",
+        "altText": "Ryan Society Cap",
+        "width": 1200,
+        "height": 1500
+      },
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=1200&q=85",
+          "altText": "Ryan Society Cap",
+          "width": 1200,
+          "height": 1500
+        }
+      ],
+      "options": [
+        {
+          "id": "ryan-society-cap-size",
+          "name": "Size",
+          "values": ["One size"],
+          "optionValues": [
+            {
+              "name": "One size",
+              "swatch": null
+            }
+          ]
+        },
+        {
+          "id": "ryan-society-cap-color",
+          "name": "Color",
+          "values": ["Navy"],
+          "optionValues": [
+            {
+              "name": "Navy",
+              "swatch": null
+            }
+          ]
+        }
+      ],
+      "priceRange": {
+        "minVariantPrice": {
+          "amount": "26.00",
+          "currencyCode": "USD"
+        }
+      },
+      "productType": "Accessory",
+      "category": {
+        "name": "Baseball Caps",
+        "ancestors": [
+          {
+            "name": "Hats"
+          },
+          {
+            "name": "Clothing Accessories"
+          }
+        ]
+      },
+      "tags": ["accessory", "navy"],
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-society-cap-0",
+          "title": "One size / Navy",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Ryan Society Cap",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "26.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": {
+            "amount": "32.00",
+            "currencyCode": "USD"
+          },
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "One size"
+            },
+            {
+              "name": "Color",
+              "value": "Navy"
+            }
+          ]
+        }
+      ],
+      "updatedAt": "2026-07-10T00:00:00Z"
+    },
+    {
+      "id": "gid://shopify/Product/94212904708",
+      "handle": "certified-ryan-tote",
+      "title": "Certified Ryan Pack",
+      "description": "Carries snacks, name tags, and the burden of being named Ryan with equal ease.",
+      "descriptionHtml": "<p>Carries snacks, name tags, and the burden of being named Ryan with equal ease.</p>",
+      "availableForSale": true,
+      "createdAt": "2026-05-20T00:00:00Z",
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&q=85",
+        "altText": "Certified Ryan Pack",
+        "width": 1200,
+        "height": 1500
+      },
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&q=85",
+          "altText": "Certified Ryan Pack",
+          "width": 1200,
+          "height": 1500
+        }
+      ],
+      "options": [
+        {
+          "id": "certified-ryan-tote-size",
+          "name": "Size",
+          "values": ["One size"],
+          "optionValues": [
+            {
+              "name": "One size",
+              "swatch": null
+            }
+          ]
+        },
+        {
+          "id": "certified-ryan-tote-color",
+          "name": "Color",
+          "values": ["Natural"],
+          "optionValues": [
+            {
+              "name": "Natural",
+              "swatch": null
+            }
+          ]
+        }
+      ],
+      "priceRange": {
+        "minVariantPrice": {
+          "amount": "24.00",
+          "currencyCode": "USD"
+        }
+      },
+      "productType": "Accessory",
+      "category": {
+        "name": "Tote Bags",
+        "ancestors": [
+          {
+            "name": "Luggage & Bags"
+          }
+        ]
+      },
+      "tags": ["accessory", "natural"],
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/fixture-certified-ryan-tote-0",
+          "title": "One size / Natural",
+          "availableForSale": true,
+          "image": {
+            "url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1200&q=85",
+            "altText": "Certified Ryan Pack",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "24.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "One size"
+            },
+            {
+              "name": "Color",
+              "value": "Natural"
+            }
+          ]
+        }
+      ],
+      "updatedAt": "2026-05-20T00:00:00Z"
+    },
+    {
+      "id": "gid://shopify/Product/90849073701",
+      "handle": "ryan-name-tag-shirt",
+      "title": "Ryan Name Tag shirt",
+      "description": "The classic Ryan introduction, printed on a shirt.",
+      "descriptionHtml": "<p>The classic Ryan introduction, printed on a shirt.</p>",
+      "availableForSale": true,
+      "createdAt": "2026-10-01T00:00:00Z",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-back-6aed00da13314.jpg?v=1793917155&fixture=front",
+        "altText": "Ryan Name Tag shirt",
+        "width": 1200,
+        "height": 1500
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-back-6aed00da13314.jpg?v=1793917155&fixture=front",
+          "altText": "Ryan Name Tag shirt",
+          "width": 1200,
+          "height": 1500
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-back-6aed00da13314.jpg?v=1793917155",
+          "altText": "Ryan Name Tag shirt, photo 2",
+          "width": 1200,
+          "height": 1500
+        }
+      ],
+      "options": [
+        {
+          "id": "ryan-name-tag-shirt-size",
+          "name": "Size",
+          "values": ["S", "M", "L", "XL", "2XL"],
+          "optionValues": [
+            {
+              "name": "S",
+              "swatch": null
+            },
+            {
+              "name": "M",
+              "swatch": null
+            },
+            {
+              "name": "L",
+              "swatch": null
+            },
+            {
+              "name": "XL",
+              "swatch": null
+            },
+            {
+              "name": "2XL",
+              "swatch": null
+            }
+          ]
+        },
+        {
+          "id": "ryan-name-tag-shirt-color",
+          "name": "Color",
+          "values": ["White"],
+          "optionValues": [
+            {
+              "name": "White",
+              "swatch": null
+            }
+          ]
+        }
+      ],
+      "priceRange": {
+        "minVariantPrice": {
+          "amount": "12.00",
+          "currencyCode": "USD"
+        }
+      },
+      "productType": "Apparel",
+      "category": {
+        "name": "T-Shirts",
+        "ancestors": [
+          {
+            "name": "Clothing Tops"
+          },
+          {
+            "name": "Clothing"
+          }
+        ]
+      },
+      "tags": ["apparel", "white", "listing:Name Tag Shirt"],
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-name-tag-shirt-0",
+          "title": "S / White",
+          "availableForSale": true,
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-back-6aed00da13314.jpg?v=1793917155&fixture=front",
+            "altText": "Ryan Name Tag shirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "12.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "S"
+            },
+            {
+              "name": "Color",
+              "value": "White"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-name-tag-shirt-1",
+          "title": "M / White",
+          "availableForSale": true,
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-back-6aed00da13314.jpg?v=1793917155&fixture=front",
+            "altText": "Ryan Name Tag shirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "12.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "M"
+            },
+            {
+              "name": "Color",
+              "value": "White"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-name-tag-shirt-2",
+          "title": "L / White",
+          "availableForSale": true,
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-back-6aed00da13314.jpg?v=1793917155&fixture=front",
+            "altText": "Ryan Name Tag shirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "12.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "L"
+            },
+            {
+              "name": "Color",
+              "value": "White"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-name-tag-shirt-3",
+          "title": "XL / White",
+          "availableForSale": true,
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-back-6aed00da13314.jpg?v=1793917155&fixture=front",
+            "altText": "Ryan Name Tag shirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "12.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "XL"
+            },
+            {
+              "name": "Color",
+              "value": "White"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryan-name-tag-shirt-4",
+          "title": "2XL / White",
+          "availableForSale": true,
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-back-6aed00da13314.jpg?v=1793917155&fixture=front",
+            "altText": "Ryan Name Tag shirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "12.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "2XL"
+            },
+            {
+              "name": "Color",
+              "value": "White"
+            }
+          ]
+        }
+      ],
+      "updatedAt": "2026-10-01T00:00:00Z"
+    },
+    {
+      "id": "gid://shopify/Product/92923317632",
+      "handle": "ryans-dad-name-tag-shirt",
+      "title": "Ryan's Dad Name Tag shirt",
+      "description": "A name tag shirt for Ryan\u2019s dad.",
+      "descriptionHtml": "<p>A name tag shirt for Ryan\u2019s dad.</p>",
+      "availableForSale": true,
+      "createdAt": "2026-09-12T00:00:00Z",
+      "featuredImage": {
+        "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-front-6acd5bf343e98.jpg?v=1791843327",
+        "altText": "Ryan's Dad Name Tag shirt",
+        "width": 1200,
+        "height": 1500
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-front-6acd5bf343e98.jpg?v=1791843327",
+          "altText": "Ryan's Dad Name Tag shirt",
+          "width": 1200,
+          "height": 1500
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-natural-back-6acd5bf349141.jpg?v=1791843327",
+          "altText": "Ryan's Dad Name Tag shirt, photo 2",
+          "width": 1200,
+          "height": 1500
+        }
+      ],
+      "options": [
+        {
+          "id": "ryans-dad-name-tag-shirt-size",
+          "name": "Size",
+          "values": ["S", "M", "L", "XL", "2XL"],
+          "optionValues": [
+            {
+              "name": "S",
+              "swatch": null
+            },
+            {
+              "name": "M",
+              "swatch": null
+            },
+            {
+              "name": "L",
+              "swatch": null
+            },
+            {
+              "name": "XL",
+              "swatch": null
+            },
+            {
+              "name": "2XL",
+              "swatch": null
+            }
+          ]
+        },
+        {
+          "id": "ryans-dad-name-tag-shirt-color",
+          "name": "Color",
+          "values": ["Natural"],
+          "optionValues": [
+            {
+              "name": "Natural",
+              "swatch": null
+            }
+          ]
+        }
+      ],
+      "priceRange": {
+        "minVariantPrice": {
+          "amount": "30.00",
+          "currencyCode": "USD"
+        }
+      },
+      "productType": "Apparel",
+      "category": {
+        "name": "T-Shirts",
+        "ancestors": [
+          {
+            "name": "Clothing Tops"
+          },
+          {
+            "name": "Clothing"
+          }
+        ]
+      },
+      "tags": ["apparel", "natural", "listing:Name Tag Shirt"],
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryans-dad-name-tag-shirt-0",
+          "title": "S / Natural",
+          "availableForSale": true,
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-front-6acd5bf343e98.jpg?v=1791843327",
+            "altText": "Ryan's Dad Name Tag shirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "30.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "S"
+            },
+            {
+              "name": "Color",
+              "value": "Natural"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryans-dad-name-tag-shirt-1",
+          "title": "M / Natural",
+          "availableForSale": true,
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-front-6acd5bf343e98.jpg?v=1791843327",
+            "altText": "Ryan's Dad Name Tag shirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "30.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "M"
+            },
+            {
+              "name": "Color",
+              "value": "Natural"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryans-dad-name-tag-shirt-2",
+          "title": "L / Natural",
+          "availableForSale": true,
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-front-6acd5bf343e98.jpg?v=1791843327",
+            "altText": "Ryan's Dad Name Tag shirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "30.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "L"
+            },
+            {
+              "name": "Color",
+              "value": "Natural"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryans-dad-name-tag-shirt-3",
+          "title": "XL / Natural",
+          "availableForSale": true,
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-front-6acd5bf343e98.jpg?v=1791843327",
+            "altText": "Ryan's Dad Name Tag shirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "30.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "XL"
+            },
+            {
+              "name": "Color",
+              "value": "Natural"
+            }
+          ]
+        },
+        {
+          "id": "gid://shopify/ProductVariant/fixture-ryans-dad-name-tag-shirt-4",
+          "title": "2XL / Natural",
+          "availableForSale": true,
+          "image": {
+            "url": "https://cdn.shopify.com/s/files/1/0718/7005/4511/files/unisex-classic-tee-white-front-6acd5bf343e98.jpg?v=1791843327",
+            "altText": "Ryan's Dad Name Tag shirt",
+            "width": 1200,
+            "height": 1500
+          },
+          "price": {
+            "amount": "30.00",
+            "currencyCode": "USD"
+          },
+          "compareAtPrice": null,
+          "selectedOptions": [
+            {
+              "name": "Size",
+              "value": "2XL"
+            },
+            {
+              "name": "Color",
+              "value": "Natural"
+            }
+          ]
+        }
+      ],
+      "updatedAt": "2026-09-12T00:00:00Z"
+    }
+  ]
+}
