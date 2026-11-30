@@ -1062,5 +1062,49 @@
       ],
       "updatedAt": "2026-09-12T00:00:00Z"
     }
+  ],
+  "collections": [
+    {
+      "id": "gid://shopify/Collection/1001",
+      "handle": "frontpage",
+      "title": "Best Sellers",
+      "description": "Fixture favorites, picked by hand.",
+      "image": null,
+      "productHandles": [
+        "ryan-society-cap",
+        "ryan-meetup-tee",
+        "ryan-name-tag-shirt",
+        "certified-ryan-tote",
+        "hello-my-name-is-ryan-sweatshirt"
+      ]
+    },
+    {
+      "id": "gid://shopify/Collection/1002",
+      "handle": "spotlight",
+      "title": "Fresh drop",
+      "description": "The fixture shop's featured drop.",
+      "image": null,
+      "productHandles": ["hello-my-name-is-ryan-sweatshirt"]
+    },
+    {
+      "id": "gid://shopify/Collection/1003",
+      "handle": "ryan-essentials",
+      "title": "Ryan Essentials",
+      "description": "The basics every Ryan needs.",
+      "image": null,
+      "productHandles": [
+        "ryan-meetup-tee",
+        "ryan-society-cap",
+        "certified-ryan-tote"
+      ]
+    },
+    {
+      "id": "gid://shopify/Collection/1004",
+      "handle": "name-tags",
+      "title": "Name Tags",
+      "description": "Every name tag design.",
+      "image": null,
+      "productHandles": ["ryan-name-tag-shirt", "ryans-dad-name-tag-shirt"]
+    }
   ]
 }

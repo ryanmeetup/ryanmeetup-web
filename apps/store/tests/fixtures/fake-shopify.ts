@@ -1,3 +1,4 @@
+import { rmSync } from "node:fs";
 import path from "node:path";
 import { customerAccountConfig } from "./customer-account";
 
@@ -23,4 +24,16 @@ export function fakeShopify(port: number) {
     preload: `--import=${path.resolve(__dirname, "shopify-preload.mjs")}`,
     origin,
   };
+}
+
+/**
+ * Forgets the Shopify reads a test server cached in `distDir`. Next keeps them
+ * on disk between runs, so after an edit to the fixture catalog a server would
+ * otherwise go on serving the old one for minutes.
+ */
+export function forgetCachedShopifyReads(distDir: string) {
+  rmSync(path.resolve(__dirname, "../..", distDir, "dev/cache/fetch-cache"), {
+    recursive: true,
+    force: true,
+  });
 }

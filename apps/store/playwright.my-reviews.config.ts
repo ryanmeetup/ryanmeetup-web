@@ -1,13 +1,18 @@
 import { defineConfig, devices } from "@playwright/test";
 import path from "node:path";
 import { customerAccountEnvironment } from "./tests/fixtures/customer-account";
-import { fakeShopify } from "./tests/fixtures/fake-shopify";
+import {
+  fakeShopify,
+  forgetCachedShopifyReads,
+} from "./tests/fixtures/fake-shopify";
 
 const port = Number(process.env.MY_REVIEWS_PORT ?? 3132);
 const fixturePort = Number(process.env.MY_REVIEWS_FIXTURE_PORT ?? 54359);
 const shopify = fakeShopify(
   Number(process.env.MY_REVIEWS_SHOPIFY_PORT ?? 54381),
 );
+// Each run reads the fixture catalog as committed, not a cached copy.
+forgetCachedShopifyReads(".next-preview");
 export default defineConfig({
   testDir: "./tests",
   testMatch: ["my-reviews-browser.spec.ts", "review-composer-browser.spec.ts"],

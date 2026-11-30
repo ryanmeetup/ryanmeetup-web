@@ -26,6 +26,7 @@ const productNode = ({ images, variants, ...product }) => ({
 });
 
 const products = catalog.products;
+const collections = catalog.collections;
 const byHandle = (handle) => products.find((p) => p.handle === handle);
 const byId = (id) => products.find((p) => p.id === id);
 const variantById = (id) => {
@@ -154,11 +155,33 @@ const operations = {
   BestSellingHandles: () => ({
     products: connection(products.map(({ handle }) => ({ handle }))),
   }),
-  // The fixture shop has no Shopify collections, so pages fall back to the
-  // catalog's own type collections.
-  CollectionMemberships: () => ({ collections: connection([]) }),
-  CollectionHandles: () => ({ collections: connection([]) }),
-  Collection: () => ({ collection: null }),
+  // Best Sellers (frontpage), the home spotlight, and two browsing collections.
+  CollectionMemberships: () => ({
+    collections: connection(
+      [...collections]
+        .sort(byTitle)
+        .map(({ productHandles, ...collection }) => ({
+          ...collection,
+          products: connection(productHandles.map((handle) => ({ handle }))),
+        })),
+    ),
+  }),
+  CollectionHandles: () => ({
+    collections: connection(collections.map(({ handle }) => ({ handle }))),
+  }),
+  Collection: ({ handle }) => {
+    const found = collections.find(
+      (collection) => collection.handle === handle,
+    );
+    if (!found) return { collection: null };
+    const { productHandles, ...collection } = found;
+    return {
+      collection: {
+        ...collection,
+        products: connection(productHandles.map(byHandle).map(productNode)),
+      },
+    };
+  },
   RelatedProducts: ({ handle }) => ({
     productRecommendations: (options.recommendations?.[handle] ?? []).map(
       (related) => ({ handle: related }),

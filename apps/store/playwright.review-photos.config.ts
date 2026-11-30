@@ -1,13 +1,18 @@
 import { defineConfig, devices } from "@playwright/test";
 import path from "node:path";
 import { customerAccountEnvironment } from "./tests/fixtures/customer-account";
-import { fakeShopify } from "./tests/fixtures/fake-shopify";
+import {
+  fakeShopify,
+  forgetCachedShopifyReads,
+} from "./tests/fixtures/fake-shopify";
 
 const port = Number(process.env.REVIEW_PHOTO_PORT ?? 3152);
 const fixturePort = Number(process.env.MY_REVIEWS_FIXTURE_PORT ?? 54379);
 const shopify = fakeShopify(
   Number(process.env.REVIEW_PHOTO_SHOPIFY_PORT ?? 54382),
 );
+// Each run reads the fixture catalog as committed, not a cached copy.
+forgetCachedShopifyReads(".next-e2e/review-photos");
 process.env.MY_REVIEWS_FIXTURE_PORT = String(fixturePort);
 export default defineConfig({
   testDir: "./tests",

@@ -1,7 +1,10 @@
 import { defineConfig } from "@playwright/test";
 // Lets specs render components that import images; see the helper.
 import "../../scripts/playwright-asset-imports.cjs";
-import { fakeShopify } from "./tests/fixtures/fake-shopify";
+import {
+  fakeShopify,
+  forgetCachedShopifyReads,
+} from "./tests/fixtures/fake-shopify";
 
 // The e2e server runs on its own port, with its own build directory, so a run
 // never competes with the dev server on 3002. Next keeps its dev lock inside
@@ -17,6 +20,8 @@ const baseURL = process.env.STORE_BASE_URL || origin;
 const fakeSupabasePort = Number(process.env.FAKE_SUPABASE_PORT ?? 54360);
 // The catalog and carts come from a synthetic Storefront API, never the live shop.
 const shopify = fakeShopify(Number(process.env.FAKE_SHOPIFY_PORT ?? 54380));
+// Each run reads the fixture catalog as committed, not a cached copy.
+forgetCachedShopifyReads(".next-e2e");
 
 export default defineConfig({
   testDir: "./tests",

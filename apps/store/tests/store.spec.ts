@@ -217,6 +217,19 @@ test("a markdown shows on the card, the product page, and the cart line", async 
   await expect(drawer.getByText("Sale", { exact: true })).toBeVisible();
 });
 
+test("a Shopify collection page shows its own title, copy, and listings", async ({
+  page,
+}) => {
+  await page.goto("/collections/name-tags");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Name Tags");
+  await expect(main).toContainText("Every name tag design.");
+  // Its two products are designs of one listing, so they share one card.
+  await expect(main.getByRole("heading", { level: 3 })).toHaveText([
+    "Name Tag Shirt",
+  ]);
+});
+
 test("collection pages sort by price and newest, and the sort survives a reload", async ({
   page,
 }) => {
@@ -226,13 +239,15 @@ test("collection pages sort by price and newest, and the sort survives a reload"
   await page.getByRole("button", { name: /^Sort/ }).click();
   await page.getByRole("option", { name: "Price: high to low" }).click();
   await expect(page).toHaveURL(/\?sort=price-high$/);
+  // Shop All keeps its collection sections, and the sort orders each one: Ryan
+  // Essentials, then Name Tags, then the listings in no collection.
   const byPrice = [
-    "Hello, My Name Is Ryan Sweatshirt",
-    "RY-D Membership Card (opens in a new tab)",
     "Official Ryan Meetup Tee",
     "Ryan Society Cap",
     "Certified Ryan Pack",
     "Name Tag Shirt",
+    "Hello, My Name Is Ryan Sweatshirt",
+    "RY-D Membership Card (opens in a new tab)",
   ];
   await expect(titles).toHaveText(byPrice);
   await page.reload();
@@ -464,9 +479,10 @@ test("name tag designs share one listing and add their own merchandise to the ca
       renderingErrors.push(message.text());
   });
   await page.goto("/collections/all");
-  const listing = page.locator(
-    'main a[href="/products/name-tag-shirt?from=all"]',
-  );
+  // The listing also appears in Popular Picks; its own collection's card is checked here.
+  const listing = page
+    .getByRole("region", { name: "Name Tags Collection" })
+    .locator('a[href="/products/name-tag-shirt?from=all"]');
   await expect(listing).toHaveCount(1);
   await expect(listing).toContainText("Name Tag Shirt");
   await expect(listing.locator("..").locator("p.bg-price")).toContainText(
@@ -478,6 +494,7 @@ test("name tag designs share one listing and add their own merchandise to the ca
     ),
   ).toHaveCount(0);
   await listing.click();
+  await expect(page).toHaveURL(/\/products\/name-tag-shirt/);
   await expect(
     page.getByRole("heading", { name: "Name Tag Shirt", exact: true }),
   ).toBeVisible();
@@ -555,11 +572,12 @@ test("customer can quick add a size from the product grid in the previewed color
   page,
 }) => {
   await page.goto("/collections/all");
-  await page
+  const nameTags = page.getByRole("region", { name: "Name Tags Collection" });
+  await nameTags
     .getByRole("button", { name: /^Preview .*Natural$/ })
     .first()
     .click();
-  await page
+  await nameTags
     .getByRole("button", { name: "Quick add Name Tag Shirt", exact: true })
     .click();
   const panel = page.getByRole("dialog", { name: "Quick add Name Tag Shirt" });
@@ -587,6 +605,7 @@ test("customer can change the design from the quick add panel", async ({
 }) => {
   await page.goto("/collections/all");
   await page
+    .getByRole("region", { name: "Name Tags Collection" })
     .getByRole("button", { name: "Quick add Name Tag Shirt", exact: true })
     .click();
   const panel = page.getByRole("dialog", { name: "Quick add Name Tag Shirt" });
@@ -775,30 +794,41 @@ test("the home page opens doors to collections, spotlights one listing, and keep
 }) => {
   await page.goto("/");
   const main = page.getByRole("main");
+  // The fixture shop's browsing collections are the tiles, led by the one
+  // holding the best seller; Best Sellers and the spotlight are not tiles.
   const lanes = main.getByRole("region", { name: "Shop by collection" });
-  // RY-Ds lives on the membership site, so only the two type pages are tiles.
   await expect(lanes.getByRole("listitem")).toHaveCount(2);
-  await expect(lanes.getByRole("link", { name: /Apparel/ })).toHaveAttribute(
+  const tiles = lanes.getByRole("listitem").getByRole("link");
+  await expect(tiles.first()).toHaveAttribute(
     "href",
-    "/apparel",
+    "/collections/ryan-essentials",
   );
+  await expect(tiles.last()).toHaveAttribute("href", "/collections/name-tags");
 
-  const spotlight = main.getByRole("region", { name: "New arrival" });
+  // The spotlight collection names the drop and picks its listing.
+  const spotlight = main.getByRole("region", { name: "Fresh drop" });
   await expect(
-    spotlight.getByRole("heading", { name: "Name Tag Shirt" }),
+    spotlight.getByRole("heading", {
+      name: "Hello, My Name Is Ryan Sweatshirt",
+    }),
   ).toBeVisible();
-  await spotlight.getByRole("link", { name: "Take a closer look" }).click();
-  await expect(page).toHaveURL(/\/products\/name-tag-shirt/);
+  // A curated drop invites a purchase; the newest-listing fallback says "Take a closer look".
+  await expect(spotlight).toContainText("The fixture shop's featured drop.");
+  await spotlight.getByRole("link", { name: "Shop the drop" }).click();
+  await expect(page).toHaveURL(/\/products\/hello-my-name-is-ryan-sweatshirt/);
 
   await page.goBack();
+  // Best Sellers shows the hand-picked frontpage collection in its own order,
+  // not the best-selling one.
   const favorites = main.getByRole("region", { name: "Best Sellers" });
   await expect(favorites.getByRole("heading", { level: 3 })).toHaveText([
-    "Official Ryan Meetup Tee",
-    "Hello, My Name Is Ryan Sweatshirt",
     "Ryan Society Cap",
-    "Certified Ryan Pack",
+    "Official Ryan Meetup Tee",
     "Name Tag Shirt",
+    "Certified Ryan Pack",
+    "Hello, My Name Is Ryan Sweatshirt",
   ]);
+  await expect(favorites).toContainText("Fixture favorites, picked by hand.");
   await expect(
     main.locator("section[aria-labelledby]").first(),
   ).toHaveAttribute("aria-labelledby", "home-favorites");
@@ -837,9 +867,9 @@ test("the home page opens doors to collections, spotlights one listing, and keep
   // Phones keep the first four and offer the rest of the catalog.
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(favorites.getByRole("heading", { level: 3 })).toHaveText([
-    "Official Ryan Meetup Tee",
-    "Hello, My Name Is Ryan Sweatshirt",
     "Ryan Society Cap",
+    "Official Ryan Meetup Tee",
+    "Name Tag Shirt",
     "Certified Ryan Pack",
   ]);
   await expect(
