@@ -52,7 +52,9 @@ const cma = async <T>(
       `Contentful ${init.method ?? "GET"} ${path} failed with ${response.status}: ${detail.slice(0, 300)}`,
     );
   }
-  return (await response.json()) as T;
+  // Some writes, such as asset processing, answer 204 with no body.
+  const text = await response.text();
+  return (text ? JSON.parse(text) : undefined) as T;
 };
 
 const localized = <T>(value: T): Localized<T> => ({ [LOCALE]: value });
