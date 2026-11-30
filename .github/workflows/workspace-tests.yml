@@ -1,6 +1,6 @@
 name: Workspace tests
 
-# Covers what the Tasks and store workflows don't: lint for every workspace,
+# Covers what the Tasks and store workflows don't: lint and Prettier for every workspace,
 # the UI kit's and Tasks MCP's unit tests, and the Ryan Meetup site's
 # Playwright suite, which runs on fixtures and needs no credentials.
 on:
@@ -33,6 +33,8 @@ jobs:
       - run: npm ci
       - name: Lint every workspace
         run: npm run lint
+      - name: Check formatting
+        run: npm run format:check
       - name: Test the UI kit
         run: npm test --workspace=@ryanmeetup/ui
       - name: Type-check and test Tasks MCP
