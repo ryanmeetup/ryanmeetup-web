@@ -15,7 +15,7 @@ const Backdrop = (props: BackdropProps) => {
   const { imageSrc, children } = props;
 
   return (
-    <section className="relative w-full overflow-hidden border-b border-gray-700 py-12">
+    <section className="relative w-full overflow-hidden border-b border-white/10 py-12">
       <div className="absolute inset-0 brightness-20">
         <NextImage
           src={imageSrc}

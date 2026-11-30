@@ -213,11 +213,12 @@ const Highlights = (props: HighlightsProps) => {
                   : "delay-300"
             }`}
           >
-            <div className="flex items-center justify-between gap-3 text-sm xl:text-base font-semibold uppercase tracking-caps-tight">
+            <div className="flex items-center justify-between gap-3 text-sm xl:text-base font-semibold">
               <span className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-black text-white dark:border-white/10 dark:bg-white dark:text-black">
                 {item.icon}
               </span>
-              <span className="flex-1">{item.title}</span>
+              {/* Only the title is a label; the link beside it stays sentence case. */}
+              <span className="flex-1 uppercase tracking-caps-tight">{item.title}</span>
               <NextLink
                 href={item.href}
                 className="hidden xl:inline-flex items-center gap-2 text-xs font-semibold text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
