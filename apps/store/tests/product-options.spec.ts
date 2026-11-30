@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { seedStoredCart } from "./fixtures/cart";
 import type { Cart } from "../lib/types";
 import { getOptionChoices, sortOptionValues } from "../lib/product-options";
 import { tee } from "./fixtures/products";
@@ -20,7 +21,7 @@ test("cart hides the placeholder while preserving real options and stored mercha
 }) => {
   const price = tee.variants[0].price;
   const cart: Cart = {
-    id: "demo-cart",
+    id: "gid://shopify/Cart/stored",
     checkoutUrl: "",
     totalQuantity: 2,
     cost: { subtotalAmount: price, totalAmount: price },
@@ -37,10 +38,7 @@ test("cart hides the placeholder while preserving real options and stored mercha
       },
     })),
   };
-  await page.addInitScript(
-    (cart) => localStorage.setItem("ryan-store-cart", JSON.stringify(cart)),
-    cart,
-  );
+  await seedStoredCart(page, cart);
   await page.goto("/cart");
   const main = page.getByRole("main");
   await expect(

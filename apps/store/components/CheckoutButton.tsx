@@ -6,7 +6,7 @@ import { FiArrowRight, FiLock } from "react-icons/fi";
 import { trackStoreEvent } from "@/lib/analytics";
 import { useCart } from "./CartProvider";
 
-/** Shopify's hosted checkout, or a disabled stand-in while the store runs on demo data. */
+/** Shopify's hosted checkout for the current cart. */
 export function CheckoutButton({
   className = "",
   placement,
@@ -14,16 +14,10 @@ export function CheckoutButton({
   className?: string;
   placement: "cart_drawer" | "cart_page";
 }) {
-  const { cart, commerceConfigured, noteChanged, saveNote } = useCart();
+  const { cart, noteChanged, saveNote } = useCart();
   const assuranceId = useId();
 
-  if (!commerceConfigured || !cart) {
-    return (
-      <Button fullWidth size="md" className={className} disabled>
-        Connect Shopify to checkout
-      </Button>
-    );
-  }
+  if (!cart) return null;
   return (
     <div className={className}>
       {/* Shopify's hosted checkout is another origin, so this is a full page load, not a client navigation. */}

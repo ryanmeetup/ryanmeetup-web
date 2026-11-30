@@ -28,9 +28,14 @@ test("a well-formed saved cart is restored as-is", () => {
   expect(parseStoredCart(JSON.stringify(cart))).toEqual(cart);
   expect(
     parseStoredCart(
-      JSON.stringify({ ...cart, id: "demo-cart", checkoutUrl: "", lines: [] }),
+      JSON.stringify({
+        ...cart,
+        id: "gid://shopify/Cart/stored",
+        checkoutUrl: "",
+        lines: [],
+      }),
     ),
-  ).toMatchObject({ id: "demo-cart" });
+  ).toMatchObject({ id: "gid://shopify/Cart/stored" });
 });
 
 test("a missing, corrupt, or outdated saved cart starts fresh instead of breaking the page", () => {

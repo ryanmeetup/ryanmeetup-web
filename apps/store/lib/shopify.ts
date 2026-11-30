@@ -6,7 +6,6 @@ import {
   getCatalogProductQuery,
   isInCatalogCollection,
 } from "./catalog-collections";
-import { demoCollections, demoProducts } from "./demo-data";
 import { withExternalListings } from "./external-listings";
 import {
   findGarment,
@@ -333,8 +332,11 @@ async function completeProductConnection<T>(
   return { edges, pageInfo };
 }
 
+// Without Shopify credentials the store has no catalog: reads below answer empty
+// rather than inventing products, and pages show their empty states.
+
 export async function getCollections(): Promise<CollectionSummary[]> {
-  if (!isShopifyConfigured()) return demoCollections;
+  if (!isShopifyConfigured()) return [];
 
   const memberships = await getCollectionMemberships();
   return [
@@ -429,7 +431,7 @@ async function getListingProducts(handles: string[]): Promise<Product[]> {
   if (!handles.length) return [];
   const isMember = (product: GroupableProduct) =>
     handles.includes(getProductGroupForMember(product)?.handle ?? "");
-  if (!isShopifyConfigured()) return demoProducts.filter(isMember);
+  if (!isShopifyConfigured()) return [];
   const members = (await getProductSummaries()).filter(isMember);
   const products = await Promise.all(
     members.map((product) => getShopifyProduct(product.handle)),
@@ -655,10 +657,9 @@ function getSpotlight(
 }
 
 export async function getHomeCatalog(): Promise<HomeCatalog> {
-  const configured = isShopifyConfigured();
-  const [products, memberships] = configured
+  const [products, memberships] = isShopifyConfigured()
     ? await Promise.all([getCatalogProducts(null), getCollectionMemberships()])
-    : [demoProducts, []];
+    : [[], []];
   const listings = groupProductListings(products);
   const spotlight = getSpotlight(listings, memberships);
 
@@ -729,14 +730,12 @@ export async function getHomeCatalog(): Promise<HomeCatalog> {
 export async function getProductSitemapEntries(): Promise<
   { handle: string; lastModified?: string }[]
 > {
-  const products = isShopifyConfigured()
-    ? await getProductSummaries()
-    : demoProducts;
+  const products = isShopifyConfigured() ? await getProductSummaries() : [];
   const latest = new Map<string, string | undefined>();
   for (const product of products) {
     const normalized = { ...product, handle: normalizeHandle(product.handle) };
     const [handle] = getListingHandles([normalized]);
-    const updatedAt = "updatedAt" in product ? product.updatedAt : undefined;
+    const { updatedAt } = product;
     const previous = latest.get(handle);
     latest.set(
       handle,
@@ -749,9 +748,7 @@ export async function getProductSitemapEntries(): Promise<
 }
 
 export async function getProductHandles(): Promise<string[]> {
-  const products = isShopifyConfigured()
-    ? await getProductSummaries()
-    : demoProducts;
+  const products = isShopifyConfigured() ? await getProductSummaries() : [];
   return getListingHandles(
     products.map((product) => ({
       ...product,
@@ -815,18 +812,12 @@ async function loadCollection(
 ): Promise<ProductPage | null> {
   const catalogCollection = getCatalogCollection(handle);
 
+  // A catalog page still shows its off-Shopify listings without the shop.
   if (!isShopifyConfigured()) {
     if (!catalogCollection) return null;
     return {
       collection: getCatalogCollectionSummary(catalogCollection),
-      products: withExternalListings(
-        handle,
-        groupProductListings(
-          demoProducts.filter((product) =>
-            isInCatalogCollection(catalogCollection, product),
-          ),
-        ),
-      ),
+      products: withExternalListings(handle, []),
     };
   }
 
@@ -966,8 +957,7 @@ async function getRecommendedHandles(handle: string): Promise<string[]> {
 export async function getRelatedListings(
   listing: ProductListing,
 ): Promise<ProductListing[]> {
-  if (!isShopifyConfigured())
-    return pickRelatedListings(listing, groupProductListings(demoProducts));
+  if (!isShopifyConfigured()) return [];
   const sources = getListingMemberHandles(listing).slice(
     0,
     recommendationSources,
@@ -1040,14 +1030,7 @@ export async function getProductCardsByIds(
       ]),
     );
   };
-  if (!isShopifyConfigured()) {
-    return cards(
-      demoProducts.flatMap((product) => {
-        const id = product.id.split("/").pop()!;
-        return ids.includes(id) ? [[id, product] as [string, CardProduct]] : [];
-      }),
-    );
-  }
+  if (!isShopifyConfigured()) return {};
   const data = await storefrontRequest<{
     nodes: ({
       id: string;
@@ -1114,8 +1097,7 @@ export async function getProductTitleById(
   productId: string,
 ): Promise<string | null> {
   const id = `gid://shopify/Product/${productId}`;
-  if (!isShopifyConfigured())
-    return demoProducts.find((product) => product.id === id)?.title ?? null;
+  if (!isShopifyConfigured()) return null;
   const data = await storefrontRequest<{ product: { title: string } | null }>(
     `query ProductTitle($id: ID!) { product(id: $id) { title } }`,
     { id },
@@ -1125,9 +1107,7 @@ export async function getProductTitleById(
 }
 
 async function getShopifyProduct(handle: string): Promise<Product | null> {
-  if (!isShopifyConfigured()) {
-    return demoProducts.find((product) => product.handle === handle) ?? null;
-  }
+  if (!isShopifyConfigured()) return null;
 
   const data = await storefrontRequest<{ product: ProductNode | null }>(
     `${productFragment}
@@ -1175,7 +1155,6 @@ const policyFields = [
 ] as const;
 
 export async function getPolicies(): Promise<ShopPolicy[]> {
-  // The policy text is the shop's own legal copy, so demo mode has none to show.
   if (!isShopifyConfigured()) return [];
   const data = await storefrontRequest<{
     shop: Record<(typeof policyFields)[number], ShopPolicy | null>;

@@ -101,13 +101,9 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.shopify.com" },
-      // Demo catalog photos only; a connected production store never optimizes
-      // Unsplash images. The dev server allows them for the My reviews samples.
-      ...(process.env.NODE_ENV === "development" ||
-      !(
-        process.env.SHOPIFY_STORE_DOMAIN &&
-        process.env.SHOPIFY_STOREFRONT_API_TOKEN
-      )
+      // The fixture shop's photos for the dev servers tests and previews run;
+      // a production store never optimizes Unsplash images.
+      ...(process.env.NODE_ENV === "development"
         ? [{ protocol: "https" as const, hostname: "images.unsplash.com" }]
         : []),
     ],

@@ -3,9 +3,17 @@ import { splitPolicyLastUpdated } from "../lib/policies";
 import {
   cleanEditorHtml,
   dropPlaceholderAltText,
+  getCollection,
+  getCollections,
   getCustomerAccountUrl,
+  getHomeCatalog,
   getPolicies,
+  getProduct,
+  getProductCardsByIds,
+  getProductHandles,
   getProductSitemapEntries,
+  getProductTitleById,
+  getShippingCountries,
 } from "../lib/shopify";
 
 const originalFetch = globalThis.fetch;
@@ -56,14 +64,29 @@ test("policies come from Shopify in footer order and skip blank ones", async () 
   ]);
 });
 
-test("demo mode has no policies to show", async () => {
+test("without Shopify credentials every catalog read is empty and nothing calls Shopify", async () => {
   delete process.env.SHOPIFY_STORE_DOMAIN;
   delete process.env.SHOPIFY_STOREFRONT_API_TOKEN;
   globalThis.fetch = async () => {
-    throw new Error("Demo mode should not call Shopify.");
+    throw new Error("An unconfigured store should not call Shopify.");
   };
 
+  const home = await getHomeCatalog();
+  expect(home.spotlight).toBeNull();
+  expect(home.favorites.products).toEqual([]);
+  expect(home.newArrivals.products).toEqual([]);
+  expect(await getCollections()).toEqual([]);
+  expect(await getProduct("ryan-meetup-tee")).toBeNull();
+  expect(await getProductHandles()).toEqual([]);
+  expect(await getProductSitemapEntries()).toEqual([]);
+  expect(await getProductCardsByIds(["9123456789"])).toEqual({});
+  expect(await getProductTitleById("9123456789")).toBeNull();
   expect(await getPolicies()).toEqual([]);
+  expect(await getShippingCountries()).toEqual([]);
+  expect(await getCustomerAccountUrl()).toBeNull();
+  // A catalog page keeps only what is sold off Shopify, such as RY-Ds.
+  const accessories = await getCollection("accessories");
+  expect(accessories?.products.map(({ handle }) => handle)).toEqual(["ryd"]);
 });
 
 test("the customer account link prefers Shopify's URL and falls back to the shop's account address", async () => {
@@ -84,16 +107,6 @@ test("the customer account link prefers Shopify's URL and falls back to the shop
   );
   customerAccountUrl = "https://account.example.com";
   expect(await getCustomerAccountUrl()).toBe("https://account.example.com");
-});
-
-test("demo mode has no customer account", async () => {
-  delete process.env.SHOPIFY_STORE_DOMAIN;
-  delete process.env.SHOPIFY_STOREFRONT_API_TOKEN;
-  globalThis.fetch = async () => {
-    throw new Error("Demo mode should not call Shopify.");
-  };
-
-  expect(await getCustomerAccountUrl()).toBeNull();
 });
 
 test("Printful's placeholder alt text is dropped so images fall back to the product title", () => {

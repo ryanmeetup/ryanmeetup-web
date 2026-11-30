@@ -11,7 +11,7 @@ npm install
 npm run dev:store
 ```
 
-Copy `.env.example` to `.env.local` and add the development-store credentials. Without Shopify credentials, the app uses a small demo catalog and local cart; checkout and review submission remain disabled.
+Copy `.env.example` to `.env.local` and add the development-store credentials. Without Shopify credentials the store has no catalog: pages show their empty states, and the cart, checkout, and review submission are unavailable. It never invents products.
 
 ### Tests
 
@@ -19,7 +19,7 @@ Copy `.env.example` to `.env.local` and add the development-store credentials. W
 npm run test:e2e --workspace=@ryanmeetup/store
 ```
 
-Playwright starts its own demo-catalog dev server on `localhost:3102` (override with `PLAYWRIGHT_PORT`) and builds into `.next-e2e`, so it runs beside `npm run dev:store` and never touches the live Shopify store in `.env.local`. To test a server you started yourself, such as a production build or a custom-reviews preview, set `STORE_BASE_URL`. Use `localhost` rather than `127.0.0.1`: Next's dev server refuses its scripts on `127.0.0.1`, so pages never become interactive. A few specs skip themselves unless the server is in the mode they need, such as connected to Shopify.
+Playwright starts its own dev server on `localhost:3102` (override with `PLAYWRIGHT_PORT`) and builds into `.next-e2e`, so it runs beside `npm run dev:store`. Every suite runs the real Shopify client against a fake Storefront API (`tests/fixtures/fake-shopify-server.mjs`) that sells a fixed catalog (`tests/fixtures/shopify-catalog.json`) and keeps real carts, so tests never touch the live Shopify store in `.env.local` and never depend on what it sells today. To test a server you started yourself, such as a production build or a custom-reviews preview, set `STORE_BASE_URL`. Use `localhost` rather than `127.0.0.1`: Next's dev server refuses its scripts on `127.0.0.1`, so pages never become interactive.
 
 `npm run quote:shipping` (from `apps/store`) is a live check, not a test: it quotes shipping for each category's heaviest variant against the real Shopify store and fails if any enabled zone has no rate. See [shipping setup](docs/how-to/shipping-setup.md#live-quote-check).
 
@@ -361,7 +361,7 @@ individually, use a collection and keep their standalone pages.
 | Style label is unexpected                  | The product title should contain the listing name; the label is whatever remains. Identical remainders produce identical labels.                                                          |
 | Type filter or card category is unexpected | Member Types should match; the listing inherits its Type from the first member.                                                                                                           |
 | Cart item or fulfillment is wrong          | Confirm the selected underlying product and variant, then its Shopify/Printful sync. The listing tag only controls presentation.                                                          |
-| Preview differs from the live catalog      | Without Shopify credentials, the app uses [lib/demo-data.ts](lib/demo-data.ts). Demo entries do not establish what is published in Shopify.                                               |
+| Store shows no products                    | Shopify credentials are missing or wrong; the store shows empty states rather than sample products. Tests use their own fixture shop and never reflect what is published in Shopify.      |
 
 ## Reviews
 
@@ -379,7 +379,7 @@ reviews were not kept. Remaining external app/settings cleanup is tracked in
 [the roadmap](docs/planning/roadmap.md#14-store-reviews); recovery stays within
 [the custom system](docs/how-to/review-operations.md#recovery-within-the-custom-system).
 
-Without Shopify buyer sign-in configured (including demo mode), **Write a
+Without Shopify buyer sign-in configured, **Write a
 review** stays disabled with a visible explanation. Locally, sign-in goes
 through the HTTPS tunnel set in `SHOPIFY_CUSTOMER_ACCOUNT_REDIRECT_URI`; the
 [Shopify sign-in setup](docs/reference/review-authentication.md) lists the Customer Account

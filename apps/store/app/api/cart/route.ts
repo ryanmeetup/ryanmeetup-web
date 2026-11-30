@@ -67,7 +67,10 @@ async function runCartAction(
 
 export async function POST(request: Request) {
   if (!isShopifyConfigured()) {
-    return NextResponse.json({ demo: true });
+    return NextResponse.json(
+      { error: "The shop isn't connected right now. Please try again later." },
+      { status: 503 },
+    );
   }
 
   const body = parseCartAction(await request.json().catch(() => null));

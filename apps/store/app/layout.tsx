@@ -19,7 +19,6 @@ import {
   getCustomerAccountUrl,
   getPolicies,
   getStockedGarments,
-  isShopifyConfigured,
 } from "@/lib/shopify";
 import { currentPromotion, isPromotionLive } from "@/lib/promotion";
 import { getBugReportHref } from "@/lib/support";
@@ -117,7 +116,6 @@ function isPromotionLiveNow() {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const commerceConfigured = isShopifyConfigured();
   const [collections, garments, policyLinks, accountUrl] = await Promise.all([
     getMenuCollections(),
     getMenuGarments(),
@@ -134,7 +132,7 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
     >
       <body className="antialiased">
-        <CartProvider commerceConfigured={commerceConfigured}>
+        <CartProvider>
           <PromotionProvider live={isPromotionLiveNow()}>
             <CurrencyProvider>
               <NavSectionProvider>

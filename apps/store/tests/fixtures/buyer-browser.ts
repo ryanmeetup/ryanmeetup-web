@@ -18,7 +18,7 @@ const blankImage = Buffer.from(
 );
 
 /**
- * The demo catalog's photos live on real CDNs, which the image optimizer
+ * The fixture shop's photos live on real CDNs, which the image optimizer
  * would fetch on every page. Answer those requests locally so a slow or
  * missing CDN file can never decide whether a buyer test passes.
  */

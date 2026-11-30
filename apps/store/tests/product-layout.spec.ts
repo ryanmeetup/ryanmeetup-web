@@ -22,7 +22,7 @@ for (const viewport of [
     await expect(photos.first()).toHaveAttribute("aria-pressed", "true");
     const photoCount = await photos.count();
     const groups = strip.getByRole("group");
-    // Only the chosen style's photos appear; each demo style comes in one color.
+    // Only the chosen style's photos appear; each fixture style comes in one color.
     await expect(groups).toHaveCount(1);
     for (const label of ["Ryan"]) {
       const group = strip.getByRole("group", {

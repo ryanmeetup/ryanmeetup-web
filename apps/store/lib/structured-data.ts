@@ -28,7 +28,7 @@ const maxPolicyCountries = 50;
 
 /**
  * All sales are final, so the return policy is "not permitted" wherever the store ships.
- * Without the country list (demo mode, or Shopify down), or with more countries than
+ * Without the country list (no Shopify connection, or Shopify down), or with more countries than
  * Google reads, the policy is left out rather than stated for the wrong places.
  */
 export function buildReturnPolicy(shippingCountries: string[]) {

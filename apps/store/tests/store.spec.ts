@@ -5,7 +5,9 @@ import {
   describeSaleDeadline,
   describeTierScope,
 } from "../lib/promotion";
-import { dad, superBlack } from "./fixtures/products";
+import type { Cart } from "../lib/types";
+import { createShopCart, seedStoredCart } from "./fixtures/cart";
+import { dad, superBlack, tee } from "./fixtures/products";
 import { fakeShopify } from "./fixtures/fake-shopify";
 
 const fakeShopifyOrigin = fakeShopify(
@@ -26,25 +28,22 @@ test("cart links discover a new design through its Shopify tags", async ({
     }),
   );
   const price = dad.variants[0].price;
-  await page.addInitScript(
-    (cart) => localStorage.setItem("ryan-store-cart", JSON.stringify(cart)),
-    {
-      id: "demo-cart",
-      checkoutUrl: "",
-      totalQuantity: 1,
-      cost: { subtotalAmount: price, totalAmount: price },
-      lines: [
-        {
-          id: "demo-dad-line",
-          quantity: 1,
-          merchandise: {
-            ...dad.variants[0],
-            product: { handle: dad.handle, title: dad.title, tags: dad.tags },
-          },
+  await seedStoredCart(page, {
+    id: "gid://shopify/Cart/stored",
+    checkoutUrl: "",
+    totalQuantity: 1,
+    cost: { subtotalAmount: price, totalAmount: price },
+    lines: [
+      {
+        id: "gid://shopify/CartLine/stored-dad",
+        quantity: 1,
+        merchandise: {
+          ...dad.variants[0],
+          product: { handle: dad.handle, title: dad.title, tags: dad.tags },
         },
-      ],
-    },
-  );
+      },
+    ],
+  } as Cart);
   await page.goto("/cart");
   const main = page.getByRole("main");
   await expect(
@@ -61,29 +60,26 @@ test("cart lines move a listing member's title color into the options", async ({
   page,
 }) => {
   const variant = superBlack.variants[0];
-  await page.addInitScript(
-    (cart) => localStorage.setItem("ryan-store-cart", JSON.stringify(cart)),
-    {
-      id: "demo-cart",
-      checkoutUrl: "",
-      totalQuantity: 1,
-      cost: { subtotalAmount: variant.price, totalAmount: variant.price },
-      lines: [
-        {
-          id: "super-line",
-          quantity: 1,
-          merchandise: {
-            ...variant,
-            product: {
-              handle: superBlack.handle,
-              title: superBlack.title,
-              tags: superBlack.tags,
-            },
+  await seedStoredCart(page, {
+    id: "gid://shopify/Cart/stored",
+    checkoutUrl: "",
+    totalQuantity: 1,
+    cost: { subtotalAmount: variant.price, totalAmount: variant.price },
+    lines: [
+      {
+        id: "super-line",
+        quantity: 1,
+        merchandise: {
+          ...variant,
+          product: {
+            handle: superBlack.handle,
+            title: superBlack.title,
+            tags: superBlack.tags,
           },
         },
-      ],
-    },
-  );
+      },
+    ],
+  } as Cart);
   await page.goto("/cart");
   const main = page.getByRole("main");
   await expect(
@@ -101,11 +97,6 @@ test("cart lines move a listing member's title color into the options", async ({
 });
 
 test("returning from checkout empties the cart", async ({ page }) => {
-  // Demo carts live only in the browser, so there is no Shopify cart to sync against.
-  const { demo } = await (
-    await page.request.post("/api/cart", { data: {} })
-  ).json();
-  test.skip(demo === true, "Requires a store server connected to Shopify.");
   // Shopify returns no cart once it has checked out, whichever store page the shopper lands on.
   await page.route("**/api/cart", (route) =>
     route.fulfill({ json: { cart: null } }),
@@ -143,32 +134,9 @@ test("returning from checkout empties the cart", async ({ page }) => {
   ).toBeVisible();
 });
 
+/** Two of the tee in a cart the fixture shop holds. */
 async function seedCart(page: Page) {
-  const variant = superBlack.variants[0];
-  await page.goto("/");
-  await page.evaluate(
-    (cart) => localStorage.setItem("ryan-store-cart", JSON.stringify(cart)),
-    {
-      id: "demo-cart",
-      checkoutUrl: "",
-      totalQuantity: 2,
-      cost: { subtotalAmount: variant.price, totalAmount: variant.price },
-      lines: [
-        {
-          id: "super-line",
-          quantity: 2,
-          merchandise: {
-            ...variant,
-            product: {
-              handle: superBlack.handle,
-              title: superBlack.title,
-              tags: superBlack.tags,
-            },
-          },
-        },
-      ],
-    },
-  );
+  await createShopCart(page, tee.variants[0].id, 2);
 }
 
 test("emptying the cart asks first and can be cancelled", async ({ page }) => {
@@ -182,9 +150,7 @@ test("emptying the cart asks first and can be cancelled", async ({ page }) => {
   );
   await confirm.getByRole("button", { name: "Cancel" }).click();
   await expect(confirm).toHaveCount(0);
-  await expect(
-    main.getByText("Super Ryan Shirt", { exact: true }),
-  ).toBeVisible();
+  await expect(main.getByText(tee.title, { exact: true })).toBeVisible();
 
   await main.getByRole("button", { name: "Empty cart" }).click();
   await confirm.getByRole("button", { name: "Empty cart" }).click();
@@ -629,7 +595,7 @@ test("customer can change the design from the quick add panel", async ({
   await expect(panel.getByRole("button", { name: /^Design/ })).toContainText(
     "Ryan’s Dad",
   );
-  // Each demo design comes in one color, which follows the design.
+  // Each fixture design comes in one color, which follows the design.
   await expect(panel).toContainText("Natural");
   await panel.getByRole("button", { name: "S", exact: true }).click();
 
@@ -990,7 +956,7 @@ test("apparel, accessories, and collections are header menus ending in shop all"
   );
   await page.mouse.move(0, 0);
   await mainNavigation.getByRole("button", { name: "Apparel" }).hover();
-  // Empty groupings are hidden, and the demo catalog's apparel is shirts and sweatshirts.
+  // Empty groupings are hidden, and the fixture shop's apparel is shirts and sweatshirts.
   await expect(page.getByRole("link", { name: /^T-Shirts/ })).toHaveAttribute(
     "href",
     "/apparel/t-shirts",

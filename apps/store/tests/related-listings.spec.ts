@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { demoProducts } from "../lib/demo-data";
-import { groupProductListings } from "../lib/product-groups";
+import { fixtureProduct } from "./fixtures/catalog";
 import {
   getRelatedBrowseLink,
   pickRelatedListings,
@@ -144,33 +143,12 @@ test.describe("from Shopify", () => {
     else process.env.SHOPIFY_STOREFRONT_API_TOKEN = originalToken;
   });
 
-  test("the demo catalog offers same-type listings", async () => {
-    delete process.env.SHOPIFY_STORE_DOMAIN;
-    delete process.env.SHOPIFY_STOREFRONT_API_TOKEN;
-    const [tee] = groupProductListings(
-      demoProducts.filter((product) => product.handle === "ryan-meetup-tee"),
-    );
-    const related = await getRelatedListings(tee);
-    expect(related.length).toBeGreaterThan(0);
-    expect(
-      related.every(
-        (item) => item.productType === "Apparel" && item.id !== tee.id,
-      ),
-    ).toBe(true);
-  });
-
   test("a failed recommendation request still fills the row from the catalog", async () => {
     process.env.SHOPIFY_STORE_DOMAIN = "related.test";
     process.env.SHOPIFY_STOREFRONT_API_TOKEN = "test-token";
-    const tee = demoProducts.find(
-      (product) => product.handle === "ryan-meetup-tee",
-    )!;
-    const cap = demoProducts.find(
-      (product) => product.handle === "ryan-society-cap",
-    )!;
-    const tote = demoProducts.find(
-      (product) => product.handle === "certified-ryan-tote",
-    )!;
+    const tee = fixtureProduct("ryan-meetup-tee");
+    const cap = fixtureProduct("ryan-society-cap");
+    const tote = fixtureProduct("certified-ryan-tote");
     const node = (product: typeof tee) => ({
       ...product,
       images: { edges: [], pageInfo: { endCursor: null, hasNextPage: false } },

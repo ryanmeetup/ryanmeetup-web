@@ -3,7 +3,6 @@ import { reviewCommandSchema } from "@ryanmeetup/reviews";
 import { createReviewBackend, ReviewBackendError } from "../lib/review-backend";
 import { getCustomReviews, numericProductId } from "../lib/custom-reviews";
 import { getStoreDatabase } from "../lib/store-database";
-import { demoProducts, isDemoProductId } from "../lib/demo-data";
 import {
   fakeSupabase,
   supabaseCall,
@@ -394,17 +393,7 @@ test("custom reads report unavailable instead of an empty success", async () => 
   expect(numericProductId("gid://shopify/Product/8123456789")).toBe(
     "8123456789",
   );
-  expect(numericProductId("demo-1")).toBeNull();
-});
-
-test("demo products have unique numeric IDs, so custom reviews work on the demo catalog", () => {
-  const ids = demoProducts.map(({ id }) => id);
-  expect(new Set(ids).size).toBe(ids.length);
-  for (const id of ids) {
-    expect(numericProductId(id)).toMatch(/^9\d{10}$/);
-    expect(isDemoProductId(id)).toBe(true);
-  }
-  expect(isDemoProductId("gid://shopify/Product/8123456789")).toBe(false);
+  expect(numericProductId("not-a-product-gid")).toBeNull();
 });
 
 test("photo commands use atomic RPCs and strictly validate ordered private IDs", async () => {

@@ -12,7 +12,7 @@ import {
 import { cartUnavailableMessage, readCartResponse } from "@/lib/cart-action";
 import { parseStoredCart } from "@/lib/stored-cart";
 import { trackStoreEvent } from "@/lib/analytics";
-import type { Cart, CartLine, Product, ProductVariant } from "@/lib/types";
+import type { Cart, Product, ProductVariant } from "@/lib/types";
 
 const storageKey = "ryan-store-cart";
 
@@ -26,7 +26,6 @@ type CartContextValue = {
   cart: Cart | null;
   /** Forgets the cart: after a completed checkout, or when the shopper empties it. */
   clearCart: () => void;
-  commerceConfigured: boolean;
   drawerOpen: boolean;
   error: string;
   /** The variant id of the most recent addition, while the drawer shows it. */
@@ -53,33 +52,7 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
-function demoCart(lines: CartLine[], note?: string | null): Cart {
-  const amount = lines.reduce(
-    (total, line) =>
-      total + Number(line.merchandise.price.amount) * line.quantity,
-    0,
-  );
-  const currencyCode = lines[0]?.merchandise.price.currencyCode ?? "USD";
-  return {
-    id: "demo-cart",
-    checkoutUrl: "",
-    note: note ?? null,
-    lines,
-    totalQuantity: lines.reduce((total, line) => total + line.quantity, 0),
-    cost: {
-      subtotalAmount: { amount: amount.toFixed(2), currencyCode },
-      totalAmount: { amount: amount.toFixed(2), currencyCode },
-    },
-  };
-}
-
-export function CartProvider({
-  children,
-  commerceConfigured,
-}: {
-  children: React.ReactNode;
-  commerceConfigured: boolean;
-}) {
+export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<Cart | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -89,9 +62,6 @@ export function CartProvider({
   const [noteDraft, setNoteDraft] = useState<string | null>(null);
   // Counts cart changes, so a refresh that started before one doesn't overwrite its result.
   const changes = useRef(0);
-  // Development uses Vercel's logging-only script; production demo carts aren't sales signals.
-  const recordCommerce =
-    commerceConfigured || process.env.NODE_ENV === "development";
 
   const saveCart = useCallback((nextCart: Cart | null) => {
     setCart(nextCart);
@@ -160,7 +130,6 @@ export function CartProvider({
   // cart once it checks out.
   const refreshCart = useCallback(
     async (stored: Cart) => {
-      if (!commerceConfigured || stored.id.startsWith("demo-")) return;
       const startedAt = changes.current;
       try {
         const fresh = await request({ action: "get", cartId: stored.id });
@@ -169,7 +138,7 @@ export function CartProvider({
         // Keep the snapshot; the next change reports anything still wrong.
       }
     },
-    [commerceConfigured, request, saveCart],
+    [request, saveCart],
   );
 
   useEffect(() => {
@@ -198,14 +167,14 @@ export function CartProvider({
 
   // Shopify keeps the abandoned cart until it expires; forgetting its ID is enough.
   const clearCart = useCallback(() => {
-    if (recordCommerce && cart?.totalQuantity)
+    if (cart?.totalQuantity)
       trackStoreEvent("cart_emptied", { quantity: cart.totalQuantity });
     changes.current += 1;
     setError("");
     setJustAdded(null);
     setNoteDraft(null);
     saveCart(null);
-  }, [cart, recordCommerce, saveCart]);
+  }, [cart, saveCart]);
 
   const addItem = useCallback(
     async (
@@ -216,47 +185,16 @@ export function CartProvider({
     ) => {
       startChange();
       try {
-        let nextQuantity = (cart?.totalQuantity ?? 0) + quantity;
-        let added = true;
-        if (commerceConfigured) {
-          const cartId = cart?.id.startsWith("demo-") ? undefined : cart?.id;
-          const next = await request({
-            action: "add",
-            cartId,
-            merchandiseId: variant.id,
-            quantity,
-          });
-          saveCart(next);
-          added = Boolean(next);
-          nextQuantity = next?.totalQuantity ?? 0;
-        } else {
-          const existing = cart?.lines.find(
-            (line) => line.merchandise.id === variant.id,
-          );
-          const lines = existing
-            ? (cart?.lines ?? []).map((line) =>
-                line.id === existing.id
-                  ? { ...line, quantity: line.quantity + quantity }
-                  : line,
-              )
-            : [
-                ...(cart?.lines ?? []),
-                {
-                  id: `demo-line-${variant.id}`,
-                  quantity,
-                  merchandise: {
-                    ...variant,
-                    product: {
-                      handle: product.handle,
-                      title: product.title,
-                      tags: product.tags,
-                    },
-                  },
-                },
-              ];
-          saveCart(demoCart(lines, cart?.note));
-        }
-        if (recordCommerce && added)
+        const next = await request({
+          action: "add",
+          cartId: cart?.id,
+          merchandiseId: variant.id,
+          quantity,
+        });
+        saveCart(next);
+        const added = Boolean(next);
+        const nextQuantity = next?.totalQuantity ?? 0;
+        if (added)
           trackStoreEvent("add_to_cart", { product: product.handle, source });
         if (!drawerOpen && added)
           trackStoreEvent("cart_drawer_opened", {
@@ -274,45 +212,25 @@ export function CartProvider({
         setLoading(false);
       }
     },
-    [
-      cart,
-      commerceConfigured,
-      drawerOpen,
-      recordCommerce,
-      request,
-      saveCart,
-      startChange,
-    ],
+    [cart, drawerOpen, request, saveCart, startChange],
   );
 
   const updateItem = useCallback(
     async (lineId: string, quantity: number) => {
-      if (quantity < 1) return;
+      if (quantity < 1 || !cart) return;
       startChange();
       try {
-        const line = cart?.lines.find((entry) => entry.id === lineId);
-        let savedQuantity = quantity;
-        if (commerceConfigured && cart) {
-          const next = await request({
-            action: "update",
-            cartId: cart.id,
-            lineId,
-            quantity,
-          });
-          saveCart(next);
-          savedQuantity =
-            next?.lines.find((entry) => entry.id === lineId)?.quantity ?? 0;
-        } else {
-          saveCart(
-            demoCart(
-              (cart?.lines ?? []).map((line) =>
-                line.id === lineId ? { ...line, quantity } : line,
-              ),
-              cart?.note,
-            ),
-          );
-        }
-        if (recordCommerce && line && line.quantity !== savedQuantity)
+        const line = cart.lines.find((entry) => entry.id === lineId);
+        const next = await request({
+          action: "update",
+          cartId: cart.id,
+          lineId,
+          quantity,
+        });
+        saveCart(next);
+        const savedQuantity =
+          next?.lines.find((entry) => entry.id === lineId)?.quantity ?? 0;
+        if (line && line.quantity !== savedQuantity)
           trackStoreEvent("cart_quantity_changed", {
             product: line.merchandise.product.handle,
             quantity: savedQuantity,
@@ -325,25 +243,17 @@ export function CartProvider({
         setLoading(false);
       }
     },
-    [cart, commerceConfigured, recordCommerce, request, saveCart, startChange],
+    [cart, request, saveCart, startChange],
   );
 
   const removeItem = useCallback(
     async (lineId: string) => {
+      if (!cart) return;
       startChange();
       try {
-        const line = cart?.lines.find((entry) => entry.id === lineId);
-        if (commerceConfigured && cart) {
-          saveCart(
-            await request({ action: "remove", cartId: cart.id, lineId }),
-          );
-        } else {
-          const lines = (cart?.lines ?? []).filter(
-            (line) => line.id !== lineId,
-          );
-          saveCart(lines.length ? demoCart(lines, cart?.note) : null);
-        }
-        if (recordCommerce && line)
+        const line = cart.lines.find((entry) => entry.id === lineId);
+        saveCart(await request({ action: "remove", cartId: cart.id, lineId }));
+        if (line)
           trackStoreEvent("remove_from_cart", {
             product: line.merchandise.product.handle,
             quantity: line.quantity,
@@ -356,7 +266,7 @@ export function CartProvider({
         setLoading(false);
       }
     },
-    [cart, commerceConfigured, recordCommerce, request, saveCart, startChange],
+    [cart, request, saveCart, startChange],
   );
 
   const savedNote = cart?.note ?? "";
@@ -375,10 +285,11 @@ export function CartProvider({
     startChange();
     const save = (async () => {
       try {
-        const saved =
-          commerceConfigured && !cart.id.startsWith("demo-")
-            ? await request({ action: "note", cartId: cart.id, note: next })
-            : { ...cart, note: next };
+        const saved = await request({
+          action: "note",
+          cartId: cart.id,
+          note: next,
+        });
         saveCart(saved);
         setNoteDraft(null);
         return saved;
@@ -394,22 +305,13 @@ export function CartProvider({
     })();
     pendingNote.current = save;
     return save;
-  }, [
-    cart,
-    commerceConfigured,
-    note,
-    noteChanged,
-    request,
-    saveCart,
-    startChange,
-  ]);
+  }, [cart, note, noteChanged, request, saveCart, startChange]);
 
   const value = useMemo(
     () => ({
       addItem,
       cart,
       clearCart,
-      commerceConfigured,
       drawerOpen,
       error,
       justAdded,
@@ -426,7 +328,6 @@ export function CartProvider({
       addItem,
       cart,
       clearCart,
-      commerceConfigured,
       drawerOpen,
       error,
       justAdded,
