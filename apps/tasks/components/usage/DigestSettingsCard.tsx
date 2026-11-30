@@ -48,7 +48,7 @@ function Detail({
         <MetaLabel as="dt" size="2xs">
           {label}
         </MetaLabel>
-        <dd className="mt-1 text-sm font-semibold leading-relaxed">
+        <dd className="mt-1 text-sm leading-relaxed font-semibold">
           {children}
         </dd>
       </div>
@@ -109,7 +109,7 @@ export function DigestSettingsCard({
         <div className="p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="flex min-w-0 items-start gap-4">
-              <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-black text-xl text-white shadow-sm dark:bg-white dark:text-black sm:flex">
+              <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-black text-xl text-white shadow-sm sm:flex dark:bg-white dark:text-black">
                 <FiSend aria-hidden />
               </span>
               <div className="min-w-0">
@@ -123,7 +123,7 @@ export function DigestSettingsCard({
               </div>
             </div>
             <span
-              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-2xs font-semibold uppercase tracking-caps-tight ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-2xs font-semibold tracking-caps-tight uppercase ${
                 settings.enabled
                   ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
                   : "border-amber-500/30 bg-amber-500/15 text-amber-900 dark:text-amber-100"
@@ -158,7 +158,7 @@ export function DigestSettingsCard({
           </dl>
         </div>
 
-        <div className="border-t border-black/10 bg-black/[0.02] p-5 dark:border-white/10 dark:bg-white/[0.025] sm:p-6">
+        <div className="border-t border-black/10 bg-black/[0.02] p-5 sm:p-6 dark:border-white/10 dark:bg-white/[0.025]">
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             {triggers.route && (
               <Button.Link

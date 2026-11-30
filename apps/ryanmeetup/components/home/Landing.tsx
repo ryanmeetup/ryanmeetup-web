@@ -31,15 +31,15 @@ const Info = () => {
   return (
     <div className="space-y-4 xl:space-y-8">
       <div className="space-y-2">
-        <Heading className="text-5xl title" size="h1">
+        <Heading className="title text-5xl" size="h1">
           If your name is Ryan,
         </Heading>
-        <Heading className="text-3xl title" size="h2">
+        <Heading className="title text-3xl" size="h2">
           you&apos;re in the right place.
         </Heading>
       </div>
 
-      <div className="space-y-4 text-base sm:text-lg text-black/70 dark:text-white/70">
+      <div className="space-y-4 text-base text-black/70 sm:text-lg dark:text-white/70">
         <Text>
           Welcome to the Ryan Meetup — a not-for-profit organization run by
           Ryans, for Ryans, with the ultimate goal of assembling as many Ryans
@@ -53,7 +53,7 @@ const Info = () => {
           One day, we aim to host RyanCon, and break the world record for the{" "}
           <NextLink
             href="https://www.guinnessworldrecords.com/world-records/largest-same-name-gathering-first-name"
-            className="font-medium text-blue-700 dark:text-blue-500 hover:underline"
+            className="font-medium text-blue-700 hover:underline dark:text-blue-500"
           >
             largest same name gathering
           </NextLink>{" "}
@@ -113,14 +113,14 @@ const Overview = (props: { stats: StatItem[] }) => {
   return (
     <div>
       <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-4">
-        <Heading className="text-3xl title order-2 sm:order-1" size="h2">
+        <Heading className="title order-2 text-3xl sm:order-1" size="h2">
           RYAN MEETUP
         </Heading>
-        <div className="order-1 inline-flex items-center rounded-full border border-black/10 bg-black/5 px-3 py-1 text-2xs uppercase tracking-caps-wide text-black/70 dark:border-white/10 dark:bg-white/10 dark:text-white/70 sm:order-2">
+        <div className="order-1 inline-flex items-center rounded-full border border-black/10 bg-black/5 px-3 py-1 text-2xs tracking-caps-wide text-black/70 uppercase sm:order-2 dark:border-white/10 dark:bg-white/10 dark:text-white/70">
           Established 2023
         </div>
       </div>
-      <Text className="mt-2 text-sm uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+      <Text className="mt-2 text-sm tracking-caps-tight text-black/70 uppercase dark:text-white/70">
         What this community has grown into
       </Text>
 
@@ -129,17 +129,17 @@ const Overview = (props: { stats: StatItem[] }) => {
           <NextLink
             key={stat.label}
             href={stat.href}
-            className="rounded-2xl border border-black/10 bg-white/80 px-3 py-4 shadow-sm dark:border-white/10 dark:bg-white/5 flex flex-col items-start gap-3 transition hover:-translate-y-1 hover:shadow-lg hover:bg-black/5 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:focus-visible:ring-white/40"
+            className="flex flex-col items-start gap-3 rounded-2xl border border-black/10 bg-white/80 px-3 py-4 shadow-sm transition hover:-translate-y-1 hover:bg-black/5 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
           >
             <div className="flex w-full items-center gap-3 sm:w-auto">
-              <div className="flex h-12 w-12 md:h-10 md:w-10 lg:w-8 lg:h-8 xl:h-16 xl:w-16 shrink-0 items-center justify-center rounded-2xl border border-black/10 bg-black/5 text-black/70 dark:border-white/10 dark:bg-white/10 dark:text-white/80">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-black/10 bg-black/5 text-black/70 md:h-10 md:w-10 lg:h-8 lg:w-8 xl:h-16 xl:w-16 dark:border-white/10 dark:bg-white/10 dark:text-white/80">
                 <span className="text-4xl">{stat.icon}</span>
               </div>
-              <Heading className="text-2xl md:text-3xl xl:text-4xl font-cooper">
+              <Heading className="font-cooper text-2xl md:text-3xl xl:text-4xl">
                 {stat.value}
               </Heading>
             </div>
-            <Text className="w-full whitespace-nowrap text-left text-sm uppercase tracking-caps-tight text-black/70 dark:text-white/70 sm:w-auto sm:tracking-caps">
+            <Text className="w-full text-left text-sm tracking-caps-tight whitespace-nowrap text-black/70 uppercase sm:w-auto sm:tracking-caps dark:text-white/70">
               {stat.label}
             </Text>
           </NextLink>
@@ -213,17 +213,17 @@ const Highlights = (props: HighlightsProps) => {
                   : "delay-300"
             }`}
           >
-            <div className="flex items-center justify-between gap-3 text-sm xl:text-base font-semibold">
+            <div className="flex items-center justify-between gap-3 text-sm font-semibold xl:text-base">
               <span className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-black text-white dark:border-white/10 dark:bg-white dark:text-black">
                 {item.icon}
               </span>
               {/* Only the title is a label; the link beside it stays sentence case. */}
-              <span className="flex-1 uppercase tracking-caps-tight">
+              <span className="flex-1 tracking-caps-tight uppercase">
                 {item.title}
               </span>
               <NextLink
                 href={item.href}
-                className="hidden xl:inline-flex items-center gap-2 text-xs font-semibold text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
+                className="hidden items-center gap-2 text-xs font-semibold text-black/70 hover:text-black xl:inline-flex dark:text-white/70 dark:hover:text-white"
               >
                 {item.cta}
                 <ArrowRight className="h-3 w-3" />
@@ -288,7 +288,7 @@ const Landing = (props: LandingProps) => {
 
   return (
     <section className="relative overflow-hidden text-black dark:text-white">
-      <div className="relative flex flex-col gap-8 lg:gap-16 lg:grid lg:grid-cols-2 lg:items-center">
+      <div className="relative flex flex-col gap-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
         <div className="order-2 flex flex-col gap-4 lg:order-1">
           <Info />
           <Actions />

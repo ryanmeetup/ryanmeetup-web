@@ -32,7 +32,7 @@ export function ReviewAuthor({
       <div className="min-w-0">
         {label && <Text className="text-xs">{label}</Text>}
         {/* The name is the anchor of the byline, so it keeps full contrast; label and detail stay secondary. */}
-        <p className="text-sm font-semibold text-black wrap-anywhere dark:text-white">
+        <p className="text-sm font-semibold wrap-anywhere text-black dark:text-white">
           {name}
         </p>
         {detail && <Text className="text-xs">{detail}</Text>}
@@ -72,7 +72,7 @@ export function ReviewContent({
           {title}
         </Heading>
       )}
-      <Text className={`whitespace-pre-wrap wrap-anywhere ${bodyClassName}`}>
+      <Text className={`wrap-anywhere whitespace-pre-wrap ${bodyClassName}`}>
         {body}
       </Text>
     </div>
@@ -106,7 +106,7 @@ export function RyanMeetupAvatar({ className = "" }: { className?: string }) {
 export function OfficialReplyBadge({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-black py-0.5 pl-1.5 pr-2 text-xs font-semibold text-white dark:bg-white dark:text-black ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full bg-black py-0.5 pr-2 pl-1.5 text-xs font-semibold whitespace-nowrap text-white dark:bg-white dark:text-black ${className}`}
     >
       <HiMiniCheckBadge aria-hidden className="size-4 shrink-0" />
       Official reply
@@ -148,7 +148,7 @@ export function ReviewReplyContent({
           </div>
         </div>
         {body !== undefined && (
-          <Text className="whitespace-pre-wrap text-sm wrap-anywhere">
+          <Text className="text-sm wrap-anywhere whitespace-pre-wrap">
             {body}
           </Text>
         )}
@@ -173,7 +173,7 @@ export function ReviewReplyContent({
         {actions ?? metadata}
       </div>
       {body !== undefined && (
-        <Text className="whitespace-pre-wrap text-sm wrap-anywhere">
+        <Text className="text-sm wrap-anywhere whitespace-pre-wrap">
           {body}
         </Text>
       )}

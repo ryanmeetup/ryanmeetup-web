@@ -62,7 +62,7 @@ export default async function PoliciesPage() {
                   <Card size="none" hover className="h-full">
                     <Link
                       href={`/policies/${policy.handle}`}
-                      className="group flex h-full flex-col gap-3 rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/40 sm:p-6 dark:focus-visible:ring-white/40"
+                      className="group flex h-full flex-col gap-3 rounded-2xl p-5 focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none focus-visible:ring-inset sm:p-6 dark:focus-visible:ring-white/40"
                     >
                       {/* The date Shopify's copy opens with, pulled out as the card's header row. */}
                       {lastUpdated && (

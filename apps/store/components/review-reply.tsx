@@ -11,7 +11,7 @@ export function ReviewReply({ reply }: { reply: PublicReviewReply }) {
       className="mt-4"
       metadata={
         <time
-          className="whitespace-nowrap text-xs text-black/70 dark:text-white/70"
+          className="text-xs whitespace-nowrap text-black/70 dark:text-white/70"
           dateTime={reply.publishedAt}
         >
           {new Date(reply.publishedAt).toLocaleDateString("en-US", {

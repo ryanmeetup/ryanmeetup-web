@@ -241,7 +241,7 @@ function CollapsibleCollection({
     <section
       aria-labelledby={id}
       id={grouping ? collection?.handle : undefined}
-      className={`border-t border-black/10 pt-6 first:border-t-0 first:pt-0 dark:border-white/10${grouping ? " scroll-mt-24" : ""}`}
+      className={`border-t border-black/10 pt-6 first:border-t-0 first:pt-0 dark:border-white/10${grouping ? "scroll-mt-24" : ""}`}
     >
       <Heading
         size="h2"
@@ -261,7 +261,7 @@ function CollapsibleCollection({
               expanded: !open,
             });
           }}
-          className="grid min-h-11 w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 sm:gap-4 dark:focus-visible:ring-white/40"
+          className="grid min-h-11 w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-lg text-left focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none sm:gap-4 dark:focus-visible:ring-white/40"
         >
           <span id={id} className="min-w-0">
             {collection
@@ -272,7 +272,7 @@ function CollapsibleCollection({
           </span>
           <span
             id={`${id}-count`}
-            className="whitespace-nowrap font-sans text-xs font-semibold tracking-normal text-black/70 dark:text-white/70"
+            className="font-sans text-xs font-semibold tracking-normal whitespace-nowrap text-black/70 dark:text-white/70"
           >
             {products.length} item{products.length === 1 ? "" : "s"}
           </span>

@@ -6,7 +6,7 @@ const Moments = () => {
   return (
     <section className="space-y-6">
       <div className="text-center">
-        <Heading className="text-4xl title" size="h2">
+        <Heading className="title text-4xl" size="h2">
           Moments from the Ryan Meetup
         </Heading>
         <Text className="mt-2 text-base text-black/70 dark:text-white/70">
@@ -16,7 +16,7 @@ const Moments = () => {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {gallery.map((photo, index) => (
           <Card key={index} variant="soft" size="sm" hover>
-            <div className="relative aspect-[3/2] w-full max-h-[420px] overflow-hidden rounded-2xl">
+            <div className="relative aspect-[3/2] max-h-[420px] w-full overflow-hidden rounded-2xl">
               <NextImage
                 src={photo.imageUrl}
                 fill
@@ -29,7 +29,7 @@ const Moments = () => {
                   (max-width: 1536px) 100vw"
               />
             </div>
-            <Text className="text-center mt-3 text-sm uppercase tracking-caps text-black/70 dark:text-white/70">
+            <Text className="mt-3 text-center text-sm tracking-caps text-black/70 uppercase dark:text-white/70">
               {photo.title}
             </Text>
           </Card>

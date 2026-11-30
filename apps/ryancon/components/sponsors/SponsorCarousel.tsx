@@ -16,7 +16,7 @@ const SponsorCarousel = ({ sponsors }: { sponsors: Sponsor[] }) => {
   const topRow = logos.filter((_, index) => index % 2 === 0);
   const bottomRow = logos.filter((_, index) => index % 2 === 1);
   return (
-    <div className="-mb-8 -mt-4">
+    <div className="-mt-4 -mb-8">
       <SponsorLogoMarquee
         sponsors={topRow}
         itemClassName="mx-4 h-[120px] w-[10.5rem] sm:mx-6 sm:h-[168px] sm:w-[16.5rem]"

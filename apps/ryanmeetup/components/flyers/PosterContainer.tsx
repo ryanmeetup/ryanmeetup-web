@@ -47,7 +47,7 @@ const PosterContainer = (props: PosterContainerProps) => {
         </Button>
       )}
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-6">
+      <div className="grid gap-x-6 gap-y-6 md:grid-cols-2 lg:grid-cols-3">
         {variant === "normal" &&
           flyers.map((flyer, index) => (
             <Poster key={index} title={flyer.title} src={flyer.src} />

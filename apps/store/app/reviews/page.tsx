@@ -36,7 +36,7 @@ function Notice({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-black/20 p-8 text-center dark:border-white/20 sm:p-10">
+    <div className="rounded-2xl border border-dashed border-black/20 p-8 text-center sm:p-10 dark:border-white/20">
       <Heading size="h2" className="text-xl">
         {title}
       </Heading>
@@ -53,7 +53,7 @@ function ShopRating({ summary }: { summary: ReviewSummary }) {
     <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-black/70 dark:text-white/70">
       <span aria-hidden className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <RatingStars rating={Number(average)} className="text-base" />
-        <span className="font-semibold tabular-nums text-black dark:text-white">
+        <span className="font-semibold text-black tabular-nums dark:text-white">
           {average} out of 5
         </span>
         <span>from {reviews} across the shop</span>

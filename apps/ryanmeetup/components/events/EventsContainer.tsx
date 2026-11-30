@@ -72,7 +72,7 @@ const EventsContainer = (props: EventsContainerProps) => {
   const renderEmptyUpcomingBanner = () => (
     <div id={upcomingSectionId} className="mb-8 scroll-mt-24">
       <Heading
-        className="mb-4 text-center text-3xl title lg:text-4xl lg:text-left"
+        className="title mb-4 text-center text-3xl lg:text-left lg:text-4xl"
         size="h2"
       >
         Upcoming Events

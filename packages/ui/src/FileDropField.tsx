@@ -201,7 +201,7 @@ export function FileDropField(props: FileDropFieldProps) {
         ) : (
           <FiUploadCloud aria-hidden className="text-2xl" />
         )}
-        <span id={`${id}-status`} className="min-w-0 max-w-full space-y-1">
+        <span id={`${id}-status`} className="max-w-full min-w-0 space-y-1">
           {selected.length ? (
             <>
               <span className="block truncate font-semibold">

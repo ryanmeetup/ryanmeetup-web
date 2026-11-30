@@ -73,7 +73,7 @@ export function InstanceBanner() {
               // to open in a new tab.
               target={segment.href.startsWith("mailto:") ? undefined : "_blank"}
               rel="noreferrer"
-              className="font-semibold underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              className="font-semibold underline underline-offset-2 hover:no-underline focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
             >
               {segment.value}
             </a>

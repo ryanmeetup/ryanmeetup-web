@@ -25,7 +25,7 @@ export function AccentEmailPreview({
         <div className="overflow-hidden rounded-md border border-[#cfd3d1] bg-white">
           <div style={{ borderTop: `4px solid ${accentColor}` }} />
           <div className="border-b border-[#d9dcda] px-3 py-2.5">
-            <p className="truncate font-cooper text-[11px] uppercase leading-none text-[#111827]">
+            <p className="truncate font-cooper text-[11px] leading-none text-[#111827] uppercase">
               {wordmark}
             </p>
             <p className="mt-2 font-cooper text-[13px] leading-none text-[#111827]">

@@ -28,13 +28,13 @@ const AboutPage = () => {
           className={`relative mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-6 py-20 text-center ${sitePaddingX}`}
         >
           <Heading
-            className="text-4xl sm:text-5xl lg:text-6xl title lg:whitespace-nowrap"
+            className="title text-4xl sm:text-5xl lg:text-6xl lg:whitespace-nowrap"
             size="h1"
           >
             Welcome to the Ryan Meetup.
           </Heading>
 
-          <Text className="max-w-3xl text-lg sm:text-xl text-white">
+          <Text className="max-w-3xl text-lg text-white sm:text-xl">
             A non-profit organization dedicated to one goal: gathering as many
             Ryans as possible.
           </Text>

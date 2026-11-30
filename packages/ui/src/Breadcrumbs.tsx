@@ -73,16 +73,16 @@ const Breadcrumbs = ({
                   aria-current={current ? "page" : undefined}
                   className={
                     compact
-                      ? "group inline-flex min-w-0 items-center gap-1.5 rounded text-sm font-semibold text-black/70 hover:text-black hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
-                      : "group flex min-w-0 items-center timing hover:scale-102 hover:underline"
+                      ? "group inline-flex min-w-0 items-center gap-1.5 rounded text-sm font-semibold text-black/70 hover:text-black hover:underline focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
+                      : "group timing flex min-w-0 items-center hover:scale-102 hover:underline"
                   }
                 >
                   {crumb.icon}
                   <span
                     className={
                       compact
-                        ? "whitespace-nowrap tracking-wide"
-                        : "whitespace-nowrap tracking-wide text-black/70 group-hover:text-black dark:text-white/70 dark:group-hover:text-white"
+                        ? "tracking-wide whitespace-nowrap"
+                        : "tracking-wide whitespace-nowrap text-black/70 group-hover:text-black dark:text-white/70 dark:group-hover:text-white"
                     }
                   >
                     {crumb.title}

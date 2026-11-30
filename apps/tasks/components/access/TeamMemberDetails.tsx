@@ -62,7 +62,7 @@ export function TeamAccountStatus({
       >
         <span
           tabIndex={0}
-          className={`inline-flex cursor-help items-center gap-1.5 rounded-full px-2 py-1 font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/30 ${compact ? "shrink-0 text-xs" : ""} ${
+          className={`inline-flex cursor-help items-center gap-1.5 rounded-full px-2 py-1 font-semibold focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:focus-visible:ring-white/30 ${compact ? "shrink-0 text-xs" : ""} ${
             active
               ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
               : "bg-amber-500/10 text-amber-700 dark:text-amber-300"
@@ -91,7 +91,7 @@ export function TeamTaskStats({
         <div
           className={`flex flex-col rounded-lg bg-blue-500/[0.08] px-2 text-blue-700 dark:text-blue-300 ${compact ? "py-2" : "py-1.5"}`}
         >
-          <dt className="order-2 text-2xs font-semibold uppercase tracking-caps-tight opacity-75">
+          <dt className="order-2 text-2xs font-semibold tracking-caps-tight uppercase opacity-75">
             Open
           </dt>
           <dd className="order-1 font-semibold">
@@ -101,7 +101,7 @@ export function TeamTaskStats({
         <div
           className={`flex flex-col rounded-lg bg-emerald-500/[0.08] px-2 text-emerald-700 dark:text-emerald-300 ${compact ? "py-2" : "py-1.5"}`}
         >
-          <dt className="order-2 text-2xs font-semibold uppercase tracking-caps-tight opacity-75">
+          <dt className="order-2 text-2xs font-semibold tracking-caps-tight uppercase opacity-75">
             Done
           </dt>
           <dd className="order-1 font-semibold">
@@ -111,7 +111,7 @@ export function TeamTaskStats({
         <div
           className={`flex flex-col rounded-lg bg-amber-500/[0.08] px-2 text-amber-700 dark:text-amber-300 ${compact ? "py-2" : "py-1.5"}`}
         >
-          <dt className="order-2 text-2xs font-semibold uppercase tracking-caps-tight opacity-75">
+          <dt className="order-2 text-2xs font-semibold tracking-caps-tight uppercase opacity-75">
             Reported
           </dt>
           <dd className="order-1 font-semibold">{metadata?.reported ?? 0}</dd>
@@ -157,15 +157,15 @@ export function TeamAccessGroups({
             <li key={group.id}>
               <Link
                 href={adminAccessGroupPath(accessGroupSlug(group.name))}
-                className="inline-flex rounded-md transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:hover:brightness-125 dark:focus-visible:ring-white/30"
+                className="inline-flex rounded-md transition hover:brightness-95 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:hover:brightness-125 dark:focus-visible:ring-white/30"
               >
                 <Pill
                   variant="code"
                   size="md"
                   className={
                     group.kind === "tier"
-                      ? "rounded-md border-violet-500/30 ring-1 ring-inset ring-violet-500/15"
-                      : "rounded-full border-sky-500/30 ring-1 ring-inset ring-sky-500/15"
+                      ? "rounded-md border-violet-500/30 ring-1 ring-violet-500/15 ring-inset"
+                      : "rounded-full border-sky-500/30 ring-1 ring-sky-500/15 ring-inset"
                   }
                   style={{
                     backgroundColor: `${group.color}14`,

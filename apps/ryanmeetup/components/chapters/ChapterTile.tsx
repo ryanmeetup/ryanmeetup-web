@@ -19,14 +19,14 @@ const ChapterTile = (props: ChapterTileProps) => {
 
   return (
     <NextLink href={`/chapters/${slug}`} className="group">
-      <div className="border flex flex-col relative overflow-hidden items-center justify-center rounded-2xl h-52 timing border-black/15 bg-amber-50/80 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:border-black/30 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/40 sm:h-72">
+      <div className="timing relative flex h-52 flex-col items-center justify-center overflow-hidden rounded-2xl border border-black/15 bg-amber-50/80 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:border-black/30 sm:h-72 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/40">
         {showBanner && (
-          <div className="absolute top-6 -left-[62px] lg:top-12 lg:-left-[40px] -rotate-45 z-10">
+          <div className="absolute top-6 -left-[62px] z-10 -rotate-45 lg:top-12 lg:-left-[40px]">
             <UpcomingEventRibbon />
           </div>
         )}
-        <div className="relative w-full flex items-center justify-center rounded-2xl h-56 overflow-hidden bg-center sm:h-80">
-          <div className="w-full h-full brightness-30 transition group-hover:brightness-50">
+        <div className="relative flex h-56 w-full items-center justify-center overflow-hidden rounded-2xl bg-center sm:h-80">
+          <div className="h-full w-full brightness-30 transition group-hover:brightness-50">
             <NextImage
               src={
                 convertImageUrl(coverImage) ?? "/group-photos/ryanroundup.png"
@@ -36,11 +36,11 @@ const ChapterTile = (props: ChapterTileProps) => {
               style={{ objectFit: "cover" }}
             />
           </div>
-          <div className="absolute w-full inset-x-0 text-white text-xs text-center leading-4 flex items-center justify-center flex-col sm:px-8 xl:px-6">
-            <Heading className="text-lg sm:text-3xl text-white" size="h2">
+          <div className="absolute inset-x-0 flex w-full flex-col items-center justify-center text-center text-xs leading-4 text-white sm:px-8 xl:px-6">
+            <Heading className="text-lg text-white sm:text-3xl" size="h2">
               {city}
             </Heading>
-            <Heading className="text-base sm:text-xl text-white" size="h3">
+            <Heading className="text-base text-white sm:text-xl" size="h3">
               {state}
             </Heading>
           </div>

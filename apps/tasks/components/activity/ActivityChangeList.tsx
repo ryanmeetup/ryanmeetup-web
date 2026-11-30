@@ -25,7 +25,7 @@ export function StatusLabel({
   status: Pick<Status, "name" | "color">;
 }) {
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold">
+    <span className="inline-flex items-center gap-1.5 font-semibold whitespace-nowrap">
       <span
         aria-hidden
         className="h-2.5 w-2.5 shrink-0 rounded-full"

@@ -230,7 +230,7 @@ export function QuickAdd({
         {({ close }) => (
           <>
             {/* Gap, not space-y: a compact DropdownSelect renders as `display: contents`. */}
-            <div className="flex flex-col gap-2 pb-1 pt-1.5">
+            <div className="flex flex-col gap-2 pt-1.5 pb-1">
               <p className={`px-2 ${labelClasses}`}>Add to cart</p>
               {designOptions.length > 0 && (
                 <DropdownSelect

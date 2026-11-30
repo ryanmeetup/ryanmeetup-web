@@ -26,7 +26,7 @@ const steps = [
 const BenefitsSection = () => (
   <section className="space-y-6" aria-labelledby="get-involved-heading">
     <div className="space-y-2">
-      <Heading id="get-involved-heading" className="text-4xl title" size="h2">
+      <Heading id="get-involved-heading" className="title text-4xl" size="h2">
         Get involved
       </Heading>
       <Text className="text-base text-black/70 dark:text-white/70">
@@ -39,7 +39,7 @@ const BenefitsSection = () => (
         <li key={step.href}>
           <NextLink
             href={step.href}
-            className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:focus-visible:ring-white/40"
+            className="group block h-full rounded-2xl focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:focus-visible:ring-white/40"
           >
             <Card
               variant="soft"
@@ -48,7 +48,7 @@ const BenefitsSection = () => (
               className="flex h-full flex-col gap-2"
             >
               <Heading
-                className="flex items-center justify-between gap-3 text-2xl title"
+                className="title flex items-center justify-between gap-3 text-2xl"
                 size="h3"
               >
                 {step.title}

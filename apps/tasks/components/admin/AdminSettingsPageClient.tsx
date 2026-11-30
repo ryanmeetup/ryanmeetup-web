@@ -75,7 +75,7 @@ function SettingsCard({
           <Heading size="h2" className="flex items-center gap-3 text-xl">
             {title}
             {customized > 0 && (
-              <span className="rounded-full bg-black/10 px-2.5 py-1 font-sans text-2xs font-semibold leading-none tracking-normal text-black/70 dark:bg-white/10 dark:text-white/70">
+              <span className="rounded-full bg-black/10 px-2.5 py-1 font-sans text-2xs leading-none font-semibold tracking-normal text-black/70 dark:bg-white/10 dark:text-white/70">
                 {customized} customized
               </span>
             )}
@@ -281,7 +281,7 @@ export function AdminSettingsPageClient({
 
         <Link
           href="/admin"
-          className="group flex items-center justify-between gap-3 rounded-2xl border border-black/10 p-5 transition hover:border-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:hover:border-white/25 dark:focus-visible:ring-white/40"
+          className="group flex items-center justify-between gap-3 rounded-2xl border border-black/10 p-5 transition hover:border-black/25 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:hover:border-white/25 dark:focus-visible:ring-white/40"
         >
           <span className="min-w-0">
             <span className="block text-sm font-semibold">Integrations</span>

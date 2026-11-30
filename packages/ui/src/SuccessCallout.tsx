@@ -40,7 +40,7 @@ export function SuccessCallout({
           type="button"
           aria-label={dismissLabel}
           onClick={onDismiss}
-          className="-my-1 -mr-2 inline-flex size-8 shrink-0 items-center justify-center rounded-md text-current opacity-75 transition hover:bg-emerald-500/15 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+          className="-my-1 -mr-2 inline-flex size-8 shrink-0 items-center justify-center rounded-md text-current opacity-75 transition hover:bg-emerald-500/15 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none"
         >
           <FiX aria-hidden className="text-lg" />
         </button>

@@ -187,21 +187,21 @@ export function AccountMenu({ accountUrl }: { accountUrl: string | null }) {
         <DropdownMenuButton
           unstyled
           aria-label={label}
-          className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white/70 shadow-sm transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/15 dark:focus-visible:ring-white/40"
+          className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white/70 shadow-sm transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/15 dark:focus-visible:ring-white/40"
         >
           <FiUser aria-hidden className="text-base" />
           {/* Signed in is also said in the button's name; the dot is only a glanceable echo. */}
           {signedIn && (
             <span
               aria-hidden
-              className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-black"
+              className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-black"
             />
           )}
         </DropdownMenuButton>
       </Tooltip>
       <DropdownMenuItems className="w-64">
         {signedIn && (
-          <div className="px-3 pb-1 pt-2">
+          <div className="px-3 pt-2 pb-1">
             <p className="text-xs text-black/70 dark:text-white/70">
               Signed in as
             </p>

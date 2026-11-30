@@ -116,8 +116,8 @@ const ContributePage = async () => {
 
   return (
     <Layout>
-      <section className="space-y-4 text-center mb-8">
-        <Heading className="text-4xl title sm:text-5xl lg:text-6xl" size="h1">
+      <section className="mb-8 space-y-4 text-center">
+        <Heading className="title text-4xl sm:text-5xl lg:text-6xl" size="h1">
           Contribute to the Ryan Meetup
         </Heading>
         <Text className="text-lg text-black/70 dark:text-white/70">
@@ -131,7 +131,7 @@ const ContributePage = async () => {
 
       <Card variant="soft" size="lg" className="shadow-drop lg:p-10">
         <div className="space-y-4">
-          <Heading className="text-3xl title sm:text-4xl" size="h2">
+          <Heading className="title text-3xl sm:text-4xl" size="h2">
             Team & Skills
           </Heading>
           <Text className="text-base text-black/70 dark:text-white/70">
@@ -144,7 +144,7 @@ const ContributePage = async () => {
             <Card key={role.title} variant="solid" size="md" hover>
               <div className="flex items-center gap-3">
                 <IconBadge>{role.icon}</IconBadge>
-                <Text className="text-sm uppercase tracking-caps-wide text-black/70 dark:text-white/70">
+                <Text className="text-sm tracking-caps-wide text-black/70 uppercase dark:text-white/70">
                   {role.title} Ryan
                 </Text>
               </div>
@@ -169,7 +169,7 @@ const ContributePage = async () => {
 
       <Card variant="soft" size="lg" className="shadow-drop lg:p-10">
         <div className="space-y-6">
-          <Heading className="text-3xl title sm:text-4xl" size="h2">
+          <Heading className="title text-3xl sm:text-4xl" size="h2">
             Ways to Contribute
           </Heading>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -177,7 +177,7 @@ const ContributePage = async () => {
               <Card key={item.title} variant="solid" size="md" hover>
                 <div className="flex items-center gap-3">
                   <IconBadge>{item.icon}</IconBadge>
-                  <Text className="text-sm uppercase tracking-caps-wide text-black/70 dark:text-white/70">
+                  <Text className="text-sm tracking-caps-wide text-black/70 uppercase dark:text-white/70">
                     {item.title}
                   </Text>
                 </div>

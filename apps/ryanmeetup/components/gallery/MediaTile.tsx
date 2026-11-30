@@ -21,9 +21,9 @@ const MediaTile = (props: MediaTileProps) => {
 
   return (
     <NextLink href={photoUrl} className="group">
-      <div className="border flex flex-col items-center justify-center rounded-2xl h-full timing border-black/15 bg-amber-50/80 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:border-black/30 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/40">
-        <div className="relative w-full flex items-center justify-center rounded-2xl h-80 overflow-hidden bg-center">
-          <div className="w-full h-full brightness-30 transition group-hover:brightness-50">
+      <div className="timing flex h-full flex-col items-center justify-center rounded-2xl border border-black/15 bg-amber-50/80 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:border-black/30 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/40">
+        <div className="relative flex h-80 w-full items-center justify-center overflow-hidden rounded-2xl bg-center">
+          <div className="h-full w-full brightness-30 transition group-hover:brightness-50">
             <NextImage
               src={convertImageUrl(bgImage) ?? "/trophy.png"}
               alt={title}
@@ -31,7 +31,7 @@ const MediaTile = (props: MediaTileProps) => {
               style={{ objectFit: "cover" }}
             />
           </div>
-          <div className="absolute w-full inset-x-0 text-white text-xs text-center leading-4 flex items-center justify-center flex-col px-8">
+          <div className="absolute inset-x-0 flex w-full flex-col items-center justify-center px-8 text-center text-xs leading-4 text-white">
             <Heading className="text-4xl text-white" size="h2">
               {title}
             </Heading>

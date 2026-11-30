@@ -113,12 +113,12 @@ export function SiteFooter({
           <div className="flex flex-col items-center gap-1 sm:items-start">
             <Link
               href={homeHref}
-              className={`rounded-sm font-cooper text-lg uppercase leading-none tracking-wide text-black dark:text-white ${focusRing}`}
+              className={`rounded-sm font-cooper text-lg leading-none tracking-wide text-black uppercase dark:text-white ${focusRing}`}
             >
               {wordmark ?? title}
             </Link>
             {subtitle && (
-              <p className="text-2xs font-semibold uppercase tracking-caps-wide">
+              <p className="text-2xs font-semibold tracking-caps-wide uppercase">
                 {subtitle}
               </p>
             )}
@@ -138,7 +138,7 @@ export function SiteFooter({
                   >
                     <h2
                       id={headingId}
-                      className="text-2xs font-semibold uppercase tracking-caps-wide"
+                      className="text-2xs font-semibold tracking-caps-wide uppercase"
                     >
                       {section.href ? (
                         <Link
@@ -179,7 +179,7 @@ export function SiteFooter({
               {socialLabel && (
                 <h2
                   id="footer-social"
-                  className="text-2xs font-semibold uppercase tracking-caps-wide"
+                  className="text-2xs font-semibold tracking-caps-wide uppercase"
                 >
                   {socialLabel}
                 </h2>
@@ -258,7 +258,7 @@ export function SiteFooter({
               >
                 <h2
                   id={`footer-${section.title.toLowerCase().replaceAll(" ", "-")}`}
-                  className="mb-4 text-xs font-semibold uppercase tracking-caps-wide text-black/70 dark:text-white/70"
+                  className="mb-4 text-xs font-semibold tracking-caps-wide text-black/70 uppercase dark:text-white/70"
                 >
                   {section.href ? (
                     <Link
@@ -295,7 +295,7 @@ export function SiteFooter({
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         {credit && (
-          <span className="text-sm text-black/70 dark:text-white/70 sm:text-center">
+          <span className="text-sm text-black/70 sm:text-center dark:text-white/70">
             <FooterCredit credit={credit} />
           </span>
         )}
@@ -305,7 +305,7 @@ export function SiteFooter({
             {socialLabel && (
               <h2
                 id="footer-social"
-                className="text-xs font-semibold uppercase tracking-caps-wide text-black/70 dark:text-white/70"
+                className="text-xs font-semibold tracking-caps-wide text-black/70 uppercase dark:text-white/70"
               >
                 {socialLabel}
               </h2>

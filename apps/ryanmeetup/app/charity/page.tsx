@@ -46,14 +46,14 @@ const CharityPage = async () => {
 
       <Divider />
 
-      <Heading size="h1" className="text-4xl text-center title">
+      <Heading size="h1" className="title text-center text-4xl">
         Our fundraising partners
       </Heading>
-      <Text className="mt-3 text-base text-center text-black/70 dark:text-white/70 mb-8">
+      <Text className="mt-3 mb-8 text-center text-base text-black/70 dark:text-white/70">
         The organizations we have rallied behind with Ryan Meetup donations.
       </Text>
 
-      <section className="px-6 pb-20 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <section className="grid grid-cols-1 gap-4 px-6 pb-20 md:grid-cols-2 xl:grid-cols-3">
         {donations.map((donation) => (
           <Donation
             key={donation.title as string}

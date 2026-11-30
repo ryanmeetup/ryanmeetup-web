@@ -58,12 +58,12 @@ const DonateOptionCard = (props: DonateOptionCardProps) => {
       {valueHref ? (
         <NextLink
           href={valueHref}
-          className="mt-2 inline-flex text-base lg:text-lg font-semibold text-blue-700 hover:underline dark:text-blue-500"
+          className="mt-2 inline-flex text-base font-semibold text-blue-700 hover:underline lg:text-lg dark:text-blue-500"
         >
           {value}
         </NextLink>
       ) : (
-        <Text className="mt-2 text-base lg:text-lg font-semibold text-blue-700 dark:text-blue-500">
+        <Text className="mt-2 text-base font-semibold text-blue-700 lg:text-lg dark:text-blue-500">
           {value}
         </Text>
       )}
@@ -119,7 +119,7 @@ const DonatePage = async () => {
     <Layout className="space-y-10">
       <section className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
         <div className="order-2 space-y-6 lg:order-1">
-          <Heading className="text-4xl title sm:text-5xl lg:text-6xl" size="h1">
+          <Heading className="title text-4xl sm:text-5xl lg:text-6xl" size="h1">
             Help power the next Ryan Meetup.
           </Heading>
 
@@ -142,7 +142,7 @@ const DonatePage = async () => {
           </Text>
 
           <Card variant="soft" size="md">
-            <Text className="text-sm font-semibold uppercase tracking-caps text-black/80 dark:text-white/80">
+            <Text className="text-sm font-semibold tracking-caps text-black/80 uppercase dark:text-white/80">
               Prefer merch instead?
             </Text>
             <Text className="mt-3 text-sm text-black/70 dark:text-white/70">
@@ -155,13 +155,13 @@ const DonatePage = async () => {
               size="sm"
               fullWidth
               className="mt-4"
-              leftIcon={<Shirt className="w-4 h-4" />}
+              leftIcon={<Shirt className="h-4 w-4" />}
             >
               Shop merch
             </Button.Link>
           </Card>
           <Card variant="soft" size="md">
-            <Text className="text-sm font-semibold uppercase tracking-caps text-black/80 dark:text-white/80">
+            <Text className="text-sm font-semibold tracking-caps text-black/80 uppercase dark:text-white/80">
               Where does all the money go?
             </Text>
             <Text className="mt-3 text-sm text-black/70 dark:text-white/70">
@@ -190,7 +190,7 @@ const DonatePage = async () => {
           </Card>
 
           <Card variant="soft" size="md">
-            <Text className="text-sm font-semibold uppercase tracking-caps text-black/80 dark:text-white/80">
+            <Text className="text-sm font-semibold tracking-caps text-black/80 uppercase dark:text-white/80">
               What kinds of things does Ryan Meetup spend money on?
             </Text>
             <Text className="mt-3 text-sm text-black/70 dark:text-white/70">
@@ -210,19 +210,19 @@ const DonatePage = async () => {
           </Card>
         </div>
 
-        <div className="order-1 space-y-4 lg:order-2 lg:sticky lg:top-24">
+        <div className="order-1 space-y-4 lg:sticky lg:top-24 lg:order-2">
           <div className="flex items-center justify-center sm:justify-between sm:text-left">
             <Heading
-              className="text-2xl title text-center sm:text-3xl"
+              className="title text-center text-2xl sm:text-3xl"
               size="h2"
             >
               Two easy ways to donate
             </Heading>
-            <Text className="hidden text-xs font-semibold uppercase tracking-caps-wide text-black/70 dark:text-white/70 sm:inline-block">
+            <Text className="hidden text-xs font-semibold tracking-caps-wide text-black/70 uppercase sm:inline-block dark:text-white/70">
               2 options
             </Text>
           </div>
-          <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
             <DonateOptionCard
               method="Zelle"
               value="theryanmeetup@gmail.com"

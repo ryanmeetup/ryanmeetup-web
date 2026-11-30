@@ -139,7 +139,7 @@ const BaseballPage = async () => {
         <TeamLogoMarquee teams={teams} />
       </div>
 
-      <div className={`space-y-12 pb-8 pt-12 ${sitePaddingX}`}>
+      <div className={`space-y-12 pt-12 pb-8 ${sitePaddingX}`}>
         {teams.length > 0 ? (
           <TeamFinder teams={teams} />
         ) : (

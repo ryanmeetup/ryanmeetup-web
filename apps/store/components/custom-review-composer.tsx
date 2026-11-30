@@ -129,7 +129,7 @@ function ReviewPage({
       </div>
       <Card size="lg">
         <div className="space-y-5">{children}</div>
-        <div className="mt-6 flex flex-col gap-3 border-t border-black/10 pt-5 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
           {supportingActions && (
             <div className="flex flex-wrap items-center gap-2">
               {supportingActions}
@@ -292,7 +292,7 @@ export function CustomReviewComposer({
         />
       )}
       <div className="min-w-0 space-y-1">
-        <Text className="wrap-anywhere font-semibold">{product.title}</Text>
+        <Text className="font-semibold wrap-anywhere">{product.title}</Text>
         {note}
       </div>
     </div>

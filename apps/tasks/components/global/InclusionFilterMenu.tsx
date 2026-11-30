@@ -120,7 +120,7 @@ export function InclusionFilterMenu({
                   <MetaLabel
                     as="div"
                     size="2xs"
-                    className="mb-1 mt-2 flex items-center gap-2 border-b border-black/10 px-2 pb-2 first:mt-0 dark:border-white/10"
+                    className="mt-2 mb-1 flex items-center gap-2 border-b border-black/10 px-2 pb-2 first:mt-0 dark:border-white/10"
                   >
                     {option.group?.icon}
                     {option.group?.color && (
@@ -150,7 +150,7 @@ export function InclusionFilterMenu({
                     aria-label={`${included.has(option.value) ? "Stop including" : "Include"} ${accessibleLabel}`}
                     aria-pressed={included.has(option.value)}
                     onClick={() => include(option.value)}
-                    className="grid h-8 w-16 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 aria-pressed:border-emerald-500/30 aria-pressed:bg-emerald-500/15 aria-pressed:text-emerald-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-emerald-300"
+                    className="grid h-8 w-16 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:border-emerald-500/30 aria-pressed:bg-emerald-500/15 aria-pressed:text-emerald-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-emerald-300"
                   >
                     {included.has(option.value) ? <FiCheck /> : <FiPlus />}
                   </button>
@@ -159,7 +159,7 @@ export function InclusionFilterMenu({
                     aria-label={`${excluded.has(option.value) ? "Stop excluding" : "Exclude"} ${accessibleLabel}`}
                     aria-pressed={excluded.has(option.value)}
                     onClick={() => exclude(option.value)}
-                    className="grid h-8 w-16 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 aria-pressed:border-red-500/30 aria-pressed:bg-red-500/15 aria-pressed:text-red-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-red-300"
+                    className="grid h-8 w-16 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:border-red-500/30 aria-pressed:bg-red-500/15 aria-pressed:text-red-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-red-300"
                   >
                     <FiMinus />
                   </button>

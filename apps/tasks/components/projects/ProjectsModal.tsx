@@ -676,7 +676,7 @@ export function ProjectsModal({
           project.description || (project.links ?? []).length ? (
             <div className="min-w-0">
               {project.description && (
-                <p className="break-words text-body text-black/70 dark:text-white/70">
+                <p className="text-body break-words text-black/70 dark:text-white/70">
                   {project.description}
                 </p>
               )}
@@ -712,7 +712,7 @@ export function ProjectsModal({
       >
         <div className="w-full min-w-0 py-1 sm:flex-1">
           <ManagementCardTitle>
-            <span className="inline-flex min-w-0 max-w-full items-center gap-2">
+            <span className="inline-flex max-w-full min-w-0 items-center gap-2">
               <span className="min-w-0 truncate">{project.name}</span>
               <Tooltip
                 content={`${taskCount} ${taskCount === 1 ? "task" : "tasks"} in this project`}
@@ -935,7 +935,7 @@ export function ProjectsModal({
                   can view or change it.
                 </p>
               )}
-              <div className="sticky top-0 z-20 -mx-1 mb-4 grid gap-3 bg-white px-1 pb-3 dark:bg-[#181818] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+              <div className="sticky top-0 z-20 -mx-1 mb-4 grid gap-3 bg-white px-1 pb-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end dark:bg-[#181818]">
                 <SearchInput
                   label="Search projects"
                   name="project-search"
@@ -1007,9 +1007,9 @@ export function ProjectsModal({
                             !event.currentTarget.open,
                           )
                         }
-                        className="details-reveal group min-w-0"
+                        className="group details-reveal min-w-0"
                       >
-                        <summary className="flex cursor-pointer list-none items-center gap-2 border-b border-black/10 pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:border-white/10 dark:focus-visible:ring-white/30 [&::-webkit-details-marker]:hidden">
+                        <summary className="flex cursor-pointer list-none items-center gap-2 border-b border-black/10 pb-2 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:border-white/10 dark:focus-visible:ring-white/30 [&::-webkit-details-marker]:hidden">
                           <span
                             aria-hidden
                             className="h-2 w-2 shrink-0 rounded-full"

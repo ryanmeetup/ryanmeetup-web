@@ -204,7 +204,7 @@ export function CalendarRecurrenceFields({
                       aria-pressed={selected}
                       disabled={disabled}
                       onClick={() => toggleWeekday(weekday)}
-                      className={`h-9 w-9 rounded-full text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 disabled:opacity-50 dark:focus-visible:ring-white/40 ${
+                      className={`h-9 w-9 rounded-full text-sm font-semibold transition focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none disabled:opacity-50 dark:focus-visible:ring-white/40 ${
                         selected
                           ? "bg-black text-white dark:bg-white dark:text-black"
                           : "bg-black/[0.06] text-black/70 hover:bg-black/10 dark:bg-white/10 dark:text-white/70 dark:hover:bg-white/15"

@@ -49,7 +49,7 @@ function ReviewSection({
       panelClassName="pt-3"
       iconClassName="h-3.5 w-3.5 motion-reduce:transition-none"
       summary={
-        <span className="flex items-center gap-3 text-xs font-semibold uppercase tracking-caps">
+        <span className="flex items-center gap-3 text-xs font-semibold tracking-caps uppercase">
           <span className="shrink-0">{title}</span>
           <span
             aria-hidden
@@ -130,7 +130,7 @@ function Detail({
         <Icon aria-hidden className="h-4 w-4" />
         <span className="sr-only">{label}</span>
       </dt>
-      <dd className="min-w-0 break-words text-sm">{children}</dd>
+      <dd className="min-w-0 text-sm break-words">{children}</dd>
     </div>
   );
 }
@@ -161,7 +161,7 @@ export function RydOrderSidebar({
     <section
       aria-label="Order details"
       tabIndex={0}
-      className="min-h-0 min-w-0 space-y-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:focus-visible:ring-white/40 lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-black/10 lg:py-6 lg:pr-4 lg:[scrollbar-gutter:stable] lg:dark:border-white/10"
+      className="min-h-0 min-w-0 space-y-4 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset lg:[scrollbar-gutter:stable] lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:border-black/10 lg:py-6 lg:pr-4 dark:focus-visible:ring-white/40 lg:dark:border-white/10"
     >
       <ReviewSection title="Order">
         <dl className="space-y-3">

@@ -97,7 +97,7 @@ export function ReviewReplyDialog({
             aria-label={remove ? "Reply being removed" : "Reply preview"}
             className="rounded-xl border border-black/10 p-4 dark:border-white/10"
           >
-            <Text className="whitespace-pre-wrap text-sm wrap-anywhere">
+            <Text className="text-sm wrap-anywhere whitespace-pre-wrap">
               {remove ? review.reply?.body : confirmedBody}
             </Text>
           </section>

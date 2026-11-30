@@ -376,7 +376,7 @@ export function RydOrderDialog({
         <section
           aria-labelledby="ryd-submissions-heading"
           tabIndex={0}
-          className="min-h-0 min-w-0 space-y-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:focus-visible:ring-white/40 lg:overflow-y-auto lg:overscroll-contain lg:py-6 lg:pr-1 lg:[scrollbar-gutter:stable]"
+          className="min-h-0 min-w-0 space-y-4 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset lg:[scrollbar-gutter:stable] lg:overflow-y-auto lg:overscroll-contain lg:py-6 lg:pr-1 dark:focus-visible:ring-white/40"
         >
           <div className="flex flex-wrap items-center gap-3">
             <MetaLabel id="ryd-submissions-heading" as="h3">
@@ -472,7 +472,7 @@ export function RydOrderDialog({
 
           {linkOptions.length > 0 &&
             (choosing || !shown.submissions.length ? (
-              <div className="flex flex-col gap-2 border-t border-black/10 pt-4 dark:border-white/10 sm:flex-row sm:items-end">
+              <div className="flex flex-col gap-2 border-t border-black/10 pt-4 sm:flex-row sm:items-end dark:border-white/10">
                 <div className="min-w-0 flex-1">
                   <DropdownSelect
                     variant="field"

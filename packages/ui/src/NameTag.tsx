@@ -46,7 +46,7 @@ export function NameTag({ name, size = "lg", className }: NameTagProps) {
     <div
       aria-hidden="true"
       className={clsx(
-        "pointer-events-none -rotate-6 select-none overflow-hidden border-nametag bg-nametag text-center",
+        "pointer-events-none -rotate-6 overflow-hidden border-nametag bg-nametag text-center select-none",
         s.tag,
         className,
       )}
@@ -54,7 +54,7 @@ export function NameTag({ name, size = "lg", className }: NameTagProps) {
       <div className={clsx("text-white", s.header)}>
         <span
           className={clsx(
-            "block font-bold leading-none tracking-caps-tight",
+            "block leading-none font-bold tracking-caps-tight",
             s.hello,
           )}
         >

@@ -14,7 +14,7 @@ const FAQsPage = async () => {
     <Layout>
       <section className="space-y-10">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
-          <Heading className="text-4xl title sm:text-5xl lg:text-6xl" size="h1">
+          <Heading className="title text-4xl sm:text-5xl lg:text-6xl" size="h1">
             Questions from the Ryan community.
           </Heading>
           <Text className="text-lg sm:text-xl">
@@ -24,9 +24,9 @@ const FAQsPage = async () => {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-2xl border border-black/10 bg-white/80 p-6 shadow-sm dark:border-white/10 dark:bg-white/5 space-y-4">
-              <Heading className="text-2xl title sm:text-3xl" size="h2">
+          <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+            <div className="space-y-4 rounded-2xl border border-black/10 bg-white/80 p-6 shadow-sm dark:border-white/10 dark:bg-white/5">
+              <Heading className="title text-2xl sm:text-3xl" size="h2">
                 We&apos;re here for you.
               </Heading>
               <Text className="text-base">
@@ -36,7 +36,7 @@ const FAQsPage = async () => {
 
               <Button.Link
                 href="https://ryanmeetup.com/newsletter"
-                leftIcon={<Newsletter className="w-5 h-5" />}
+                leftIcon={<Newsletter className="h-5 w-5" />}
                 fullWidth
                 variant="primary"
                 size="lg"

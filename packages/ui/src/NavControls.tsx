@@ -23,7 +23,7 @@ const NavItem = ({ icon, text, href, active, className }: NavItemProps) => (
   <Link
     href={href}
     aria-current={active ? "page" : undefined}
-    className={`flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold tracking-wide transition hover:bg-black/5 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:hover:bg-white/10 dark:focus-visible:ring-white/40 2xl:px-4 2xl:text-sm ${active ? "bg-black/15 text-black shadow-sm ring-1 ring-black/10 dark:bg-white/25 dark:text-white dark:ring-white/20" : "text-black dark:text-white"} ${className ?? ""}`}
+    className={`flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold tracking-wide transition hover:bg-black/5 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset 2xl:px-4 2xl:text-sm dark:hover:bg-white/10 dark:focus-visible:ring-white/40 ${active ? "bg-black/15 text-black shadow-sm ring-1 ring-black/10 dark:bg-white/25 dark:text-white dark:ring-white/20" : "text-black dark:text-white"} ${className ?? ""}`}
   >
     {icon}
     {text}
@@ -108,7 +108,7 @@ const NavMenu = ({
             aria-current={active ? "true" : undefined}
             onFocus={() => setOpenedByHover(false)}
             onKeyDown={() => setOpenedByHover(false)}
-            className={`flex cursor-pointer items-center gap-x-2 rounded-full px-3 py-2 text-xs font-semibold tracking-wide text-black transition hover:bg-black/5 hover:shadow-sm focus:outline-none dark:text-white dark:hover:bg-white/10 2xl:px-4 2xl:text-sm ${openedByHover ? "" : "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:focus-visible:ring-white/40"} ${
+            className={`flex cursor-pointer items-center gap-x-2 rounded-full px-3 py-2 text-xs font-semibold tracking-wide text-black transition hover:bg-black/5 hover:shadow-sm focus:outline-none 2xl:px-4 2xl:text-sm dark:text-white dark:hover:bg-white/10 ${openedByHover ? "" : "focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:ring-inset dark:focus-visible:ring-white/40"} ${
               active
                 ? "bg-black/15 text-black shadow-sm ring-1 ring-black/10 dark:bg-white/25 dark:text-white dark:ring-white/20"
                 : ""
@@ -139,12 +139,12 @@ const NavMenu = ({
               <span
                 aria-hidden="true"
                 data-nav-caret=""
-                className="pointer-events-none absolute left-[var(--nav-caret-x,50%)] top-0 size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border-l border-t border-black/10 bg-white dark:border-white/20 dark:bg-[color-mix(in_srgb,white_10%,black)]"
+                className="pointer-events-none absolute top-0 left-[var(--nav-caret-x,50%)] size-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border-t border-l border-black/10 bg-white dark:border-white/20 dark:bg-[color-mix(in_srgb,white_10%,black)]"
               />
               <div
                 className={
                   hasDescriptions
-                    ? "grid grid-cols-3 auto-rows-fr gap-3"
+                    ? "grid auto-rows-fr grid-cols-3 gap-3"
                     : "space-y-1"
                 }
               >
@@ -152,9 +152,9 @@ const NavMenu = ({
                   <Link
                     key={route.text}
                     href={route.href}
-                    className="group block rounded-xl border border-transparent px-3 py-2 transition hover:border-black/10 hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:hover:border-white/10 dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
+                    className="group block rounded-xl border border-transparent px-3 py-2 transition hover:border-black/10 hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:hover:border-white/10 dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
                   >
-                    <span className="flex items-center gap-2 text-sm font-semibold tracking-wide text-black dark:text-white xl:text-base">
+                    <span className="flex items-center gap-2 text-sm font-semibold tracking-wide text-black xl:text-base dark:text-white">
                       {route.icon}
                       {route.text}
                     </span>

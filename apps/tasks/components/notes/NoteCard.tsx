@@ -24,7 +24,7 @@ export function NoteCard(props: NoteItemProps) {
         text={note.body}
         maxLines={6}
         maxLength={640}
-        className="mt-3 min-w-0 break-words text-body text-black/70 dark:text-white/70"
+        className="mt-3 min-w-0 text-body break-words text-black/70 dark:text-white/70"
       />
       <NoteLinks
         note={note}

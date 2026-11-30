@@ -49,13 +49,13 @@ export function SiteHeader({
       <div className={`relative flex items-center gap-4 py-3 ${sitePaddingX}`}>
         <Link
           href="/"
-          className="title group flex items-center tracking-caps timing hover:scale-105"
+          className="title group timing flex items-center tracking-caps hover:scale-105"
         >
           <Wordmark name={wordmark} />
         </Link>
 
         <nav className="hidden min-w-0 flex-1 items-center justify-center xl:flex">
-          <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-black/10 bg-white/70 p-1 shadow-sm backdrop-blur dark:border-white/20 dark:bg-white/10 dark:ring-1 dark:ring-white/10 2xl:gap-2 2xl:p-1.5">
+          <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-black/10 bg-white/70 p-1 shadow-sm backdrop-blur 2xl:gap-2 2xl:p-1.5 dark:border-white/20 dark:bg-white/10 dark:ring-1 dark:ring-white/10">
             {desktopRoutes.map((route) =>
               route.subroutes ? (
                 <NavMenu
@@ -80,7 +80,7 @@ export function SiteHeader({
           {cta && (
             <Link
               href={cta.href}
-              className="hidden items-center gap-2 rounded-full bg-black px-4 py-2 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:scale-[1.02] hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90 xl:inline-flex xl:text-sm"
+              className="hidden items-center gap-2 rounded-full bg-black px-4 py-2 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:scale-[1.02] hover:bg-black/90 xl:inline-flex xl:text-sm dark:bg-white dark:text-black dark:hover:bg-white/90"
             >
               {cta.icon} {cta.label}
             </Link>

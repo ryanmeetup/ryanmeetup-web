@@ -119,7 +119,7 @@ const ChaptersPage = async ({
           fullHeadline="Ryan Meetup Chapters"
           smallHeadline="Ryan Meetup Chapters"
         >
-          <Text className="secondary text-xl mb-6 xl:mx-40">
+          <Text className="secondary mb-6 text-xl xl:mx-40">
             Introducing Ryan Meetup chapters — a new way to keep connected with
             your local Ryans, and continue building that sense of community even
             closer to home.

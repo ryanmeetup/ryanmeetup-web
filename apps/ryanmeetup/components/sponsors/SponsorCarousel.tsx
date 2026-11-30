@@ -81,15 +81,15 @@ const SponsorCarousel = (props: SponsorCarousel) => {
       {featuredRecurringSponsor ? (
         <div className={sitePaddingX}>
           <div className="relative overflow-hidden rounded-4xl border border-black/10 bg-[radial-gradient(circle_at_top_left,rgba(250,204,21,0.24),transparent_32%),linear-gradient(135deg,rgba(255,255,255,0.96),rgba(255,247,237,0.88))] p-1 shadow-xl shadow-black/10 dark:border-white/15 dark:bg-[radial-gradient(circle_at_top_left,rgba(250,204,21,0.22),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04))] dark:shadow-black/30">
-            <div className="grid gap-6 rounded-3xl border border-white/70 bg-white/75 p-6 backdrop-blur dark:border-white/10 dark:bg-black/20 sm:p-8 xl:grid-cols-[0.8fr_1.55fr] xl:items-center">
+            <div className="grid gap-6 rounded-3xl border border-white/70 bg-white/75 p-6 backdrop-blur sm:p-8 xl:grid-cols-[0.8fr_1.55fr] xl:items-center dark:border-white/10 dark:bg-black/20">
               <div className="space-y-3 text-center xl:text-left">
-                <p className="text-xs font-bold uppercase tracking-caps-wide text-black/70 dark:text-white/70">
+                <p className="text-xs font-bold tracking-caps-wide text-black/70 uppercase dark:text-white/70">
                   Monthly Backer spotlight
                 </p>
-                <h3 className="text-3xl font-black tracking-tight text-black dark:text-white sm:text-4xl">
+                <h3 className="text-3xl font-black tracking-tight text-black sm:text-4xl dark:text-white">
                   {featuredRecurringSponsor.name} keeps Ryan Meetup moving
                 </h3>
-                <p className="mx-auto max-w-xl text-sm leading-6 text-black/70 dark:text-white/70 lg:mx-0">
+                <p className="mx-auto max-w-xl text-sm leading-6 text-black/70 lg:mx-0 dark:text-white/70">
                   Their ongoing support helps keep Ryan Meetup weird, welcoming,
                   and possible wherever Ryans gather. Want to put your brand
                   beside theirs?
@@ -110,9 +110,9 @@ const SponsorCarousel = (props: SponsorCarousel) => {
                   sponsorName={featuredRecurringSponsor.name}
                   placement="homepage_recurring_spotlight"
                   partnershipType={featuredRecurringSponsor.partnershipType}
-                  className="relative flex min-h-[220px] items-center justify-center rounded-3xl border border-black/10 bg-black p-6 transition hover:-translate-y-1 hover:border-black/20 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/30 sm:min-h-[280px] sm:p-8"
+                  className="relative flex min-h-[220px] items-center justify-center rounded-3xl border border-black/10 bg-black p-6 transition hover:-translate-y-1 hover:border-black/20 sm:min-h-[280px] sm:p-8 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/30"
                 >
-                  <span className="absolute left-5 top-5 rounded-full border border-black/10 bg-white/90 px-3 py-1 text-2xs font-bold uppercase tracking-caps text-black/70 dark:border-white/15 dark:bg-black/50 dark:text-white/70">
+                  <span className="absolute top-5 left-5 rounded-full border border-black/10 bg-white/90 px-3 py-1 text-2xs font-bold tracking-caps text-black/70 uppercase dark:border-white/15 dark:bg-black/50 dark:text-white/70">
                     {getMonthlyBackerTier(featuredRecurringSponsor.backerTier)
                       ?.name ?? "Monthly Backer"}
                   </span>
@@ -142,11 +142,11 @@ const SponsorCarousel = (props: SponsorCarousel) => {
                     variant="outline"
                     size="lg"
                     hover
-                    className="flex min-h-[220px] w-full items-center justify-center border-dashed bg-white/35 text-center dark:bg-white/[0.03] sm:min-h-[280px]"
+                    className="flex min-h-[220px] w-full items-center justify-center border-dashed bg-white/35 text-center sm:min-h-[280px] dark:bg-white/[0.03]"
                   >
                     <div className="space-y-3">
                       <Kicker>Monthly Backer opening</Kicker>
-                      <Heading className="text-3xl title" size="h3">
+                      <Heading className="title text-3xl" size="h3">
                         Your brand here
                       </Heading>
                       <Text className="text-sm text-black/70 dark:text-white/70">

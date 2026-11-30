@@ -40,7 +40,7 @@ export function ChangelogPageClient({
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-32 top-8 h-80 w-80 rounded-full bg-emerald-300/15 blur-3xl dark:bg-emerald-300/[0.06]"
+        className="pointer-events-none absolute top-8 -right-32 h-80 w-80 rounded-full bg-emerald-300/15 blur-3xl dark:bg-emerald-300/[0.06]"
       />
       <div className="relative mx-auto max-w-5xl">
         <Breadcrumbs
@@ -59,7 +59,7 @@ export function ChangelogPageClient({
             },
           ]}
         />
-        <header className="mb-10 mt-6 border-b border-black/10 pb-8 dark:border-white/10">
+        <header className="mt-6 mb-10 border-b border-black/10 pb-8 dark:border-white/10">
           {latestRelease?.prerelease && (
             <Pill
               size="sm"
@@ -71,7 +71,7 @@ export function ChangelogPageClient({
           <Heading size="h1" bold className="text-4xl sm:text-5xl">
             Changelog
           </Heading>
-          <p className="mt-3 text-sm leading-6 text-black/70 dark:text-white/70 sm:text-base">
+          <p className="mt-3 text-sm leading-6 text-black/70 sm:text-base dark:text-white/70">
             A build log, not a claim of stability. Feature milestones advance
             the 0.x.0 series, while contained fixes and polish advance 0.x.y.
             This app is in beta, and v1.0.0 is reserved for the deliberate
@@ -93,7 +93,7 @@ export function ChangelogPageClient({
                 </span>
                 <time
                   dateTime={release.date}
-                  className="mt-2 flex items-center gap-1.5 text-xs font-medium leading-5 text-black/70 dark:text-white/70"
+                  className="mt-2 flex items-center gap-1.5 text-xs leading-5 font-medium text-black/70 dark:text-white/70"
                 >
                   <FiCalendar
                     aria-hidden
@@ -120,7 +120,7 @@ export function ChangelogPageClient({
                   changelogReleasePath(release),
                   data.accessPreview,
                 )}
-                className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f1f2ef] dark:focus-visible:ring-white/50 dark:focus-visible:ring-offset-[#101010]"
+                className="group block rounded-2xl focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f1f2ef] focus-visible:outline-none dark:focus-visible:ring-white/50 dark:focus-visible:ring-offset-[#101010]"
               >
                 <Card
                   size="none"
@@ -141,7 +141,7 @@ export function ChangelogPageClient({
                         className="mt-1 shrink-0 text-black/50 transition-transform group-hover:translate-x-1 dark:text-white/50"
                       />
                     </div>
-                    <ul className="mt-5 grid gap-2 border-t border-black/10 pt-5 dark:border-white/10 sm:grid-cols-2">
+                    <ul className="mt-5 grid gap-2 border-t border-black/10 pt-5 sm:grid-cols-2 dark:border-white/10">
                       {release.overview.map((development) => (
                         <li
                           key={development}

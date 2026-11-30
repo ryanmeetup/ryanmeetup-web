@@ -18,7 +18,7 @@ const NameChangeHero = () => {
       secondaryIcon={<NewsIcon className="h-4 w-4" />}
       secondaryHrefText="Get updates"
     >
-      <Text className="secondary text-xl mb-6 xl:mx-32">
+      <Text className="secondary mb-6 text-xl xl:mx-32">
         One hub for every state. Choose your state to download the official name
         change paperwork.
       </Text>

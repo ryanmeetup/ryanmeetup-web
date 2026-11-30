@@ -61,7 +61,7 @@ export function MediaCard(props: MediaCardProps) {
         <Link
           href={href}
           {...linkProps}
-          className="group flex flex-1 flex-col rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/40 dark:focus-visible:ring-white/40"
+          className="group flex flex-1 flex-col rounded-2xl focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none focus-visible:ring-inset dark:focus-visible:ring-white/40"
         >
           <div className="relative aspect-square overflow-hidden bg-black/5 dark:bg-white/5">
             {media}

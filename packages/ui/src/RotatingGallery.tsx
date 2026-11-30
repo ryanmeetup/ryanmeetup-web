@@ -128,7 +128,7 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
 
   return (
     <div
-      className={`relative overflow-hidden rounded-3xl border border-black/10 shadow-2xl dark:border-white/10 [perspective:1200px] ${className}`}
+      className={`relative overflow-hidden rounded-3xl border border-black/10 shadow-2xl [perspective:1200px] dark:border-white/10 ${className}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -169,7 +169,7 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
           leaveFrom={animationStyle.leaveFrom}
           leaveTo={animationStyle.leaveTo}
         >
-          <div className="absolute inset-0 z-10 [transform-style:preserve-3d] [backface-visibility:hidden]">
+          <div className="absolute inset-0 z-10 [backface-visibility:hidden] [transform-style:preserve-3d]">
             {slide.pairedWith ? (
               // The base colour shows through the gap as a thin divider.
               <div className="absolute inset-0 grid grid-cols-2 gap-1 bg-neutral-900">
@@ -233,12 +233,12 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
         </Transition>
       ))}
       {(items[activeSlide]?.title || items[activeSlide]?.city) && (
-        <div className="pointer-events-none absolute right-4 top-4 z-20 flex flex-col items-end gap-2">
+        <div className="pointer-events-none absolute top-4 right-4 z-20 flex flex-col items-end gap-2">
           {items[activeSlide]?.title && (
             <Pill
               variant="overlay"
               size="sm"
-              className="text-2xs max-sm:whitespace-nowrap max-sm:tracking-caps-tight"
+              className="text-2xs max-sm:tracking-caps-tight max-sm:whitespace-nowrap"
             >
               <span className="sm:hidden">
                 {items[activeSlide].mobileTitle ?? items[activeSlide].title}
@@ -252,14 +252,14 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
             <Pill
               variant="overlay"
               size="sm"
-              className="text-2xs max-sm:whitespace-nowrap max-sm:tracking-caps-tight"
+              className="text-2xs max-sm:tracking-caps-tight max-sm:whitespace-nowrap"
             >
               📍 {items[activeSlide].city}
             </Pill>
           )}
         </div>
       )}
-      <div className="absolute left-3 top-1/2 z-30 -translate-y-1/2">
+      <div className="absolute top-1/2 left-3 z-30 -translate-y-1/2">
         <IconButton
           onClick={() =>
             setActiveSlide(
@@ -273,7 +273,7 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
         </IconButton>
       </div>
-      <div className="absolute right-3 top-1/2 z-30 -translate-y-1/2">
+      <div className="absolute top-1/2 right-3 z-30 -translate-y-1/2">
         <IconButton
           onClick={() =>
             setActiveSlide((current) => (current + 1) % items.length)
@@ -293,7 +293,7 @@ const RotatingGallery = (props: RotatingGalleryProps) => {
             onClick={() => setActiveSlide(index)}
             aria-label={`Show slide ${index + 1}`}
             aria-current={activeSlide === index}
-            className="group flex h-3 w-3 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+            className="group flex h-3 w-3 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
           >
             <span
               className={`h-1.5 w-1.5 rounded-full transition sm:h-2 sm:w-2 ${

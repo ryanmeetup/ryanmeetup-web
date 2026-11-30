@@ -50,7 +50,7 @@ export function ChangelogEntryPageClient({
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-32 top-8 h-80 w-80 rounded-full bg-emerald-300/15 blur-3xl dark:bg-emerald-300/[0.06]"
+        className="pointer-events-none absolute top-8 -right-32 h-80 w-80 rounded-full bg-emerald-300/15 blur-3xl dark:bg-emerald-300/[0.06]"
       />
       <article className="relative mx-auto max-w-4xl">
         <Breadcrumbs
@@ -112,7 +112,7 @@ export function ChangelogEntryPageClient({
               {release.author}
             </span>
           </div>
-          <p className="mt-4 max-w-3xl text-base leading-7 text-black/70 dark:text-white/70 sm:text-lg">
+          <p className="mt-4 max-w-3xl text-base leading-7 text-black/70 sm:text-lg dark:text-white/70">
             {release.summary}
           </p>
         </header>
@@ -147,7 +147,7 @@ export function ChangelogEntryPageClient({
                 remarkPlugins={[remarkGfm]}
                 components={{
                   h2: ({ children }) => (
-                    <h2 className="mb-4 mt-8 w-fit rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-2xs font-semibold uppercase tracking-caps-tight text-emerald-800 first:mt-0 dark:text-emerald-200">
+                    <h2 className="mt-8 mb-4 w-fit rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-2xs font-semibold tracking-caps-tight text-emerald-800 uppercase first:mt-0 dark:text-emerald-200">
                       {children}
                     </h2>
                   ),
@@ -176,7 +176,7 @@ export function ChangelogEntryPageClient({
 
         <nav
           aria-label="Changelog releases"
-          className="mt-10 grid gap-3 border-t border-black/10 pt-6 dark:border-white/10 sm:grid-cols-2"
+          className="mt-10 grid gap-3 border-t border-black/10 pt-6 sm:grid-cols-2 dark:border-white/10"
         >
           {olderRelease ? (
             <Link
@@ -184,7 +184,7 @@ export function ChangelogEntryPageClient({
                 changelogReleasePath(olderRelease),
                 data.accessPreview,
               )}
-              className="group rounded-xl border border-black/10 bg-white/60 p-4 transition hover:border-black/25 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-white/25 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
+              className="group rounded-xl border border-black/10 bg-white/60 p-4 transition hover:border-black/25 hover:bg-white focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-white/25 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
             >
               <MetaLabel as="span" className="flex items-center gap-2">
                 <FiArrowLeft aria-hidden /> Previous release
@@ -202,7 +202,7 @@ export function ChangelogEntryPageClient({
                 changelogReleasePath(newerRelease),
                 data.accessPreview,
               )}
-              className="group rounded-xl border border-black/10 bg-white/60 p-4 text-right transition hover:border-black/25 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-white/25 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
+              className="group rounded-xl border border-black/10 bg-white/60 p-4 text-right transition hover:border-black/25 hover:bg-white focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:bg-white/[0.035] dark:hover:border-white/25 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
             >
               <MetaLabel
                 as="span"

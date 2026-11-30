@@ -187,7 +187,7 @@ export function SavedTaskViews({
             <Tooltip content={availability.description}>
               <span
                 tabIndex={0}
-                className="rounded text-xs text-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:focus-visible:ring-white/30"
+                className="rounded text-xs text-black/70 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white/70 dark:focus-visible:ring-white/30"
               >
                 {availability.label}
               </span>
@@ -321,7 +321,7 @@ export function SavedTaskViews({
                     className="flex items-center gap-3 py-3 first:pt-0"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="break-words text-sm font-semibold text-black dark:text-white">
+                      <p className="text-sm font-semibold break-words text-black dark:text-white">
                         {view.name}
                       </p>
                       <p className="text-sm text-black/70 dark:text-white/70">

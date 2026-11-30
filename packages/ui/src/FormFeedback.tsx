@@ -23,7 +23,7 @@ const FormStatus = ({ title, children, icon, className }: FormStatusProps) => (
   >
     {icon && <div className="flex items-center">{icon}</div>}
     <div>
-      <div className="text-lg font-cooper">{title}</div>
+      <div className="font-cooper text-lg">{title}</div>
       {children && <Text className="text-sm">{children}</Text>}
     </div>
   </div>

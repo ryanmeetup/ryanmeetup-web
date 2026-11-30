@@ -124,7 +124,7 @@ const AttendanceStrip = (props: AttendanceStripProps) => {
           `w-0 min-w-full` keeps the names from contributing their own width, so
           they wrap inside the squares rather than widening the column. */}
       <div className="flex w-0 min-w-full flex-wrap items-center gap-1 text-2xs leading-none">
-        <span className="uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+        <span className="tracking-caps-tight text-black/70 uppercase dark:text-white/70">
           Latest
         </span>
         {recent.map((cell) => (
@@ -151,7 +151,7 @@ const AttendanceRoster = (props: AttendanceRosterProps) => {
   const { attendance } = props;
 
   return (
-    <div className="flex flex-wrap gap-1.5 pb-4 pl-3 pr-3 md:pl-4">
+    <div className="flex flex-wrap gap-1.5 pr-3 pb-4 pl-3 md:pl-4">
       {attendance.map((cell) => {
         const state = getCellState(cell);
 

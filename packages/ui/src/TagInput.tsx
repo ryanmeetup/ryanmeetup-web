@@ -68,7 +68,7 @@ function SortableTag({
         <button
           type="button"
           aria-label={`Drag to reorder “${tag}”`}
-          className="grid h-5 w-5 shrink-0 touch-none cursor-grab place-items-center rounded-full text-black/50 transition hover:bg-black/10 hover:text-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 active:cursor-grabbing dark:text-white/50 dark:hover:bg-white/15 dark:hover:text-white/80 dark:focus-visible:ring-white/30"
+          className="grid h-5 w-5 shrink-0 cursor-grab touch-none place-items-center rounded-full text-black/50 transition hover:bg-black/10 hover:text-black/70 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none active:cursor-grabbing dark:text-white/50 dark:hover:bg-white/15 dark:hover:text-white/80 dark:focus-visible:ring-white/30"
           {...attributes}
           {...listeners}
         >
@@ -81,7 +81,7 @@ function SortableTag({
         aria-label={`Remove ${tag}`}
         onClick={onRemove}
         disabled={disabled}
-        className="grid h-5 w-5 shrink-0 place-items-center rounded-full transition hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 disabled:cursor-not-allowed dark:hover:bg-white/15 dark:focus-visible:ring-white/30"
+        className="grid h-5 w-5 shrink-0 place-items-center rounded-full transition hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none disabled:cursor-not-allowed dark:hover:bg-white/15 dark:focus-visible:ring-white/30"
       >
         <FiX aria-hidden className="h-3.5 w-3.5" />
       </button>

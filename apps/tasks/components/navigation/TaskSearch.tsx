@@ -219,14 +219,14 @@ export function TaskSearch({
     <form
       role="search"
       onSubmit={submit}
-      className="relative order-last min-w-0 basis-full sm:order-none sm:flex-1 sm:basis-auto sm:max-w-[35rem]"
+      className="relative order-last min-w-0 basis-full sm:order-none sm:max-w-[35rem] sm:flex-1 sm:basis-auto"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
     >
       <FiSearch
         aria-hidden
-        className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-black/50 sm:left-3 sm:text-base dark:text-white/50"
+        className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-sm text-black/50 sm:left-3 sm:text-base dark:text-white/50"
       />
       {/* Search values and placeholders use the same compact text scale. */}
       <input
@@ -259,7 +259,7 @@ export function TaskSearch({
             ? "Search by title, ID, or project..."
             : "Search by title or ID..."
         }
-        className={`h-8 w-full rounded-lg border border-black/10 bg-white pl-8 text-sm outline-none focus:border-black/30 focus:ring-2 focus:ring-black/10 max-sm:placeholder:text-sm sm:h-10 sm:pl-10 sm:pr-20 [&::-webkit-search-cancel-button]:appearance-none dark:border-white/10 dark:bg-white/5 dark:focus:border-white/30 ${isPending ? "pr-16" : query ? "pr-12" : "pr-3"}`}
+        className={`h-8 w-full rounded-lg border border-black/10 bg-white pl-8 text-sm outline-none focus:border-black/30 focus:ring-2 focus:ring-black/10 max-sm:placeholder:text-sm sm:h-10 sm:pr-20 sm:pl-10 dark:border-white/10 dark:bg-white/5 dark:focus:border-white/30 [&::-webkit-search-cancel-button]:appearance-none ${isPending ? "pr-16" : query ? "pr-12" : "pr-3"}`}
       />
       {query && (
         <button
@@ -269,7 +269,7 @@ export function TaskSearch({
             clear();
             inputRef.current?.focus();
           }}
-          className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-md text-black/70 hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40"
+          className="absolute top-1/2 right-2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-md text-black/70 hover:bg-black/5 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40"
         >
           <FiX aria-hidden />
         </button>
@@ -278,7 +278,7 @@ export function TaskSearch({
         <span
           role="status"
           aria-label="Finding tasks"
-          className="absolute right-11 top-1/2 -translate-y-1/2 text-black/70 dark:text-white/70"
+          className="absolute top-1/2 right-11 -translate-y-1/2 text-black/70 dark:text-white/70"
         >
           <FiLoader className="animate-spin motion-reduce:animate-none" />
         </span>

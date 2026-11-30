@@ -90,7 +90,7 @@ const SortHeader = (props: SortHeaderProps) => {
       <button
         type="button"
         onClick={() => onSort(column)}
-        className={`w-full text-center uppercase transition-colors hover:text-black dark:hover:text-white lg:whitespace-nowrap ${isActive ? "text-black dark:text-white" : ""}`}
+        className={`w-full text-center uppercase transition-colors hover:text-black lg:whitespace-nowrap dark:hover:text-white ${isActive ? "text-black dark:text-white" : ""}`}
       >
         {label}{" "}
         <SortIcon
@@ -110,7 +110,7 @@ const SortHeader = (props: SortHeaderProps) => {
 // The headings are the widest thing in the count columns, so one tracking at
 // every width is what pays for the gutter between them.
 const TableHeader = (props: TableHeaderProps) => (
-  <thead className="uppercase tracking-caps-tight text-2xs text-black/70 dark:text-white/70">
+  <thead className="text-2xs tracking-caps-tight text-black/70 uppercase dark:text-white/70">
     <tr className="border-b border-black/10 dark:border-white/10">
       <th scope="col" className="w-10 pb-3 pl-3 md:w-16 md:pl-4">
         Rank
@@ -210,8 +210,8 @@ const Leaderboard = (props: LeaderboardProps) => {
         <AttendanceLegend />
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-black/10 bg-white/80 shadow-sm dark:border-white/10 dark:bg-white/5 pt-4">
-        <table className="w-full text-sm text-left">
+      <div className="overflow-x-auto rounded-2xl border border-black/10 bg-white/80 pt-4 shadow-sm dark:border-white/10 dark:bg-white/5">
+        <table className="w-full text-left text-sm">
           <TableHeader sort={sort} onSort={handleSort} />
           <tbody>
             {sortedRows.map(({ ryan, rank, streak, attendance }, index) => {
@@ -234,7 +234,7 @@ const Leaderboard = (props: LeaderboardProps) => {
                     ref={register(ryan.id)}
                     className={`border-b transition-colors duration-300 motion-reduce:transition-none ${stripeStyles} ${isExpanded ? "border-transparent" : "border-black/10 dark:border-white/10"}`}
                   >
-                    <td className="py-3 pl-3 pr-1 md:pl-4 md:pr-2">
+                    <td className="py-3 pr-1 pl-3 md:pr-2 md:pl-4">
                       <span className={`${rankStyles} ${getRankStyles(rank)}`}>
                         {rank}
                       </span>
@@ -251,15 +251,15 @@ const Leaderboard = (props: LeaderboardProps) => {
                       </div>
                     </td>
                     <td className="py-3 pr-3 md:whitespace-nowrap">
-                      <Text className="text-xs font-semibold text-black dark:text-white md:text-sm lg:text-base">
+                      <Text className="text-xs font-semibold text-black md:text-sm lg:text-base dark:text-white">
                         {ryan.fullName}
                       </Text>
-                      <Text className="text-2xs text-black/70 dark:text-white/70 md:hidden">
+                      <Text className="text-2xs text-black/70 md:hidden dark:text-white/70">
                         {ryan.basedIn}
                       </Text>
                     </td>
                     <td className="hidden py-3 pr-6 md:table-cell md:whitespace-nowrap">
-                      <Text className="text-xs text-black/70 dark:text-white/70 md:text-sm lg:text-base">
+                      <Text className="text-xs text-black/70 md:text-sm lg:text-base dark:text-white/70">
                         {ryan.basedIn}
                       </Text>
                     </td>
@@ -295,7 +295,7 @@ const Leaderboard = (props: LeaderboardProps) => {
                         )}
                       </Text>
                     </td>
-                    <td className="hidden py-3 pl-4 pr-3 md:table-cell md:w-full">
+                    <td className="hidden py-3 pr-3 pl-4 md:table-cell md:w-full">
                       <div className="flex items-start gap-3">
                         <AttendanceStrip
                           attendance={attendance}

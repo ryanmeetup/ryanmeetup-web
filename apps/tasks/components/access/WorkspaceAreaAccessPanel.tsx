@@ -184,11 +184,11 @@ export function WorkspaceAreaAccessPanel({
         return (
           <Card key={area.key} className="flex h-full flex-col gap-4 p-5">
             <div>
-              <h3 className="flex items-center gap-2 text-lg font-semibold leading-tight">
+              <h3 className="flex items-center gap-2 text-lg leading-tight font-semibold">
                 <Icon aria-hidden className="shrink-0" />
                 {area.label}
                 <span
-                  className={`ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight ${badge.className}`}
+                  className={`ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-2xs font-semibold tracking-caps-tight uppercase ${badge.className}`}
                   aria-label={
                     restricted
                       ? `${area.label} is restricted`

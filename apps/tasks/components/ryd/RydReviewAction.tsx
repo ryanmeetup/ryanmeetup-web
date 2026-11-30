@@ -31,7 +31,7 @@ export function RydReviewAction({
           role="group"
           aria-label={`${children} unavailable`}
           aria-disabled
-          className="inline-flex w-full cursor-not-allowed rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40 sm:w-auto"
+          className="inline-flex w-full cursor-not-allowed rounded-lg focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none sm:w-auto dark:focus-visible:ring-white/40"
         >
           {button}
         </span>

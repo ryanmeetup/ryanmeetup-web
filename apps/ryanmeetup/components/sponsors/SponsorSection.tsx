@@ -106,7 +106,7 @@ const SponsorSection = (props: SponsorSectionProps) => {
           >
             <div className="space-y-3">
               <Kicker>Monthly Backer opening</Kicker>
-              <Heading className="text-3xl title" size="h3">
+              <Heading className="title text-3xl" size="h3">
                 Your brand here
               </Heading>
               <Text className="text-sm text-black/70 dark:text-white/70">

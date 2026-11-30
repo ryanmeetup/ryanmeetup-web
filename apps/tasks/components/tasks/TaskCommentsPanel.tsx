@@ -112,7 +112,7 @@ export function TaskCommentsPanel({
         key={item.id}
         className={
           depth > 0
-            ? "ml-4 border-l-2 border-black/10 pl-3 dark:border-white/10 sm:ml-6"
+            ? "ml-4 border-l-2 border-black/10 pl-3 sm:ml-6 dark:border-white/10"
             : undefined
         }
       >
@@ -177,7 +177,7 @@ export function TaskCommentsPanel({
                   compact
                   linkify
                   text={item.body}
-                  className="mt-1 break-words leading-relaxed text-black/80 dark:text-white/80"
+                  className="mt-1 leading-relaxed break-words text-black/80 dark:text-white/80"
                   renderText={(text) =>
                     taskCommentSegments(text, tasks).map((segment, index) =>
                       segment.kind === "task" ? (
@@ -201,7 +201,7 @@ export function TaskCommentsPanel({
                   type="button"
                   variant="ghost"
                   size="xs"
-                  className="-ml-3 mt-1 text-black/70 dark:text-white/70"
+                  className="mt-1 -ml-3 text-black/70 dark:text-white/70"
                   leftIcon={<FiCornerUpLeft aria-hidden />}
                   onClick={() => onStartReply(item)}
                 >
@@ -231,7 +231,7 @@ export function TaskCommentsPanel({
         </article>
 
         {isReplying && (
-          <div className="ml-9 mt-2 space-y-2 rounded-xl border border-black/10 bg-black/[0.025] p-3 dark:border-white/10 dark:bg-white/[0.035]">
+          <div className="mt-2 ml-9 space-y-2 rounded-xl border border-black/10 bg-black/[0.025] p-3 dark:border-white/10 dark:bg-white/[0.035]">
             <Textarea
               id={`reply-comment-${item.id}`}
               label={`Reply to ${author}`}
@@ -276,7 +276,7 @@ export function TaskCommentsPanel({
 
   return (
     <section className="space-y-3">
-      <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-caps">
+      <h3 className="flex items-center gap-2 text-xs font-semibold tracking-caps uppercase">
         <FiMessageSquare /> Comments{" "}
         {!loading && <CountBadge>{comments.length}</CountBadge>}
       </h3>

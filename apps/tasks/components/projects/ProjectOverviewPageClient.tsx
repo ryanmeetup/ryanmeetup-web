@@ -98,7 +98,7 @@ function SectionHeading({
   title: string;
 }) {
   return (
-    <div className="flex items-center gap-3 border-b border-black/10 px-4 py-3.5 dark:border-white/10 sm:px-5">
+    <div className="flex items-center gap-3 border-b border-black/10 px-4 py-3.5 sm:px-5 dark:border-white/10">
       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-black/5 text-black/70 dark:bg-white/10 dark:text-white/70">
         {icon}
       </span>
@@ -126,7 +126,7 @@ function GroupHeading({
 }) {
   return (
     <div
-      className={`flex items-center gap-3 border-b border-black/10 bg-black/[0.02] px-4 py-2.5 dark:border-white/10 dark:bg-white/[0.025] sm:px-5 ${divider ? "border-t" : ""}`}
+      className={`flex items-center gap-3 border-b border-black/10 bg-black/[0.02] px-4 py-2.5 sm:px-5 dark:border-white/10 dark:bg-white/[0.025] ${divider ? "border-t" : ""}`}
     >
       <MetaLabel as="h3" className="min-w-0">
         {label}
@@ -270,7 +270,7 @@ export function ProjectOverviewPageClient({
           />
 
           <PageHeader
-            className="border-b border-black/10 pb-6 dark:border-white/10 sm:items-center sm:gap-8 xl:gap-12"
+            className="border-b border-black/10 pb-6 sm:items-center sm:gap-8 xl:gap-12 dark:border-white/10"
             title={project.name}
             kicker={
               <span className="flex flex-wrap items-center gap-2">
@@ -454,7 +454,7 @@ export function ProjectOverviewPageClient({
                             taskPath(task),
                             data.accessPreview,
                           )}
-                          className="group grid gap-3 px-4 py-4 transition hover:bg-black/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:hover:bg-white/[0.035] dark:focus-visible:ring-white/40 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5"
+                          className="group grid gap-3 px-4 py-4 transition hover:bg-black/[0.025] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5 dark:hover:bg-white/[0.035] dark:focus-visible:ring-white/40"
                         >
                           <span className="min-w-0">
                             <span className="font-semibold group-hover:underline">
@@ -541,7 +541,7 @@ export function ProjectOverviewPageClient({
                               item.href,
                               data.accessPreview,
                             )}
-                            className="group flex gap-3 px-4 py-3.5 transition hover:bg-black/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:hover:bg-white/[0.035] dark:focus-visible:ring-white/40 sm:px-5"
+                            className="group flex gap-3 px-4 py-3.5 transition hover:bg-black/[0.025] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset sm:px-5 dark:hover:bg-white/[0.035] dark:focus-visible:ring-white/40"
                           >
                             <UpcomingDate item={item} />
                           </Link>

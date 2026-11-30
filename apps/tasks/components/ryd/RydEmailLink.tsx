@@ -17,7 +17,7 @@ export function RydEmailLink({
     <a
       href={`mailto:${encodeURIComponent(email.trim())}`}
       title={`Email ${email.trim()}`}
-      className={`underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/70 dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70 ${className}`}
+      className={`underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:ring-2 focus-visible:ring-black/70 focus-visible:outline-none dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70 ${className}`}
     >
       {email.trim()}
     </a>

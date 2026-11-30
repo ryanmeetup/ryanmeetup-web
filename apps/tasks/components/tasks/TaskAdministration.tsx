@@ -302,7 +302,7 @@ export function StatusSettings({
                 <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
                   <span
                     aria-hidden
-                    className="mt-1 h-3.5 w-3.5 shrink-0 rounded-full ring-2 ring-inset ring-black/10 dark:ring-white/20"
+                    className="mt-1 h-3.5 w-3.5 shrink-0 rounded-full ring-2 ring-black/10 ring-inset dark:ring-white/20"
                     style={{ backgroundColor: item.color }}
                   />
                   <div className="min-w-0 flex-1 space-y-1">
@@ -372,7 +372,7 @@ export function StatusSettings({
                             !item.requires_reason,
                           )
                         }
-                        className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-black/20 disabled:opacity-50 dark:focus:ring-white/30 ${item.requires_reason ? "border-amber-500/35 bg-amber-500/15 text-amber-800 dark:text-amber-200" : "border-black/10 text-black/70 hover:border-black/25 hover:text-black dark:border-white/10 dark:text-white/70 dark:hover:border-white/25 dark:hover:text-white"}`}
+                        className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition focus:ring-2 focus:ring-black/20 focus:outline-none disabled:opacity-50 dark:focus:ring-white/30 ${item.requires_reason ? "border-amber-500/35 bg-amber-500/15 text-amber-800 dark:text-amber-200" : "border-black/10 text-black/70 hover:border-black/25 hover:text-black dark:border-white/10 dark:text-white/70 dark:hover:border-white/25 dark:hover:text-white"}`}
                       >
                         <FiMessageSquare aria-hidden className="h-3.5 w-3.5" />
                         {item.requires_reason

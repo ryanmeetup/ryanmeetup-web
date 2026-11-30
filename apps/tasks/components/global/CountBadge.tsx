@@ -67,12 +67,12 @@ export function CountBadge({
 
   return (
     <span
-      className={`relative inline-flex items-center justify-center whitespace-nowrap font-sans normal-case tabular-nums tracking-normal ${
+      className={`relative inline-flex items-center justify-center font-sans tracking-normal whitespace-nowrap normal-case tabular-nums ${
         variant === "ghost"
-          ? "font-medium leading-normal text-black/70 dark:text-white/70"
+          ? "leading-normal font-medium text-black/70 dark:text-white/70"
           : variant === "alert"
-            ? "rounded-full bg-red-600 font-semibold leading-none text-white"
-            : "rounded-full bg-black/10 font-semibold leading-none text-black/70 dark:bg-white/10 dark:text-white/70"
+            ? "rounded-full bg-red-600 leading-none font-semibold text-white"
+            : "rounded-full bg-black/10 leading-none font-semibold text-black/70 dark:bg-white/10 dark:text-white/70"
       } ${styles.base} ${showNoun ? styles.labelled : styles.bare} ${className ?? ""}`}
     >
       {children}

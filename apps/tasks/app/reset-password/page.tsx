@@ -14,7 +14,7 @@ export default async function ResetPasswordPage() {
   if (!data.user) redirect("/login?recovery=invalid");
   return (
     <main className="grid min-h-screen place-items-center px-4 py-12">
-      <div className="fixed right-4 top-4 sm:right-6 sm:top-6">
+      <div className="fixed top-4 right-4 sm:top-6 sm:right-6">
         <ThemeToggle />
       </div>
       <Card className="w-full max-w-lg" size="lg">

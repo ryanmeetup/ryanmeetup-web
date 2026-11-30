@@ -14,7 +14,7 @@ const MonthlyBackerTiers = () => (
     <div className="space-y-3">
       <Heading
         id="monthly-backer-tier-heading"
-        className="text-3xl title sm:text-4xl lg:text-5xl"
+        className="title text-3xl sm:text-4xl lg:text-5xl"
         size="h2"
       >
         Pick the support level that fits
@@ -44,7 +44,7 @@ const MonthlyBackerTiers = () => (
                 ${tier.price}/month
               </Pill>
             </div>
-            <Heading className="text-2xl title" size="h3">
+            <Heading className="title text-2xl" size="h3">
               {tier.name}
             </Heading>
             <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
@@ -90,7 +90,7 @@ const MonthlyBackerTiers = () => (
             <Heart className="h-4 w-4" />
           </IconBadge>
           <div className="space-y-2">
-            <Heading className="text-2xl title @3xl:text-3xl" size="h3">
+            <Heading className="title text-2xl @3xl:text-3xl" size="h3">
               Want to support the Ryans?
             </Heading>
             <Text className="text-sm leading-6 text-black/70 dark:text-white/70">

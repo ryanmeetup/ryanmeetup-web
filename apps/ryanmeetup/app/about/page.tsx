@@ -39,7 +39,7 @@ const AboutPage = () => {
 
   return (
     <Layout>
-      <div className="xl:px-20 space-y-12">
+      <div className="space-y-12 xl:px-20">
         <HeroCard
           title="About Ryan Meetup"
           description="A community built by Ryans, for Ryans, with a mission to unite the most Ryans in one place and make history together."

@@ -92,7 +92,7 @@ const SponsorshipPage = () => {
   return (
     <Layout className="space-y-12">
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
-        <Heading className="text-4xl title sm:text-5xl lg:text-6xl" size="h1">
+        <Heading className="title text-4xl sm:text-5xl lg:text-6xl" size="h1">
           Partner with RyanCon.
         </Heading>
         <Text className="text-lg sm:text-xl">
@@ -113,7 +113,7 @@ const SponsorshipPage = () => {
           <Card key={tier.name} size="md" hover>
             <div className="space-y-4">
               <div>
-                <Heading className="text-xl title" size="h3">
+                <Heading className="title text-xl" size="h3">
                   {tier.name}
                 </Heading>
                 <Text className="text-3xl font-semibold text-black dark:text-white">
@@ -125,7 +125,7 @@ const SponsorshipPage = () => {
                 {tier.highlights.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-black/10 bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-caps-wide text-black/70 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-white/70"
+                    className="rounded-full border border-black/10 bg-white/80 px-3 py-1 text-xs font-semibold tracking-caps-wide text-black/70 uppercase shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-white/70"
                   >
                     {item}
                   </span>
@@ -140,7 +140,7 @@ const SponsorshipPage = () => {
 
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Heading className="text-3xl title sm:text-4xl" size="h2">
+          <Heading className="title text-3xl sm:text-4xl" size="h2">
             High‑energy, high‑visibility, high‑community.
           </Heading>
           <Text className="mt-4 text-base sm:text-lg">
@@ -153,7 +153,7 @@ const SponsorshipPage = () => {
           <div className="grid gap-4 sm:grid-cols-2">
             {benefits.map((benefit) => (
               <Card key={benefit.title} size="sm">
-                <Heading className="text-lg title" size="h3">
+                <Heading className="title text-lg" size="h3">
                   {benefit.title}
                 </Heading>
                 <Text className="mt-2 text-sm">{benefit.detail}</Text>
@@ -172,7 +172,7 @@ const SponsorshipPage = () => {
               <Text className="text-3xl font-semibold text-black dark:text-white">
                 {stat.value}
               </Text>
-              <Text className="text-xs uppercase tracking-caps-wide text-black/70 dark:text-white/70">
+              <Text className="text-xs tracking-caps-wide text-black/70 uppercase dark:text-white/70">
                 {stat.label}
               </Text>
             </div>
@@ -184,7 +184,7 @@ const SponsorshipPage = () => {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <Heading className="text-3xl title sm:text-4xl" size="h2">
+          <Heading className="title text-3xl sm:text-4xl" size="h2">
             Sponsorship questions.
           </Heading>
           <Text className="mt-3 text-base sm:text-lg">
@@ -194,7 +194,7 @@ const SponsorshipPage = () => {
         <div className="space-y-4 lg:col-span-8">
           {sponsorFaqs.map((item) => (
             <Card key={item.q} size="md">
-              <Heading className="text-lg title" size="h3">
+              <Heading className="title text-lg" size="h3">
                 {item.q}
               </Heading>
               <Text className="mt-2 text-sm">{item.a}</Text>
@@ -206,7 +206,7 @@ const SponsorshipPage = () => {
       <Card size="lg">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <Heading className="text-2xl title" size="h3">
+            <Heading className="title text-2xl" size="h3">
               Ready to partner with RyanCon?
             </Heading>
             <Text className="text-base">

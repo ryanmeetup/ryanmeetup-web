@@ -159,15 +159,15 @@ const ButtonLink = (props: ButtonLinkProps) => {
         <>
           <span
             aria-hidden
-            className="pointer-events-none absolute -inset-0.5 rounded-lg opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100 bg-[conic-gradient(from_180deg,_rgba(0,0,0,0.2),_rgba(0,0,0,0.05),_rgba(0,0,0,0.2))] dark:bg-[conic-gradient(from_180deg,_rgba(255,255,255,0.25),_rgba(255,255,255,0.05),_rgba(255,255,255,0.25))]"
+            className="pointer-events-none absolute -inset-0.5 rounded-lg bg-[conic-gradient(from_180deg,_rgba(0,0,0,0.2),_rgba(0,0,0,0.05),_rgba(0,0,0,0.2))] opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100 dark:bg-[conic-gradient(from_180deg,_rgba(255,255,255,0.25),_rgba(255,255,255,0.05),_rgba(255,255,255,0.25))]"
           />
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(circle_at_top,_rgba(0,0,0,0.2),_transparent_60%)]"
+            className="pointer-events-none absolute inset-0 rounded-lg bg-[radial-gradient(circle_at_top,_rgba(0,0,0,0.2),_transparent_60%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100 ring-2 ring-black/30 dark:ring-white/30 animate-pulse"
+            className="pointer-events-none absolute inset-0 animate-pulse rounded-lg opacity-0 ring-2 ring-black/30 transition-opacity duration-300 group-hover:opacity-100 dark:ring-white/30"
           />
         </>
       )}
@@ -200,7 +200,7 @@ const Button = (props: ButtonProps) => {
   return (
     <button
       className={`${getButtonClasses(variant, size, fullWidth)} ${
-        isDisabled ? "opacity-60 cursor-not-allowed" : ""
+        isDisabled ? "cursor-not-allowed opacity-60" : ""
       } ${className ?? ""}`}
       onClick={onClick}
       disabled={isDisabled}
@@ -212,15 +212,15 @@ const Button = (props: ButtonProps) => {
         <>
           <span
             aria-hidden
-            className="pointer-events-none absolute -inset-0.5 rounded-lg opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100 bg-[conic-gradient(from_180deg,_rgba(0,0,0,0.2),_rgba(0,0,0,0.05),_rgba(0,0,0,0.2))] dark:bg-[conic-gradient(from_180deg,_rgba(255,255,255,0.25),_rgba(255,255,255,0.05),_rgba(255,255,255,0.25))]"
+            className="pointer-events-none absolute -inset-0.5 rounded-lg bg-[conic-gradient(from_180deg,_rgba(0,0,0,0.2),_rgba(0,0,0,0.05),_rgba(0,0,0,0.2))] opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100 dark:bg-[conic-gradient(from_180deg,_rgba(255,255,255,0.25),_rgba(255,255,255,0.05),_rgba(255,255,255,0.25))]"
           />
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(circle_at_top,_rgba(0,0,0,0.2),_transparent_60%)]"
+            className="pointer-events-none absolute inset-0 rounded-lg bg-[radial-gradient(circle_at_top,_rgba(0,0,0,0.2),_transparent_60%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-lg opacity-0 transition-opacity duration-300 group-hover:opacity-100 ring-2 ring-black/30 dark:ring-white/30 animate-pulse"
+            className="pointer-events-none absolute inset-0 animate-pulse rounded-lg opacity-0 ring-2 ring-black/30 transition-opacity duration-300 group-hover:opacity-100 dark:ring-white/30"
           />
         </>
       )}

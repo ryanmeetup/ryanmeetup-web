@@ -122,7 +122,7 @@ function ContactMethodsEditor({
       {methods.map((method, index) => (
         <div
           key={index}
-          className="grid items-end gap-3 rounded-lg border border-black/10 bg-white/60 p-3 dark:border-white/10 dark:bg-black/10 sm:grid-cols-[minmax(7rem,0.7fr)_minmax(0,2fr)]"
+          className="grid items-end gap-3 rounded-lg border border-black/10 bg-white/60 p-3 sm:grid-cols-[minmax(7rem,0.7fr)_minmax(0,2fr)] dark:border-white/10 dark:bg-black/10"
         >
           <Input
             label="Label"
@@ -340,7 +340,7 @@ export function ContactEditor(props: ContactEditorProps) {
     </Button>
   );
   const editorActions = (
-    <div className="flex flex-col-reverse gap-2 border-t border-black/10 pt-5 dark:border-white/10 sm:flex-row sm:justify-end">
+    <div className="flex flex-col-reverse gap-2 border-t border-black/10 pt-5 sm:flex-row sm:justify-end dark:border-white/10">
       <Button
         type="button"
         variant="secondary"
@@ -364,7 +364,7 @@ export function ContactEditor(props: ContactEditorProps) {
   );
 
   return (
-    <div className="mx-auto w-full min-w-0 max-w-5xl space-y-6">
+    <div className="mx-auto w-full max-w-5xl min-w-0 space-y-6">
       {/* The trail replaces the old back button and the kicker above the
           title, which both said "Contacts" a second time. It goes to the
           directory itself; Cancel is the control that returns to the list the
@@ -406,7 +406,7 @@ export function ContactEditor(props: ContactEditorProps) {
               <div
                 role="img"
                 aria-label="Contact image preview"
-                className="grid aspect-square w-20 shrink-0 place-items-center rounded-2xl border border-black/10 bg-white bg-cover bg-center text-xl font-semibold text-black/70 shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-white/70 sm:w-32"
+                className="grid aspect-square w-20 shrink-0 place-items-center rounded-2xl border border-black/10 bg-white bg-cover bg-center text-xl font-semibold text-black/70 shadow-sm sm:w-32 dark:border-white/10 dark:bg-white/10 dark:text-white/70"
                 style={
                   imagePreview
                     ? {
@@ -421,7 +421,7 @@ export function ContactEditor(props: ContactEditorProps) {
               <div className="min-w-0 space-y-2 sm:contents">
                 <label
                   htmlFor="contact-image"
-                  className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-black/20 bg-white/80 px-3 py-2 text-xs font-semibold transition hover:bg-black/5 focus-within:ring-2 focus-within:ring-black/30 dark:border-white/20 dark:bg-white/5 dark:hover:bg-white/10 dark:focus-within:ring-white/30 sm:w-32"
+                  className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-black/20 bg-white/80 px-3 py-2 text-xs font-semibold transition focus-within:ring-2 focus-within:ring-black/30 hover:bg-black/5 sm:w-32 dark:border-white/20 dark:bg-white/5 dark:focus-within:ring-white/30 dark:hover:bg-white/10"
                 >
                   {imagePreview ? "Change image" : "Upload image"}
                   <input
@@ -434,7 +434,7 @@ export function ContactEditor(props: ContactEditorProps) {
                     onChange={selectImage}
                   />
                 </label>
-                <p className="max-w-48 text-xs leading-relaxed text-black/70 dark:text-white/70 sm:max-w-32">
+                <p className="max-w-48 text-xs leading-relaxed text-black/70 sm:max-w-32 dark:text-white/70">
                   JPG, PNG, or WebP. 5 MB max.
                 </p>
               </div>
@@ -572,7 +572,7 @@ export function ContactEditor(props: ContactEditorProps) {
         <Card size="lg" className="space-y-3">
           <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="w-full min-w-0">
-              <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-caps">
+              <h2 className="flex items-center gap-2 text-sm font-semibold tracking-caps uppercase">
                 People <CountBadge>{draft.people.length}</CountBadge>
               </h2>
               <p className="mt-1 text-xs text-black/70 dark:text-white/70">
@@ -695,7 +695,7 @@ export function ContactEditor(props: ContactEditorProps) {
                   />
                 </div>
               </div>
-              <div className="mt-5 rounded-xl border border-black/10 bg-white/50 p-3 dark:border-white/10 dark:bg-black/10 sm:p-4">
+              <div className="mt-5 rounded-xl border border-black/10 bg-white/50 p-3 sm:p-4 dark:border-white/10 dark:bg-black/10">
                 <div className="mb-4">
                   <h3 className="text-sm font-semibold">Contact details</h3>
                   <p className="mt-1 text-xs text-black/70 dark:text-white/70">

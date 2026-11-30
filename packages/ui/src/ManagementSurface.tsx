@@ -28,7 +28,7 @@ const ManagementSurface = ({
     className={`overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm dark:border-white/10 dark:bg-[#181818] ${className ?? ""}`}
   >
     {title && (
-      <div className="flex flex-col gap-4 border-b border-black/10 px-5 py-4 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-black/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-2">
             <Heading size="h1" className="min-w-0 text-2xl sm:text-3xl">

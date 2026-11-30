@@ -156,7 +156,7 @@ export function ReviewStatusChip({ review }: { review: ModerationReview }) {
   const { label, Icon, tone } = reviewStatus(review);
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold ${tone}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold whitespace-nowrap ${tone}`}
     >
       <Icon aria-hidden className="shrink-0" />
       {label}
@@ -255,7 +255,7 @@ export function ReviewHistoryDialog({
                   </time>
                 </Text>
                 {event.note && (
-                  <Text className="whitespace-pre-wrap text-sm wrap-anywhere">
+                  <Text className="text-sm wrap-anywhere whitespace-pre-wrap">
                     {moderationReasonIsPublic(event.action)
                       ? "Reason given to the buyer"
                       : "Private reason"}

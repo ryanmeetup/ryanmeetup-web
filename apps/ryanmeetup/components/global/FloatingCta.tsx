@@ -120,7 +120,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
 
   return (
     <div
-      className={`fixed ${positionClassName} right-6 z-[9999] pointer-events-auto ${className ?? ""}`}
+      className={`fixed ${positionClassName} pointer-events-auto right-6 z-[9999] ${className ?? ""}`}
     >
       <div className="group relative">
         {hasDetailLinks ? (
@@ -138,7 +138,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                 {icon && (
                   <NextLink
                     href={href}
-                    className={`mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl shadow-md transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 sm:h-11 sm:w-11 ${resolvedTheme.iconPanel} ${resolvedTheme.iconText} ${resolvedTheme.focusRing}`}
+                    className={`mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl shadow-md transition hover:scale-105 focus-visible:ring-2 focus-visible:outline-none sm:h-11 sm:w-11 ${resolvedTheme.iconPanel} ${resolvedTheme.iconText} ${resolvedTheme.focusRing}`}
                     aria-label={label}
                   >
                     {icon}
@@ -147,7 +147,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                 <div className="min-w-0 flex-1">
                   <NextLink
                     href={href}
-                    className={`inline-block focus-visible:outline-none focus-visible:ring-2 ${resolvedTheme.focusRing}`}
+                    className={`inline-block focus-visible:ring-2 focus-visible:outline-none ${resolvedTheme.focusRing}`}
                   >
                     <Heading
                       className={`text-lg sm:text-2xl ${resolvedTheme.text}`}
@@ -162,7 +162,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                         const content = (
                           <>
                             <p
-                              className={`whitespace-nowrap text-sm font-semibold uppercase leading-tight tracking-caps-tight ${resolvedTheme.subtext}`}
+                              className={`text-sm leading-tight font-semibold tracking-caps-tight whitespace-nowrap uppercase ${resolvedTheme.subtext}`}
                             >
                               {detail.title}
                             </p>
@@ -180,7 +180,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                                     </span>
                                   )}
                                   <p
-                                    className={`truncate text-xs uppercase leading-tight tracking-caps-tight sm:text-xs ${resolvedTheme.subtext}`}
+                                    className={`truncate text-xs leading-tight tracking-caps-tight uppercase sm:text-xs ${resolvedTheme.subtext}`}
                                   >
                                     {row.text}
                                   </p>
@@ -194,7 +194,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                           <NextLink
                             key={detail.title}
                             href={detail.href}
-                            className={`flex min-w-0 flex-col rounded-lg p-1 -m-1 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 ${resolvedTheme.focusRing}`}
+                            className={`-m-1 flex min-w-0 flex-col rounded-lg p-1 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:outline-none ${resolvedTheme.focusRing}`}
                           >
                             {content}
                           </NextLink>
@@ -213,14 +213,14 @@ const FloatingCta = (props: FloatingCtaProps) => {
                       <div className="space-y-0.5">
                         {sublabel && (
                           <p
-                            className={`text-xs md:text-sm uppercase leading-relaxed tracking-caps-tight ${resolvedTheme.subtext}`}
+                            className={`text-xs leading-relaxed tracking-caps-tight uppercase md:text-sm ${resolvedTheme.subtext}`}
                           >
                             {sublabel}
                           </p>
                         )}
                         {secondarySublabel && (
                           <p
-                            className={`text-xs uppercase sm:whitespace-nowrap md:text-sm leading-relaxed tracking-caps-tight ${resolvedTheme.subtext}`}
+                            className={`text-xs leading-relaxed tracking-caps-tight uppercase sm:whitespace-nowrap md:text-sm ${resolvedTheme.subtext}`}
                           >
                             {secondarySublabel}
                           </p>
@@ -266,7 +266,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                           className="flex min-w-0 flex-col"
                         >
                           <p
-                            className={`whitespace-nowrap text-sm font-semibold uppercase leading-tight tracking-caps-tight ${resolvedTheme.subtext}`}
+                            className={`text-sm leading-tight font-semibold tracking-caps-tight whitespace-nowrap uppercase ${resolvedTheme.subtext}`}
                           >
                             {detail.title}
                           </p>
@@ -284,7 +284,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                                   </span>
                                 )}
                                 <p
-                                  className={`truncate text-xs uppercase leading-tight tracking-caps-tight sm:text-xs ${resolvedTheme.subtext}`}
+                                  className={`truncate text-xs leading-tight tracking-caps-tight uppercase sm:text-xs ${resolvedTheme.subtext}`}
                                 >
                                   {row.text}
                                 </p>
@@ -299,14 +299,14 @@ const FloatingCta = (props: FloatingCtaProps) => {
                       <div className="space-y-0.5">
                         {sublabel && (
                           <p
-                            className={`text-xs md:text-sm uppercase leading-relaxed tracking-caps-tight ${resolvedTheme.subtext}`}
+                            className={`text-xs leading-relaxed tracking-caps-tight uppercase md:text-sm ${resolvedTheme.subtext}`}
                           >
                             {sublabel}
                           </p>
                         )}
                         {secondarySublabel && (
                           <p
-                            className={`text-xs uppercase sm:whitespace-nowrap md:text-sm leading-relaxed tracking-caps-tight ${resolvedTheme.subtext}`}
+                            className={`text-xs leading-relaxed tracking-caps-tight uppercase sm:whitespace-nowrap md:text-sm ${resolvedTheme.subtext}`}
                           >
                             {secondarySublabel}
                           </p>
@@ -329,7 +329,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
               // Ignore storage access errors.
             }
           }}
-          className={`absolute -top-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full border text-2xs font-semibold shadow-md transition group-hover:-translate-y-1 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 sm:-top-2 sm:-right-2 sm:h-8 sm:w-8 sm:text-xs ${resolvedTheme.dismissPanel} ${resolvedTheme.focusRing}`}
+          className={`absolute -top-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-full border text-2xs font-semibold shadow-md transition group-hover:-translate-y-1 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none sm:-top-2 sm:-right-2 sm:h-8 sm:w-8 sm:text-xs ${resolvedTheme.dismissPanel} ${resolvedTheme.focusRing}`}
           aria-label="Dismiss"
         >
           ×

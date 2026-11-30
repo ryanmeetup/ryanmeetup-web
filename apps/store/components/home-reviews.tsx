@@ -32,7 +32,7 @@ export async function HomeReviews() {
       data-analytics-placement="home_reviews"
       data-analytics-section="home_reviews"
       aria-labelledby="home-reviews"
-      className="store-container border-t border-black/10 pt-8 dark:border-white/10 sm:pt-12"
+      className="store-container border-t border-black/10 pt-8 sm:pt-12 dark:border-white/10"
     >
       <SectionHeader
         align="left"
@@ -59,7 +59,7 @@ export async function HomeReviews() {
         ))}
       </ul>
       {total && (
-        <p className="mt-6 text-sm tabular-nums text-black/70 dark:text-white/70">
+        <p className="mt-6 text-sm text-black/70 tabular-nums dark:text-white/70">
           Showing {reviews.length.toLocaleString("en-US")} of{" "}
           {total.toLocaleString("en-US")} review{total === 1 ? "" : "s"}
         </p>

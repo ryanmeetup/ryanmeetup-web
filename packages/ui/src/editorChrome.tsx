@@ -49,7 +49,7 @@ export function EditorHeader({
       className={`flex w-full shrink-0 items-start justify-between gap-4 border-b border-black/10 dark:border-white/10 ${className}`}
     >
       <div className="min-w-0">
-        <Title className="text-xl font-cooper text-black md:text-2xl dark:text-white">
+        <Title className="font-cooper text-xl text-black md:text-2xl dark:text-white">
           {title}
         </Title>
         {description && (

@@ -19,7 +19,7 @@ const EventsPreview = (props: EventsPreviewProps) => {
     <section className="space-y-4">
       <div className="flex flex-col gap-3 text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
         <div>
-          <Heading className="text-3xl title lg:text-4xl" size="h2">
+          <Heading className="title text-3xl lg:text-4xl" size="h2">
             Events Overview
           </Heading>
           <Text className="text-sm text-black/70 dark:text-white/70">

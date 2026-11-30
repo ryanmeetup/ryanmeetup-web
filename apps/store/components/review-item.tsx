@@ -82,7 +82,7 @@ export function ReviewItemDetails({ rows }: { rows: ReviewItemRow[] }) {
       {rows.map((row) => (
         <div key={row.label} className="contents">
           <MetaLabel as="dt">{row.label}</MetaLabel>
-          <dd className="min-w-0 text-sm text-black/80 wrap-anywhere dark:text-white/80">
+          <dd className="min-w-0 text-sm wrap-anywhere text-black/80 dark:text-white/80">
             {row.value}
           </dd>
         </div>

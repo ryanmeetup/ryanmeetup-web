@@ -61,7 +61,7 @@ function SaleTakeover({
           alt=""
           fill
           sizes="(min-width: 768px) 56vw, 100vw"
-          className="object-cover opacity-20 grayscale contrast-125"
+          className="object-cover opacity-20 contrast-125 grayscale"
           style={
             backdrop.objectPosition
               ? { objectPosition: backdrop.objectPosition }
@@ -98,14 +98,14 @@ function SaleTakeover({
                 <li
                   key={tier.minQuantity}
                   // A price tag, with a hole punched near the rounded end.
-                  className={`relative flex flex-col gap-1 rounded-l-lg rounded-r-[1.75rem] py-2 pl-2.5 pr-6 shadow-drop after:absolute after:right-2.5 after:top-1/2 sm:flex-row sm:items-baseline sm:gap-2 sm:py-2.5 sm:pl-3.5 sm:pr-8 sm:after:right-3 after:h-2 after:w-2 after:-translate-y-1/2 after:rounded-full after:bg-black ${top ? "bg-nametag text-white" : "bg-white text-black"}`}
+                  className={`relative flex flex-col gap-1 rounded-l-lg rounded-r-[1.75rem] py-2 pr-6 pl-2.5 shadow-drop after:absolute after:top-1/2 after:right-2.5 after:h-2 after:w-2 after:-translate-y-1/2 after:rounded-full after:bg-black sm:flex-row sm:items-baseline sm:gap-2 sm:py-2.5 sm:pr-8 sm:pl-3.5 sm:after:right-3 ${top ? "bg-nametag text-white" : "bg-white text-black"}`}
                 >
                   <span
                     className={`font-cooper text-2xl leading-none sm:text-3xl ${top ? "text-white" : "text-nametag"}`}
                   >
                     {tier.percentOff}%
                   </span>
-                  <span className="text-xs font-semibold leading-tight sm:text-sm">
+                  <span className="text-xs leading-tight font-semibold sm:text-sm">
                     {describeTierScope(tier)}
                   </span>
                 </li>
@@ -203,7 +203,7 @@ function Countdown({ endsAt }: { endsAt: string }) {
                 ? value
                 : String(value).padStart(2, "0")}
           </span>
-          <span className="text-2xs font-semibold uppercase tracking-caps text-white/70">
+          <span className="text-2xs font-semibold tracking-caps text-white/70 uppercase">
             {unit}
           </span>
         </div>

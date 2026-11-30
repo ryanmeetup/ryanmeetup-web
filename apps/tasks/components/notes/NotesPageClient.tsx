@@ -245,7 +245,7 @@ export function NotesPageClient({
           >
             {/* Only the archive needs saying; the page title already names active notes. */}
             {showArchived && (
-              <h2 className="mb-4 text-sm font-semibold uppercase tracking-caps">
+              <h2 className="mb-4 text-sm font-semibold tracking-caps uppercase">
                 Archived notes
               </h2>
             )}

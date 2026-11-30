@@ -24,7 +24,7 @@ export function AdminNav() {
             key={route.href}
             href={route.href}
             aria-current={active ? "page" : undefined}
-            className={`flex items-center gap-1.5 whitespace-nowrap rounded-t-lg border-b-2 px-3 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:focus-visible:ring-white/40 ${
+            className={`flex items-center gap-1.5 rounded-t-lg border-b-2 px-3 py-2 text-sm font-semibold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:focus-visible:ring-white/40 ${
               active
                 ? "border-black text-black dark:border-white dark:text-white"
                 : "border-transparent text-black/70 hover:border-black/20 hover:text-black dark:text-white/70 dark:hover:border-white/20 dark:hover:text-white"

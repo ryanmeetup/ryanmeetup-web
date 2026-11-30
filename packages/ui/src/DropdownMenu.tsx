@@ -60,7 +60,7 @@ const DropdownMenuButton = ({
     className={
       unstyled
         ? className
-        : `inline-flex items-center justify-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-2 text-sm font-semibold text-black transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30 ${className ?? ""}`
+        : `inline-flex items-center justify-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-2 text-sm font-semibold text-black transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30 ${className ?? ""}`
     }
     {...props}
   />
@@ -102,7 +102,7 @@ const DropdownMenuItem = ({
     <button
       type={type}
       disabled={disabled}
-      className={`group flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition focus:outline-none data-focus:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50 dark:data-focus:bg-white/10 [&_svg]:shrink-0 ${destructive ? "text-red-700 dark:text-red-400" : "text-black dark:text-white"} ${className ?? ""}`}
+      className={`group flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-focus:bg-black/5 dark:data-focus:bg-white/10 [&_svg]:shrink-0 ${destructive ? "text-red-700 dark:text-red-400" : "text-black dark:text-white"} ${className ?? ""}`}
       {...props}
     >
       {children}
@@ -125,7 +125,7 @@ const DropdownMenuItemLink = ({
   <MenuItem>
     <NextLink
       href={href}
-      className={`group flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition focus:outline-none data-focus:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50 dark:data-focus:bg-white/10 [&_svg]:shrink-0 ${destructive ? "text-red-700 dark:text-red-400" : "text-black dark:text-white"} ${className ?? ""}`}
+      className={`group flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-focus:bg-black/5 dark:data-focus:bg-white/10 [&_svg]:shrink-0 ${destructive ? "text-red-700 dark:text-red-400" : "text-black dark:text-white"} ${className ?? ""}`}
       {...props}
     >
       {children}

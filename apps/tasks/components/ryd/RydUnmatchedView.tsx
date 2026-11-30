@@ -310,7 +310,7 @@ function UnmatchedCards({
           <section
             key={submitter.key}
             aria-label={`${submitter.submissions.length} responses from ${submitter.email}`}
-            className="mb-4 space-y-3 break-inside-avoid rounded-2xl border border-dashed border-black/15 p-3 dark:border-white/15"
+            className="mb-4 break-inside-avoid space-y-3 rounded-2xl border border-dashed border-black/15 p-3 dark:border-white/15"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 px-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -351,7 +351,7 @@ function UnmatchedTable({
   return (
     <div className="overflow-hidden rounded-2xl border border-black/10 dark:border-white/10">
       <div
-        className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:focus-visible:ring-white/40"
+        className="overflow-x-auto focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:focus-visible:ring-white/40"
         role="region"
         aria-label="Unmatched submission table"
         tabIndex={0}
@@ -473,7 +473,7 @@ function UnmatchedTable({
                               target="_blank"
                               rel="noopener noreferrer"
                               title={link.url}
-                              className="inline-flex max-w-full items-center gap-1 rounded-full border border-black/10 px-2 py-0.5 text-xs font-semibold text-black/80 transition hover:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:text-white/80 dark:hover:border-white/30 dark:focus-visible:ring-white/40"
+                              className="inline-flex max-w-full items-center gap-1 rounded-full border border-black/10 px-2 py-0.5 text-xs font-semibold text-black/80 transition hover:border-black/30 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:text-white/80 dark:hover:border-white/30 dark:focus-visible:ring-white/40"
                             >
                               {PLATFORM_ICONS[link.platform]}
                               <span className="truncate">{link.label}</span>
@@ -536,7 +536,7 @@ function RemovedResponses({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen(!open)}
-        className="inline-flex items-center gap-2 rounded text-xs font-semibold uppercase tracking-caps-tight text-black/70 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
+        className="inline-flex items-center gap-2 rounded text-xs font-semibold tracking-caps-tight text-black/70 uppercase transition hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
       >
         <FiChevronDown
           aria-hidden

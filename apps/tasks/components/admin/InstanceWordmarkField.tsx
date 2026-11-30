@@ -34,7 +34,7 @@ export function InstanceWordmarkField({
       <div
         role="img"
         aria-label={logoPath ? "Instance logo preview" : "Instance wordmark"}
-        className="flex h-20 min-w-40 max-w-64 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-black/5 px-5 dark:border-white/10 dark:bg-white/10"
+        className="flex h-20 max-w-64 min-w-40 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-black/5 px-5 dark:border-white/10 dark:bg-white/10"
       >
         {logoPath ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -54,7 +54,7 @@ export function InstanceWordmarkField({
         <div className="flex flex-wrap gap-2">
           <label
             htmlFor="instance-logo"
-            className={`inline-flex items-center justify-center rounded-lg border border-black/20 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-caps text-black transition focus-within:ring-2 focus-within:ring-black/30 dark:border-white/20 dark:bg-white/5 dark:text-white dark:focus-within:ring-white/30 ${
+            className={`inline-flex items-center justify-center rounded-lg border border-black/20 bg-white/80 px-4 py-2 text-xs font-semibold tracking-caps text-black uppercase transition focus-within:ring-2 focus-within:ring-black/30 dark:border-white/20 dark:bg-white/5 dark:text-white dark:focus-within:ring-white/30 ${
               disabled || uploading
                 ? "cursor-not-allowed opacity-60"
                 : "cursor-pointer hover:border-black/40 hover:bg-black/5 dark:hover:border-white/40 dark:hover:bg-white/10"

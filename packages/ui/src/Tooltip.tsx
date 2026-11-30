@@ -195,7 +195,7 @@ const Tooltip = ({
           top: position?.top ?? 0,
           visibility: position ? "visible" : "hidden",
         }}
-        className={`pointer-events-none fixed z-[100] w-max max-w-64 rounded-md bg-black px-2.5 py-1.5 text-xs font-medium leading-snug text-white shadow-lg dark:bg-white dark:text-black ${className ?? ""}`}
+        className={`pointer-events-none fixed z-[100] w-max max-w-64 rounded-md bg-black px-2.5 py-1.5 text-xs leading-snug font-medium text-white shadow-lg dark:bg-white dark:text-black ${className ?? ""}`}
       >
         {content}
         {position && (

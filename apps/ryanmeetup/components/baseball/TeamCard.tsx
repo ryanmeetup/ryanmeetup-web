@@ -50,7 +50,7 @@ const TeamCard = ({ team, distance, servesNote }: TeamCardProps) => {
       <div className="flex flex-1 items-center gap-4">
         {/* Sized to match the date, name, and detail rows beside it. A
             stretched aspect-square can't size its own width in a flex row. */}
-        <div className="relative size-24 shrink-0 overflow-hidden sm:size-28 rounded-xl border border-black/10 bg-white dark:border-white/10">
+        <div className="relative size-24 shrink-0 overflow-hidden rounded-xl border border-black/10 bg-white sm:size-28 dark:border-white/10">
           {logo && (
             <NextImage
               src={logo}

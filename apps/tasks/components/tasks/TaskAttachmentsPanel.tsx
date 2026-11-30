@@ -83,7 +83,7 @@ export function TaskAttachmentsPanel({
       panelClassName="space-y-3 pt-3"
       iconClassName="h-3.5 w-3.5"
       summary={
-        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-caps">
+        <span className="flex items-center gap-2 text-xs font-semibold tracking-caps uppercase">
           <FiPaperclip aria-hidden /> Attachments
           {!loading && <CountBadge>{attachments.length}</CountBadge>}
         </span>
@@ -112,7 +112,7 @@ export function TaskAttachmentsPanel({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open ${previewAttachment.name} in a new tab`}
-                  className="grid h-9 w-9 place-items-center rounded-lg transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
+                  className="grid h-9 w-9 place-items-center rounded-lg transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
                 >
                   <FiExternalLink aria-hidden />
                 </a>
@@ -146,7 +146,7 @@ export function TaskAttachmentsPanel({
               aria-label={`Preview ${item.name}`}
               aria-pressed={previewAttachment?.id === item.id}
               onClick={() => setPreviewAttachment(item)}
-              className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:bg-white/5 dark:focus-visible:ring-white/30"
+              className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:bg-white/5 dark:focus-visible:ring-white/30"
             >
               <Image
                 src={item.url}
@@ -185,7 +185,7 @@ export function TaskAttachmentsPanel({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open ${item.name} in a new tab`}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
             >
               <FiExternalLink aria-hidden />
             </a>
@@ -238,7 +238,7 @@ export function TaskAttachmentsPanel({
           void onUploadFiles(Array.from(event.dataTransfer.files));
         }}
       >
-        <FiPaperclip className="mx-auto mb-1.5 h-5 w-5 text-black/50 dark:text-white/50 sm:mb-2" />
+        <FiPaperclip className="mx-auto mb-1.5 h-5 w-5 text-black/50 sm:mb-2 dark:text-white/50" />
         <p className="text-sm font-semibold">
           <span className="sm:hidden">Add files</span>
           <span className="hidden sm:inline">Drop files here</span>

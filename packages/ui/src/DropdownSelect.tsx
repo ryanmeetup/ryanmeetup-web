@@ -167,7 +167,7 @@ const DropdownSelect = ({
             {option.details.map((detail) => (
               <span
                 key={detail.text}
-                className="inline-flex min-w-0 max-w-full items-center gap-1 [&_svg]:size-3 [&_svg]:shrink-0"
+                className="inline-flex max-w-full min-w-0 items-center gap-1 [&_svg]:size-3 [&_svg]:shrink-0"
               >
                 {detail.icon}
                 <span className="truncate">{detail.text}</span>
@@ -216,12 +216,12 @@ const DropdownSelect = ({
               if (event.key === "Enter" || event.key === " ")
                 event.stopPropagation();
             }}
-            className={`flex w-full cursor-pointer items-center gap-2 rounded-t-lg border-b border-black/10 px-3 pb-2 pt-2 text-left text-2xs font-semibold uppercase tracking-caps transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 disabled:cursor-default disabled:hover:opacity-100 dark:border-white/10 dark:focus-visible:ring-white/20 ${group.textClassName ?? "text-black/70 dark:text-white/70"}`}
+            className={`flex w-full cursor-pointer items-center gap-2 rounded-t-lg border-b border-black/10 px-3 pt-2 pb-2 text-left text-2xs font-semibold tracking-caps uppercase transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 disabled:cursor-default disabled:hover:opacity-100 dark:border-white/10 dark:focus-visible:ring-white/20 ${group.textClassName ?? "text-black/70 dark:text-white/70"}`}
           >
             {group.icon}
             <span className="min-w-0 flex-1 truncate">{group.label}</span>
             {selectedInGroup && (
-              <span className="min-w-0 max-w-[50%] shrink truncate tracking-normal normal-case">
+              <span className="max-w-[50%] min-w-0 shrink truncate tracking-normal normal-case">
                 {selectedInGroup.label}
               </span>
             )}

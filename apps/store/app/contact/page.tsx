@@ -91,10 +91,10 @@ export default async function ContactPage({ searchParams }: Props) {
         );
   return (
     <main className="store-container py-8 sm:py-12 lg:py-16">
-      <section className="relative overflow-hidden rounded-3xl border border-black/10 bg-white/80 p-5 shadow-drop-lg backdrop-blur-[2px] sm:p-8 dark:border-white/10 dark:bg-white/5 lg:p-10">
+      <section className="relative overflow-hidden rounded-3xl border border-black/10 bg-white/80 p-5 shadow-drop-lg backdrop-blur-[2px] sm:p-8 lg:p-10 dark:border-white/10 dark:bg-white/5">
         <div
           aria-hidden
-          className="absolute -right-24 -top-24 hidden h-64 w-64 rounded-full bg-nametag/10 blur-3xl lg:block"
+          className="absolute -top-24 -right-24 hidden h-64 w-64 rounded-full bg-nametag/10 blur-3xl lg:block"
         />
         <div className="relative grid gap-10 xl:grid-cols-[0.75fr_1.25fr] xl:gap-16">
           <div className="space-y-8 xl:py-4">
@@ -151,7 +151,7 @@ export default async function ContactPage({ searchParams }: Props) {
                 Shipping times, final sales, or privacy?{" "}
                 <Link
                   href="/policies"
-                  className="rounded-sm font-semibold text-black underline decoration-black/30 underline-offset-4 transition hover:decoration-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white dark:decoration-white/30 dark:hover:decoration-white dark:focus-visible:ring-white/40"
+                  className="rounded-sm font-semibold text-black underline decoration-black/30 underline-offset-4 transition hover:decoration-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white dark:decoration-white/30 dark:hover:decoration-white dark:focus-visible:ring-white/40"
                 >
                   Our store policies
                 </Link>{" "}
@@ -163,7 +163,7 @@ export default async function ContactPage({ searchParams }: Props) {
           <Card
             variant="solid"
             size="lg"
-            className="bg-white/95 shadow-drop dark:border-white/15 dark:bg-black/80 sm:p-8"
+            className="bg-white/95 shadow-drop sm:p-8 dark:border-white/15 dark:bg-black/80"
           >
             <NameTagSticker
               sizes="(min-width: 1280px) 96px, 80px"

@@ -70,7 +70,7 @@ export function TaskActivityPanel({
       panelClassName="space-y-3 pt-3"
       iconClassName="h-3.5 w-3.5"
       summary={
-        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-caps">
+        <span className="flex items-center gap-2 text-xs font-semibold tracking-caps uppercase">
           Activity <CountBadge>{activity.length}</CountBadge>
         </span>
       }

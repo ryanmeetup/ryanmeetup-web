@@ -139,7 +139,7 @@ export function RydRemindDialog({
                 {draft && (
                   <div className="rounded-xl border border-black/10 bg-black/[0.02] p-3 text-sm dark:border-white/10 dark:bg-white/[0.03]">
                     <p className="font-semibold">{group.draft.subject}</p>
-                    <p className="mt-2 whitespace-pre-line break-words text-black/70 dark:text-white/70">
+                    <p className="mt-2 break-words whitespace-pre-line text-black/70 dark:text-white/70">
                       {group.draft.body}
                     </p>
                   </div>

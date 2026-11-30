@@ -21,7 +21,7 @@ export function RyanMeetupFollowPanel({
 }: RyanMeetupFollowPanelProps) {
   return (
     <div
-      className={`col-span-2 text-black dark:text-white md:col-span-1 ${className ?? ""}`}
+      className={`col-span-2 text-black md:col-span-1 dark:text-white ${className ?? ""}`}
     >
       <Kicker className="mb-3 hidden xl:block">{kicker}</Kicker>
       <SocialLinkGrid links={ryanMeetupSocialLinks} />

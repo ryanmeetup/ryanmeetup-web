@@ -692,7 +692,7 @@ export function AccessPageClient({
                       <TeamTaskStats metadata={metadata} compact />
                       <TeamAccessGroups groups={profileGroups} labeled />
 
-                      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-black/10 pt-4 dark:border-white/10 sm:grid-cols-3">
+                      <div className="mt-4 grid grid-cols-2 gap-2 border-t border-black/10 pt-4 sm:grid-cols-3 dark:border-white/10">
                         <Button
                           size="xs"
                           variant="secondary"
@@ -735,12 +735,12 @@ export function AccessPageClient({
                     <tr>
                       <th className="px-4 py-3 font-semibold">Person</th>
                       <th className="px-4 py-3 font-semibold">Account</th>
-                      <th className="hidden w-px whitespace-nowrap px-4 py-3 font-semibold 2xl:table-cell">
+                      <th className="hidden w-px px-4 py-3 font-semibold whitespace-nowrap 2xl:table-cell">
                         <Popover className="relative">
-                          <PopoverButton className="inline-flex items-center gap-2 rounded-md py-1 uppercase tracking-caps-tight transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:hover:text-white dark:focus-visible:ring-white/30">
+                          <PopoverButton className="inline-flex items-center gap-2 rounded-md py-1 tracking-caps-tight uppercase transition hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:hover:text-white dark:focus-visible:ring-white/30">
                             Tasks
                             {teamSortField !== "name" && (
-                              <span className="border-l border-black/20 pl-2 uppercase tracking-caps-tight text-black/70 dark:border-white/20 dark:text-white/70">
+                              <span className="border-l border-black/20 pl-2 tracking-caps-tight text-black/70 uppercase dark:border-white/20 dark:text-white/70">
                                 {
                                   taskSortOptions.find(
                                     (option) => option.value === teamSortField,
@@ -766,7 +766,7 @@ export function AccessPageClient({
                                     setTeamSortField(option.value);
                                     setPage(1);
                                   }}
-                                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
+                                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
                                 >
                                   <span className="flex-1">{option.label}</span>
                                   {teamSortField === option.value && (
@@ -785,7 +785,7 @@ export function AccessPageClient({
                                     setTeamSortDirection(direction);
                                     setPage(1);
                                   }}
-                                  className="inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 aria-pressed:bg-black/10 dark:hover:bg-white/10 dark:focus-visible:ring-white/30 dark:aria-pressed:bg-white/10"
+                                  className="inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:bg-black/10 dark:hover:bg-white/10 dark:focus-visible:ring-white/30 dark:aria-pressed:bg-white/10"
                                 >
                                   {direction === "asc" ? (
                                     <FiArrowUp aria-hidden />
@@ -835,13 +835,13 @@ export function AccessPageClient({
                               </span>
                             </span>
                           </td>
-                          <td className="w-28 whitespace-nowrap px-4 py-3 text-xs text-black/70 dark:text-white/70">
+                          <td className="w-28 px-4 py-3 text-xs whitespace-nowrap text-black/70 dark:text-white/70">
                             <TeamAccountStatus
                               appRole={profile.app_role}
                               metadata={metadata}
                             />
                           </td>
-                          <td className="hidden w-px whitespace-nowrap px-4 py-3 2xl:table-cell">
+                          <td className="hidden w-px px-4 py-3 whitespace-nowrap 2xl:table-cell">
                             <TeamTaskStats metadata={metadata} />
                           </td>
                           <td className="hidden min-w-48 px-4 py-3 2xl:table-cell">
@@ -861,7 +861,7 @@ export function AccessPageClient({
                               <Link
                                 href={userAccessPreviewHref(profile.full_name)}
                                 aria-label={`View as ${profile.full_name}`}
-                                className="mx-2 inline-grid h-8 w-8 place-items-center rounded-full border border-black/10 text-black transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
+                                className="mx-2 inline-grid h-8 w-8 place-items-center rounded-full border border-black/10 text-black transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
                               >
                                 <FiEye />
                               </Link>

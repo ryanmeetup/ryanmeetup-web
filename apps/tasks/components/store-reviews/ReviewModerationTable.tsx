@@ -125,7 +125,7 @@ function ReviewCell({ review }: { review: ModerationReview }) {
           {revision.title && (
             <p className="font-semibold wrap-anywhere">{revision.title}</p>
           )}
-          <p className="whitespace-pre-wrap text-black/70 wrap-anywhere dark:text-white/70">
+          <p className="wrap-anywhere whitespace-pre-wrap text-black/70 dark:text-white/70">
             {revision.body}
           </p>
         </section>
@@ -144,7 +144,7 @@ function ReviewCell({ review }: { review: ModerationReview }) {
               </time>
             </span>
           </p>
-          <p className="whitespace-pre-wrap text-black/70 wrap-anywhere dark:text-white/70">
+          <p className="wrap-anywhere whitespace-pre-wrap text-black/70 dark:text-white/70">
             {review.reply.body}
           </p>
           {review.state !== "active" && (
@@ -171,7 +171,7 @@ function StatusCell({ review }: { review: ModerationReview }) {
         <p className="text-xs text-black/70 dark:text-white/70">{note}</p>
       )}
       {rejectionNote && (
-        <p className="whitespace-pre-wrap text-xs text-black/70 wrap-anywhere dark:text-white/70">
+        <p className="text-xs wrap-anywhere whitespace-pre-wrap text-black/70 dark:text-white/70">
           {review.state === "active"
             ? "Reason shown to the buyer"
             : "Rejection reason"}
@@ -276,7 +276,7 @@ function ReviewRow({
           {review.item.productTitle}
         </p>
         {review.item.variantTitle && (
-          <p className="text-xs text-black/70 wrap-anywhere dark:text-white/70">
+          <p className="text-xs wrap-anywhere text-black/70 dark:text-white/70">
             {review.item.variantTitle}
           </p>
         )}

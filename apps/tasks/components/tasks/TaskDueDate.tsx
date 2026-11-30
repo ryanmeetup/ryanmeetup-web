@@ -32,7 +32,7 @@ export function TaskDueDate({
       {showIcon && <FiCalendar className="shrink-0" aria-hidden="true" />}
       <time dateTime={dueDate}>{formatCalendarDay(dueDate)}</time>
       {isLate && (
-        <span className="rounded-full border border-red-200 bg-red-50 px-1.5 py-0.5 text-2xs font-bold uppercase tracking-caps-tight text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+        <span className="rounded-full border border-red-200 bg-red-50 px-1.5 py-0.5 text-2xs font-bold tracking-caps-tight text-red-700 uppercase dark:border-red-800 dark:bg-red-950 dark:text-red-200">
           Late
         </span>
       )}

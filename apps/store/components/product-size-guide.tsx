@@ -87,7 +87,7 @@ export function ProductSizeGuide({ html }: { html: string }) {
           role="region"
           aria-label="Size measurements"
           tabIndex={0}
-          className="overflow-x-auto rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40"
+          className="overflow-x-auto rounded-sm focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:focus-visible:ring-white/40"
         >
           {/* One table carries both units so neither the dialog nor its columns resize on a switch;
               when the tables don't line up, both share one grid cell so at least the dialog holds still. */}

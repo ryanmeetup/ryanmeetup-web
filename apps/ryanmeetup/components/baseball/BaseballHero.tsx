@@ -137,7 +137,7 @@ const BaseballHero = ({ teams, seasonRange, hasMap }: BaseballHeroProps) => {
   const stats = getSeasonStats(teams);
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-black/10 bg-white/80 p-6 text-center shadow-drop dark:border-white/10 dark:bg-white/5 lg:p-10">
+    <section className="relative overflow-hidden rounded-3xl border border-black/10 bg-white/80 p-6 text-center shadow-drop lg:p-10 dark:border-white/10 dark:bg-white/5">
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(0,0,0,0.08),_transparent_60%)] dark:bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.12),_transparent_60%)]"
@@ -162,13 +162,13 @@ const BaseballHero = ({ teams, seasonRange, hasMap }: BaseballHeroProps) => {
             </h1>
           ) : (
             <Heading
-              className="title text-balance text-4xl sm:text-5xl lg:text-6xl"
+              className="title text-4xl text-balance sm:text-5xl lg:text-6xl"
               size="h1"
             >
               {CLASSIC_TITLE}
             </Heading>
           )}
-          <Text className="max-w-3xl text-balance text-base text-black/70 sm:text-lg dark:text-white/70">
+          <Text className="max-w-3xl text-base text-balance text-black/70 sm:text-lg dark:text-white/70">
             Find the official Ryan Baseball Classic night nearest you and get
             tickets today. No Bryans in the bleachers.
           </Text>

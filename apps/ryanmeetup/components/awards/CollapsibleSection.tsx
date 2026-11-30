@@ -35,7 +35,7 @@ const CollapsibleSection = (props: CollapsibleSectionProps) => {
         className="mx-auto flex cursor-pointer items-center justify-center gap-3"
         onClick={() => setOpen((current) => !current)}
       >
-        <Heading className="text-3xl title sm:text-4xl">{title}</Heading>
+        <Heading className="title text-3xl sm:text-4xl">{title}</Heading>
         <Chevron
           className={`h-4 w-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${open ? "-rotate-180" : ""}`}
         />

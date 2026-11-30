@@ -192,7 +192,7 @@ export function IntegrationStatusList({
                 aria-expanded={open}
                 aria-controls={panelId}
                 onClick={() => toggle(integration.key)}
-                className="flex w-full items-start gap-3 p-4 pl-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:focus-visible:ring-white/30 sm:pl-6"
+                className="flex w-full items-start gap-3 p-4 pl-5 text-left focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset sm:pl-6 dark:focus-visible:ring-white/30"
               >
                 <span
                   aria-hidden
@@ -204,7 +204,7 @@ export function IntegrationStatusList({
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold">{integration.label}</span>
                     <span
-                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-2xs font-semibold uppercase tracking-caps-tight ${stateStyle[integration.state]}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-2xs font-semibold tracking-caps-tight whitespace-nowrap uppercase ${stateStyle[integration.state]}`}
                     >
                       <span
                         aria-hidden
@@ -245,7 +245,7 @@ export function IntegrationStatusList({
                   <button
                     type="button"
                     onClick={() => setSetupKey(integration.key)}
-                    className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 ${
+                    className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition focus-visible:ring-2 focus-visible:outline-none ${
                       missing
                         ? "border-amber-500/40 bg-amber-500/10 text-amber-900 hover:bg-amber-500/20 focus-visible:ring-amber-500/50 dark:border-amber-400/40 dark:text-amber-100 dark:hover:bg-amber-400/20"
                         : "border-black/15 bg-black/[0.03] text-black/70 hover:bg-black/[0.06] focus-visible:ring-black/30 dark:border-white/15 dark:bg-white/[0.05] dark:text-white/70 dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
@@ -265,7 +265,7 @@ export function IntegrationStatusList({
               ) : null}
 
               <AnimatedCollapse id={panelId} open={open}>
-                <dl className="grid grid-cols-[auto_max-content_minmax(0,1fr)_auto] items-baseline gap-x-2 gap-y-1.5 border-t border-black/[0.07] px-4 py-3 pl-5 dark:border-white/[0.07] sm:pl-6">
+                <dl className="grid grid-cols-[auto_max-content_minmax(0,1fr)_auto] items-baseline gap-x-2 gap-y-1.5 border-t border-black/[0.07] px-4 py-3 pl-5 sm:pl-6 dark:border-white/[0.07]">
                   {integration.facts.map((fact) => {
                     const FactIcon = factIcon[fact.kind];
                     return (
@@ -277,7 +277,7 @@ export function IntegrationStatusList({
                           aria-hidden
                           className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-black/50 dark:text-white/50"
                         />
-                        <dt className="whitespace-nowrap text-xs uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                        <dt className="text-xs tracking-caps-tight whitespace-nowrap text-black/70 uppercase dark:text-white/70">
                           {fact.label}
                         </dt>
                         <dd

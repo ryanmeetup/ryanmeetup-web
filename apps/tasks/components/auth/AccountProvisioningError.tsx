@@ -16,11 +16,11 @@ export function AccountProvisioningError() {
   const router = useRouter();
   return (
     <main className="grid min-h-screen place-items-center bg-[#f1f2ef] px-4 py-12 text-black dark:bg-[#101010] dark:text-white">
-      <div className="fixed right-4 top-4 sm:right-6 sm:top-6">
+      <div className="fixed top-4 right-4 sm:top-6 sm:right-6">
         <ThemeToggle />
       </div>
       <Card className="w-full max-w-lg" size="lg">
-        <p className="mb-6 text-center font-cooper text-2xl uppercase tracking-caps-tight sm:text-3xl">
+        <p className="mb-6 text-center font-cooper text-2xl tracking-caps-tight uppercase sm:text-3xl">
           <InstanceWordmark />
         </p>
         <Heading size="h1">Your account needs provisioning</Heading>

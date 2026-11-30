@@ -39,12 +39,12 @@ const Blurb = ({
       </div>
     )}
     <div className="hidden xl:block">
-      <Heading className="mb-6 text-center text-7xl title" size="h1">
+      <Heading className="title mb-6 text-center text-7xl" size="h1">
         {fullHeadlineNode ?? fullHeadline}
       </Heading>
     </div>
     <div className="block xl:hidden">
-      <Heading className="mb-6 text-center text-5xl title" size="h1">
+      <Heading className="title mb-6 text-center text-5xl" size="h1">
         {smallHeadlineNode ?? smallHeadline}
       </Heading>
     </div>

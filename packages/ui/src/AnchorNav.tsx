@@ -38,7 +38,7 @@ const AnchorNav = ({
     <nav
       aria-label={label}
       className={[
-        "fixed bottom-4 right-1 z-50 flex flex-col gap-3 lg:bottom-8 lg:right-24",
+        "fixed right-1 bottom-4 z-50 flex flex-col gap-3 lg:right-24 lg:bottom-8",
         className ?? "",
       ]
         .filter(Boolean)
@@ -51,7 +51,7 @@ const AnchorNav = ({
         return (
           <div key={item.href} className="group relative">
             {hasChildren && isExpanded && (
-              <div className="absolute bottom-full right-0 mb-3 flex flex-col gap-2">
+              <div className="absolute right-0 bottom-full mb-3 flex flex-col gap-2">
                 {item.children?.map((child) => (
                   <div key={child.href} className="group/child relative">
                     <a

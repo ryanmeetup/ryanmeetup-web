@@ -55,7 +55,7 @@ const SectionHeader = ({
         }
       >
         <Heading
-          className={`${layout === "split" ? "min-w-0 max-w-full break-words " : ""}${headingClassName}`}
+          className={`${layout === "split" ? "max-w-full min-w-0 break-words" : ""}${headingClassName}`}
           size={headingLevel}
         >
           {title}

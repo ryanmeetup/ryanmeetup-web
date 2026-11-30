@@ -90,7 +90,7 @@ export function InstanceSettingField({
               type="button"
               disabled={disabled}
               onClick={onReset}
-              className="rounded-sm font-semibold text-black/70 underline underline-offset-2 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 disabled:opacity-50 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
+              className="rounded-sm font-semibold text-black/70 underline underline-offset-2 transition hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none disabled:opacity-50 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
             >
               Reset to default
             </button>

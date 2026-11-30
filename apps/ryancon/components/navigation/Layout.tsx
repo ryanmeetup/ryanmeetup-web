@@ -28,18 +28,15 @@ const Layout = (props: LayoutProps) => {
         }}
         className={headerClassName}
         decoration={
-          <div className="absolute top-16 -left-[305px] -rotate-45 z-10">
-            <div className="px-2 text-center rounded-lg font-semibold uppercase w-200 h-6 flex items-center justify-center bg-red-500 text-lg py-6">
+          <div className="absolute top-16 -left-[305px] z-10 -rotate-45">
+            <div className="flex h-6 w-200 items-center justify-center rounded-lg bg-red-500 px-2 py-6 text-center text-lg font-semibold uppercase">
               UNDER CONSTRUCTION
             </div>
           </div>
         }
       />
       <section
-        className={`${className ?? ""}
-                    text-white h-full flex flex-col dark:bg-black dark:text-white
-                    ${"bg-white from-white bg-gradient-to-b from-neutral-00 to-neutral-200 to-neutral-00 dark:from-neutral-900 dark:to-black"}
-                    ${fullscreen ? "bg-black" : `py-8 ${sitePaddingX}`}`}
+        className={`${className ?? ""} flex h-full flex-col text-white dark:bg-black dark:text-white ${"from-neutral-00 to-neutral-00 bg-white bg-gradient-to-b from-white to-neutral-200 dark:from-neutral-900 dark:to-black"} ${fullscreen ? "bg-black" : `py-8 ${sitePaddingX}`}`}
       >
         {children}
       </section>

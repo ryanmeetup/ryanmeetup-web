@@ -122,7 +122,7 @@ export function TaskBoardCard({
         type="button"
         aria-label={`Open ${task.title}`}
         onClick={() => onOpen(task)}
-        className="absolute inset-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/20 dark:focus-visible:ring-white/30"
+        className="absolute inset-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-inset dark:focus-visible:ring-white/30"
       />
       <div className="mb-2 flex items-center justify-between gap-2 sm:mb-3 sm:gap-3">
         <TaskKeyBadge task={task} />
@@ -148,7 +148,7 @@ export function TaskBoardCard({
           linkify
           maxLines={3}
           maxLength={120}
-          className="mt-1.5 break-words text-body text-black/70 sm:mt-2 dark:text-white/70"
+          className="mt-1.5 text-body break-words text-black/70 sm:mt-2 dark:text-white/70"
         />
       )}
       {subtasks.length > 0 && (

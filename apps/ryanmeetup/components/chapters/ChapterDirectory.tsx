@@ -121,7 +121,7 @@ const ChapterDirectory = (props: ChapterDirectoryProps) => {
                 onClick={() => setShowFilters((value) => !value)}
                 aria-label="Toggle filters"
                 aria-expanded={showFilters}
-                className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-black/20 bg-white text-black/70 transition hover:border-black/40 hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/20 dark:bg-white/10 dark:text-white/70 dark:hover:border-white/40 dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-black/20 bg-white text-black/70 transition hover:border-black/40 hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none lg:hidden dark:border-white/20 dark:bg-white/10 dark:text-white/70 dark:hover:border-white/40 dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
               >
                 <Filters className="h-4 w-4" />
               </button>
@@ -137,7 +137,7 @@ const ChapterDirectory = (props: ChapterDirectoryProps) => {
         }
         actions={
           <div
-            className={`grid w-full grid-cols-2 gap-3 lg:w-auto lg:flex lg:flex-wrap lg:items-end lg:justify-end ${showFilters ? "" : "hidden lg:flex"}`}
+            className={`grid w-full grid-cols-2 gap-3 lg:flex lg:w-auto lg:flex-wrap lg:items-end lg:justify-end ${showFilters ? "" : "hidden lg:flex"}`}
           >
             <div className="col-span-2 flex flex-col gap-2 lg:col-auto">
               <DropdownSelect
@@ -180,7 +180,7 @@ const ChapterDirectory = (props: ChapterDirectoryProps) => {
             <button
               type="button"
               onClick={handleClear}
-              className="h-11 w-full rounded-lg border border-black/20 bg-white px-4 text-xs font-semibold text-black/70 transition hover:border-black/40 hover:bg-black/5 dark:border-white/20 dark:bg-white/10 dark:text-white/70 dark:hover:border-white/40 dark:hover:bg-white/10 lg:w-auto"
+              className="h-11 w-full rounded-lg border border-black/20 bg-white px-4 text-xs font-semibold text-black/70 transition hover:border-black/40 hover:bg-black/5 lg:w-auto dark:border-white/20 dark:bg-white/10 dark:text-white/70 dark:hover:border-white/40 dark:hover:bg-white/10"
             >
               Clear
             </button>
@@ -193,7 +193,7 @@ const ChapterDirectory = (props: ChapterDirectoryProps) => {
           {Array.from({ length: 8 }).map((_, index) => (
             <div
               key={`chapter-skeleton-${index}`}
-              className="h-32 rounded-2xl border border-black/10 bg-black/5 animate-pulse dark:border-white/10 dark:bg-white/10"
+              className="h-32 animate-pulse rounded-2xl border border-black/10 bg-black/5 dark:border-white/10 dark:bg-white/10"
             />
           ))}
         </div>

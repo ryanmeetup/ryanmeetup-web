@@ -119,7 +119,7 @@ body:has([data-workspace-error]) .tasks-footer {
     opacity: 0.55;
   }
   .tasks-app-header {
-    @apply sticky top-0 z-40 flex min-h-16 flex-wrap items-center gap-2 border-b border-black/10 bg-[#f1f2ef]/90 px-4 py-2 backdrop-blur-xl dark:border-white/10 dark:bg-[#101010]/90 sm:h-16 sm:flex-nowrap sm:gap-3 sm:px-6 sm:py-0 lg:fixed lg:right-0 lg:px-8;
+    @apply sticky top-0 z-40 flex min-h-16 flex-wrap items-center gap-2 border-b border-black/10 bg-[#f1f2ef]/90 px-4 py-2 backdrop-blur-xl sm:h-16 sm:flex-nowrap sm:gap-3 sm:px-6 sm:py-0 lg:fixed lg:right-0 lg:px-8 dark:border-white/10 dark:bg-[#101010]/90;
   }
   @media (min-width: 64rem) {
     .tasks-app-header {
@@ -133,13 +133,13 @@ body:has([data-workspace-error]) .tasks-footer {
     }
   }
   .sidebar-link {
-    @apply flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-black/60 transition hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40;
+    @apply flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-black/60 transition hover:bg-black/5 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40;
   }
   .sidebar-link-active {
-    @apply bg-black/[0.08] text-black ring-1 ring-inset ring-black/10 hover:bg-black/[0.12] hover:text-black dark:bg-white dark:text-black dark:ring-0 dark:hover:bg-white/90 dark:hover:text-black;
+    @apply bg-black/[0.08] text-black ring-1 ring-black/10 ring-inset hover:bg-black/[0.12] hover:text-black dark:bg-white dark:text-black dark:ring-0 dark:hover:bg-white/90 dark:hover:text-black;
   }
   .date-field {
-    @apply min-w-0 flex flex-col gap-2;
+    @apply flex min-w-0 flex-col gap-2;
   }
   .date-field > span {
     @apply flex gap-2 font-semibold text-black dark:text-white;
@@ -150,7 +150,7 @@ body:has([data-workspace-error]) .tasks-footer {
     /* Let the flex parent stretch the auto width. iOS WebKit currently adds
        date/time input padding outside width: 100%, making those controls wider
        than adjacent fields. */
-    @apply h-11 min-w-0 max-w-full self-stretch rounded-lg border border-black/20 bg-white px-3 text-sm text-black shadow-sm outline-none transition focus:border-black/40 focus:ring-2 focus:ring-black/20 dark:border-white/20 dark:bg-white/10 dark:text-white dark:focus:border-white/50 dark:focus:ring-white/20;
+    @apply h-11 max-w-full min-w-0 self-stretch rounded-lg border border-black/20 bg-white px-3 text-sm text-black shadow-sm transition outline-none focus:border-black/40 focus:ring-2 focus:ring-black/20 dark:border-white/20 dark:bg-white/10 dark:text-white dark:focus:border-white/50 dark:focus:ring-white/20;
   }
   /* Branding inputs on /admin/settings are usually empty on purpose: blank
      means the instance inherits the build-time default. Their placeholders are

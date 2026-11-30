@@ -46,7 +46,7 @@ const GalleryPage = async () => {
   return (
     <Layout>
       <section className="space-y-4 text-center">
-        <Heading className="text-4xl title sm:text-5xl lg:text-6xl" size="h1">
+        <Heading className="title text-4xl sm:text-5xl lg:text-6xl" size="h1">
           Photo Gallery
         </Heading>
         <Text className="text-lg text-black/70 dark:text-white/70">
@@ -68,7 +68,7 @@ const GalleryPage = async () => {
               Ryan Rose is the official photographer for the Ryan Meetup. You
               can book a gig with her{" "}
               <NextLink
-                className="font-semibold text-blue-700 dark:text-blue-500 underline"
+                className="font-semibold text-blue-700 underline dark:text-blue-500"
                 href="mailto:justryanrose@gmail.com"
               >
                 here
@@ -79,7 +79,7 @@ const GalleryPage = async () => {
         </div>
       </Card>
 
-      <div className="grid grid-cols-1 gap-4 mt-10 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {tiles?.map((content, index) => (
           <MediaTile
             key={`${content.title}-${index}`}

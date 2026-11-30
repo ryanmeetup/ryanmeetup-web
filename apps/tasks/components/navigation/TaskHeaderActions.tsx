@@ -100,7 +100,7 @@ export function TaskHeaderActions({
             <DropdownMenuButton
               unstyled
               aria-label="Open account and workspace settings"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/10 text-black transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/10 text-black transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
             >
               <FiMenu aria-hidden />
             </DropdownMenuButton>
@@ -111,7 +111,7 @@ export function TaskHeaderActions({
                   <span className="block truncate text-sm font-semibold">
                     {profileName}
                   </span>
-                  <span className="block text-2xs uppercase tracking-caps-tight text-black/70 dark:text-white/70">
+                  <span className="block text-2xs tracking-caps-tight text-black/70 uppercase dark:text-white/70">
                     {profile.app_role === "owner" ? "Owner" : "Team member"}
                     {demoMode ? " · Demo" : ""}
                   </span>
@@ -124,7 +124,7 @@ export function TaskHeaderActions({
                     id="mobile-account-menu-account"
                     as="div"
                     size="2xs"
-                    className="px-3 pb-1 pt-1"
+                    className="px-3 pt-1 pb-1"
                   >
                     Account
                   </MetaLabel>
@@ -154,7 +154,7 @@ export function TaskHeaderActions({
                     id="mobile-account-menu-admin"
                     as="div"
                     size="2xs"
-                    className="px-3 pb-1 pt-1"
+                    className="px-3 pt-1 pb-1"
                   >
                     Admin
                   </MetaLabel>
@@ -170,7 +170,7 @@ export function TaskHeaderActions({
                 id="mobile-account-menu-preferences"
                 as="div"
                 size="2xs"
-                className="px-3 pb-1 pt-1"
+                className="px-3 pt-1 pb-1"
               >
                 Preferences
               </MetaLabel>

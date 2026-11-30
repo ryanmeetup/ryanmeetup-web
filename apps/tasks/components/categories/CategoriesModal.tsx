@@ -814,7 +814,7 @@ export function CategoriesModal({
                   projects.
                 </p>
               )}
-              <div className="sticky top-0 z-20 -mx-1 mb-4 grid gap-3 bg-white px-1 pb-3 dark:bg-[#181818] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+              <div className="sticky top-0 z-20 -mx-1 mb-4 grid gap-3 bg-white px-1 pb-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end dark:bg-[#181818]">
                 <div className="relative">
                   <SearchInput
                     label="Search categories"
@@ -915,7 +915,7 @@ export function CategoriesModal({
                                 </div>
                               )}
                               {category.tags.length > 0 && (
-                                <div className="mb-3 mt-3">
+                                <div className="mt-3 mb-3">
                                   <MetaLabel size="2xs" className="mb-1.5">
                                     Available tags
                                   </MetaLabel>

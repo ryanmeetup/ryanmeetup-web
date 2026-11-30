@@ -11,7 +11,7 @@ export function ReviewSignInPrompt({
   returnTo: string;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-black/20 p-8 text-center dark:border-white/20 sm:p-10">
+    <div className="rounded-2xl border border-dashed border-black/20 p-8 text-center sm:p-10 dark:border-white/20">
       <FiLogIn
         aria-hidden
         className="mx-auto size-6 text-black/70 dark:text-white/70"

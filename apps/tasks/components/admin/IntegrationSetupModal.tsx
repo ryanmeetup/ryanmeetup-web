@@ -24,7 +24,7 @@ function Step({ step, index }: { step: SetupStep; index: number }) {
     <li className="relative pl-10">
       <span
         aria-hidden
-        className="absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-full border border-black/10 bg-black/[0.04] text-xs font-semibold text-black/70 dark:border-white/15 dark:bg-white/[0.07] dark:text-white/70"
+        className="absolute top-0 left-0 flex h-7 w-7 items-center justify-center rounded-full border border-black/10 bg-black/[0.04] text-xs font-semibold text-black/70 dark:border-white/15 dark:bg-white/[0.07] dark:text-white/70"
       >
         {index + 1}
       </span>
@@ -56,14 +56,14 @@ function Variable({ variable }: { variable: SetupVariable }) {
   return (
     <li className="rounded-lg border border-black/10 p-3 dark:border-white/10">
       <div className="flex items-center gap-2">
-        <code className="min-w-0 break-all font-mono text-xs font-semibold text-black dark:text-white">
+        <code className="min-w-0 font-mono text-xs font-semibold break-all text-black dark:text-white">
           {variable.name}
         </code>
         <span className="ml-auto">
           <CopyButton value={variable.name} label={variable.name} />
         </span>
       </div>
-      <p className="mt-1 break-all font-mono text-xs text-black/70 dark:text-white/70">
+      <p className="mt-1 font-mono text-xs break-all text-black/70 dark:text-white/70">
         {variable.example}
       </p>
       {variable.note ? (
@@ -133,7 +133,7 @@ export function IntegrationSetupModal({
             <span className="text-xs text-black/70 dark:text-white/70">
               Full reference
             </span>
-            <code className="min-w-0 break-all font-mono text-xs text-black/70 dark:text-white/70">
+            <code className="min-w-0 font-mono text-xs break-all text-black/70 dark:text-white/70">
               {setup.doc}
             </code>
             <span className="ml-auto">

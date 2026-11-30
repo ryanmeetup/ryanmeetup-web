@@ -106,7 +106,7 @@ export function RecentEmailTable({
           <span
             role="status"
             aria-label="Loading email activity results"
-            className="absolute bottom-3 right-3 text-black/70 dark:text-white/70"
+            className="absolute right-3 bottom-3 text-black/70 dark:text-white/70"
           >
             <FiLoader className="animate-spin motion-reduce:animate-none" />
           </span>
@@ -119,17 +119,17 @@ export function RecentEmailTable({
         className="rounded-2xl"
       >
         <Card variant="solid" size="none" className="overflow-hidden">
-          <div className="border-b border-black/10 px-4 py-3 dark:border-white/10 xl:hidden">
+          <div className="border-b border-black/10 px-4 py-3 xl:hidden dark:border-white/10">
             <MetaLabel size="2xs">Recent email activity</MetaLabel>
           </div>
-          <div className="divide-y divide-black/10 dark:divide-white/10 xl:hidden">
+          <div className="divide-y divide-black/10 xl:hidden dark:divide-white/10">
             {visibleEmails.map((email) => (
               <article key={email.id} className="space-y-3 p-4">
                 <div className="flex items-start justify-between gap-3">
                   {triggers.route && (
                     <Link
                       href={emailDetailPath(email.id)}
-                      className={`min-w-0 text-left font-semibold underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/70 dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70 ${triggers.routeClassName}`}
+                      className={`min-w-0 text-left font-semibold underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:ring-2 focus-visible:ring-black/70 focus-visible:outline-none dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70 ${triggers.routeClassName}`}
                     >
                       {email.subject}
                     </Link>
@@ -137,7 +137,7 @@ export function RecentEmailTable({
                   {triggers.dialog && (
                     <button
                       type="button"
-                      className={`min-w-0 text-left font-semibold underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/70 dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70 ${triggers.dialogClassName ? "max-sm:hidden" : ""}`}
+                      className={`min-w-0 text-left font-semibold underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:ring-2 focus-visible:ring-black/70 focus-visible:outline-none dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70 ${triggers.dialogClassName ? "max-sm:hidden" : ""}`}
                       onClick={() => setSelectedEmail(email)}
                     >
                       {email.subject}
@@ -151,7 +151,7 @@ export function RecentEmailTable({
                   <time dateTime={emailTiming(email).dateTime}>
                     {emailTiming(email).label}
                   </time>
-                  <span className="break-all text-right">
+                  <span className="text-right break-all">
                     {email.recipients.join(", ") || "Recipient unavailable"}
                   </span>
                 </div>
@@ -198,7 +198,7 @@ export function RecentEmailTable({
                       {triggers.dialog ? (
                         <button
                           type="button"
-                          className="block max-w-full truncate text-left underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/70 dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70"
+                          className="block max-w-full truncate text-left underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:ring-2 focus-visible:ring-black/70 focus-visible:outline-none dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70"
                           title={email.subject}
                           onClick={() => setSelectedEmail(email)}
                         >
@@ -207,7 +207,7 @@ export function RecentEmailTable({
                       ) : (
                         <Link
                           href={emailDetailPath(email.id)}
-                          className="block max-w-full truncate text-left underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/70 dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70"
+                          className="block max-w-full truncate text-left underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:ring-2 focus-visible:ring-black/70 focus-visible:outline-none dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70"
                           title={email.subject}
                         >
                           {email.subject}

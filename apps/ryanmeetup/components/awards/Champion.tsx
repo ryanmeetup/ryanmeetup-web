@@ -44,7 +44,7 @@ const Champion = (props: ChampionProps) => {
         />
       </div>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <Heading className="text-3xl title leading-tight" size="h3">
+        <Heading className="title text-3xl leading-tight" size="h3">
           {fullName}
           {fullName2 && ` & ${fullName2}`}
         </Heading>
@@ -56,7 +56,7 @@ const Champion = (props: ChampionProps) => {
                 aria-label={`${fullName}'s Instagram`}
                 className="inline-flex items-center justify-center rounded-full p-1 transition hover:bg-blue-500/15"
               >
-                <Instagram className="h-4 w-4 dark:fill-white fill-black transition hover:fill-blue-500" />
+                <Instagram className="h-4 w-4 fill-black transition hover:fill-blue-500 dark:fill-white" />
               </NextLink>
             )}
             {instagram2 && (
@@ -65,14 +65,14 @@ const Champion = (props: ChampionProps) => {
                 aria-label={`${fullName2}'s Instagram`}
                 className="inline-flex items-center justify-center rounded-full p-1 transition hover:bg-blue-500/15"
               >
-                <Instagram className="h-4 w-4 dark:fill-white fill-black transition hover:fill-blue-500" />
+                <Instagram className="h-4 w-4 fill-black transition hover:fill-blue-500 dark:fill-white" />
               </NextLink>
             )}
           </div>
         )}
       </div>
       <Heading
-        className="mt-3 text-xl dark:text-white text-black tracking-caps-wide"
+        className="mt-3 text-xl tracking-caps-wide text-black dark:text-white"
         size="h4"
       >
         {title}

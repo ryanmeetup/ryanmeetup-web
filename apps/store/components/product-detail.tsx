@@ -102,7 +102,7 @@ export function ProductDetail({
   const shippingDetails = (
     <Link
       href="/policies/shipping-policy"
-      className="whitespace-nowrap rounded-sm underline decoration-black/30 underline-offset-4 transition hover:decoration-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:decoration-white/30 dark:hover:decoration-white dark:focus-visible:ring-white/40"
+      className="rounded-sm whitespace-nowrap underline decoration-black/30 underline-offset-4 transition hover:decoration-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:decoration-white/30 dark:hover:decoration-white dark:focus-visible:ring-white/40"
     >
       Shipping details
     </Link>
@@ -341,7 +341,7 @@ export function ProductDetail({
           role="region"
           aria-label="Product gallery"
           aria-describedby={hasMultipleImages ? galleryHintId : undefined}
-          className="mx-auto w-full min-w-0 max-w-xl space-y-4"
+          className="mx-auto w-full max-w-xl min-w-0 space-y-4"
         >
           <div
             className={`relative mx-auto aspect-square w-full overflow-hidden rounded-3xl border border-black/10 bg-white/60 dark:border-white/10 dark:bg-white/5 ${breadcrumbs ? "lg:max-w-[max(12rem,calc(100svh-24rem))]" : "lg:max-w-[max(12rem,calc(100svh-20rem))]"}`}
@@ -362,7 +362,7 @@ export function ProductDetail({
             )}
             {hasMultipleImages && (
               <>
-                <div className="absolute left-3 top-1/2 -translate-y-1/2">
+                <div className="absolute top-1/2 left-3 -translate-y-1/2">
                   <IconButton
                     label="Previous photo"
                     tooltip="Previous photo (←)"
@@ -375,7 +375,7 @@ export function ProductDetail({
                     <FiChevronLeft aria-hidden className="h-5 w-5" />
                   </IconButton>
                 </div>
-                <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                <div className="absolute top-1/2 right-3 -translate-y-1/2">
                   <IconButton
                     label="Next photo"
                     tooltip="Next photo (→)"
@@ -404,7 +404,7 @@ export function ProductDetail({
               ref={thumbnailsRef}
               role="group"
               aria-label="Product photos"
-              className="relative flex gap-4 overflow-x-auto overscroll-x-contain pb-3 [scrollbar-width:thin]"
+              className="relative flex [scrollbar-width:thin] gap-4 overflow-x-auto overscroll-x-contain pb-3"
             >
               {/* Pinned edge rules stretch to the frames' height, not the scrollbar's padding,
                   and appear only while thumbnails are hidden past that edge. */}
@@ -431,7 +431,7 @@ export function ProductDetail({
                           entry.productId === product.id &&
                           activeImage?.url === entry.image.url
                         }
-                        className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 sm:h-20 sm:w-20 dark:focus-visible:ring-white/40 ${entry.productId === product.id && activeImage?.url === entry.image.url ? "border-black dark:border-white" : "border-black/10 dark:border-white/10"}`}
+                        className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none sm:h-20 sm:w-20 dark:focus-visible:ring-white/40 ${entry.productId === product.id && activeImage?.url === entry.image.url ? "border-black dark:border-white" : "border-black/10 dark:border-white/10"}`}
                       >
                         <Image
                           src={entry.image.url}
@@ -457,7 +457,7 @@ export function ProductDetail({
         {highlight && (
           <HighlightChip highlight={highlight} size="md" className="mb-3" />
         )}
-        <h1 className="font-cooper text-4xl leading-[1.05] tracking-wide text-black dark:text-white sm:text-5xl">
+        <h1 className="font-cooper text-4xl leading-[1.05] tracking-wide text-black sm:text-5xl dark:text-white">
           {title}
         </h1>
         <div

@@ -44,7 +44,7 @@ function RouteLabel({ route }: { route: NavRoute }) {
         {route.icon} {route.text}
       </span>
       {route.description && (
-        <span className="text-xs font-normal leading-relaxed text-black/70 dark:text-white/70">
+        <span className="text-xs leading-relaxed font-normal text-black/70 dark:text-white/70">
           {route.description}
         </span>
       )}
@@ -63,7 +63,7 @@ export function SiteMobileMenu({ routes, cta }: SiteMobileMenuProps) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-x-2 rounded-lg px-3 py-1.5 text-sm font-semibold tracking-wide text-black transition hover:bg-black/5 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
+        className="flex items-center gap-x-2 rounded-lg px-3 py-1.5 text-sm font-semibold tracking-wide text-black transition hover:bg-black/5 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
         aria-label="Open menu"
         aria-expanded={open}
         aria-controls="site-menu-drawer"
@@ -99,7 +99,7 @@ export function SiteMobileMenu({ routes, cta }: SiteMobileMenuProps) {
                 className="relative flex h-full w-[92vw] max-w-sm flex-col border-l border-black/10 bg-white/95 p-4 pb-0 shadow-overlay backdrop-blur dark:border-white/10 dark:bg-black/95"
               >
                 <div className="sticky top-0 z-10 -mx-4 mb-4 flex items-center justify-between border-b border-black/10 bg-white/95 px-4 pb-3 backdrop-blur dark:border-white/10 dark:bg-black/95">
-                  <p className="text-sm font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+                  <p className="text-sm font-semibold tracking-caps text-black/70 uppercase dark:text-white/70">
                     Menu
                   </p>
                   <IconButton onClick={close} label="Close menu">

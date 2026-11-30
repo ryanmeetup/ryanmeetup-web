@@ -96,7 +96,7 @@ export default async function PolicyPage({ params }: Props) {
                 <li key={item.handle}>
                   <Link
                     href={`/policies/${item.handle}`}
-                    className="rounded-sm font-semibold underline decoration-black/30 underline-offset-4 transition hover:decoration-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:decoration-white/30 dark:hover:decoration-white dark:focus-visible:ring-white/40"
+                    className="rounded-sm font-semibold underline decoration-black/30 underline-offset-4 transition hover:decoration-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:decoration-white/30 dark:hover:decoration-white dark:focus-visible:ring-white/40"
                   >
                     {item.title}
                   </Link>

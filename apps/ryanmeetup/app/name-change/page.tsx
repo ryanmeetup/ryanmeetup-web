@@ -49,7 +49,7 @@ const NameChangePage = () => {
     <Layout fullscreen>
       <div className="relative">
         <AnchorNav items={anchors} />
-        <section className={`pb-20 pt-8 ${sitePaddingX}`}>
+        <section className={`pt-8 pb-20 ${sitePaddingX}`}>
           <NameChangeHero />
 
           <Divider margins="xl" />

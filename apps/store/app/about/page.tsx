@@ -318,7 +318,7 @@ export default async function AboutPage() {
                   <li key={id}>
                     <a
                       href={`#${id}`}
-                      className="flex items-center gap-3 rounded-lg px-3 py-1.5 text-sm font-semibold text-black/70 transition hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40"
+                      className="flex items-center gap-3 rounded-lg px-3 py-1.5 text-sm font-semibold text-black/70 transition hover:bg-black/5 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/40"
                     >
                       <Icon aria-hidden className="shrink-0 text-nametag" />
                       {label}

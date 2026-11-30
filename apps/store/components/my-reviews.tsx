@@ -145,7 +145,7 @@ function ViewReviewAction({
         role="group"
         aria-label={`${label} unavailable`}
         aria-disabled
-        className="inline-flex w-full cursor-not-allowed rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 sm:w-auto dark:focus-visible:ring-white/40"
+        className="inline-flex w-full cursor-not-allowed rounded-lg focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none sm:w-auto dark:focus-visible:ring-white/40"
       >
         <Button
           size="sm"
@@ -204,7 +204,7 @@ function RejectedPhotos({ photos }: { photos: BuyerRejectedPhoto[] }) {
                   ? "Message from Ryan"
                   : `Photo ${index + 1}: message from Ryan`}
               </dt>
-              <dd className="whitespace-pre-wrap wrap-anywhere">
+              <dd className="wrap-anywhere whitespace-pre-wrap">
                 {photo.reason}
               </dd>
             </div>
@@ -240,7 +240,7 @@ function RejectionReason({
         </p>
         <dl className="space-y-1 border-l-2 border-red-500/35 pl-3 dark:border-red-400/35">
           <dt className="font-semibold">Message from Ryan</dt>
-          <dd className="whitespace-pre-wrap wrap-anywhere">{reason}</dd>
+          <dd className="wrap-anywhere whitespace-pre-wrap">{reason}</dd>
         </dl>
         <p className="opacity-80">
           {editRejected
@@ -374,7 +374,7 @@ export function MyReviews({
               </Text>
             )}
             {mine.view?.page.reviews.length === 0 && !hasSuggestions && (
-              <div className="rounded-2xl border border-dashed border-black/20 p-8 text-center dark:border-white/20 sm:p-10">
+              <div className="rounded-2xl border border-dashed border-black/20 p-8 text-center sm:p-10 dark:border-white/20">
                 <FiMessageSquare
                   aria-hidden
                   className="mx-auto size-6 text-black/70 dark:text-white/70"

@@ -143,7 +143,7 @@ const EventsPage = async ({
         secondaryIcon={<Join />}
         secondaryHrefText="Follow us on Partiful"
       >
-        <Text className="secondary text-xl mb-6 xl:mx-32">
+        <Text className="secondary mb-6 text-xl xl:mx-32">
           <span className="hidden md:inline-block">
             It&apos;s never too late to join the Ryan Meetup.
           </span>

@@ -176,7 +176,7 @@ export function ActivityRows({
               <Link
                 key={item.id}
                 href={href}
-                className="block transition hover:bg-black/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:hover:bg-white/[0.025] dark:focus-visible:ring-white/40"
+                className="block transition hover:bg-black/[0.025] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:hover:bg-white/[0.025] dark:focus-visible:ring-white/40"
                 aria-label={`Open ${activityItemName(row)}`}
               >
                 {content}
@@ -227,21 +227,21 @@ export function ActivityRows({
               return (
                 <tr
                   key={item.id}
-                  className="group relative align-middle transition hover:bg-black/[0.025] focus-within:bg-black/[0.025] dark:hover:bg-white/[0.025] dark:focus-within:bg-white/[0.025]"
+                  className="group relative align-middle transition focus-within:bg-black/[0.025] hover:bg-black/[0.025] dark:focus-within:bg-white/[0.025] dark:hover:bg-white/[0.025]"
                 >
-                  <td className="whitespace-nowrap px-4 py-3 text-black/70 dark:text-white/70">
+                  <td className="px-4 py-3 whitespace-nowrap text-black/70 dark:text-white/70">
                     {href && (
                       <Link
                         href={href}
                         aria-label={`Open ${activityItemName(row)}`}
-                        className="absolute inset-0 z-10 focus-visible:outline-none group-focus-within:ring-2 group-focus-within:ring-inset group-focus-within:ring-black/30 dark:group-focus-within:ring-white/40"
+                        className="absolute inset-0 z-10 group-focus-within:ring-2 group-focus-within:ring-black/30 group-focus-within:ring-inset focus-visible:outline-none dark:group-focus-within:ring-white/40"
                       />
                     )}
                     <time dateTime={item.created_at}>
                       {formatTimestamp(item.created_at)}
                     </time>
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3">
+                  <td className="px-4 py-3 whitespace-nowrap">
                     <span className="flex items-center gap-2 font-semibold">
                       <ActivityActorAvatar profile={actor} />
                       {row.actorName}

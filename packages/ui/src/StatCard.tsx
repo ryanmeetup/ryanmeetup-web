@@ -21,7 +21,7 @@ const StatCard = ({ value, label, icon, href, className }: StatCardProps) => {
       className={`h-full text-center ${className ?? ""}`}
     >
       {icon && <div className="mb-2 flex justify-center">{icon}</div>}
-      <Heading className="text-3xl font-cooper" size="h3">
+      <Heading className="font-cooper text-3xl" size="h3">
         {value}
       </Heading>
       <Kicker>{label}</Kicker>

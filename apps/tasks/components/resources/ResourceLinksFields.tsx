@@ -79,7 +79,7 @@ function SortableLinkRow({
         <button
           type="button"
           aria-label={`Drag to reorder “${link.label || "link"}”`}
-          className="grid h-9 w-7 shrink-0 touch-none cursor-grab place-items-center rounded-lg text-black/50 transition hover:bg-black/5 hover:text-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 active:cursor-grabbing dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white/70 dark:focus-visible:ring-white/30"
+          className="grid h-9 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-lg text-black/50 transition hover:bg-black/5 hover:text-black/70 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none active:cursor-grabbing dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white/70 dark:focus-visible:ring-white/30"
           {...attributes}
           {...listeners}
         >
@@ -90,7 +90,7 @@ function SortableLinkRow({
         href={ensureHttpUrlScheme(link.url)}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex min-w-0 flex-1 items-center gap-2 rounded-lg p-1 transition hover:bg-black/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:hover:bg-white/[0.04] dark:focus-visible:ring-white/30"
+        className="flex min-w-0 flex-1 items-center gap-2 rounded-lg p-1 transition hover:bg-black/[0.035] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:hover:bg-white/[0.04] dark:focus-visible:ring-white/30"
       >
         <LinkPreviewThumbnail url={link.url} />
         <span className="min-w-0 flex-1">
@@ -231,7 +231,7 @@ export function ResourceLinksFields({
 
       {editingIndex !== null && linkDraft && (
         <div className="mt-4 rounded-xl border border-blue-500/20 bg-blue-50/50 p-3 dark:border-blue-400/20 dark:bg-blue-950/20">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-caps-tight text-blue-700 dark:text-blue-300">
+          <p className="mb-3 text-xs font-semibold tracking-caps-tight text-blue-700 uppercase dark:text-blue-300">
             {editingIndex < links.length ? "Edit link" : "New link"}
           </p>
           <div className="grid gap-3 sm:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">

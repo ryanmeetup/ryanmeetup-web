@@ -308,7 +308,7 @@ export function AccessGroupPageClient({
                 required
               />
             </div>
-            <div className="mt-5 flex flex-col gap-4 border-t border-black/10 pt-5 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-5 flex flex-col gap-4 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
               <p className="text-sm text-black/70 dark:text-white/70">
                 Group details and hierarchy settings save here. Membership
                 changes save automatically.

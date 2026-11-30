@@ -98,7 +98,7 @@ function PhotoThumb({
       <DropdownMenu>
         <DropdownMenuButton
           unstyled
-          className="relative block size-12 overflow-hidden rounded-md border border-black/10 bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:border-white/10 dark:bg-white/5 dark:focus-visible:ring-white/50"
+          className="relative block size-12 overflow-hidden rounded-md border border-black/10 bg-black/5 focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:border-white/10 dark:bg-white/5 dark:focus-visible:ring-white/50"
         >
           {!failed && (
             <Image
@@ -124,7 +124,7 @@ function PhotoThumb({
           )}
           <span
             aria-hidden
-            className={`absolute bottom-0.5 right-0.5 grid size-4 place-items-center rounded-full ${markTone}`}
+            className={`absolute right-0.5 bottom-0.5 grid size-4 place-items-center rounded-full ${markTone}`}
           >
             <Mark className="size-3" />
           </span>
@@ -138,14 +138,14 @@ function PhotoThumb({
         <DropdownMenuItems align="start">
           <p
             aria-hidden
-            className="px-3 pb-1 pt-2 text-xs font-semibold text-black/70 dark:text-white/70"
+            className="px-3 pt-2 pb-1 text-xs font-semibold text-black/70 dark:text-white/70"
           >
             {status}
           </p>
           {photo.rejectionReason && (
             <p
               aria-hidden
-              className="whitespace-pre-wrap px-3 pb-2 text-xs text-black/70 wrap-anywhere dark:text-white/70"
+              className="px-3 pb-2 text-xs wrap-anywhere whitespace-pre-wrap text-black/70 dark:text-white/70"
             >
               Reason shown to the buyer: {photo.rejectionReason}
             </p>
@@ -252,7 +252,7 @@ export function ReviewPhotoStrip({
             <button
               type="button"
               onClick={() => setOpenId(photo.id)}
-              className="relative block size-16 overflow-hidden rounded-md border border-black/10 bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:border-white/10 dark:bg-white/5 dark:focus-visible:ring-white/50"
+              className="relative block size-16 overflow-hidden rounded-md border border-black/10 bg-black/5 focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:border-white/10 dark:bg-white/5 dark:focus-visible:ring-white/50"
             >
               <ReviewPhoto
                 url={staffPhotoUrl(review, revision.id, photo.id)}

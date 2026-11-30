@@ -304,7 +304,7 @@ export function TaskPageClient({
             ]}
           />
           <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(320px,480px)] xl:gap-6">
-            <h1 className="min-w-0 break-words text-2xl font-bold leading-tight sm:text-4xl">
+            <h1 className="min-w-0 text-2xl leading-tight font-bold break-words sm:text-4xl">
               {task.title}
             </h1>
             <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-2 sm:w-auto sm:justify-self-end xl:w-full xl:self-end">
@@ -357,7 +357,7 @@ export function TaskPageClient({
                 <DropdownMenuButton
                   unstyled
                   aria-label="More task actions"
-                  className="inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg border border-black/10 text-black transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
+                  className="inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg border border-black/10 text-black transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
                 >
                   <FiMoreHorizontal aria-hidden />
                 </DropdownMenuButton>
@@ -396,7 +396,7 @@ export function TaskPageClient({
                   <FormattedText
                     text={task.description}
                     linkify
-                    className="mt-3 min-w-0 break-words text-sm leading-7 text-black/80 dark:text-white/80"
+                    className="mt-3 min-w-0 text-sm leading-7 break-words text-black/80 dark:text-white/80"
                   />
                 ) : (
                   <p className="mt-3 text-sm text-black/70 dark:text-white/70">
@@ -437,7 +437,7 @@ export function TaskPageClient({
                               {categoryTags.map((tag) => (
                                 <li
                                   key={tag}
-                                  className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-2xs font-medium leading-none text-black/70 dark:text-white/70"
+                                  className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-2xs leading-none font-medium text-black/70 dark:text-white/70"
                                   style={{
                                     borderColor: `${category.color}55`,
                                     backgroundColor: `${category.color}14`,
@@ -519,7 +519,7 @@ export function TaskPageClient({
                   <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiActivity aria-hidden /> Status
                   </dt>
-                  <dd className="mt-1 flex min-w-0 items-center gap-2 break-words font-semibold">
+                  <dd className="mt-1 flex min-w-0 items-center gap-2 font-semibold break-words">
                     {status && (
                       <i
                         className="h-2.5 w-2.5 rounded-full"
@@ -541,7 +541,7 @@ export function TaskPageClient({
                   <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiUser aria-hidden /> Reported by
                   </dt>
-                  <dd className="mt-1 flex min-w-0 items-center gap-2 break-words font-semibold">
+                  <dd className="mt-1 flex min-w-0 items-center gap-2 font-semibold break-words">
                     <Avatar
                       name={reporter?.full_name ?? "Unknown"}
                       src={reporter?.avatar_url}
@@ -559,12 +559,12 @@ export function TaskPageClient({
                     aria-busy={assigningToMe}
                   >
                     <div
-                      className={`flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1${assigningToMe ? " invisible" : ""}`}
+                      className={`flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1${assigningToMe ? "invisible" : ""}`}
                       inert={assigningToMe}
                       aria-hidden={assigningToMe || undefined}
                     >
                       {assignees.length === 0 && (
-                        <span className="flex items-center gap-2 whitespace-nowrap font-semibold">
+                        <span className="flex items-center gap-2 font-semibold whitespace-nowrap">
                           <Avatar name="Unassigned" size="sm" />
                           Unassigned
                         </span>
@@ -572,7 +572,7 @@ export function TaskPageClient({
                       {assignees.map((person) => (
                         <div
                           key={person.id}
-                          className="flex w-full min-w-0 items-center gap-2 break-words font-semibold"
+                          className="flex w-full min-w-0 items-center gap-2 font-semibold break-words"
                         >
                           <Avatar
                             name={person.full_name}
@@ -611,14 +611,14 @@ export function TaskPageClient({
                   <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiFolder aria-hidden /> Project
                   </dt>
-                  <dd className="mt-1 break-words font-semibold">
+                  <dd className="mt-1 font-semibold break-words">
                     {project ? (
                       <Link
                         href={withAccessPreview(
                           projectPath(project, data.projects),
                           data.accessPreview,
                         )}
-                        className="underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40"
+                        className="underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:focus-visible:ring-white/40"
                       >
                         {project.name}
                       </Link>

@@ -58,7 +58,7 @@ const EmptyState = ({
           type="button"
           onClick={onClick}
           disabled={disabled}
-          className={`${base} text-black/70 hover:border-black/30 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 disabled:pointer-events-none dark:text-white/70 dark:hover:border-white/30 dark:hover:text-white dark:focus-visible:ring-white/30`}
+          className={`${base} text-black/70 hover:border-black/30 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none disabled:pointer-events-none dark:text-white/70 dark:hover:border-white/30 dark:hover:text-white dark:focus-visible:ring-white/30`}
         >
           {message}
         </button>

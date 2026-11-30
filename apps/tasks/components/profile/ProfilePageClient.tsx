@@ -65,7 +65,7 @@ export function ProfilePageClient({
   if (onboardingRequired)
     return (
       <main className="grid min-h-screen place-items-center bg-[#f1f2ef] px-4 py-12 text-black dark:bg-[#101010] dark:text-white">
-        <div className="fixed right-4 top-4 flex items-center gap-2 sm:right-6 sm:top-6">
+        <div className="fixed top-4 right-4 flex items-center gap-2 sm:top-6 sm:right-6">
           <ThemeToggle />
           <Button
             variant="secondary"
@@ -80,7 +80,7 @@ export function ProfilePageClient({
           </Button>
         </div>
         <Card className="w-full max-w-lg" size="lg">
-          <p className="mb-6 text-center font-cooper text-2xl uppercase tracking-caps-tight sm:text-3xl">
+          <p className="mb-6 text-center font-cooper text-2xl tracking-caps-tight uppercase sm:text-3xl">
             <InstanceWordmark />
           </p>
           <PageHeader
@@ -90,7 +90,7 @@ export function ProfilePageClient({
             description="Choose your sign-in password and confirm how your name appears before continuing."
           />
           {entryReason === "onboarding" ? (
-            <p className="mt-6 rounded-xl border border-blue-500/25 bg-blue-500/10 px-4 py-3 text-sm font-semibold leading-relaxed text-blue-800 dark:border-blue-400/25 dark:text-blue-200">
+            <p className="mt-6 rounded-xl border border-blue-500/25 bg-blue-500/10 px-4 py-3 text-sm leading-relaxed font-semibold text-blue-800 dark:border-blue-400/25 dark:text-blue-200">
               This one-time step is required before the rest of the workspace
               opens. After saving, you’ll return to where you were headed.
             </p>
@@ -128,7 +128,7 @@ export function ProfilePageClient({
         setData={setData}
         contentClassName="p-4 sm:p-6 lg:p-8"
       >
-        <div className="mx-auto w-full min-w-0 max-w-5xl">
+        <div className="mx-auto w-full max-w-5xl min-w-0">
           <PageHeader
             kicker="Your account"
             icon={FiUser}

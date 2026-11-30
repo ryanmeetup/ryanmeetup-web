@@ -75,7 +75,7 @@ const ReachSnapshot = () => {
                 className="flex h-full flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
-                  <Heading className="text-3xl title" size="h3">
+                  <Heading className="title text-3xl" size="h3">
                     {item.value}
                   </Heading>
                   <Text className="text-sm text-black/70 dark:text-white/70">
@@ -100,7 +100,7 @@ const ReachSnapshot = () => {
                   key={item.label}
                   type="button"
                   onClick={() => setShowTrafficModal(true)}
-                  className="group block cursor-pointer text-left rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:focus-visible:ring-white/40"
+                  className="group block cursor-pointer rounded-2xl text-left focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:focus-visible:ring-white/40"
                 >
                   {content}
                 </button>
@@ -114,7 +114,7 @@ const ReachSnapshot = () => {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:focus-visible:ring-white/40"
+                  className="group block rounded-2xl focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:focus-visible:ring-white/40"
                 >
                   {content}
                 </a>
@@ -125,7 +125,7 @@ const ReachSnapshot = () => {
               <NextLink
                 key={item.label}
                 href={item.href!}
-                className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:focus-visible:ring-white/40"
+                className="group block rounded-2xl focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:focus-visible:ring-white/40"
               >
                 {content}
               </NextLink>

@@ -35,7 +35,7 @@ export function InstanceLinkPreview({
 
         <div className="min-w-0">
           <p
-            className="font-extrabold leading-[1.05] tracking-[-0.055em]"
+            className="leading-[1.05] font-extrabold tracking-[-0.055em]"
             style={{
               fontSize: `${(11 * ogCardNameScale(settings.name)).toFixed(2)}cqw`,
             }}

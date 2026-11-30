@@ -131,7 +131,7 @@ function TaskResultItem({
       aria-selected={active}
       onMouseEnter={onActivate}
       onClick={onSelect}
-      className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-black/5 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:border-white/5 dark:focus-visible:ring-white/40 ${active ? "bg-black/[0.045] dark:bg-white/[0.07]" : "hover:bg-black/[0.025] dark:hover:bg-white/[0.04]"}`}
+      className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-black/5 px-4 py-3 text-left focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:border-white/5 dark:focus-visible:ring-white/40 ${active ? "bg-black/[0.045] dark:bg-white/[0.07]" : "hover:bg-black/[0.025] dark:hover:bg-white/[0.04]"}`}
     >
       <span className="min-w-0">
         <span className="text-sm font-semibold">
@@ -239,7 +239,7 @@ export function TaskSearchResults(props: Props) {
       role="listbox"
       aria-label="Task suggestions"
       aria-busy={isPending}
-      className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 max-h-[50dvh] overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl border border-black/10 bg-white shadow-xl shadow-black/10 dark:border-white/10 dark:bg-[#202020] dark:shadow-black/40"
+      className="absolute top-[calc(100%+0.5rem)] right-0 left-0 z-30 max-h-[50dvh] overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl border border-black/10 bg-white shadow-xl shadow-black/10 dark:border-white/10 dark:bg-[#202020] dark:shadow-black/40"
     >
       {isTooShort ? (
         <p className="px-4 py-5 text-center text-sm text-black/70 dark:text-white/70">
@@ -454,7 +454,7 @@ export function TaskSearchResults(props: Props) {
                 {results.length > 0 && (
                   <Link
                     href={allResultsHref}
-                    className="shrink-0 font-semibold text-black underline-offset-4 hover:underline focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white dark:focus-visible:ring-white/40"
+                    className="shrink-0 font-semibold text-black underline-offset-4 hover:underline focus-visible:rounded focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white dark:focus-visible:ring-white/40"
                   >
                     View all matching issues
                   </Link>

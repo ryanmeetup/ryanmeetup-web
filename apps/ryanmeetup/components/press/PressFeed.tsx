@@ -113,13 +113,13 @@ const PressFeed = (props: PressFeedProps) => {
       />
 
       <div className="flex items-center justify-between">
-        <Text className="text-xs font-semibold uppercase tracking-caps-wide text-black/70 dark:text-white/70">
+        <Text className="text-xs font-semibold tracking-caps-wide text-black/70 uppercase dark:text-white/70">
           Filter articles
         </Text>
         <button
           type="button"
           onClick={() => setShowFilters((prev) => !prev)}
-          className="rounded-full border border-black/10 bg-white/80 px-3 py-1 text-xs font-semibold text-black/70 transition hover:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/10 dark:text-white/70 dark:hover:border-white/40 dark:focus-visible:ring-white/30"
+          className="rounded-full border border-black/10 bg-white/80 px-3 py-1 text-xs font-semibold text-black/70 transition hover:border-black/30 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:bg-white/10 dark:text-white/70 dark:hover:border-white/40 dark:focus-visible:ring-white/30"
           aria-expanded={showFilters}
         >
           {showFilters ? "Hide filters" : "Show filters"}
@@ -144,7 +144,7 @@ const PressFeed = (props: PressFeedProps) => {
       )}
 
       <div className="relative mt-8">
-        <div className="absolute left-3 top-0 h-full w-px bg-black/10 dark:bg-white/10" />
+        <div className="absolute top-0 left-3 h-full w-px bg-black/10 dark:bg-white/10" />
         <div className="space-y-10">
           {orderedYears.map((year) => (
             <CollapsibleYearSection
@@ -159,12 +159,12 @@ const PressFeed = (props: PressFeedProps) => {
               panelClassName="space-y-8"
               iconClassName="h-4 w-4"
               leadingMarker={
-                <div className="absolute left-2 top-1 h-3 w-3 rounded-full border border-black/20 bg-white dark:border-white/20 dark:bg-black" />
+                <div className="absolute top-1 left-2 h-3 w-3 rounded-full border border-black/20 bg-white dark:border-white/20 dark:bg-black" />
               }
             >
               {groupedByYear[year].map((article) => (
                 <div key={article.href} className="relative pl-10">
-                  <div className="absolute left-2 top-6 h-3 w-3 rounded-full border border-black/20 bg-white dark:border-white/20 dark:bg-black" />
+                  <div className="absolute top-6 left-2 h-3 w-3 rounded-full border border-black/20 bg-white dark:border-white/20 dark:bg-black" />
                   <Article article={article} />
                 </div>
               ))}

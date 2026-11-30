@@ -89,7 +89,7 @@ export function Reviews({
       data-analytics-placement="reviews"
       data-analytics-section="reviews"
       id="reviews"
-      className="border-t border-black/10 py-16 dark:border-white/10 sm:py-20"
+      className="border-t border-black/10 py-16 sm:py-20 dark:border-white/10"
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div>

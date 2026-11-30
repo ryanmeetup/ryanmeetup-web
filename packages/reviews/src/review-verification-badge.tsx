@@ -52,7 +52,7 @@ export function ReviewVerificationBadge({
   const Icon = unmatched ? FiShoppingBag : HiMiniCheckBadge;
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full py-0.5 pl-1.5 pr-1 text-xs font-semibold ring-1 ring-inset ${
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full py-0.5 pr-1 pl-1.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset ${
         unmatched
           ? "bg-black/5 text-black/70 ring-black/15 dark:bg-white/5 dark:text-white/70 dark:ring-white/20"
           : "bg-emerald-500/10 text-emerald-800 ring-emerald-600/25 dark:bg-emerald-400/10 dark:text-emerald-200 dark:ring-emerald-400/30"
@@ -74,7 +74,7 @@ export function ReviewVerificationBadge({
         <button
           type="button"
           aria-label={question}
-          className="inline-grid size-4 shrink-0 place-items-center rounded-full opacity-80 transition hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+          className="inline-grid size-4 shrink-0 place-items-center rounded-full opacity-80 transition hover:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none"
         >
           <FiInfo aria-hidden className="size-3.5" />
         </button>

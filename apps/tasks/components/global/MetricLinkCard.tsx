@@ -64,13 +64,13 @@ export function MetricLinkCard({
           <FiArrowRight
             aria-hidden
             data-metric-link-arrow
-            className="ml-auto shrink-0 text-sm text-black/50 transition group-hover:translate-x-1 group-hover:text-black/70 motion-reduce:transform-none dark:text-white/50 dark:group-hover:text-white/80 sm:text-base"
+            className="ml-auto shrink-0 text-sm text-black/50 transition group-hover:translate-x-1 group-hover:text-black/70 motion-reduce:transform-none sm:text-base dark:text-white/50 dark:group-hover:text-white/80"
           />
         )}
         {active && (
           <FiCheck
             aria-hidden
-            className="ml-auto shrink-0 text-sm text-black/70 dark:text-white/80 sm:text-base"
+            className="ml-auto shrink-0 text-sm text-black/70 sm:text-base dark:text-white/80"
           />
         )}
       </MetaLabel>
@@ -84,9 +84,9 @@ export function MetricLinkCard({
       )}
       <span
         aria-hidden
-        className={`absolute -bottom-3 -right-2 text-[3.75rem] opacity-[0.045] dark:opacity-[0.06] sm:-bottom-7 sm:-right-5 sm:text-[6rem] ${
+        className={`absolute -right-2 -bottom-3 text-[3.75rem] opacity-[0.045] sm:-right-5 sm:-bottom-7 sm:text-[6rem] dark:opacity-[0.06] ${
           interactive
-            ? "transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110"
+            ? "transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
             : ""
         }`}
       >

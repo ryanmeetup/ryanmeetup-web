@@ -29,7 +29,7 @@ function DismissToastButton({ toast: t }: { toast: Toast }) {
       type="button"
       aria-label="Dismiss notification"
       onClick={() => hotToast.dismiss(t.id)}
-      className="-my-1 -mr-2 ml-1 inline-flex size-8 shrink-0 items-center justify-center self-start rounded-md text-current opacity-75 transition hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current dark:hover:bg-white/10"
+      className="-my-1 -mr-2 ml-1 inline-flex size-8 shrink-0 items-center justify-center self-start rounded-md text-current opacity-75 transition hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10"
     >
       <FiX aria-hidden />
     </button>
@@ -73,7 +73,7 @@ function CustomToastFrame({
       className={`relative transition-opacity motion-reduce:transition-none [&>:first-child]:!pr-12 ${t.visible ? "opacity-100" : "opacity-0"}`}
     >
       {children}
-      <span className="absolute right-3 top-3">
+      <span className="absolute top-3 right-3">
         <DismissToastButton toast={t} />
       </span>
     </div>

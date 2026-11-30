@@ -103,7 +103,7 @@ const SponsorsPage = async () => {
         }
       >
         <div className="space-y-6">
-          <Text className="mx-0 text-lg text-black/70 dark:text-white/70 lg:mx-32">
+          <Text className="mx-0 text-lg text-black/70 lg:mx-32 dark:text-white/70">
             Ryan Meetup is a growing community with real-world events, internet
             momentum, and a name brands do not forget. We work with sponsors who
             want to support the community on a recurring basis or help bring

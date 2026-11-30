@@ -65,14 +65,14 @@ export function LoginForm({ notice = "" }: { notice?: string }) {
 
   return (
     <main className="grid min-h-screen place-items-center px-4 py-12">
-      <div className="fixed right-4 top-4 sm:right-6 sm:top-6">
+      <div className="fixed top-4 right-4 sm:top-6 sm:right-6">
         <ThemeToggle />
       </div>
       <Card className="w-full max-w-lg" size="lg">
         <div className="mb-8">
           <Heading
             size="h1"
-            className="mb-6 whitespace-nowrap text-center text-3xl uppercase tracking-caps-tight sm:text-5xl"
+            className="mb-6 text-center text-3xl tracking-caps-tight whitespace-nowrap uppercase sm:text-5xl"
           >
             <InstanceWordmark />
           </Heading>
@@ -129,7 +129,7 @@ export function LoginForm({ notice = "" }: { notice?: string }) {
           <div className="-mt-2 flex justify-end">
             <Link
               href="/forgot-password"
-              className="text-sm font-semibold text-black/70 underline-offset-4 hover:text-black hover:underline focus:outline-none focus:ring-2 focus:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus:ring-white/30"
+              className="text-sm font-semibold text-black/70 underline-offset-4 hover:text-black hover:underline focus:ring-2 focus:ring-black/30 focus:outline-none dark:text-white/70 dark:hover:text-white dark:focus:ring-white/30"
             >
               Forgot password?
             </Link>

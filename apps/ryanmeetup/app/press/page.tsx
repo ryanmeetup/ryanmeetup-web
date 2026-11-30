@@ -95,7 +95,7 @@ const PressPage = async () => {
       />
       <div className={`pt-8 ${sitePaddingX}`}>
         <Blurb fullHeadline="RYAN MEETUP" smallHeadline="RYAN MEETUP">
-          <p className="mb-6 text-center text-lg italic text-black/70 dark:text-white/70">
+          <p className="mb-6 text-center text-lg text-black/70 italic dark:text-white/70">
             has been proudly featured in:
           </p>
         </Blurb>

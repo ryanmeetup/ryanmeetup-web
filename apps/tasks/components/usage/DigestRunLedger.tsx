@@ -26,7 +26,7 @@ const outcomeStyles: Record<DigestRunOutcome, string> = {
 function OutcomeBadge({ outcome }: { outcome: DigestRunOutcome }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 text-2xs font-semibold uppercase tracking-caps-tight ${outcomeStyles[outcome]}`}
+      className={`inline-flex items-center rounded-full border px-3 py-1 text-2xs font-semibold tracking-caps-tight uppercase ${outcomeStyles[outcome]}`}
     >
       {DIGEST_OUTCOME_LABEL[outcome]}
     </span>
@@ -63,7 +63,7 @@ export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
           />
         ) : (
           <>
-            <div className="divide-y divide-black/10 dark:divide-white/10 xl:hidden">
+            <div className="divide-y divide-black/10 xl:hidden dark:divide-white/10">
               {runs.map((run) => (
                 <article key={run.id} className="space-y-2 p-4">
                   <div className="flex items-start justify-between gap-3">
@@ -105,7 +105,7 @@ export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
                       key={run.id}
                       className="transition hover:bg-black/[0.025] dark:hover:bg-white/[0.025]"
                     >
-                      <td className="whitespace-nowrap px-4 py-3 font-semibold">
+                      <td className="px-4 py-3 font-semibold whitespace-nowrap">
                         <time dateTime={run.ranAt}>
                           {formatTimestamp(run.ranAt)}
                         </time>

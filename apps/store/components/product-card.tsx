@@ -37,7 +37,7 @@ function countSlots(width: number) {
 function CardRating({ rating }: { rating: ListingRating }) {
   const average = rating.average.toFixed(1);
   return (
-    <p className="flex items-center gap-1.5 text-xs font-semibold tabular-nums text-black/70 sm:text-sm dark:text-white/70">
+    <p className="flex items-center gap-1.5 text-xs font-semibold text-black/70 tabular-nums sm:text-sm dark:text-white/70">
       <span aria-hidden className="flex items-center gap-1.5">
         <RatingStars
           rating={Number(average)}
@@ -175,7 +175,7 @@ export function ProductCard({
                       color: pressed ? "default" : preview.value,
                     });
                   }}
-                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:hover:bg-white/10 dark:focus-visible:ring-white/40 ${pressed ? "ring-2 ring-black dark:ring-white" : ""}`}
+                  className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:hover:bg-white/10 dark:focus-visible:ring-white/40 ${pressed ? "ring-2 ring-black dark:ring-white" : ""}`}
                 >
                   <span
                     aria-hidden
@@ -189,7 +189,7 @@ export function ProductCard({
           {hiddenColors > 0 && (
             <Link
               href={withProductOrigin(`/products/${product.handle}`, from)}
-              className="shrink-0 rounded-sm px-1 text-xs font-semibold text-black/70 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
+              className="shrink-0 rounded-sm px-1 text-xs font-semibold text-black/70 hover:text-black focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/40"
             >
               +{hiddenColors}
               <span className="sr-only"> more colors</span>
@@ -290,8 +290,8 @@ export function ProductCard({
           <div
             className={
               feature
-                ? "absolute left-3 top-3 sm:left-4 sm:top-4"
-                : "absolute left-1 top-1 sm:left-2 sm:top-2"
+                ? "absolute top-3 left-3 sm:top-4 sm:left-4"
+                : "absolute top-1 left-1 sm:top-2 sm:left-2"
             }
           >
             <SaleBadge
@@ -301,7 +301,7 @@ export function ProductCard({
             />
           </div>
         ) : (
-          <span className="absolute left-3 top-3 rounded-full bg-black px-3 py-1 text-2xs font-bold uppercase tracking-caps-tight text-white">
+          <span className="absolute top-3 left-3 rounded-full bg-black px-3 py-1 text-2xs font-bold tracking-caps-tight text-white uppercase">
             Sold out
           </span>
         )
@@ -325,7 +325,7 @@ export function ProductCard({
           />
           {/* A feature card's body sits beside the photo on desktop, so quick add rides the frame. */}
           {feature && quickAdd && (
-            <div className="pointer-events-auto absolute right-3 top-3 sm:right-4 sm:top-4">
+            <div className="pointer-events-auto absolute top-3 right-3 sm:top-4 sm:right-4">
               {quickAdd}
             </div>
           )}
@@ -358,7 +358,7 @@ export function ProductCard({
             )}
             {quickAdd && (
               // A sibling of the card link, not inside it, so it stays its own control.
-              <div className="absolute right-2 top-2 sm:right-3 sm:top-3">
+              <div className="absolute top-2 right-2 sm:top-3 sm:right-3">
                 {quickAdd}
               </div>
             )}

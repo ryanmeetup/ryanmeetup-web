@@ -78,12 +78,12 @@ export function Pagination({
             value: String(size),
           }))}
         />
-        <span className="whitespace-nowrap px-1 text-xs text-black/70 dark:text-white/70">
+        <span className="px-1 text-xs whitespace-nowrap text-black/70 dark:text-white/70">
           Page {currentPage}
           {!hasMore && ` of ${totalPages}`}
         </span>
         <IconButton
-          className="max-sm:hidden disabled:cursor-not-allowed disabled:opacity-40 sm:inline-flex"
+          className="disabled:cursor-not-allowed disabled:opacity-40 max-sm:hidden sm:inline-flex"
           label="First page"
           disabled={disabled || atStart}
           onClick={() => onPageChange(1)}
@@ -108,7 +108,7 @@ export function Pagination({
         </IconButton>
         {!hasMore && (
           <IconButton
-            className="max-sm:hidden disabled:cursor-not-allowed disabled:opacity-40 sm:inline-flex"
+            className="disabled:cursor-not-allowed disabled:opacity-40 max-sm:hidden sm:inline-flex"
             label="Last page"
             disabled={disabled || atEnd}
             onClick={() => onPageChange(totalPages)}

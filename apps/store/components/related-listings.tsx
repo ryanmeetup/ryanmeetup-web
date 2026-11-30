@@ -38,7 +38,7 @@ export async function RelatedListings({
       data-analytics-placement="related_products"
       data-analytics-section="related_products"
       aria-labelledby="related-listings"
-      className="border-t border-black/10 py-16 dark:border-white/10 sm:py-20"
+      className="border-t border-black/10 py-16 sm:py-20 dark:border-white/10"
     >
       <SectionHeader
         align="left"

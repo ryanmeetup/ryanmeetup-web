@@ -26,7 +26,7 @@ const Backdrop = (props: BackdropProps) => {
           style={{ objectFit: "cover" }}
         />
       </div>
-      <div className="relative w-full text-white text-center leading-4 px-4">
+      <div className="relative w-full px-4 text-center leading-4 text-white">
         {children}
       </div>
     </section>

@@ -17,7 +17,7 @@ const ClearFiltersButton = ({
   <button
     {...props}
     type={type}
-    className={`group/clear inline-flex shrink-0 items-center gap-1.5 rounded-sm px-1 py-2 text-xs font-medium text-black/70 underline decoration-black/20 underline-offset-4 transition hover:text-black hover:decoration-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 disabled:cursor-not-allowed disabled:opacity-50 dark:text-white/70 dark:decoration-white/20 dark:hover:text-white dark:hover:decoration-white/60 dark:focus-visible:ring-white/30 ${className ?? ""}`}
+    className={`group/clear inline-flex shrink-0 items-center gap-1.5 rounded-sm px-1 py-2 text-xs font-medium text-black/70 underline decoration-black/20 underline-offset-4 transition hover:text-black hover:decoration-black/60 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:text-white/70 dark:decoration-white/20 dark:hover:text-white dark:hover:decoration-white/60 dark:focus-visible:ring-white/30 ${className ?? ""}`}
   >
     <FiRotateCcw
       aria-hidden

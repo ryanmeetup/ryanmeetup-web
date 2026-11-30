@@ -51,7 +51,7 @@ export function CartLineItem({
     >
       <Link
         href={href}
-        className={`relative col-start-1 row-start-1 aspect-square w-24 self-start overflow-hidden sm:row-end-3 rounded-xl bg-black/5 dark:bg-white/5 ${compact ? "" : "sm:w-30"}`}
+        className={`relative col-start-1 row-start-1 aspect-square w-24 self-start overflow-hidden rounded-xl bg-black/5 sm:row-end-3 dark:bg-white/5 ${compact ? "" : "sm:w-30"}`}
       >
         {line.merchandise.image ? (
           <Image
@@ -146,7 +146,7 @@ export function CartLineItem({
         type="button"
         disabled={loading}
         onClick={() => removeItem(line.id)}
-        className="col-start-1 row-start-2 inline-flex w-full items-center justify-center gap-2 self-center rounded-lg sm:col-start-3 sm:w-auto border border-red-500/30 px-3 py-2 text-xs font-semibold text-red-700 transition hover:border-red-500/60 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500/30 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-400/30 dark:text-red-400 dark:hover:border-red-400/60 dark:hover:bg-red-950/40 dark:focus-visible:ring-red-400/30"
+        className="col-start-1 row-start-2 inline-flex w-full items-center justify-center gap-2 self-center rounded-lg border border-red-500/30 px-3 py-2 text-xs font-semibold text-red-700 transition hover:border-red-500/60 hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-red-500/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:col-start-3 sm:w-auto dark:border-red-400/30 dark:text-red-400 dark:hover:border-red-400/60 dark:hover:bg-red-950/40 dark:focus-visible:ring-red-400/30"
       >
         <FiTrash2 aria-hidden /> Remove
       </button>

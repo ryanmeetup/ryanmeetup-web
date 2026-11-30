@@ -103,7 +103,7 @@ export function TaskListView({
               { label: "Due", value: "due" },
               { label: "Priority", value: "priority" },
             ]}
-            className="uppercase tracking-caps-tight"
+            className="tracking-caps-tight uppercase"
           />
         </div>
         <div className="divide-y divide-black/5 dark:divide-white/5">

@@ -12,7 +12,7 @@ export function TaskCategoryBadge({
 
   const badge = (
     <span
-      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight text-black/70 sm:gap-1.5 sm:px-2.5 sm:py-1 dark:text-white/80"
+      className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-2xs font-semibold tracking-caps-tight text-black/70 uppercase sm:gap-1.5 sm:px-2.5 sm:py-1 dark:text-white/80"
       aria-label={`${category.name} category; ${tagSummary ? `tags: ${tagSummary}` : "no tags selected"}`}
       style={{
         borderColor: `${category.color}66`,
@@ -32,7 +32,7 @@ export function TaskCategoryBadge({
     <Tooltip
       content={
         <span className="block max-w-56">
-          <span className="block text-2xs font-semibold uppercase tracking-caps-tight opacity-65">
+          <span className="block text-2xs font-semibold tracking-caps-tight uppercase opacity-65">
             Tags
           </span>
           <span className="mt-1 block font-medium">

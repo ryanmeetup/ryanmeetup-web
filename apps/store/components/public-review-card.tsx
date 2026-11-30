@@ -48,7 +48,7 @@ export function PublicReviewCard({
             )}
           </div>
           <time
-            className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs text-black/70 dark:text-white/70"
+            className="inline-flex items-center gap-1.5 text-xs whitespace-nowrap text-black/70 dark:text-white/70"
             dateTime={review.createdAt}
           >
             <FiCalendar className="size-3.5 shrink-0" aria-hidden />

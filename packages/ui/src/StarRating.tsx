@@ -173,7 +173,7 @@ function RatingBurst({ rating }: { rating: number }) {
         return (
           <span
             key={index}
-            className={`absolute left-1/2 top-1/2 opacity-0 ${className}`}
+            className={`absolute top-1/2 left-1/2 opacity-0 ${className}`}
             style={style}
           />
         );
@@ -281,7 +281,7 @@ export function StarRating({
               className="relative flex size-11 items-center justify-center rounded-lg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-black/50 dark:has-[:focus-visible]:outline-white/60"
             >
               <span
-                className={`pointer-events-none size-8 motion-safe:transition-transform motion-safe:duration-200 ${justRated && value !== null && star <= Math.ceil(value) ? "motion-safe:scale-125" : preview !== null && star === Math.ceil(preview) ? "motion-safe:scale-110 drop-shadow-[0_0_6px_rgb(251_191_36_/_0.6)]" : ""}`}
+                className={`pointer-events-none size-8 motion-safe:transition-transform motion-safe:duration-200 ${justRated && value !== null && star <= Math.ceil(value) ? "motion-safe:scale-125" : preview !== null && star === Math.ceil(preview) ? "drop-shadow-[0_0_6px_rgb(251_191_36_/_0.6)] motion-safe:scale-110" : ""}`}
               >
                 <RatingStar
                   fill={Math.min(1, Math.max(0, displayed - star + 1))}
@@ -323,7 +323,7 @@ export function StarRating({
           ))}
         </div>
         <span
-          className="inline-flex items-center gap-1.5 text-sm font-semibold tabular-nums text-black/70 dark:text-white/70"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-black/70 tabular-nums dark:text-white/70"
           aria-hidden="true"
         >
           {preview === null && value ? (

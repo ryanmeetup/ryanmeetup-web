@@ -37,7 +37,7 @@ export function NoteRow(props: NoteItemProps) {
             text={note.body}
             maxLines={3}
             maxLength={240}
-            className="mt-1 min-w-0 break-words text-secondary text-black/70 dark:text-white/70"
+            className="mt-1 min-w-0 text-secondary break-words text-black/70 dark:text-white/70"
           />
           <NoteLinks
             note={note}

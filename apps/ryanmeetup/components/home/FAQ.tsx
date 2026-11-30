@@ -24,10 +24,10 @@ const FAQItem = (props: FAQItemProps) => {
   if (!toggleable) {
     return (
       <Card variant="soft" size="md">
-        <div className="text-base font-semibold tracking-wide text-black dark:text-white sm:text-lg">
+        <div className="text-base font-semibold tracking-wide text-black sm:text-lg dark:text-white">
           {item.question}
         </div>
-        <div className="mt-2 text-sm text-black/70 dark:text-white/70 sm:text-base">
+        <div className="mt-2 text-sm text-black/70 sm:text-base dark:text-white/70">
           {item.answer}
         </div>
       </Card>
@@ -41,7 +41,7 @@ const FAQItem = (props: FAQItemProps) => {
       panelClassName="pt-3"
       summary={item.question}
     >
-      <Text className="text-sm text-black/70 dark:text-white/70 sm:text-base">
+      <Text className="text-sm text-black/70 sm:text-base dark:text-white/70">
         {item.answer}
       </Text>
     </DisclosureCard>
@@ -56,7 +56,7 @@ const FAQ = (props: FAQProps) => {
       <div className="relative">
         {showTitle && (
           <div className="mx-auto mb-8 text-center">
-            <Heading className="text-4xl title sm:text-5xl">
+            <Heading className="title text-4xl sm:text-5xl">
               Frequently Asked Questions
             </Heading>
             <Text className="mt-3 text-base text-black/70 dark:text-white/70">

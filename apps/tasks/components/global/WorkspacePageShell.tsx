@@ -250,10 +250,10 @@ export function WorkspaceShellSkeleton() {
     >
       <aside
         aria-hidden="true"
-        className="fixed inset-y-0 left-0 z-40 hidden w-[17.5rem] flex-col border-r border-black/10 bg-white px-4 pt-4 dark:border-white/10 dark:bg-black lg:flex"
+        className="fixed inset-y-0 left-0 z-40 hidden w-[17.5rem] flex-col border-r border-black/10 bg-white px-4 pt-4 lg:flex dark:border-white/10 dark:bg-black"
       >
         <div className="relative flex h-12 items-center px-2">
-          <p className="whitespace-nowrap px-2 py-1 font-cooper text-2xl uppercase">
+          <p className="px-2 py-1 font-cooper text-2xl whitespace-nowrap uppercase">
             <InstanceWordmark />
           </p>
         </div>

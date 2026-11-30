@@ -70,7 +70,7 @@ export function NoteTitle({
       {triggers.route && (
         <Link
           href={notePath(note.id)}
-          className={`rounded underline decoration-black/25 decoration-1 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:decoration-white/30 dark:focus-visible:ring-white/30 ${triggers.routeClassName}`}
+          className={`rounded underline decoration-black/25 decoration-1 underline-offset-4 transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:decoration-white/30 dark:focus-visible:ring-white/30 ${triggers.routeClassName}`}
         >
           {title}
         </Link>
@@ -80,7 +80,7 @@ export function NoteTitle({
           type="button"
           // The title is inline text, so its dialog half only hides on a
           // phone; the shared class would turn it into an inline-flex box.
-          className={`cursor-pointer rounded text-left underline decoration-black/25 decoration-1 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:decoration-white/30 dark:focus-visible:ring-white/30 ${triggers.dialogClassName ? "max-sm:hidden" : ""}`}
+          className={`cursor-pointer rounded text-left underline decoration-black/25 decoration-1 underline-offset-4 transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:decoration-white/30 dark:focus-visible:ring-white/30 ${triggers.dialogClassName ? "max-sm:hidden" : ""}`}
           onClick={() => onOpen(note)}
         >
           {title}
@@ -156,7 +156,7 @@ export function NoteActions({
 
 export function NoteCategory({ category }: Pick<NoteItemProps, "category">) {
   return (
-    <span className="inline-flex items-center min-w-0 gap-2 text-xs font-semibold text-black/70 dark:text-white/70">
+    <span className="inline-flex min-w-0 items-center gap-2 text-xs font-semibold text-black/70 dark:text-white/70">
       <i
         aria-hidden
         className="h-2 w-2 shrink-0 rounded-full ring-1 ring-black/10 dark:ring-white/15"
@@ -173,7 +173,7 @@ export function NoteAuthor({
 }: Pick<NoteItemProps, "note" | "profiles">) {
   const author = profiles.find((profile) => profile.id === note.created_by);
   return (
-    <div className="flex items-center min-w-0 gap-2.5">
+    <div className="flex min-w-0 items-center gap-2.5">
       <Avatar
         name={author?.full_name ?? "Unknown teammate"}
         src={author?.avatar_url}
@@ -199,7 +199,7 @@ export function NoteCommentCount({
   commentCount,
 }: Pick<NoteItemProps, "commentCount">) {
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-black/70 dark:text-white/70">
+    <span className="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-black/70 dark:text-white/70">
       <FiMessageSquare className="shrink-0" aria-hidden />
       {commentCount}
       <span className="sr-only">

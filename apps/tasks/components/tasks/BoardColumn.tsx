@@ -72,7 +72,7 @@ export function BoardColumn({
       }}
       data-collapsed={collapsed ? "" : undefined}
       data-drag-active={dragActive ? "" : undefined}
-      className={`w-[min(240px,70vw)] sm:w-[min(320px,calc(100vw-3rem))] ${collapsed && !dragActive ? "self-start" : "self-stretch"} group/column relative flex shrink-0 flex-col overflow-hidden rounded-2xl border border-black/10 transition-[background-color,box-shadow] ${isDropTarget ? "bg-[#d9dcd7] ring-2 ring-inset ring-black/30 dark:bg-[#242424] dark:ring-white/40" : "bg-[#e7e8e5] dark:bg-[#1b1b1b]"} dark:border-white/10`}
+      className={`w-[min(240px,70vw)] sm:w-[min(320px,calc(100vw-3rem))] ${collapsed && !dragActive ? "self-start" : "self-stretch"} group/column relative flex shrink-0 flex-col overflow-hidden rounded-2xl border border-black/10 transition-[background-color,box-shadow] ${isDropTarget ? "bg-[#d9dcd7] ring-2 ring-black/30 ring-inset dark:bg-[#242424] dark:ring-white/40" : "bg-[#e7e8e5] dark:bg-[#1b1b1b]"} dark:border-white/10`}
     >
       {/* The whole of a column's chrome stays above the list, not just its
           name: a task is hard to place from a heading alone, and the search
@@ -82,13 +82,13 @@ export function BoardColumn({
           inside the scroller, so it travels with the task and the rule is
           where the clipping happens. */}
       <div data-board-column-header="" className="shrink-0">
-        <div className="border-b border-black/10 px-3 pb-2 pt-3 sm:px-4 sm:pb-3 sm:pt-4 dark:border-white/10">
+        <div className="border-b border-black/10 px-3 pt-3 pb-2 sm:px-4 sm:pt-4 sm:pb-3 dark:border-white/10">
           <div className="flex items-center gap-1.5 sm:gap-2">
             <i
               className="h-2.5 w-2.5 shrink-0 rounded-full"
               style={{ backgroundColor: status.color }}
             />
-            <h2 className="shrink-0 whitespace-nowrap text-meta font-semibold uppercase tracking-caps-tight">
+            <h2 className="shrink-0 text-meta font-semibold tracking-caps-tight whitespace-nowrap uppercase">
               {status.name}
             </h2>
             <span className="text-meta text-black/70 dark:text-white/70">
@@ -146,7 +146,7 @@ export function BoardColumn({
       </AnimatedCollapse>
       {collapsed && dragActive && (
         <div
-          className={`mx-3 mb-3 mt-3 flex min-h-40 flex-1 items-center justify-center rounded-xl border border-dashed px-3 text-center text-xs font-semibold transition-colors sm:mx-4 sm:mb-4 ${isDropTarget ? "border-black/35 text-black/70 dark:border-white/40 dark:text-white/80" : "border-black/15 text-black/70 dark:border-white/15 dark:text-white/70"}`}
+          className={`mx-3 mt-3 mb-3 flex min-h-40 flex-1 items-center justify-center rounded-xl border border-dashed px-3 text-center text-xs font-semibold transition-colors sm:mx-4 sm:mb-4 ${isDropTarget ? "border-black/35 text-black/70 dark:border-white/40 dark:text-white/80" : "border-black/15 text-black/70 dark:border-white/15 dark:text-white/70"}`}
         >
           {isDropTarget
             ? `Release in ${status.name}`

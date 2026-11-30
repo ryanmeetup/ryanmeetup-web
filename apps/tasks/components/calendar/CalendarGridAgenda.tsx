@@ -210,7 +210,7 @@ export function CalendarGridAgenda({
         {googleSyncing && <SyncingBanner />}
         <div
           data-calendar-month-grid
-          className="hidden overflow-hidden rounded-xl border border-black/10 dark:border-white/10 md:block"
+          className="hidden overflow-hidden rounded-xl border border-black/10 md:block dark:border-white/10"
           aria-busy={googleSyncing}
         >
           <div className="grid grid-cols-7 border-b border-black/10 bg-black/[0.03] dark:border-white/10 dark:bg-white/[0.04]">
@@ -234,13 +234,13 @@ export function CalendarGridAgenda({
               return (
                 <div
                   key={date}
-                  className={`min-h-28 border-b border-r border-black/10 p-1.5 last:border-r-0 dark:border-white/10 ${inMonth ? "bg-white/60 dark:bg-white/[0.015]" : "bg-black/[0.025] text-black/70 dark:bg-black/10 dark:text-white/70"}`}
+                  className={`min-h-28 border-r border-b border-black/10 p-1.5 last:border-r-0 dark:border-white/10 ${inMonth ? "bg-white/60 dark:bg-white/[0.015]" : "bg-black/[0.025] text-black/70 dark:bg-black/10 dark:text-white/70"}`}
                 >
                   <button
                     type="button"
                     onClick={() => onOpenNew(date)}
                     aria-label={`Add an item on ${date}`}
-                    className={`mb-1 inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold hover:bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:hover:bg-white/10 dark:focus-visible:ring-white/40 ${date === today ? "bg-black text-white dark:bg-white dark:text-black" : ""}`}
+                    className={`mb-1 inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:hover:bg-white/10 dark:focus-visible:ring-white/40 ${date === today ? "bg-black text-white dark:bg-white dark:text-black" : ""}`}
                   >
                     {Number(date.slice(8))}
                   </button>

@@ -106,14 +106,14 @@ function WorkspaceHeaderDetails({
 }) {
   const panelId = useId();
   return (
-    <div className="mt-3 rounded-2xl border border-black/10 bg-white/80 shadow-sm dark:border-white/10 dark:bg-white/5 md:border-0 md:bg-transparent md:shadow-none md:dark:bg-transparent">
+    <div className="mt-3 rounded-2xl border border-black/10 bg-white/80 shadow-sm md:border-0 md:bg-transparent md:shadow-none dark:border-white/10 dark:bg-white/5 md:dark:bg-transparent">
       <div className="md:hidden">
         <button
           type="button"
           aria-controls={panelId}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-          className="flex w-full items-center gap-2 rounded-2xl p-4 text-left text-xs font-semibold uppercase tracking-caps-tight text-black/70 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/30"
+          className="flex w-full items-center gap-2 rounded-2xl p-4 text-left text-xs font-semibold tracking-caps-tight text-black/70 uppercase transition hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:text-white/70 dark:hover:text-white dark:focus-visible:ring-white/30"
         >
           {icon}
           {label}
@@ -187,7 +187,7 @@ function WorkspaceSwitch({
     <div>
       <p
         aria-hidden="true"
-        className="mb-1 text-2xs font-semibold uppercase tracking-caps-tight text-black/50 dark:text-white/50"
+        className="mb-1 text-2xs font-semibold tracking-caps-tight text-black/50 uppercase dark:text-white/50"
       >
         {caption}
       </p>
@@ -360,7 +360,7 @@ export function TaskWorkspaceHeader({
       <div className="flex flex-col gap-4 xl:grid xl:grid-cols-[minmax(0,1fr)_auto] xl:items-start xl:gap-x-8 xl:gap-y-0">
         <div className="min-w-0 flex-1 xl:contents">
           <div className="flex min-w-0 items-center gap-2 max-sm:flex-wrap xl:col-start-1 xl:row-start-1">
-            <div className="flex min-w-0 max-w-full items-center gap-2">
+            <div className="flex max-w-full min-w-0 items-center gap-2">
               <Heading size="h1" className="min-w-0 text-2xl sm:text-4xl">
                 {viewTitle}
               </Heading>
@@ -368,7 +368,7 @@ export function TaskWorkspaceHeader({
                 <DropdownMenuButton
                   unstyled
                   aria-label={scopeActionsLabel}
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-black/70 transition hover:bg-black/5 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 data-open:bg-black/5 data-open:text-black dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:data-open:bg-white/10 dark:data-open:text-white sm:hidden"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-black/70 transition hover:bg-black/5 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none data-open:bg-black/5 data-open:text-black sm:hidden dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:data-open:bg-white/10 dark:data-open:text-white"
                 >
                   <FiChevronDown aria-hidden size={18} />
                 </DropdownMenuButton>
@@ -407,7 +407,7 @@ export function TaskWorkspaceHeader({
                     </DropdownMenuItem>
                   )}
                   {hasScopeActions && <DropdownMenuSeparator />}
-                  <div className="space-y-2 px-3 pb-1 pt-2">
+                  <div className="space-y-2 px-3 pt-2 pb-1">
                     {filterSwitches}
                   </div>
                 </DropdownMenuItems>
@@ -473,7 +473,7 @@ export function TaskWorkspaceHeader({
             )}
           </div>
           {scopeDescription && (
-            <p className="mt-2 max-w-[85ch] text-body text-black/70 dark:text-white/70 xl:col-start-1 xl:row-start-2 xl:self-baseline">
+            <p className="mt-2 max-w-[85ch] text-body text-black/70 xl:col-start-1 xl:row-start-2 xl:self-baseline dark:text-white/70">
               {scopeDescription}
             </p>
           )}
@@ -626,7 +626,7 @@ export function TaskWorkspaceHeader({
         <div className="hidden w-full flex-col gap-2 sm:flex xl:contents">
           <div
             data-task-toolbar=""
-            className="flex flex-nowrap items-center justify-end self-end rounded-xl border border-black/10 bg-white p-0.5 dark:border-white/10 dark:bg-white/5 xl:col-start-2 xl:row-start-1 xl:justify-self-end xl:self-start"
+            className="flex flex-nowrap items-center justify-end self-end rounded-xl border border-black/10 bg-white p-0.5 xl:col-start-2 xl:row-start-1 xl:self-start xl:justify-self-end dark:border-white/10 dark:bg-white/5"
           >
             {/* Archived work has no board lanes. Keep the status switch at the
               trailing edge when the board/list switch disappears. */}

@@ -50,14 +50,14 @@ const Info = (props: InfoProps) => {
   ];
 
   return (
-    <section className="px-4 pb-12 pt-6">
+    <section className="px-4 pt-6 pb-12">
       <Card
         variant="soft"
         size="lg"
-        className="mx-auto max-w-5xl text-center bg-white/90 ring-1 ring-black/10 dark:bg-white/5 dark:ring-white/10"
+        className="mx-auto max-w-5xl bg-white/90 text-center ring-1 ring-black/10 dark:bg-white/5 dark:ring-white/10"
       >
         <Heading
-          className="text-3xl title text-black sm:text-4xl dark:text-white"
+          className="title text-3xl text-black sm:text-4xl dark:text-white"
           size="h2"
         >
           Ryan Meetup Worldwide
@@ -90,7 +90,7 @@ const Info = (props: InfoProps) => {
         </StatGrid>
 
         <Heading
-          className="mt-8 text-2xl title text-black sm:text-3xl dark:text-white"
+          className="title mt-8 text-2xl text-black sm:text-3xl dark:text-white"
           size="h3"
         >
           Don&apos;t see your city?
@@ -98,7 +98,7 @@ const Info = (props: InfoProps) => {
         <Text className="mt-3 text-base text-black/70 dark:text-white/70">
           <NextLink
             href={contactHrefs.mapUpdate}
-            className="font-semibold underline underline-offset-2 text-blue-700 hover:cursor-pointer hover:text-blue-800 dark:text-blue-500 dark:hover:text-blue-400"
+            className="font-semibold text-blue-700 underline underline-offset-2 hover:cursor-pointer hover:text-blue-800 dark:text-blue-500 dark:hover:text-blue-400"
           >
             Contact Ryan
           </NextLink>{" "}

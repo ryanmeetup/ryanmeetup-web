@@ -109,7 +109,7 @@ const Legend = (props: LegendProps) => {
   );
 
   return (
-    <div className="absolute bottom-[36px] right-2 w-44 lg:bottom-8 lg:right-8 lg:w-52">
+    <div className="absolute right-2 bottom-[36px] w-44 lg:right-8 lg:bottom-8 lg:w-52">
       <div className="rounded-2xl border border-black/10 bg-white/95 p-3 shadow-sm lg:p-4">
         <div className="mb-2 flex items-center justify-between gap-2">
           <Heading

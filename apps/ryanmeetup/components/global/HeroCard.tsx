@@ -20,12 +20,12 @@ const HeroCard = (props: HeroCardProps) => {
   const { title, description, badges, image } = props;
 
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-black/10 bg-white/80 p-6 shadow-drop dark:border-white/10 dark:bg-white/5 lg:p-10">
+    <section className="relative overflow-hidden rounded-3xl border border-black/10 bg-white/80 p-6 shadow-drop lg:p-10 dark:border-white/10 dark:bg-white/5">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(0,0,0,0.08),_transparent_60%)] dark:bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.12),_transparent_60%)]" />
-      <div className="absolute -top-24 right-10 hidden h-64 w-64 rounded-full border border-black/10 bg-white/60 blur-3xl dark:border-white/10 dark:bg-white/10 lg:block" />
+      <div className="absolute -top-24 right-10 hidden h-64 w-64 rounded-full border border-black/10 bg-white/60 blur-3xl lg:block dark:border-white/10 dark:bg-white/10" />
       <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center">
         <div className="space-y-6">
-          <Heading className="text-4xl title sm:text-5xl" size="h1">
+          <Heading className="title text-4xl sm:text-5xl" size="h1">
             {title}
           </Heading>
           <Text className="text-lg text-black/70 dark:text-white/70">
@@ -51,12 +51,12 @@ const HeroCard = (props: HeroCardProps) => {
           {(image.eyebrow || image.title) && (
             <div className="absolute bottom-5 left-5 space-y-1">
               {image.eyebrow && (
-                <Text className="text-xs uppercase tracking-caps text-white/70">
+                <Text className="text-xs tracking-caps text-white/70 uppercase">
                   {image.eyebrow}
                 </Text>
               )}
               {image.title && (
-                <Text className="text-xl font-cooper text-white">
+                <Text className="font-cooper text-xl text-white">
                   {image.title}
                 </Text>
               )}

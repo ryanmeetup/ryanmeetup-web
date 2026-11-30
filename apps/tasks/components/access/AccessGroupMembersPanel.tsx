@@ -85,7 +85,7 @@ export function AccessGroupMembersPanel({
           <FiArrowDown aria-hidden /> Scroll to see all {members.length} members
         </MetaLabel>
       )}
-      <ul className="-mb-5 mt-2 min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain pb-5">
+      <ul className="mt-2 -mb-5 min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain pb-5">
         {members.map((member) => {
           const profile = profiles.find(
             (item) => item.id === member.profile_id,

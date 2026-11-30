@@ -35,7 +35,7 @@ export function HighlightChip({
   const Icon = icons[highlight];
   return (
     <span
-      className={`inline-flex w-fit items-center rounded-full bg-black font-bold uppercase leading-none tracking-caps-tight text-white shadow-sm ring-1 ring-white/20 ${sizeClasses[size]} ${className}`}
+      className={`inline-flex w-fit items-center rounded-full bg-black leading-none font-bold tracking-caps-tight text-white uppercase shadow-sm ring-1 ring-white/20 ${sizeClasses[size]} ${className}`}
     >
       <Icon aria-hidden className="shrink-0" />
       {highlightLabels[highlight]}
@@ -74,7 +74,7 @@ export function HighlightLabel({
   const tone = labelTones[highlight];
   return (
     <p
-      className={`flex items-center gap-1 text-2xs font-bold uppercase leading-none tracking-caps-tight sm:text-xs ${tone.text} ${className}`}
+      className={`flex items-center gap-1 text-2xs leading-none font-bold tracking-caps-tight uppercase sm:text-xs ${tone.text} ${className}`}
     >
       <Icon
         aria-hidden

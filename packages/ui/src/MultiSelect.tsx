@@ -242,7 +242,7 @@ const MultiSelect = ({
                     if (event.key === "Enter" || event.key === " ")
                       event.stopPropagation();
                   }}
-                  className="flex w-full shrink-0 cursor-pointer items-center gap-2 rounded-t-lg border-b border-black/10 px-3 pb-2 pt-2 text-left text-2xs font-semibold uppercase tracking-caps text-black/70 transition first:pt-1 hover:text-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 disabled:cursor-default disabled:hover:text-black/70 dark:border-white/10 dark:text-white/70 dark:hover:text-white/80 dark:focus-visible:ring-white/20 dark:disabled:hover:text-white/70"
+                  className="flex w-full shrink-0 cursor-pointer items-center gap-2 rounded-t-lg border-b border-black/10 px-3 pt-2 pb-2 text-left text-2xs font-semibold tracking-caps text-black/70 uppercase transition first:pt-1 hover:text-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 disabled:cursor-default disabled:hover:text-black/70 dark:border-white/10 dark:text-white/70 dark:hover:text-white/80 dark:focus-visible:ring-white/20 dark:disabled:hover:text-white/70"
                 >
                   {group.color && (
                     <i

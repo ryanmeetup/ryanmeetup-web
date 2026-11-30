@@ -98,7 +98,7 @@ const HomePage = async () => {
       value: formatCountNoPlus(activeChapters.length),
       label: "Active chapters",
       icon: (
-        <Community className="w-5 h-5 sm:w-6 sm:h-6 md:w-5 md:h-5 lg:h-4 lg:w-4 xl:w-7 xl:h-7" />
+        <Community className="h-5 w-5 sm:h-6 sm:w-6 md:h-5 md:w-5 lg:h-4 lg:w-4 xl:h-7 xl:w-7" />
       ),
       href: "/chapters",
     },
@@ -106,7 +106,7 @@ const HomePage = async () => {
       value: formatCount(mainEvents.length),
       label: "Events hosted",
       icon: (
-        <Party className="w-5 h-5 sm:w-6 sm:h-6 md:w-5 md:h-5 lg:h-4 lg:w-4 xl:w-7 xl:h-7" />
+        <Party className="h-5 w-5 sm:h-6 sm:w-6 md:h-5 md:w-5 lg:h-4 lg:w-4 xl:h-7 xl:w-7" />
       ),
       href: "/events",
     },
@@ -114,7 +114,7 @@ const HomePage = async () => {
       value: formatCount(articles.length),
       label: "Press features",
       icon: (
-        <Press className="w-5 h-5 sm:w-6 sm:h-6 md:w-5 md:h-5 lg:h-4 lg:w-4 xl:w-7 xl:h-7" />
+        <Press className="h-5 w-5 sm:h-6 sm:w-6 md:h-5 md:w-5 lg:h-4 lg:w-4 xl:h-7 xl:w-7" />
       ),
       href: "/press",
     },
@@ -122,7 +122,7 @@ const HomePage = async () => {
       value: formatDollars(totalRaised),
       label: "Raised for charity",
       icon: (
-        <Heart className="w-5 h-5 sm:w-6 sm:h-6 md:w-5 md:h-5 lg:h-4 lg:w-4 xl:w-7 xl:h-7" />
+        <Heart className="h-5 w-5 sm:h-6 sm:w-6 md:h-5 md:w-5 lg:h-4 lg:w-4 xl:h-7 xl:w-7" />
       ),
       href: "/charity",
     },
@@ -172,14 +172,14 @@ const HomePage = async () => {
           <EventsPreview events={events as RyanEvent[]} />
           <Divider margins="xl" />
 
-          <Heading className="text-center text-4xl title" size="h2">
+          <Heading className="title text-center text-4xl" size="h2">
             We&apos;re supported by Ryans at:
           </Heading>
         </div>
 
         <SponsorCarousel sponsors={sponsors} />
         <div
-          className={`flex flex-col items-center justify-center gap-3 sm:flex-row mt-12 ${sitePaddingX}`}
+          className={`mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row ${sitePaddingX}`}
         >
           <Button.Link
             href="/sponsors"
@@ -187,7 +187,7 @@ const HomePage = async () => {
             size="sm"
             className="w-full"
             newTab={false}
-            leftIcon={<SponsorIcon className="w-4 h-4" />}
+            leftIcon={<SponsorIcon className="h-4 w-4" />}
           >
             View all sponsors
           </Button.Link>
@@ -197,7 +197,7 @@ const HomePage = async () => {
             size="sm"
             className="w-full"
             newTab={false}
-            leftIcon={<Dollar className="w-4 h-4" />}
+            leftIcon={<Dollar className="h-4 w-4" />}
           >
             Become a sponsor
           </Button.Link>

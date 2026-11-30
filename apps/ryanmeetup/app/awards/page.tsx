@@ -85,7 +85,7 @@ const AwardsPage = async () => {
     <Layout>
       <div className="relative space-y-12">
         <section className="space-y-4 text-center">
-          <Heading className="text-4xl title sm:text-5xl lg:text-6xl" size="h1">
+          <Heading className="title text-4xl sm:text-5xl lg:text-6xl" size="h1">
             Hall of Ryans
           </Heading>
           <Text className="text-lg text-black/70 dark:text-white/70">
@@ -147,14 +147,14 @@ const AwardsPage = async () => {
           <Leaderboard ryans={repeats as RepeatRyan[]} timeline={timeline} />
 
           <div className="space-y-2 pt-10 pb-16 text-center">
-            <Heading className="text-3xl title sm:text-4xl">
+            <Heading className="title text-3xl sm:text-4xl">
               Not seeing your name?
             </Heading>
             <Text className="text-base text-black/70 dark:text-white/70">
               Send the details through our prefilled{" "}
               <NextLink
                 href={contactHrefs.awardsCorrection}
-                className="font-semibold text-blue-700 dark:text-blue-500 hover:cursor"
+                className="hover:cursor font-semibold text-blue-700 dark:text-blue-500"
               >
                 /contact
               </NextLink>{" "}

@@ -60,7 +60,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         </label>
         <div className="relative">
           {leadingIcon && (
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-black/70 dark:text-white/70">
+            <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-black/70 dark:text-white/70">
               {leadingIcon}
             </span>
           )}
@@ -77,7 +77,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             {...rest}
           />
           {trailingAction && (
-            <div className="absolute right-2 top-1/2 -translate-y-1/2">
+            <div className="absolute top-1/2 right-2 -translate-y-1/2">
               {trailingAction}
             </div>
           )}

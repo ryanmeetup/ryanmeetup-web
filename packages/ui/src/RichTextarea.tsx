@@ -193,7 +193,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
 
     return (
       <div
-        className={`rich-textarea relative block min-h-[120px] w-full min-w-0 max-w-full cursor-text overflow-hidden rounded-lg border border-black/20 bg-white text-sm text-black shadow-sm transition focus-within:border-black/40 focus-within:ring-2 focus-within:ring-black/20 dark:border-white/20 dark:bg-white/10 dark:text-white dark:focus-within:border-white/50 dark:focus-within:ring-white/20 ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className ?? ""}`}
+        className={`rich-textarea relative block min-h-[120px] w-full max-w-full min-w-0 cursor-text overflow-hidden rounded-lg border border-black/20 bg-white text-sm text-black shadow-sm transition focus-within:border-black/40 focus-within:ring-2 focus-within:ring-black/20 dark:border-white/20 dark:bg-white/10 dark:text-white dark:focus-within:border-white/50 dark:focus-within:ring-white/20 ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className ?? ""}`}
         onClick={() => {
           if (!disabled) editor?.commands.focus();
         }}
@@ -211,7 +211,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
           }}
         />
         {!textValue && placeholder && (
-          <span className="pointer-events-none absolute left-4 right-4 top-2.5 text-sm leading-[var(--field-control-line-height,1.5rem)] text-black/70 dark:text-white/70">
+          <span className="pointer-events-none absolute top-2.5 right-4 left-4 text-sm leading-[var(--field-control-line-height,1.5rem)] text-black/70 dark:text-white/70">
             {placeholder}
           </span>
         )}
@@ -221,7 +221,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
         />
         {showListToolbar && (
           <div
-            className="relative z-20 mb-2 ml-auto mr-2 flex w-max items-center gap-0.5 rounded-full border border-zinc-700/80 bg-zinc-950/85 p-0.5 text-white shadow-lg backdrop-blur sm:hidden"
+            className="relative z-20 mr-2 mb-2 ml-auto flex w-max items-center gap-0.5 rounded-full border border-zinc-700/80 bg-zinc-950/85 p-0.5 text-white shadow-lg backdrop-blur sm:hidden"
             onPointerDown={retainSelection}
             onClick={retainSelection}
           >

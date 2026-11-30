@@ -60,7 +60,7 @@ const AllEventsPage = async () => {
         secondaryIcon={<Join />}
         secondaryHrefText="Follow us on Partiful"
       >
-        <Text className="secondary text-xl mb-6 xl:mx-32">
+        <Text className="secondary mb-6 text-xl xl:mx-32">
           Everything we&apos;ve got — main events and chapter meetups in one
           place.
         </Text>

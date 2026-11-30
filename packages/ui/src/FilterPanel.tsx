@@ -68,7 +68,7 @@ const FilterPanel = ({
       aria-controls={panelId}
       aria-describedby={summary ? summaryId : undefined}
       onClick={() => setExpanded((current) => !current)}
-      className={`flex cursor-pointer items-center gap-2 text-left text-xs font-semibold transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:hover:text-white dark:focus-visible:ring-white/30 ${headerActions ? "shrink-0 rounded-xl p-1 text-black/70 dark:text-white/70" : "w-full rounded-2xl p-4 text-black/70 dark:text-white/70"}`}
+      className={`flex cursor-pointer items-center gap-2 text-left text-xs font-semibold transition hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:hover:text-white dark:focus-visible:ring-white/30 ${headerActions ? "shrink-0 rounded-xl p-1 text-black/70 dark:text-white/70" : "w-full rounded-2xl p-4 text-black/70 dark:text-white/70"}`}
     >
       <FiFilter aria-hidden />
       Filters
@@ -82,7 +82,7 @@ const FilterPanel = ({
         <span
           id={summaryId}
           aria-hidden
-          className={`${headerActions ? "" : "ml-auto"} whitespace-nowrap font-medium`}
+          className={`${headerActions ? "" : "ml-auto"} font-medium whitespace-nowrap`}
         >
           {summary}
         </span>
@@ -99,7 +99,7 @@ const FilterPanel = ({
       {headerActions ? (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 p-3 sm:px-4">
           {toggle}
-          <div className="min-w-0 w-full sm:w-auto sm:flex-1">
+          <div className="w-full min-w-0 sm:w-auto sm:flex-1">
             {headerActions}
           </div>
         </div>

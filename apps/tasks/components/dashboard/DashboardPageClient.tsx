@@ -215,11 +215,11 @@ export function DashboardPageClient({
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-32 top-16 h-80 w-80 rounded-full bg-amber-300/15 blur-3xl dark:bg-amber-300/[0.06]"
+          className="pointer-events-none absolute top-16 -right-32 h-80 w-80 rounded-full bg-amber-300/15 blur-3xl dark:bg-amber-300/[0.06]"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute left-1/3 top-80 h-96 w-96 rounded-full bg-blue-300/10 blur-3xl dark:bg-blue-400/[0.05]"
+          className="pointer-events-none absolute top-80 left-1/3 h-96 w-96 rounded-full bg-blue-300/10 blur-3xl dark:bg-blue-400/[0.05]"
         />
         <div className="relative mx-auto max-w-7xl space-y-6">
           {!demoMode && (
@@ -327,7 +327,7 @@ export function DashboardPageClient({
                               projectPath(project, data.projects),
                               data.accessPreview,
                             )}
-                            className="group flex items-center gap-3 px-4 py-4 transition hover:bg-black/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:hover:bg-white/[0.035] dark:focus-visible:ring-white/40"
+                            className="group flex items-center gap-3 px-4 py-4 transition hover:bg-black/[0.025] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:hover:bg-white/[0.035] dark:focus-visible:ring-white/40"
                           >
                             <FiStar
                               className="shrink-0 text-amber-600 dark:text-amber-300"
@@ -382,7 +382,7 @@ export function DashboardPageClient({
 
             <div
               id="saved-drafts"
-              className="mb-6 break-inside-avoid scroll-mt-20"
+              className="mb-6 scroll-mt-20 break-inside-avoid"
             >
               <SectionCard title="Drafts" icon={<FiFileText />} tone="violet">
                 {drafts.length > 0 ? (
@@ -535,7 +535,7 @@ export function DashboardPageClient({
                                 task ? taskPath(task) : "/activity",
                                 data.accessPreview,
                               )}
-                              className="group block rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40"
+                              className="group block rounded focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:focus-visible:ring-white/40"
                             >
                               <span className="text-sm font-semibold group-hover:underline">
                                 {task && (

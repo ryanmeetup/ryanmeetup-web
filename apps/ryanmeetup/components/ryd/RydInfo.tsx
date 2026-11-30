@@ -11,10 +11,10 @@ const RydInfo = () => {
     <Card
       variant="solid"
       size="lg"
-      className="col-span-12 xl:col-span-6 h-full w-full text-left bg-black/90 text-white dark:bg-black/95"
+      className="col-span-12 h-full w-full bg-black/90 text-left text-white xl:col-span-6 dark:bg-black/95"
     >
       <Heading
-        className="text-2xl text-center title text-white lg:text-left lg:text-3xl font-semibold mb-4"
+        className="title mb-4 text-center text-2xl font-semibold text-white lg:text-left lg:text-3xl"
         size="h1"
       >
         Membership Cards
@@ -33,7 +33,7 @@ const RydInfo = () => {
           secu-Ry-ty at our events without having to show your government ID.
         </Text>
 
-        <Heading className="text-2xl title text-white" size="h2">
+        <Heading className="title text-2xl text-white" size="h2">
           Powered by a Ryan-Owned Business
         </Heading>
 
@@ -47,9 +47,9 @@ const RydInfo = () => {
           everyday-carry cards.
         </Text>
 
-        <div className="text-white/70 tracking-wide font-medium mt-8">
+        <div className="mt-8 font-medium tracking-wide text-white/70">
           Price:{" "}
-          <span className="relative group font-bold text-white hover:underline">
+          <span className="group relative font-bold text-white hover:underline">
             $35 USD
           </span>
           ; includes free shipping across the US. Additional rates may apply for
@@ -57,8 +57,8 @@ const RydInfo = () => {
         </div>
       </section>
 
-      <section className="space-y-4 mt-8 text-base text-white/80 lg:text-lg">
-        <Heading className="text-2xl title text-white" size="h2">
+      <section className="mt-8 space-y-4 text-base text-white/80 lg:text-lg">
+        <Heading className="title text-2xl text-white" size="h2">
           Why this price?
         </Heading>
 
@@ -76,7 +76,7 @@ const RydInfo = () => {
       <Button.Link
         href="https://pmapparel.chipply.com/ryds/"
         newTab
-        leftIcon={<Dollar className="w-4 h-4" />}
+        leftIcon={<Dollar className="h-4 w-4" />}
         className="mt-8 w-full"
         variant="primary"
         size="md"

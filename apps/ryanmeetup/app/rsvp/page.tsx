@@ -62,7 +62,7 @@ const RSVPPage = async ({
         icon={<Email />}
         hrefText="Get event updates"
       >
-        <Text className="secondary text-xl mb-6 xl:mx-32">
+        <Text className="secondary mb-6 text-xl xl:mx-32">
           We&apos;re heading west for two back-to-back main events: Ready Player
           Ryan in Orange, followed by Ryan Meetup × Sun Soaked in Huntington
           Beach. Pick one or make it a full Ryan weekend.

@@ -44,7 +44,7 @@ function MonthDisclosureButton({
       aria-controls={panelId}
       aria-expanded={!collapsed}
       onClick={onClick}
-      className="flex w-full items-center gap-2 px-4 py-2 text-left text-2xs font-semibold uppercase tracking-caps-tight text-black/70 transition-colors hover:bg-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:text-white/70 dark:hover:bg-white/[0.04] dark:focus-visible:ring-white/30"
+      className="flex w-full items-center gap-2 px-4 py-2 text-left text-2xs font-semibold tracking-caps-tight text-black/70 uppercase transition-colors hover:bg-black/[0.04] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:text-white/70 dark:hover:bg-white/[0.04] dark:focus-visible:ring-white/30"
     >
       {label}
       <FiChevronDown
@@ -184,7 +184,7 @@ export function TaskListCards({
       type="button"
       key={task.id}
       onClick={() => onOpenTask(task)}
-      className="block w-full p-4 text-left transition hover:bg-black/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:hover:bg-white/[0.025] dark:focus-visible:ring-white/30"
+      className="block w-full p-4 text-left transition hover:bg-black/[0.025] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:hover:bg-white/[0.025] dark:focus-visible:ring-white/30"
     >
       <span className="flex items-start justify-between gap-3">
         <span className="min-w-0 text-task-title font-semibold">
@@ -369,7 +369,7 @@ export function TaskListRows({
       </td>
       <td className="px-3 py-4">
         {archived ? (
-          <span className="whitespace-nowrap text-sm text-black/80 dark:text-white/80">
+          <span className="text-sm whitespace-nowrap text-black/80 dark:text-white/80">
             {task.completed_at ? formatTimestampDate(task.completed_at) : "—"}
           </span>
         ) : (

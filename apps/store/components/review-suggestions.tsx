@@ -47,7 +47,7 @@ export function SectionTitle({
   return (
     <span className="flex items-center justify-between gap-3">
       <span className="min-w-0 font-cooper text-2xl">{title}</span>
-      <span className="whitespace-nowrap font-sans text-xs font-semibold tracking-normal text-black/70 dark:text-white/70">
+      <span className="font-sans text-xs font-semibold tracking-normal whitespace-nowrap text-black/70 dark:text-white/70">
         {count}
       </span>
     </span>
@@ -67,7 +67,7 @@ function suggestionRows(item: ReviewSuggestion): ReviewItemRow[] {
       value: item.orderUrl ? (
         <a
           href={item.orderUrl}
-          className="rounded-sm font-mono underline decoration-black/30 underline-offset-2 hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:decoration-white/30 dark:focus-visible:ring-white/40"
+          className="rounded-sm font-mono underline decoration-black/30 underline-offset-2 hover:decoration-current focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:decoration-white/30 dark:focus-visible:ring-white/40"
         >
           {item.orderLabel}
         </a>

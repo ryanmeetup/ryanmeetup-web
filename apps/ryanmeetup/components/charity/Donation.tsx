@@ -34,7 +34,7 @@ const Donation = (props: DonationProps) => {
     <Card
       variant="soft"
       size="md"
-      className="relative h-full overflow-hidden border border-black/10 bg-white/90 p-5 shadow-none ring-1 ring-black/10 sm:p-6 md:p-8 flex flex-col dark:border-white/10 dark:bg-white/5 dark:ring-white/10"
+      className="relative flex h-full flex-col overflow-hidden border border-black/10 bg-white/90 p-5 shadow-none ring-1 ring-black/10 sm:p-6 md:p-8 dark:border-white/10 dark:bg-white/5 dark:ring-white/10"
     >
       <div
         className="absolute inset-0 opacity-30"
@@ -44,33 +44,33 @@ const Donation = (props: DonationProps) => {
       />
       <div className="relative flex h-full flex-col">
         <Heading
-          className="text-xl sm:text-xl md:text-2xl font-semibold tracking-tight text-black dark:text-white mb-2"
+          className="mb-2 text-xl font-semibold tracking-tight text-black sm:text-xl md:text-2xl dark:text-white"
           variant="normal"
         >
           {title}
         </Heading>
         <div className="flex flex-1 items-center">
           <Text className="flex flex-wrap items-baseline gap-x-2 text-5xl font-extrabold tabular-nums">
-            <span className={`whitespace-nowrap text-4xl ${color}`}>
+            <span className={`text-4xl whitespace-nowrap ${color}`}>
               {fmt(parseCurrency(amount))}
             </span>
-            <span className="mt-4 whitespace-nowrap text-lg font-normal text-black/70 dark:text-white/80 xl:mt-0">
+            <span className="mt-4 text-lg font-normal whitespace-nowrap text-black/70 xl:mt-0 dark:text-white/80">
               Raised to date
             </span>
           </Text>
         </div>
-        <div className="mt-5 sm:mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:items-center sm:justify-between">
           <Button.Link
             href={href}
             newTab
             size="sm"
-            className="order-2 sm:order-none w-full sm:w-auto"
+            className="order-2 w-full sm:order-none sm:w-auto"
           >
             See organization
           </Button.Link>
 
           {avatars && hrefs && (
-            <div className="order-1 sm:order-none flex flex-wrap justify-start gap-2 sm:flex-nowrap sm:justify-end gap-0 -space-x-4">
+            <div className="order-1 flex flex-wrap justify-start gap-0 gap-2 -space-x-4 sm:order-none sm:flex-nowrap sm:justify-end">
               {avatars.map((avatar, index) => (
                 <NextLink
                   key={index}
@@ -78,7 +78,7 @@ const Donation = (props: DonationProps) => {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <div className="w-8 h-8 rounded-full ring-2 relative overflow-hidden timing hover:scale-110 ring-black/15 dark:ring-white/20">
+                  <div className="timing relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-black/15 hover:scale-110 dark:ring-white/20">
                     <NextImage
                       src={convertImageUrl(avatar) || "/ryanavatar.png"}
                       alt={avatar.fields.title}

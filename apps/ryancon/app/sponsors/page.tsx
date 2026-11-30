@@ -64,7 +64,7 @@ const SponsorsPage = async () => {
         }
       >
         <div className="space-y-6">
-          <Text className="mx-0 text-lg text-black/70 dark:text-white/70 lg:mx-32">
+          <Text className="mx-0 text-lg text-black/70 lg:mx-32 dark:text-white/70">
             RyanCon brings the Ryan community together for one unforgettable
             flagship event. We work with sponsors who want to help make the
             experience possible while connecting their brand with an engaged,

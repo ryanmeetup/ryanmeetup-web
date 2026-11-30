@@ -31,7 +31,7 @@ export const boundedWidgetPage = (page: number, total: number) =>
 
 export function StatusBadge({ status }: { status?: Status }) {
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-black/70 dark:text-white/70">
+    <span className="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap text-black/70 dark:text-white/70">
       <span
         aria-hidden
         className="h-2 w-2 rounded-full"
@@ -78,7 +78,7 @@ export function DashboardTaskList({
           <li key={task.id}>
             <Link
               href={withAccessPreview(taskPath(task), data.accessPreview)}
-              className="group grid gap-3 px-4 py-4 transition hover:bg-black/[0.025] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:hover:bg-white/[0.035] dark:focus-visible:ring-white/40 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+              className="group grid gap-3 px-4 py-4 transition hover:bg-black/[0.025] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center dark:hover:bg-white/[0.035] dark:focus-visible:ring-white/40"
             >
               <span className="min-w-0">
                 <span className="text-sm font-semibold group-hover:underline">

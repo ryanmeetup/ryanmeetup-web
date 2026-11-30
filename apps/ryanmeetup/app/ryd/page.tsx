@@ -48,11 +48,11 @@ const RydPage = () => {
     <Layout fullscreen>
       <Backdrop imageSrc="/backdrop.png">
         <section
-          className={`grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center py-8 ${sitePaddingX}`}
+          className={`grid gap-10 py-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center ${sitePaddingX}`}
         >
           <div className="space-y-6">
             <Heading
-              className="text-4xl title sm:text-5xl lg:text-6xl"
+              className="title text-4xl sm:text-5xl lg:text-6xl"
               size="h1"
             >
               The Ryan Meetup Membership Card
@@ -97,7 +97,7 @@ const RydPage = () => {
           </IconBadge>
           <div className="min-w-0 flex-1 space-y-4">
             <div className="space-y-1">
-              <Heading className="text-2xl title" size="h2">
+              <Heading className="title text-2xl" size="h2">
                 Questions about your RY-D?
               </Heading>
               <Text className="text-black/70 dark:text-white/70">
@@ -105,7 +105,7 @@ const RydPage = () => {
                 about:
               </Text>
             </div>
-            <ul className="grid gap-2 text-sm text-black/80 dark:text-white/80 sm:grid-cols-2">
+            <ul className="grid gap-2 text-sm text-black/80 sm:grid-cols-2 dark:text-white/80">
               {orderHelpTopics.map((topic) => (
                 <li key={topic} className="flex items-start gap-2">
                   <Check

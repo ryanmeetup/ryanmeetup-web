@@ -183,7 +183,7 @@ export function EmailDetailModal({
       {error && <ErrorCallout>{error}</ErrorCallout>}
       {detail && (
         <div className="space-y-5">
-          <dl className="grid gap-3 rounded-xl border border-black/10 bg-black/[0.025] p-4 text-sm dark:border-white/10 dark:bg-white/[0.025] sm:grid-cols-2">
+          <dl className="grid gap-3 rounded-xl border border-black/10 bg-black/[0.025] p-4 text-sm sm:grid-cols-2 dark:border-white/10 dark:bg-white/[0.025]">
             <div>
               <MetaLabel as="dt">From</MetaLabel>
               <dd className="mt-1 break-all">{detail.from}</dd>
@@ -223,7 +223,7 @@ export function EmailDetailModal({
               className="h-[min(60vh,42rem)] w-full rounded-xl border border-black/10 bg-white dark:border-white/10"
             />
           ) : detail.text ? (
-            <pre className="whitespace-pre-wrap break-words rounded-xl border border-black/10 bg-white p-5 font-sans text-sm leading-relaxed text-black dark:border-white/10">
+            <pre className="rounded-xl border border-black/10 bg-white p-5 font-sans text-sm leading-relaxed break-words whitespace-pre-wrap text-black dark:border-white/10">
               {detail.text}
             </pre>
           ) : (

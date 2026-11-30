@@ -18,7 +18,7 @@ const FAQ = (props: FAQProps) => {
       panelClassName="px-5 pb-5"
       iconClassName="h-5 w-5"
       summary={
-        <Heading size="h2" className="text-3xl title text-left flex-1">
+        <Heading size="h2" className="title flex-1 text-left text-3xl">
           {question}
         </Heading>
       }

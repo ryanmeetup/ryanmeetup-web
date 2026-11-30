@@ -34,7 +34,7 @@ const Wordmark = ({
   >
     <span
       className={clsx(
-        "whitespace-nowrap font-cooper tracking-wider sm:text-3xl",
+        "font-cooper tracking-wider whitespace-nowrap sm:text-3xl",
         compact ? "text-lg" : "text-2xl",
         tagline && "leading-none",
       )}
@@ -42,7 +42,7 @@ const Wordmark = ({
       {name}
     </span>
     {tagline && (
-      <span className="whitespace-nowrap text-2xs font-bold uppercase leading-none tracking-caps text-black/70 dark:text-white/70">
+      <span className="text-2xs leading-none font-bold tracking-caps whitespace-nowrap text-black/70 uppercase dark:text-white/70">
         {tagline}
       </span>
     )}

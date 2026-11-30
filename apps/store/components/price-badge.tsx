@@ -85,13 +85,13 @@ export function PriceBadge({
       id={id}
       aria-busy={loading || undefined}
       aria-describedby={converted ? noteId : undefined}
-      className={`inline-grid max-w-full grid-cols-[minmax(0,1fr)_auto] overflow-hidden rounded-sm bg-price font-mono font-medium leading-none tabular-nums text-white ring-1 ring-inset ring-white/30 ${className}`}
+      className={`inline-grid max-w-full grid-cols-[minmax(0,1fr)_auto] overflow-hidden rounded-sm bg-price font-mono leading-none font-medium text-white tabular-nums ring-1 ring-white/30 ring-inset ${className}`}
     >
       <span
-        className={`col-start-1 row-start-1 whitespace-nowrap font-semibold tracking-tight ${classes.price} ${compareAt ? classes.saleGap : classes.bottom}`}
+        className={`col-start-1 row-start-1 font-semibold tracking-tight whitespace-nowrap ${classes.price} ${compareAt ? classes.saleGap : classes.bottom}`}
       >
         {from && (
-          <span className="mr-1.5 text-[0.65em] font-medium uppercase tracking-caps-tight">
+          <span className="mr-1.5 text-[0.65em] font-medium tracking-caps-tight uppercase">
             From{" "}
           </span>
         )}
@@ -114,7 +114,7 @@ export function PriceBadge({
             <button
               type="button"
               aria-label="About converted prices"
-              className={`pointer-events-auto inline-flex cursor-help items-center justify-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${classes.info}`}
+              className={`pointer-events-auto inline-flex cursor-help items-center justify-center rounded-full text-white/80 transition hover:bg-white/15 hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none ${classes.info}`}
             >
               <FiInfo aria-hidden />
             </button>
@@ -139,7 +139,7 @@ export function PriceBadge({
               ? hint
               : `Currency conversion is unavailable for ${price.currencyCode} prices.`
           }
-          className={`pointer-events-auto col-start-2 row-span-2 row-start-1 inline-flex cursor-pointer items-center justify-center gap-1 self-stretch border-l border-white/25 bg-black/20 font-mono font-medium uppercase leading-none tracking-caps-tight text-white transition hover:bg-black/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white disabled:cursor-not-allowed disabled:opacity-60 aria-busy:cursor-wait ${classes.currency}`}
+          className={`pointer-events-auto col-start-2 row-span-2 row-start-1 inline-flex cursor-pointer items-center justify-center gap-1 self-stretch border-l border-white/25 bg-black/20 font-mono leading-none font-medium tracking-caps-tight text-white uppercase transition hover:bg-black/35 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-60 aria-busy:cursor-wait ${classes.currency}`}
         >
           {displayed.currencyCode}
           {loading ? (

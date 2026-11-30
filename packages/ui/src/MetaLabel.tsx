@@ -32,7 +32,7 @@ export function MetaLabel<T extends ElementType = "p">({
       {...props}
       className={clsx(
         sizeStyles[size],
-        "font-semibold uppercase text-black/70 dark:text-white/70",
+        "font-semibold text-black/70 uppercase dark:text-white/70",
         className,
       )}
     />

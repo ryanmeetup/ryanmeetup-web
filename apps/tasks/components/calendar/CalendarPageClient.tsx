@@ -179,7 +179,7 @@ function TaskSummary({
   return (
     <button
       type="button"
-      className="block w-full min-w-0 rounded-md border-l-4 border-fuchsia-600 bg-fuchsia-500/[0.08] px-2 py-1.5 text-left text-2xs leading-tight transition hover:bg-fuchsia-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-500/40 dark:border-fuchsia-400 dark:bg-fuchsia-400/10 dark:hover:bg-fuchsia-400/15"
+      className="block w-full min-w-0 rounded-md border-l-4 border-fuchsia-600 bg-fuchsia-500/[0.08] px-2 py-1.5 text-left text-2xs leading-tight transition hover:bg-fuchsia-500/[0.14] focus-visible:ring-2 focus-visible:ring-fuchsia-500/40 focus-visible:outline-none dark:border-fuchsia-400 dark:bg-fuchsia-400/10 dark:hover:bg-fuchsia-400/15"
       onClick={() => onOpen(date, items)}
     >
       <span className="block truncate font-semibold">
@@ -367,7 +367,7 @@ export function CalendarPageClient({
         {layout.hiddenCount > 0 && (
           <button
             type="button"
-            className="flex w-full items-center gap-1 rounded-md px-2 py-1 text-left text-2xs font-semibold text-black/70 transition hover:bg-black/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:hover:bg-white/[0.08] dark:focus-visible:ring-white/40"
+            className="flex w-full items-center gap-1 rounded-md px-2 py-1 text-left text-2xs font-semibold text-black/70 transition hover:bg-black/[0.06] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white/70 dark:hover:bg-white/[0.08] dark:focus-visible:ring-white/40"
             onClick={() => setDayAgenda({ date, items: layout.orderedItems })}
           >
             <FiMoreHorizontal aria-hidden />
@@ -597,7 +597,7 @@ export function CalendarPageClient({
                   key={item.id}
                   href={href}
                   aria-label={`Open ${item.title}`}
-                  className="group block rounded-xl border border-black/10 bg-black/[0.025] p-4 transition hover:-translate-y-0.5 hover:border-black/25 hover:bg-black/[0.04] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 motion-reduce:transform-none dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/30 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
+                  className="group block rounded-xl border border-black/10 bg-black/[0.025] p-4 transition hover:-translate-y-0.5 hover:border-black/25 hover:bg-black/[0.04] hover:shadow-md focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none motion-reduce:transform-none dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-white/30 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
                 >
                   <div className="flex items-start justify-between gap-3">
                     {task && <TaskKeyBadge task={task} />}
@@ -614,7 +614,7 @@ export function CalendarPageClient({
                       />
                     </span>
                   </div>
-                  <h3 className="mt-3 font-semibold leading-snug">
+                  <h3 className="mt-3 leading-snug font-semibold">
                     {item.title}
                   </h3>
                   <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-black/70 dark:text-white/70">
@@ -669,7 +669,7 @@ export function CalendarPageClient({
                       </span>
                     )}
                     {subtasks.length > 0 && (
-                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-black/70 dark:text-white/70">
+                      <span className="inline-flex items-center gap-1.5 font-semibold whitespace-nowrap text-black/70 dark:text-white/70">
                         <span aria-hidden>✓</span>
                         {completedSubtasks}/{subtasks.length}
                         <span className="sr-only">

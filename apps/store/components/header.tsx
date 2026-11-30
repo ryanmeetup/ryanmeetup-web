@@ -90,7 +90,7 @@ export function Header({
         <div className="store-container relative flex min-h-16 items-center gap-1 py-3 sm:gap-4">
           <Link
             href="/"
-            className="w-fit rounded-sm transition hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40"
+            className="w-fit rounded-sm transition hover:scale-105 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:focus-visible:ring-white/40"
           >
             <Wordmark
               name="RYAN MEETUP"
@@ -102,7 +102,7 @@ export function Header({
             aria-label="Main navigation"
             className="hidden min-w-0 flex-1 items-center justify-center xl:flex"
           >
-            <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-black/10 bg-white/70 p-1 shadow-sm backdrop-blur dark:border-white/20 dark:bg-white/10 dark:ring-1 dark:ring-white/10 2xl:p-1.5">
+            <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-black/10 bg-white/70 p-1 shadow-sm backdrop-blur 2xl:p-1.5 dark:border-white/20 dark:bg-white/10 dark:ring-1 dark:ring-white/10">
               {/* Text only: six labels with icons overflow the pill at 1280px. The mobile menu keeps the icons. */}
               {storeNavigation.map(({ label, ...item }) =>
                 "menu" in item ? (
@@ -118,7 +118,7 @@ export function Header({
                     key={item.href}
                     href={item.href}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
-                    className={`flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold tracking-wide transition hover:bg-black/5 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/30 dark:hover:bg-white/10 dark:focus-visible:ring-white/40 2xl:text-sm ${isCurrent(item.href) ? "bg-black/15 shadow-sm ring-1 ring-black/10 dark:bg-white/25 dark:ring-white/20" : ""}`}
+                    className={`flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold tracking-wide transition hover:bg-black/5 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset 2xl:text-sm dark:hover:bg-white/10 dark:focus-visible:ring-white/40 ${isCurrent(item.href) ? "bg-black/15 shadow-sm ring-1 ring-black/10 dark:bg-white/25 dark:ring-white/20" : ""}`}
                   >
                     {label}
                   </Link>
@@ -140,7 +140,7 @@ export function Header({
                 aria-haspopup="dialog"
                 aria-expanded={drawerOpen}
                 onClick={() => setDrawerOpen(true)}
-                className="relative inline-flex h-10 items-center justify-center gap-2 rounded-full bg-black px-3 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:scale-[1.02] hover:bg-black/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 sm:px-4 dark:bg-white dark:text-black dark:hover:bg-white/90 dark:focus-visible:ring-white/40"
+                className="relative inline-flex h-10 items-center justify-center gap-2 rounded-full bg-black px-3 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:scale-[1.02] hover:bg-black/90 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none sm:px-4 dark:bg-white dark:text-black dark:hover:bg-white/90 dark:focus-visible:ring-white/40"
               >
                 <FiShoppingBag aria-hidden className="text-base" />
                 <span className="hidden sm:inline xl:hidden 3xl:inline">
@@ -168,7 +168,7 @@ export function Header({
                     expanded: !open,
                   });
                 }}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold tracking-wide transition hover:bg-black/5 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 sm:px-3 dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg px-2 text-sm font-semibold tracking-wide transition hover:bg-black/5 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none sm:px-3 dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
               >
                 {open ? (
                   <FiX aria-hidden className="h-5 w-5" />
@@ -208,14 +208,14 @@ export function Header({
                             menu: openMenu === item.menu ? null : item.menu,
                           })
                         }
-                        className="grid w-full grid-cols-[auto_1fr_auto] items-start gap-3 rounded-xl border border-black/10 bg-white/70 px-3 py-3 text-left text-sm shadow-sm transition hover:border-black/20 hover:bg-black/5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/15 dark:bg-white/5 dark:hover:border-white/30 dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
+                        className="grid w-full grid-cols-[auto_1fr_auto] items-start gap-3 rounded-xl border border-black/10 bg-white/70 px-3 py-3 text-left text-sm shadow-sm transition hover:border-black/20 hover:bg-black/5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/15 dark:bg-white/5 dark:hover:border-white/30 dark:hover:bg-white/10 dark:focus-visible:ring-white/40"
                       >
                         <Icon aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
                         <span>
                           <span className="block font-semibold tracking-wide">
                             {label}
                           </span>
-                          <span className="mt-1 block text-xs font-normal leading-relaxed text-black/70 dark:text-white/70">
+                          <span className="mt-1 block text-xs leading-relaxed font-normal text-black/70 dark:text-white/70">
                             {description}
                           </span>
                         </span>
@@ -228,7 +228,7 @@ export function Header({
                         id={`mobile-${item.menu}`}
                         open={openMenu === item.menu}
                       >
-                        <div className="flex flex-wrap gap-2 px-1.5 pb-1.5 pt-3">
+                        <div className="flex flex-wrap gap-2 px-1.5 pt-3 pb-1.5">
                           {menuRoutes[item.menu].map((route) => (
                             <Link
                               key={route.href}
@@ -240,7 +240,7 @@ export function Header({
                                   : undefined
                               }
                               onClick={closeNavigation}
-                              className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold tracking-wide shadow-sm transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40 ${activeMenu === item.menu && currentPath === route.href ? "border-black/30 bg-black/5 dark:border-white/40 dark:bg-white/10" : "border-black/10 bg-white hover:border-black/20 hover:bg-black/5 dark:border-white/15 dark:bg-white/5 dark:hover:border-white/30 dark:hover:bg-white/10"}`}
+                              className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold tracking-wide shadow-sm transition hover:shadow-md focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:focus-visible:ring-white/40 ${activeMenu === item.menu && currentPath === route.href ? "border-black/30 bg-black/5 dark:border-white/40 dark:bg-white/10" : "border-black/10 bg-white hover:border-black/20 hover:bg-black/5 dark:border-white/15 dark:bg-white/5 dark:hover:border-white/30 dark:hover:bg-white/10"}`}
                             >
                               {route.icon}
                               {route.text}
@@ -255,14 +255,14 @@ export function Header({
                       href={item.href}
                       aria-current={isCurrent(item.href) ? "page" : undefined}
                       onClick={closeNavigation}
-                      className={`grid grid-cols-[auto_1fr] items-start gap-3 rounded-xl border px-3 py-3 text-sm shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40 ${isCurrent(item.href) ? "border-black/30 bg-black/5 dark:border-white/40 dark:bg-white/10" : "border-black/10 bg-white/70 hover:border-black/20 hover:bg-black/5 dark:border-white/15 dark:bg-white/5 dark:hover:border-white/30 dark:hover:bg-white/10"}`}
+                      className={`grid grid-cols-[auto_1fr] items-start gap-3 rounded-xl border px-3 py-3 text-sm shadow-sm transition hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:focus-visible:ring-white/40 ${isCurrent(item.href) ? "border-black/30 bg-black/5 dark:border-white/40 dark:bg-white/10" : "border-black/10 bg-white/70 hover:border-black/20 hover:bg-black/5 dark:border-white/15 dark:bg-white/5 dark:hover:border-white/30 dark:hover:bg-white/10"}`}
                     >
                       <Icon aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
                       <span>
                         <span className="block font-semibold tracking-wide">
                           {label}
                         </span>
-                        <span className="mt-1 block text-xs font-normal leading-relaxed text-black/70 dark:text-white/70">
+                        <span className="mt-1 block text-xs leading-relaxed font-normal text-black/70 dark:text-white/70">
                           {description}
                         </span>
                       </span>

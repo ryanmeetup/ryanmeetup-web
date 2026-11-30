@@ -148,7 +148,7 @@ export function RydContactDialog({
                   aria-label={`Addresses in ${label.toLowerCase()}`}
                   role="region"
                   tabIndex={0}
-                  className="max-h-24 overflow-y-auto break-all rounded-xl bg-black/[0.03] p-3 text-xs text-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:bg-white/[0.04] dark:text-white/70 dark:focus-visible:ring-white/40"
+                  className="max-h-24 overflow-y-auto rounded-xl bg-black/[0.03] p-3 text-xs break-all text-black/70 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:bg-white/[0.04] dark:text-white/70 dark:focus-visible:ring-white/40"
                 >
                   {group.emails.join(", ")}
                 </div>
@@ -156,7 +156,7 @@ export function RydContactDialog({
                   <>
                     <div className="rounded-xl border border-black/10 p-3 text-sm dark:border-white/10">
                       <p className="font-semibold">{message.subject}</p>
-                      <p className="mt-2 whitespace-pre-line break-words text-black/70 dark:text-white/70">
+                      <p className="mt-2 break-words whitespace-pre-line text-black/70 dark:text-white/70">
                         {message.body}
                       </p>
                     </div>

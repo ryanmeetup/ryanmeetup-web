@@ -120,7 +120,7 @@ export function NotFoundCard({
                 {" "}
                 <Link
                   href={helpLink.href}
-                  className="rounded-sm font-semibold text-black underline decoration-black/30 underline-offset-4 hover:decoration-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:text-white dark:decoration-white/30 dark:hover:decoration-white dark:focus-visible:ring-white/40"
+                  className="rounded-sm font-semibold text-black underline decoration-black/30 underline-offset-4 hover:decoration-black focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:text-white dark:decoration-white/30 dark:hover:decoration-white dark:focus-visible:ring-white/40"
                 >
                   {helpLink.label}
                 </Link>

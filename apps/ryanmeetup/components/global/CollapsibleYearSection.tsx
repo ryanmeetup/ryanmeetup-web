@@ -47,7 +47,7 @@ const CollapsibleYearSection = (props: CollapsibleYearSectionProps) => {
         <>
           {leadingMarker}
           <div
-            className={`absolute bottom-0 right-0 h-px bg-black/10 transition group-hover:bg-black/20 dark:bg-white/10 dark:group-hover:bg-white/20 ${dividerClassName}`}
+            className={`absolute right-0 bottom-0 h-px bg-black/10 transition group-hover:bg-black/20 dark:bg-white/10 dark:group-hover:bg-white/20 ${dividerClassName}`}
           />
           <div className="flex flex-wrap items-center gap-3">
             <Heading className={headingClassName} size="h3">

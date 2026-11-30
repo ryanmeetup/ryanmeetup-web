@@ -135,17 +135,17 @@ export function AccessGroupGrid({
                       <span className="truncate">{group.name}</span>
                     </span>
                     {group.guest && (
-                      <span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight text-amber-900 dark:text-amber-100">
+                      <span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-2xs font-semibold tracking-caps-tight text-amber-900 uppercase dark:text-amber-100">
                         Guest
                       </span>
                     )}
                     {group.grants_global_content && (
-                      <span className="shrink-0 rounded-full bg-violet-500/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight text-violet-700 dark:text-violet-200">
+                      <span className="shrink-0 rounded-full bg-violet-500/10 px-2 py-0.5 text-2xs font-semibold tracking-caps-tight text-violet-700 uppercase dark:text-violet-200">
                         Workspace-wide
                       </span>
                     )}
                     {group.is_default && (
-                      <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight text-emerald-700 dark:text-emerald-300">
+                      <span className="shrink-0 rounded-full bg-emerald-500/10 px-2 py-0.5 text-2xs font-semibold tracking-caps-tight text-emerald-700 uppercase dark:text-emerald-300">
                         New-member default
                       </span>
                     )}

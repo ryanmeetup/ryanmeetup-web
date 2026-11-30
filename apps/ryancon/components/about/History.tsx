@@ -12,7 +12,7 @@ const History = (props: HistoryProps) => {
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:gap-10 lg:py-10">
       <div className="lg:col-span-4">
-        <Heading className="text-3xl title sm:text-4xl lg:text-5xl" size="h2">
+        <Heading className="title text-3xl sm:text-4xl lg:text-5xl" size="h2">
           From a neighborhood poster to a movement.
         </Heading>
       </div>

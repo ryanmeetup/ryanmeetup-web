@@ -132,7 +132,7 @@ export function RydOrderTable({
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <button
               type="button"
-              className="block min-w-0 max-w-full break-words text-left font-semibold @5xl:truncate underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/70 dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70"
+              className="block max-w-full min-w-0 text-left font-semibold break-words underline decoration-black/20 underline-offset-4 transition hover:decoration-black focus-visible:rounded focus-visible:ring-2 focus-visible:ring-black/70 focus-visible:outline-none @5xl:truncate dark:decoration-white/25 dark:hover:decoration-white dark:focus-visible:ring-white/70"
               title={name || order.displayEmail}
               onClick={() => onReview(order)}
             >
@@ -153,7 +153,7 @@ export function RydOrderTable({
           </div>
           <RydEmailLink
             email={order.displayEmail}
-            className="block break-all text-xs text-black/70 @5xl:truncate dark:text-white/70"
+            className="block text-xs break-all text-black/70 @5xl:truncate dark:text-white/70"
           />
         </>
       ),
@@ -208,7 +208,7 @@ export function RydOrderTable({
           <CopyText
             value={order.orderId}
             label="order number"
-            className="font-semibold tabular-nums text-black dark:text-white"
+            className="font-semibold text-black tabular-nums dark:text-white"
           >
             #{order.orderId}
           </CopyText>
@@ -218,7 +218,7 @@ export function RydOrderTable({
         </div>
       ),
       actions: (
-        <div className="flex gap-2 [&>button]:min-h-10 [&>button]:flex-1 @2xl:justify-end @2xl:[&>button]:flex-none @5xl:[&>button]:min-h-0 @5xl:[&>button]:flex-none">
+        <div className="flex gap-2 @2xl:justify-end [&>button]:min-h-10 [&>button]:flex-1 @2xl:[&>button]:flex-none @5xl:[&>button]:min-h-0 @5xl:[&>button]:flex-none">
           {followUp && canEmailRydOrder(order) && (
             <Button
               size="xs"

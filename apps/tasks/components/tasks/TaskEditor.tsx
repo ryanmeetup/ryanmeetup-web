@@ -530,7 +530,7 @@ export function TaskEditor(props: TaskEditorProps) {
               type="button"
               aria-expanded="false"
               aria-controls="task-secondary-details"
-              className="group flex w-full items-center gap-4 rounded-xl border border-black/15 bg-black/[0.025] p-4 text-left transition hover:border-black/30 hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/15 dark:bg-white/[0.035] dark:hover:border-white/30 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/30"
+              className="group flex w-full items-center gap-4 rounded-xl border border-black/15 bg-black/[0.025] p-4 text-left transition hover:border-black/30 hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/15 dark:bg-white/[0.035] dark:hover:border-white/30 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/30"
               onClick={() => setDetailsOpen(true)}
             >
               <span className="min-w-0 flex-1">
@@ -557,7 +557,7 @@ export function TaskEditor(props: TaskEditorProps) {
             className="min-w-0"
             contentClassName="min-w-0 lg:border-l lg:border-black/10 lg:pl-8 lg:dark:border-white/10"
           >
-            <div className="mb-5 flex flex-col items-stretch gap-3 border-b border-black/10 pb-3 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-5 flex flex-col items-stretch gap-3 border-b border-black/10 pb-3 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
               <div className="w-full min-w-0">
                 <p className="text-sm font-semibold">Task details</p>
                 <p className="text-xs text-black/70 dark:text-white/70">

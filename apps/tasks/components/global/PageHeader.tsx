@@ -53,7 +53,7 @@ export function PageHeader({
           carry the whole header off the right edge. */}
       <div className="w-full min-w-0 flex-1">
         {kicker && (
-          <p className="text-meta font-semibold uppercase tracking-caps text-black/70 dark:text-white/70">
+          <p className="text-meta font-semibold tracking-caps text-black/70 uppercase dark:text-white/70">
             {kicker}
           </p>
         )}
@@ -63,7 +63,7 @@ export function PageHeader({
             of their own. Inline boxes ride along with the last word instead. */}
         <Heading
           size="h1"
-          className={clsx("wrap-anywhere text-page-title", kicker && "mt-2")}
+          className={clsx("text-page-title wrap-anywhere", kicker && "mt-2")}
         >
           {/* Muted so the icon labels the page without competing with it. */}
           {Icon && (

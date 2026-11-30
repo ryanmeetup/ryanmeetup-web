@@ -124,7 +124,7 @@ export function ReviewPhotoField({
                 </span>
               )}
               {/* IconButton renders inside a tooltip wrapper, so the wrapper owns the overlay position. */}
-              <div className="absolute right-1 top-1">
+              <div className="absolute top-1 right-1">
                 <IconButton
                   type="button"
                   size="sm"
@@ -148,7 +148,7 @@ export function ReviewPhotoField({
                 <dt className="font-semibold">
                   Photo {index + 1} wasn&apos;t approved
                 </dt>
-                <dd className="whitespace-pre-wrap wrap-anywhere">{reason}</dd>
+                <dd className="wrap-anywhere whitespace-pre-wrap">{reason}</dd>
               </div>
             ))}
           </dl>

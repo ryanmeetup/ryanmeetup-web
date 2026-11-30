@@ -67,7 +67,7 @@ function MoreButton({
     <button
       type="button"
       onClick={onClick}
-      className="mt-2 cursor-pointer text-xs font-semibold text-black/70 underline decoration-black/25 underline-offset-2 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/70 dark:decoration-white/25 dark:hover:text-white dark:focus-visible:ring-white/40"
+      className="mt-2 cursor-pointer text-xs font-semibold text-black/70 underline decoration-black/25 underline-offset-2 transition hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white/70 dark:decoration-white/25 dark:hover:text-white dark:focus-visible:ring-white/40"
     >
       {expanded ? "Show fewer" : `Show all ${total} ${noun}`}
     </button>
@@ -250,7 +250,7 @@ export function ProjectDetailsCard({
                       <button
                         type="button"
                         onClick={() => setOpenNoteId(note.id)}
-                        className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-black/10 p-3 text-left text-sm transition hover:bg-black/[0.035] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:hover:bg-white/[0.04] dark:focus-visible:ring-white/40"
+                        className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-black/10 p-3 text-left text-sm transition hover:bg-black/[0.035] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:hover:bg-white/[0.04] dark:focus-visible:ring-white/40"
                       >
                         <FiFileText aria-hidden className="shrink-0" />
                         <span className="min-w-0 flex-1 truncate font-semibold">
@@ -279,7 +279,7 @@ export function ProjectDetailsCard({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-disabled={!file.url || undefined}
-                        className={`flex items-center gap-3 rounded-xl border border-black/10 p-3 text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:focus-visible:ring-white/40 ${file.url ? "hover:bg-black/[0.035] dark:hover:bg-white/[0.04]" : "pointer-events-none opacity-55"}`}
+                        className={`flex items-center gap-3 rounded-xl border border-black/10 p-3 text-sm transition focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:focus-visible:ring-white/40 ${file.url ? "hover:bg-black/[0.035] dark:hover:bg-white/[0.04]" : "pointer-events-none opacity-55"}`}
                       >
                         <FiFile aria-hidden className="shrink-0" />
                         <span className="min-w-0 flex-1">

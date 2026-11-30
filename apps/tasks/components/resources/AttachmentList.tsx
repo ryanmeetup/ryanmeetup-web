@@ -91,7 +91,7 @@ function SortableAttachment({
         <button
           type="button"
           aria-label={`Drag to reorder “${item.name}”`}
-          className="grid h-10 w-8 shrink-0 touch-none cursor-grab place-items-center rounded-lg border border-transparent text-black/50 transition hover:border-black/10 hover:bg-black/5 hover:text-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 active:cursor-grabbing dark:text-white/50 dark:hover:border-white/10 dark:hover:bg-white/10 dark:hover:text-white/70 dark:focus-visible:ring-white/30"
+          className="grid h-10 w-8 shrink-0 cursor-grab touch-none place-items-center rounded-lg border border-transparent text-black/50 transition hover:border-black/10 hover:bg-black/5 hover:text-black/70 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none active:cursor-grabbing dark:text-white/50 dark:hover:border-white/10 dark:hover:bg-white/10 dark:hover:text-white/70 dark:focus-visible:ring-white/30"
           {...attributes}
           {...listeners}
         >
@@ -205,7 +205,7 @@ export function AttachmentList({
                     text={item.body ?? ""}
                     maxLines={2}
                     maxLength={120}
-                    className="mt-1 break-words text-sm text-black/70 dark:text-white/70"
+                    className="mt-1 text-sm break-words text-black/70 dark:text-white/70"
                   />
                 ) : (
                   <p className="mt-0.5 text-xs text-black/70 dark:text-white/70">
@@ -230,7 +230,7 @@ export function AttachmentList({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open ${item.name} in a new tab`}
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-lg transition hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-lg transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
                 >
                   <FiExternalLink aria-hidden />
                 </a>

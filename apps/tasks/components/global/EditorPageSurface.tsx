@@ -108,7 +108,7 @@ export function EditorPageSurface({
       {children}
       {footerContent}
       {(supportingActions || actions) && (
-        <div className="mt-6 flex flex-col gap-3 border-t border-black/10 pt-5 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
           {supportingActions && (
             <div className="flex flex-wrap items-center gap-2">
               {supportingActions}

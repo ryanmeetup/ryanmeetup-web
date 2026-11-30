@@ -23,7 +23,7 @@ export const metadata = buildPageMetadata({
 
 const GoodbyePage = () => {
   return (
-    <div className="text-center flex flex-col justify-center items-center h-screen space-y-8 bg-white dark:bg-black">
+    <div className="flex h-screen flex-col items-center justify-center space-y-8 bg-white text-center dark:bg-black">
       <div className="block space-y-20">
         <Heading className="text-5xl md:text-9xl" size="h1">
           Goodbye, Bryan.

@@ -158,7 +158,7 @@ const PartnershipsPage = () => (
         <div className="space-y-4 xl:sticky xl:top-24 xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto">
           <Card variant="soft" size="lg" className="space-y-6">
             <div className="space-y-2">
-              <Heading className="text-3xl title sm:text-4xl" size="h2">
+              <Heading className="title text-3xl sm:text-4xl" size="h2">
                 Sponsorship Options
               </Heading>
               <Text className="text-sm text-black/70 dark:text-white/70">
@@ -172,14 +172,14 @@ const PartnershipsPage = () => (
                   <IconBadge>
                     <Megaphone className="h-4 w-4" />
                   </IconBadge>
-                  <Heading className="text-2xl title" size="h3">
+                  <Heading className="title text-2xl" size="h3">
                     Monthly Backers
                   </Heading>
                 </div>
                 <div className="space-y-1">
                   <Kicker>Starting at</Kicker>
                   <p className="flex items-baseline gap-1.5">
-                    <span className="text-3xl font-bold leading-none title">
+                    <span className="title text-3xl leading-none font-bold">
                       ${lowestMonthlyBackerPrice}
                     </span>
                     <span className="text-base font-semibold text-black/70 dark:text-white/70">
@@ -207,7 +207,7 @@ const PartnershipsPage = () => (
                   <IconBadge>
                     <Calendar className="h-4 w-4" />
                   </IconBadge>
-                  <Heading className="text-2xl title" size="h3">
+                  <Heading className="title text-2xl" size="h3">
                     Brand Collaborations
                   </Heading>
                 </div>
@@ -230,7 +230,7 @@ const PartnershipsPage = () => (
             <Divider />
 
             <div className="space-y-3">
-              <Heading className="text-2xl title" size="h3">
+              <Heading className="title text-2xl" size="h3">
                 Ready to talk?
               </Heading>
               <Text className="text-sm text-black/70 dark:text-white/70">
@@ -280,7 +280,7 @@ const PartnershipsPage = () => (
             <div className="space-y-3">
               <Heading
                 id="partnerships-heading"
-                className="text-4xl leading-[0.95] title sm:text-5xl lg:text-6xl"
+                className="title text-4xl leading-[0.95] sm:text-5xl lg:text-6xl"
                 size="h1"
               >
                 Work with Ryan Meetup
@@ -304,7 +304,7 @@ const PartnershipsPage = () => (
             <div className="space-y-3">
               <Heading
                 id="proof-heading"
-                className="text-3xl title sm:text-4xl lg:text-5xl"
+                className="title text-3xl sm:text-4xl lg:text-5xl"
                 size="h2"
               >
                 Why this makes sense for your brand
@@ -330,7 +330,7 @@ const PartnershipsPage = () => (
             <div className="space-y-3">
               <Heading
                 id="partnership-intake-heading"
-                className="text-3xl title sm:text-4xl lg:text-5xl"
+                className="title text-3xl sm:text-4xl lg:text-5xl"
                 size="h2"
               >
                 Tell us what the brand wants to accomplish
@@ -367,7 +367,7 @@ const PartnershipsPage = () => (
             <div className="space-y-3">
               <Heading
                 id="collaboration-formats-heading"
-                className="text-3xl title sm:text-4xl lg:text-5xl"
+                className="title text-3xl sm:text-4xl lg:text-5xl"
                 size="h2"
               >
                 What are we building?
@@ -391,7 +391,7 @@ const PartnershipsPage = () => (
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
                       <IconBadge>{collaborationIcons[type.slug]}</IconBadge>
-                      <Heading className="text-2xl title" size="h3">
+                      <Heading className="title text-2xl" size="h3">
                         {type.name}
                       </Heading>
                     </div>
@@ -449,7 +449,7 @@ const PartnershipsPage = () => (
             <div className="space-y-3">
               <Heading
                 id="possibilities-heading"
-                className="text-3xl title sm:text-4xl lg:text-5xl"
+                className="title text-3xl sm:text-4xl lg:text-5xl"
                 size="h2"
               >
                 Scope the pieces that serve the idea
@@ -471,7 +471,7 @@ const PartnershipsPage = () => (
                 >
                   <div className="flex items-center gap-3">
                     <IconBadge>{area.icon}</IconBadge>
-                    <Heading className="text-2xl title" size="h3">
+                    <Heading className="title text-2xl" size="h3">
                       {area.title}
                     </Heading>
                   </div>
@@ -489,7 +489,7 @@ const PartnershipsPage = () => (
             <div className="space-y-3">
               <Heading
                 id="next-steps-heading"
-                className="text-3xl title sm:text-4xl lg:text-5xl"
+                className="title text-3xl sm:text-4xl lg:text-5xl"
                 size="h2"
               >
                 What happens next
@@ -517,7 +517,7 @@ const PartnershipsPage = () => (
                         : ""
                     }`}
                   >
-                    <Heading className="text-2xl title" size="h3">
+                    <Heading className="title text-2xl" size="h3">
                       {step.title}
                     </Heading>
                     <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
@@ -533,7 +533,7 @@ const PartnershipsPage = () => (
 
           <Card variant="solid" size="lg" className="space-y-6">
             <div className="max-w-3xl space-y-3">
-              <Heading className="text-2xl title" size="h3">
+              <Heading className="title text-2xl" size="h3">
                 Community first, even when a brand is involved
               </Heading>
               <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
@@ -548,7 +548,7 @@ const PartnershipsPage = () => (
                   key={boundary.title}
                   className="space-y-2 rounded-2xl border border-black/10 bg-black/5 p-5 dark:border-white/10 dark:bg-white/[0.03]"
                 >
-                  <Heading className="text-lg title" size="h4">
+                  <Heading className="title text-lg" size="h4">
                     {boundary.title}
                   </Heading>
                   <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
@@ -558,7 +558,7 @@ const PartnershipsPage = () => (
               ))}
             </ul>
 
-            <Text className="border-t border-black/10 pt-5 text-sm font-semibold leading-6 dark:border-white/10">
+            <Text className="border-t border-black/10 pt-5 text-sm leading-6 font-semibold dark:border-white/10">
               Every collaboration has to add to the Ryan experience—not
               interrupt it, extract from it, or make the community feel like the
               product.

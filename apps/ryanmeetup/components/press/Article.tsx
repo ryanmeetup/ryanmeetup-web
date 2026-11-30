@@ -56,7 +56,7 @@ const Article = (props: ArticleProps) => {
                 {publishedOn}
               </Pill>
               {isNew && (
-                <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-wide text-emerald-600 dark:text-emerald-300">
+                <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-2xs font-semibold tracking-caps-wide text-emerald-600 uppercase dark:text-emerald-300">
                   New
                 </span>
               )}

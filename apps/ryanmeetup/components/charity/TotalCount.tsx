@@ -36,22 +36,22 @@ const TotalCount = (props: TotalCountProps) => {
   const animatedGrand = useCounter(total, { duration: 500 });
 
   return (
-    <div className="px-6 text-center max-w-7xl mx-auto">
+    <div className="mx-auto max-w-7xl px-6 text-center">
       <Heading
-        className="mb-6 text-center text-4xl xl:text-7xl title"
+        className="title mb-6 text-center text-4xl xl:text-7xl"
         size="h1"
       >
         Ryan Meetup <span className="hidden xl:inline-block">has raised</span>
       </Heading>
-      <div className="inline-flex items-center justify-center rounded-2xl bg-white/80 ring-1 ring-black/10 px-6 py-4 md:p-8 dark:bg-white/5 dark:ring-white/10">
+      <div className="inline-flex items-center justify-center rounded-2xl bg-white/80 px-6 py-4 ring-1 ring-black/10 md:p-8 dark:bg-white/5 dark:ring-white/10">
         <div className="text-left">
-          <div className="block xl:hidden text-lg xl:text-xl uppercase tracking-caps-tight text-black/70 mb-4 text-center dark:text-white/80">
+          <div className="mb-4 block text-center text-lg tracking-caps-tight text-black/70 uppercase xl:hidden xl:text-xl dark:text-white/80">
             HAS RAISED
           </div>
-          <div className="mt-2 text-6xl md:text-[10rem] font-black text-center leading-none text-black dark:text-white">
+          <div className="mt-2 text-center text-6xl leading-none font-black text-black md:text-[10rem] dark:text-white">
             {fmt(animatedGrand)}
           </div>
-          <div className="text-lg xl:text-xl uppercase tracking-caps-tight text-black/70 mt-4 xl:mt-10 text-center dark:text-white/80">
+          <div className="mt-4 text-center text-lg tracking-caps-tight text-black/70 uppercase xl:mt-10 xl:text-xl dark:text-white/80">
             FOR CHARITABLE CAUSES WORLDWIDE
           </div>
         </div>

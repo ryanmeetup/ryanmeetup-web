@@ -250,7 +250,7 @@ const Mapbox = (props: MapboxProps) => {
   if (isTestMode) {
     return (
       <div className={`relative w-full ${MAP_HEIGHT}`}>
-        <div data-testid="map-markers" className="p-4 space-y-2">
+        <div data-testid="map-markers" className="space-y-2 p-4">
           {markerGroups.map((group) =>
             group.locations.map((location) => (
               <div

@@ -45,7 +45,7 @@ export function CopyText({ value, label, children, className }: CopyTextProps) {
       aria-label={`Copy ${label} ${value}`}
       title={copied ? "Copied" : `Copy ${label}`}
       className={clsx(
-        "group inline-flex max-w-full items-center gap-1.5 rounded text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:focus-visible:ring-white/40",
+        "group inline-flex max-w-full items-center gap-1.5 rounded text-left transition focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:focus-visible:ring-white/40",
         className,
       )}
     >

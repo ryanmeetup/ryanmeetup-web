@@ -80,7 +80,7 @@ function Section({
         >
           {icon}
         </span>
-        <span className="text-xs font-bold uppercase tracking-caps-tight text-black dark:text-white">
+        <span className="text-xs font-bold tracking-caps-tight text-black uppercase dark:text-white">
           {title}
         </span>
         <span
@@ -98,7 +98,7 @@ function Section({
 function LinkedText({ text }: { text: string }) {
   return (
     <p
-      className={`whitespace-pre-wrap break-words text-sm leading-relaxed ${quietText}`}
+      className={`text-sm leading-relaxed break-words whitespace-pre-wrap ${quietText}`}
     >
       {linkedTextParts(text).map((part) =>
         part.url ? (
@@ -150,7 +150,7 @@ function ConferenceRow({ entry }: { entry: GoogleCalendarConferenceEntry }) {
       {...(entry.kind === "phone"
         ? {}
         : { target: "_blank", rel: "noreferrer" })}
-      className="flex items-center gap-3 rounded-xl border border-black/10 bg-black/[0.025] px-3 py-2 text-sm transition hover:bg-black/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
+      className="flex items-center gap-3 rounded-xl border border-black/10 bg-black/[0.025] px-3 py-2 text-sm transition hover:bg-black/[0.05] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/40"
     >
       <span aria-hidden className="text-black/50 dark:text-white/50">
         {entry.kind === "phone" ? <FiPhone /> : <FiLink />}
@@ -195,7 +195,7 @@ function AttendeeRow({ attendee }: { attendee: GoogleCalendarAttendee }) {
         )}
       </span>
       <span
-        className={`shrink-0 rounded-full border px-2 py-0.5 text-2xs font-semibold uppercase tracking-caps-tight ${responseStyles[attendee.response]}`}
+        className={`shrink-0 rounded-full border px-2 py-0.5 text-2xs font-semibold tracking-caps-tight uppercase ${responseStyles[attendee.response]}`}
       >
         {googleResponseLabel(attendee.response)}
       </span>
@@ -442,7 +442,7 @@ export function GoogleEventModal({
                       href={attachment.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-blue-700 transition hover:bg-blue-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:text-blue-300"
+                      className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-medium text-blue-700 transition hover:bg-blue-500/10 focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:outline-none dark:text-blue-300"
                     >
                       <FiPaperclip aria-hidden className="shrink-0" />
                       <span className="truncate">{attachment.title}</span>

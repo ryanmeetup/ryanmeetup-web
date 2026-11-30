@@ -120,7 +120,7 @@ const ChapterPage = async ({
       {content ? (
         <div className="flex flex-wrap">
           {/* LEFT PANEL (Sticky) */}
-          <div className="w-full md:w-1/2 xl:w-1/3 px-4">
+          <div className="w-full px-4 md:w-1/2 xl:w-1/3">
             <Breadcrumbs className="flex sm:hidden" crumbs={breadcrumbs} />
             <div className="sticky top-28">
               <ChapterInfo
@@ -136,7 +136,7 @@ const ChapterPage = async ({
 
           {/* RIGHT PANEL (Scrollable) */}
           <div className="flex-1 p-4">
-            <Breadcrumbs className="hidden sm:flex mb-1" crumbs={breadcrumbs} />
+            <Breadcrumbs className="mb-1 hidden sm:flex" crumbs={breadcrumbs} />
 
             <div className="space-y-4">
               <EventsContainer

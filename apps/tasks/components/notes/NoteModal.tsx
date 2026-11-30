@@ -233,10 +233,10 @@ export function NoteModal({
           Updated {formatTimestamp(note.updated_at)}
         </time>
       </div>
-      <div className="min-h-20 rounded-xl border border-black/10 bg-white/55 p-4 shadow-sm shadow-black/[0.025] dark:border-white/10 dark:bg-black/10 dark:shadow-none sm:p-5">
+      <div className="min-h-20 rounded-xl border border-black/10 bg-white/55 p-4 shadow-sm shadow-black/[0.025] sm:p-5 dark:border-white/10 dark:bg-black/10 dark:shadow-none">
         <FormattedText
           text={note.body}
-          className="min-w-0 break-words text-base leading-7 text-black/80 dark:text-white/80"
+          className="min-w-0 text-base leading-7 break-words text-black/80 dark:text-white/80"
         />
       </div>
       <NoteLinks

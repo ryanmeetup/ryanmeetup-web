@@ -33,7 +33,7 @@ const CommunityVoices = () => {
     <section className={`py-12 sm:py-16 ${sitePaddingX}`}>
       <div className="space-y-10">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
-          <Heading className="text-4xl title sm:text-5xl lg:text-6xl" size="h2">
+          <Heading className="title text-4xl sm:text-5xl lg:text-6xl" size="h2">
             People are talking about RyanCon.
           </Heading>
           <Text className="text-lg sm:text-xl">

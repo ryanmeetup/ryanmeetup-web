@@ -24,7 +24,7 @@ export function NameTagSticker({
       alt=""
       sizes={sizes}
       className={clsx(
-        "pointer-events-none h-auto -rotate-6 select-none drop-shadow-lg",
+        "pointer-events-none h-auto -rotate-6 drop-shadow-lg select-none",
         className,
       )}
     />
