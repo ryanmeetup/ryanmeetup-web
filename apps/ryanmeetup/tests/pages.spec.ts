@@ -71,7 +71,7 @@ const redirectRoutes = [
   {
     path: "/wild",
     location:
-      "https://seatgeek.com/minnesota-wild-tickets/2-15-2027-saint-paul-minnesota-grand-casino-arena/nhl/18369618?sgo_ac=RYAN",
+      "https://seatgeek.com/minnesota-wild-tickets/2-15-2027-saint-paul-minnesota-grand-casino-arena/nhl/18369618?sgo_ac=RYAN&quantity=1",
   },
   {
     path: "/whatsapp",
