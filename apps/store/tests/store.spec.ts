@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { currentPromotion, describeSaleDeadline, describeTierScope } from "../lib/promotion";
 import { dad, superBlack } from "./fixtures/products";
 import { screenshotPath } from "./fixtures/screenshots";
 
@@ -429,8 +430,8 @@ test("customer can browse a product and manage the preview cart", async ({
 });
 
 test("customer can shop from the hero", async ({ page }) => {
-  // After Black RYDay, so the regular hero shows rather than the sale's takeover.
-  await page.clock.setFixedTime(new Date("2026-12-15T17:00:00Z"));
+  // A day after any configured sale ends, so the regular hero shows rather than a takeover.
+  if (currentPromotion) await page.clock.setFixedTime(Date.parse(currentPromotion.endsAt) + 86_400_000);
   await page.goto("/");
   const hero = page.getByRole("region", { name: "Ryan Meetup merch", exact: true });
   await expect(hero.getByRole("heading", { level: 1 })).toHaveText("Merch with your name on it.");
@@ -440,16 +441,24 @@ test("customer can shop from the hero", async ({ page }) => {
 });
 
 test("a takeover sale replaces the hero with its tiers, countdown, and shop link", async ({ page }) => {
-  await page.clock.setFixedTime(new Date("2026-11-25T17:00:00Z"));
+  // Expectations come from whichever sale lib/promotion.ts configures, so extending or
+  // ending one never means editing this test. The formatting itself is covered with a
+  // synthetic sale in promotion.spec.ts.
+  const sale = currentPromotion;
+  test.skip(!sale?.takeover, "No takeover sale is configured");
+  if (!sale) return;
+  // Two hours, three minutes and four seconds before the sale ends.
+  const now = Date.parse(sale.endsAt) - (2 * 3600 + 3 * 60 + 4) * 1000;
+  await page.clock.setFixedTime(now);
   await page.goto("/");
   const hero = page.getByRole("region", { name: "Ryan Meetup merch", exact: true });
-  await expect(hero.getByRole("heading", { level: 1 })).toHaveText("Black RYDay");
-  await expect(hero.getByText("Sale ends Wednesday, Dec 2")).toBeVisible();
-  await expect(hero.getByRole("list", { name: "Black RYDay discounts" }).getByRole("listitem")).toHaveText([
-    "10%off everything", "15%off 3+ items", "20%off 5+ items",
-  ]);
-  // Nov 25 17:00 UTC is noon in New York, so 7 days, 11 hours, 59 minutes, 59 seconds remain.
-  await expect(hero.getByRole("timer", { name: "Time left in the sale" })).toHaveText("7Days11Hrs59Min59Sec");
+  await expect(hero.getByRole("heading", { level: 1 })).toHaveText(sale.name);
+  const deadline = describeSaleDeadline(sale, now);
+  await expect(hero.getByText(deadline ? `${deadline} · ${sale.endsLabel}` : `Sale ends ${sale.endsLabel}`, { exact: true })).toBeVisible();
+  await expect(hero.getByRole("list", { name: `${sale.name} discounts` }).getByRole("listitem")).toHaveText(
+    sale.tiers.map((tier) => `${tier.percentOff}%${describeTierScope(tier)}`),
+  );
+  await expect(hero.getByRole("timer", { name: "Time left in the sale" })).toHaveText("0Days02Hrs03Min04Sec");
   await expect(hero.getByRole("heading", { name: "Merch with your name on it." })).toHaveCount(0);
   await hero.getByRole("link", { name: "Shop the sale" }).click();
   await expect(page).toHaveURL(/\/collections\/all$/);
