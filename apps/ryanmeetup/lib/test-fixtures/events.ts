@@ -1,26 +1,32 @@
 import type { RyanEvent } from "@/lib/types";
+import { createImage } from "./images";
 
+/** An ISO date `days` from today, the shape Contentful delivers `date` in. */
 const addDays = (days: number) => {
   const date = new Date();
   date.setDate(date.getDate() + days);
-  return date;
+  return date.toISOString().slice(0, 10);
 };
 
-const formatDateTime = (date: Date) => date.toDateString();
+/** "Sat, Dec 5, 2026 @ 6:00 PM EST": how editors write an event's time. */
+const formatDateTime = (isoDate: string) =>
+  `${new Date(`${isoDate}T12:00:00Z`).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  })} @ 6:00 PM EST`;
 
 const createEvent = (overrides: Partial<RyanEvent>): RyanEvent => ({
-  active: true,
-  coverImage: "/trophy.png",
+  coverImage: createImage("event.png"),
   description: "Test event description.",
   href: "/events",
   title: "Test Event",
-  date: new Date(),
-  dateTime: formatDateTime(new Date()),
+  date: addDays(0),
+  dateTime: formatDateTime(addDays(0)),
   city: "New York, NY",
-  location: "New York, NY",
   venue: "Ryan Meetup HQ",
-  isPartnerEvent: false,
-  eventType: "Main",
   chapter: ["Main"],
   ...overrides,
 });

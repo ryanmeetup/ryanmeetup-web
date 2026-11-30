@@ -17,7 +17,6 @@ const Info = (props: InfoProps) => {
   const { cityCount, countryCount } = getLocationStats(locations);
   const locationTypeCounts: Record<string, number> = {
     "Event Location": 0,
-    "Community Event": 0,
     "Ryan Hub": 0,
     "Ryan-Named Business": 0,
     "Ryan-Owned Business": 0,
@@ -36,9 +35,7 @@ const Info = (props: InfoProps) => {
     { label: "Countries & Territories", value: countryCount },
     {
       label: "Event Locations",
-      value:
-        locationTypeCounts["Event Location"] +
-        locationTypeCounts["Community Event"],
+      value: locationTypeCounts["Event Location"],
     },
     { label: "Chapters", value: locationTypeCounts["Chapter"] },
     {

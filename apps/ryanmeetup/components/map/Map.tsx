@@ -35,7 +35,6 @@ const FALLBACK_ICON = "/icons/map/ryanicon.png";
 
 const ICON_BY_LOCATION_TYPE: Record<string, string> = {
   "Event Location": "/icons/map/ryanicon.png",
-  "Community Event": "/icons/map/ryanicon.png",
   "Ryan Hub": "/icons/map/house.jpeg",
   "Ryan-Owned Business": "/icons/map/owned.png",
   "Ryan-Named Business": "/icons/map/ryannamed.png",
@@ -136,7 +135,6 @@ const Mapbox = (props: MapboxProps) => {
       (acc, location) => {
         switch (location.locationType) {
           case "Event Location":
-          case "Community Event":
             acc.meetups.push(location);
             break;
           case "Ryan Hub":
@@ -331,7 +329,9 @@ const Mapbox = (props: MapboxProps) => {
                   src={
                     convertImageUrl(selectedLocation.image) ?? "/trophy.webp"
                   }
-                  alt={selectedLocation.eventName}
+                  alt={
+                    selectedLocation.eventName ?? selectedLocation.locationName
+                  }
                   width={180}
                   height={180}
                 />

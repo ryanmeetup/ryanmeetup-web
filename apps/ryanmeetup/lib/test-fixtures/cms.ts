@@ -119,6 +119,7 @@ const cmsEntries: Record<string, Fields[]> = {
       href: "https://example.com/sponsors/fixture-sponsor",
       active: true,
       partnershipType: "Recurring Sponsor",
+      backerTier: "operations-partner",
       backerDescription: "Keeps fixture meetups stocked.",
     },
     {

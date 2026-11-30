@@ -26,7 +26,6 @@ const Champion = (props: ChampionProps) => {
     instagram2,
     title,
     location,
-    location2,
   } = props.ryan;
   const displayDate = formatEventLabel({ date, eventDate });
 
@@ -78,7 +77,7 @@ const Champion = (props: ChampionProps) => {
         {title}
       </Heading>
       <Text className="mt-2 text-sm text-black/70 dark:text-white/70">
-        {location} {location2 && `, & ${location2} `}• {displayDate}
+        {location} • {displayDate}
       </Text>
     </div>
   );

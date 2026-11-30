@@ -2,11 +2,10 @@
 import type { ReactNode } from "react";
 
 // #region Contentful Types
-type ContentfulSys = {
-  id: string;
-  type: string;
-  linkType: string;
-};
+// Field types below mirror the live Contentful content types (space
+// w9mi0d3x7ytr, master). Fields the content type marks optional are optional
+// here, and Date fields are the ISO strings the SDK delivers. Change a type only
+// alongside its content type, and keep lib/test-fixtures/cms.ts in step.
 
 type ContentfulFile = {
   contentType: string;
@@ -21,95 +20,87 @@ type ContentfulFile = {
   url: string;
 };
 
+/** A linked asset as the SDK resolves it. */
 type ContentfulImage = {
+  sys?: { id: string };
   fields: {
     title: string;
-    description: string;
+    description?: string;
     file: ContentfulFile;
-  };
-  metaData: {
-    tags: string[];
-  };
-  sys: {
-    createdAt: string;
-    environment: {
-      sys: ContentfulSys;
-    };
-  };
-  id: string;
-  locale: string;
-  revision: number;
-  space: {
-    sys: ContentfulSys;
-    type: string;
-    updatedAt: string;
   };
 };
 // #endregion
 
 // #region Ryan Meetup Types
+/** Contentful `event`. */
 type RyanEvent = {
-  active: boolean;
-  coverImage: ContentfulImage | string;
+  coverImage: ContentfulImage;
   description: string;
   href: string;
   title: string;
-  date: Date | string;
+  /** ISO date, e.g. "2026-12-05". */
+  date: string;
+  /** Editors' display string, e.g. "Sat, Dec 5, 2026 @ 6:00 PM MST". */
   dateTime: string;
   city: string;
-  location: string;
   venue: string;
-  isPartnerEvent: boolean;
-  eventType?: string | string[];
   chapter: string[];
 };
 
+/** Contentful `faq`. */
 type FrequentlyAskedQuestion = {
   question: string;
   answer: string;
-  type: string;
+  type: "home" | "chapter";
   loadOrder?: number;
 };
 
+/** Contentful `article`. */
 type Article = {
   title: string;
   author: string;
   outlet: string;
   href: string;
-  publishDate: Date;
+  /** ISO date. */
+  publishDate: string;
+  /** Editors' display date, e.g. "9/25/2026". */
   publishedOn: string;
-  thumbnail: ContentfulImage;
-  new: boolean;
+  thumbnail?: ContentfulImage;
 };
 
+/** Contentful `gallery`. */
 type MediaEvent = {
   title: string;
-  date: Date;
+  /** ISO date. */
+  date?: string;
+  /** Editors' display date, e.g. "9/12/2026". */
   eventDate: string;
   bgImage: ContentfulImage;
   photoUrl: string;
   credits?: string[];
 };
 
+/** Contentful `locations`. */
 type Location = {
   locationName: string;
   coordinates: {
     lat: number;
     lon: number;
   };
-  eventName: string;
-  eventDate: Date;
-  image: ContentfulImage;
   city: string;
   locationType:
-    | "Event Location"
-    | "Community Event"
     | "Ryan Hub"
-    | "Ryan-Named Business"
+    | "Event Location"
     | "Ryan-Owned Business"
+    | "Ryan-Named Business"
     | "Chapter";
+  eventName?: string;
+  /** ISO date. */
+  eventDate?: string;
+  image?: ContentfulImage;
 };
 
+/** Contentful `farthest`. */
 type TravelingRyan = {
   fullName: string;
   headshot: ContentfulImage;
@@ -117,25 +108,28 @@ type TravelingRyan = {
   traveledFrom: string;
   milesTraveled: number;
   event: string;
-  date: Date;
+  /** ISO date. */
+  date: string;
   eventDate: string;
   instagram?: string;
 };
 
+/** Contentful `champion`. */
 type ChampionRyan = {
   fullName: string;
   fullName2?: string;
   headshot: ContentfulImage;
   event: string;
-  date: Date;
+  /** ISO date. */
+  date: string;
   eventDate: string;
   instagram?: string;
   instagram2?: string;
   title: string;
   location: string;
-  location2?: string;
 };
 
+/** Contentful `leaderboard`. */
 type RepeatRyan = {
   // The Contentful entry id, which is the only thing telling two Ryans with
   // the same name apart.
@@ -146,49 +140,48 @@ type RepeatRyan = {
   eventsAttended: string[];
 };
 
+/** A downloadable Ryan Meetup flyer bundled with the site, not from Contentful. */
 type Flyer = {
   title: string;
   src: string;
 };
 
+/** Contentful `flyer`. */
 type EventFlyer = {
   title: string;
-  date: Date;
+  /** ISO date. */
+  date: string;
   src: ContentfulImage;
 };
 
-type RyanInNeed = {
-  title: string;
-  coverImage: ContentfulImage;
-  goal: string;
-  platform: string;
-  href: string;
-  completed: boolean;
-};
-
+/** Contentful `chapter`. */
 type RyanChapter = {
   city: string;
   slug: string;
   state: string;
-  chapterLeads: string[];
-  whatsAppLink: string;
   coverImage: ContentfulImage;
-  seoImage?: ContentfulImage;
+  avatar?: ContentfulImage;
+  whatsAppLink?: string;
+  chapterLeads?: string[];
   instagram: string;
+  active: boolean;
+  seoImage?: ContentfulImage;
 };
 
+/** Contentful `sponsor`. */
 type Sponsor = {
   name: string;
   href: string;
-  active?: boolean;
-  backerTier?: "community-backer" | "operations-partner" | "sustaining-partner";
-  backerDescription?: string;
+  active: boolean;
   partnershipType?:
     "Recurring Sponsor" | "Featured Brand Partner" | "Community Supporter";
-  darkModeImage: ContentfulImage;
-  lightModeImage: ContentfulImage;
+  backerTier?: "community-backer" | "operations-partner" | "sustaining-partner";
+  backerDescription?: string;
+  darkModeImage?: ContentfulImage;
+  lightModeImage?: ContentfulImage;
 };
 
+/** Contentful `outlets`. */
 type Outlet = {
   title: string;
   href: string;
@@ -196,8 +189,9 @@ type Outlet = {
   lightModeImage: ContentfulImage;
 };
 
+/** Contentful `testimony`. */
 type Testimonial = {
-  lastName?: string;
+  lastName: string;
   headshot?: ContentfulImage;
   quote: string;
   location: string;
@@ -267,7 +261,6 @@ export type {
   Route,
   Flyer,
   ContactFormFields,
-  RyanInNeed,
   RyanChapter,
   Sponsor,
   Outlet,

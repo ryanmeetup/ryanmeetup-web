@@ -69,9 +69,9 @@ const formatEventDisplayDate = (
 };
 
 const formatEventLabel = (
-  event: { date: Date | string; eventDate?: string },
+  event: { date?: Date | string; eventDate?: string },
   locale?: string,
-) => event.eventDate ?? formatEventDate(event.date, locale);
+) => event.eventDate ?? (event.date ? formatEventDate(event.date, locale) : "");
 
 const formatEventLocationLabel = (
   event: { city?: string; venue?: string; date: RyanEvent["date"] },

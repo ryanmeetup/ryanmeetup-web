@@ -7,10 +7,7 @@ const buildEventSearchText = (event: RyanEvent) =>
     event.city,
     event.venue,
     event.description,
-    Array.isArray(event.eventType)
-      ? event.eventType.join(" ")
-      : event.eventType,
-    event.chapter?.join(" "),
+    event.chapter.join(" "),
   ]
     .filter(Boolean)
     .join(" ")
@@ -41,13 +38,7 @@ const getEventEmptyMessage = (view: "upcoming" | "past") =>
     ? "No upcoming events right now. Check back soon!"
     : "No past events yet.";
 
-const hasEventTag = (value: string | string[] | undefined, tag: string) => {
-  if (Array.isArray(value)) return value.includes(tag);
-  return value === tag;
-};
-
-const isMainEvent = (event: RyanEvent) =>
-  hasEventTag(event.eventType, "Main") || hasEventTag(event.chapter, "Main");
+const isMainEvent = (event: RyanEvent) => event.chapter.includes("Main");
 
 const isRyanEmbassyEvent = (event: RyanEvent) =>
   [event.title, event.venue].some((value) =>
