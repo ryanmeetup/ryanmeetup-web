@@ -354,6 +354,9 @@ createServer(async (req, res) => {
     }
     const name = url.pathname.replace(/^\/rest\/v1\/rpc\//, "");
     if (name === "store_latest_reviews") return json(res, 200, []);
+    // A store with no sales or carts yet, unless a test configures some.
+    if (name === "store_product_activity_summary")
+      return json(res, 200, options.productActivity ?? []);
     if (name === "store_get_customer_session") {
       const s = sessions.get(args.p_session_hash);
       return json(res, 200, s ? [s] : []);
