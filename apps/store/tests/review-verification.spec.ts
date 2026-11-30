@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { PublicReviewPage } from "@ryanmeetup/reviews";
-import { Reviews } from "../components/reviews";
+import { Reviews } from "../components/Reviews";
 import { toReviewsData } from "../lib/public-review-view";
 import type { ReviewsData } from "../lib/types";
 import { tee } from "./fixtures/products";

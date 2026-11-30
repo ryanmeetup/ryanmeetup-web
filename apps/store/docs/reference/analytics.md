@@ -7,11 +7,11 @@ decisions; implementation history belongs in Git.
 
 ## What is collected
 
-| Layer                                               | Source                                                                           | Where to read it                   |
-| --------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------- |
-| Page views, visitors, referrers, countries, devices | `<Analytics />` in [`store-analytics.tsx`](../../components/store-analytics.tsx) | Vercel → store project → Analytics |
-| Custom interaction events (below)                   | `trackStoreEvent` in [`lib/analytics.ts`](../../lib/analytics.ts)                | Vercel → Analytics → Events        |
-| Orders, revenue, completed checkouts                | Shopify                                                                          | Shopify admin; **not** in Vercel   |
+| Layer                                               | Source                                                                         | Where to read it                   |
+| --------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------- |
+| Page views, visitors, referrers, countries, devices | `<Analytics />` in [`StoreAnalytics.tsx`](../../components/StoreAnalytics.tsx) | Vercel → store project → Analytics |
+| Custom interaction events (below)                   | `trackStoreEvent` in [`lib/analytics.ts`](../../lib/analytics.ts)              | Vercel → Analytics → Events        |
+| Orders, revenue, completed checkouts                | Shopify                                                                        | Shopify admin; **not** in Vercel   |
 
 The storefront hands buyers to Shopify-hosted checkout. `checkout_clicked`
 only proves that handoff. Use Shopify order data for purchases and revenue;
@@ -164,7 +164,7 @@ large, consistent differences rather than a few percent.
    enum values.
 2. Call `trackStoreEvent` after the action succeeds, not when it is
    attempted, unless the event is explicitly about attempts or failures.
-3. Link clicks need no code: the global listener in `store-analytics.tsx`
+3. Link clicks need no code: the global listener in `StoreAnalytics.tsx`
    classifies them. Mark a link `data-analytics-ignore` when a dedicated event
    already covers it, as `checkout_clicked` does.
 4. Add the event to this guide with the question it answers. An event nobody

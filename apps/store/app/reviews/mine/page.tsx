@@ -1,7 +1,7 @@
 import { Breadcrumbs, Heading } from "@ryanmeetup/ui";
 import { FiMessageSquare, FiStar } from "react-icons/fi";
-import { MyReviews } from "@/components/my-reviews";
-import { ReviewSignInPrompt } from "@/components/review-sign-in-prompt";
+import { MyReviews } from "@/components/MyReviews";
+import { ReviewSignInPrompt } from "@/components/ReviewSignInPrompt";
 import { getCustomerAccountSession } from "@/lib/customer-account/runtime";
 import { buildPageMetadata, DEFAULT_IMAGE } from "@/lib/metadata";
 import { StoreHomeIcon } from "@/lib/navigation";
@@ -88,7 +88,7 @@ export default async function Page({
       (await session.catch(() => null))?.status === "authenticated";
     if (preview !== undefined || !signedIn) {
       const { MyReviewsDevPreview } =
-        await import("@/components/my-reviews-dev-preview");
+        await import("@/components/MyReviewsDevPreview");
       const { isSampleScenario } = await import("@/lib/my-reviews-samples");
       return (
         <Shell>

@@ -8,7 +8,7 @@ import {
   FiNavigation,
   FiPackage,
 } from "react-icons/fi";
-import { StoreContactForm } from "@/components/store-contact-form";
+import { StoreContactForm } from "@/components/StoreContactForm";
 import { buildPageMetadata, DEFAULT_IMAGE } from "@/lib/metadata";
 import { getCustomerAccountUrl } from "@/lib/shopify";
 import {

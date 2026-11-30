@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, SectionHeader } from "@ryanmeetup/ui";
-import { CollectionGrid } from "@/components/collection-grid";
-import { JsonLd } from "@/components/json-ld";
+import { CollectionGrid } from "@/components/CollectionGrid";
+import { JsonLd } from "@/components/JsonLd";
 import {
   departments,
   getCollectionPath,

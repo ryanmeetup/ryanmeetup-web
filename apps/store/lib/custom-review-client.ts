@@ -3,7 +3,7 @@
 import type {
   CustomReviewResult,
   CustomReviewSubmission,
-} from "@/components/custom-review-composer";
+} from "@/components/CustomReviewComposer";
 
 /** Submit a new review of one product. The server rechecks the purchase behind `lineId`. */
 export async function submitCustomReview({

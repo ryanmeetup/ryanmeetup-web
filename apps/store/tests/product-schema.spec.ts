@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ProductSchema } from "../components/product-schema";
+import { ProductSchema } from "../components/ProductSchema";
 import { buildProductSchema } from "../lib/product-schema";
 import {
   buildBreadcrumbSchema,

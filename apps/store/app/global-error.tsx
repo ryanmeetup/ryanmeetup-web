@@ -1,6 +1,6 @@
 "use client";
 
-import { StoreError } from "@/components/store-error";
+import { StoreError } from "@/components/StoreError";
 import { SITE_NAME } from "@/lib/metadata";
 import "./globals.css";
 

@@ -1,4 +1,4 @@
-import { CartPage } from "@/components/cart-page";
+import { CartPage } from "@/components/CartPage";
 import { buildPageMetadata, DEFAULT_IMAGE } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({

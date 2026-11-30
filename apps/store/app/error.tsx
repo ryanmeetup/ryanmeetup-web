@@ -1,6 +1,6 @@
 "use client";
 
-import { StoreError } from "@/components/store-error";
+import { StoreError } from "@/components/StoreError";
 
 export default function ErrorPage({
   error,

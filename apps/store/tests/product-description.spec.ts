@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ProductDescription } from "../components/product-description";
+import { ProductDescription } from "../components/ProductDescription";
 import { splitProductDescription } from "../lib/product-description";
 
 test("Shopify descriptions preserve rich text, line breaks, and size tables", () => {

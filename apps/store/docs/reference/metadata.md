@@ -29,7 +29,7 @@ this before adding a route or changing what a page publishes in its `<head>`.
 
 ## Structured data
 
-JSON-LD is rendered with `components/json-ld.tsx`, which escapes `<` so the
+JSON-LD is rendered with `components/JsonLd.tsx`, which escapes `<` so the
 payload cannot close its script early.
 
 | Page                                     | Schema                                                                                                         | Builder                 |

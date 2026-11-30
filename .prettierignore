@@ -5,3 +5,6 @@ package-lock.json
 **/playwright-report/
 **/test-results/
 apps/tasks/supabase/.temp/
+**/test-results*/
+apps/tasks-mcp/dist/
+.claude/

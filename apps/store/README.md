@@ -117,7 +117,7 @@ products to one.
 The hero is a full-bleed wall of community photos with the brand name tag and
 “Merch with your name on it.” set large over a dark fade, on phones too (where the
 fifth tile runs across the bottom so photos still show above the copy). Each tile crossfades through its own photos, one
-tile at a time; add a photo to `WALL` in `components/home-hero.tsx`, in the tile whose
+tile at a time; add a photo to `WALL` in `components/HomeHero.tsx`, in the tile whose
 shape suits it (the tall second tile takes portraits). The wall pauses while a mouse points
 at it or focus is inside it (a tap never pauses it), and stays on each tile's first photo under reduced motion.
 “Shop all merch” opens Shop All, and “Browse collections” jumps to the collection

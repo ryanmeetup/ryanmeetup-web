@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { Breadcrumbs } from "@ryanmeetup/ui";
 import { FiEdit2 } from "react-icons/fi";
-import { WriteReviewRoute } from "@/components/review-route";
+import { WriteReviewRoute } from "@/components/ReviewRoute";
 import { getCustomReviewAccessByProduct } from "@/lib/custom-review-access";
 import { decodeRouteHandle } from "@/lib/handles";
 import {

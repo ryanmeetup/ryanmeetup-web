@@ -3,13 +3,13 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumbs, type Breadcrumb } from "@ryanmeetup/ui";
 import { FiShoppingBag } from "react-icons/fi";
-import { NavSection } from "@/components/nav-section";
-import { ProductDetail } from "@/components/product-detail";
-import { ProductGroupDetail } from "@/components/product-group-detail";
-import { JsonLd } from "@/components/json-ld";
-import { ProductSchema } from "@/components/product-schema";
-import { RelatedListings } from "@/components/related-listings";
-import { Reviews } from "@/components/reviews";
+import { NavSection } from "@/components/NavSection";
+import { ProductDetail } from "@/components/ProductDetail";
+import { ProductGroupDetail } from "@/components/ProductGroupDetail";
+import { JsonLd } from "@/components/JsonLd";
+import { ProductSchema } from "@/components/ProductSchema";
+import { RelatedListings } from "@/components/RelatedListings";
+import { Reviews } from "@/components/Reviews";
 import {
   getCollectionPath,
   getProductTypeCollection,

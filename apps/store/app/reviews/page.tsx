@@ -8,7 +8,7 @@ import {
 } from "@ryanmeetup/ui";
 import type { ReviewSummary } from "@ryanmeetup/reviews";
 import { FiMessageSquare, FiStar } from "react-icons/fi";
-import { ReviewFeed } from "@/components/review-feed";
+import { ReviewFeed } from "@/components/ReviewFeed";
 import { buildPageMetadata, DEFAULT_IMAGE } from "@/lib/metadata";
 import { StoreHomeIcon } from "@/lib/navigation";
 import { getReviewBackend } from "@/lib/review-backend";

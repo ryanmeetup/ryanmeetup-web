@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { RyanMeetupFooter, ToastHost } from "@ryanmeetup/ui";
-import { BugReportBanner } from "@/components/bug-report-banner";
-import { CartDrawer } from "@/components/cart-drawer";
-import { CartProvider } from "@/components/cart-provider";
-import { StoreAnalytics } from "@/components/store-analytics";
-import { CurrencyProvider } from "@/components/currency-provider";
-import { Header } from "@/components/header";
-import { NavSectionProvider } from "@/components/nav-section";
-import { PromotionBanner, PromotionProvider } from "@/components/promotion";
+import { BugReportBanner } from "@/components/BugReportBanner";
+import { CartDrawer } from "@/components/CartDrawer";
+import { CartProvider } from "@/components/CartProvider";
+import { StoreAnalytics } from "@/components/StoreAnalytics";
+import { CurrencyProvider } from "@/components/CurrencyProvider";
+import { Header } from "@/components/Header";
+import { NavSectionProvider } from "@/components/NavSection";
+import { PromotionBanner, PromotionProvider } from "@/components/Promotion";
 import {
   DEFAULT_IMAGE,
   SITE_DESCRIPTION,
