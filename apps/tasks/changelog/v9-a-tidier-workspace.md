@@ -310,7 +310,7 @@ Refresh picks up new form responses without leaving the queue. Confirmed reviews
 
 ### Read every unmatched response
 
-Both submission layouts now offer complete response details, including every upload and answer. Shared uploads appear once, people stay together across pages, and search finds names, emails, and form answers. Bulk selections follow the filtered people across pages.
+Both submission layouts now offer complete response details, including every upload and answer. Shared uploads appear once, people stay together across pages, and search finds names, emails, and form answers. Bulk selections follow the filtered people across pages. Download CSV saves the unmatched responses as a spreadsheet, one row per response with every form answer in its own column, a Google Drive link for each upload, and when each person was last contacted. A search narrows the download to the people it matches.
 
 ### Finished RY-D orders step aside
 

@@ -18,7 +18,7 @@ import {
   SearchInput,
   toast,
 } from "@ryanmeetup/ui";
-import { FiCalendar, FiCheckCircle, FiCheckSquare, FiHash, FiMail, FiSearch, FiX } from "react-icons/fi";
+import { FiCalendar, FiCheckCircle, FiCheckSquare, FiDownload, FiHash, FiMail, FiSearch, FiX } from "react-icons/fi";
 import { derivePagination } from "@ryanmeetup/utils";
 import { mutate } from "@/lib/mutation-client";
 import { errorMessage } from "@/lib/presentation";
@@ -42,6 +42,11 @@ import {
   rydBodyBytes,
   type RydContactResult,
 } from "@/lib/ryd/bulk-operations";
+import { downloadCsv } from "@/lib/ryd/csv";
+import {
+  rydUnmatchedCsv,
+  rydUnmatchedFilename,
+} from "@/lib/ryd/unmatched-export";
 import { RydContactDialog } from "./RydContactDialog";
 import { RydSelectionBar } from "./RydSelection";
 import { RYD_STATUS_ICONS, RYD_STATUS_TEXT } from "./RydStatusChip";
@@ -142,6 +147,21 @@ export function RydUnmatchedSection({
       }),
     [queue.orders],
   );
+
+  /** Everyone matching the search, across pages; everyone when there's none. */
+  function downloadSpreadsheet() {
+    downloadCsv(
+      rydUnmatchedCsv(sorted, queue.contacts),
+      rydUnmatchedFilename(new Date(), queue.timeZone),
+    );
+    const responses = sorted.reduce(
+      (total, submitter) => total + submitter.submissions.length,
+      0,
+    );
+    toast.success(
+      `${responses} response${responses === 1 ? "" : "s"} downloaded.`,
+    );
+  }
 
   function applyChange(change: RydQueueChange) {
     reconcile((current) => reconcileRydQueue(current, change));
@@ -272,6 +292,22 @@ export function RydUnmatchedSection({
                 }
               >
                 Email everyone ({contactable.length})
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                className="w-full sm:w-auto"
+                leftIcon={<FiDownload aria-hidden />}
+                onClick={downloadSpreadsheet}
+                disabled={searchPending || !sorted.length}
+                title={
+                  query.trim()
+                    ? "Downloads the people matching this search."
+                    : undefined
+                }
+              >
+                Download CSV
               </Button>
               <RydUnmatchedLayoutToggle
                 layout={layout}
