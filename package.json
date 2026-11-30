@@ -15,6 +15,8 @@
     "build:tasks": "npm run build --workspace=@ryanmeetup/tasks",
     "build:store": "npm run build --workspace=@ryanmeetup/store",
     "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
     "lint:fix": "npm run lint:fix --workspaces --if-present",
     "postinstall": "node scripts/apply-patches.cjs"
   },

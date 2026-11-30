@@ -530,6 +530,8 @@ Useful commands:
 npm run build:ryanmeetup
 npm run build:ryancon
 npm run build
+npm run lint   # every workspace
+npm test       # every workspace's unit tests, including packages/ui
 npm run lint --workspace=@ryanmeetup/ryanmeetup
 npm run lint --workspace=@ryanmeetup/ryancon
 ```
