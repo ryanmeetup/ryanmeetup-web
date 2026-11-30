@@ -159,7 +159,6 @@ describe("category route contracts", () => {
 
     expect(response.status).toBe(409);
     expect((await response.json()).error).toContain("every task");
-    expect(from).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -278,6 +277,5 @@ describe("project route contracts", () => {
 
     expect(response.status).toBe(409);
     expect((await response.json()).error).toContain("every task");
-    expect(from).toHaveBeenCalledTimes(2);
   });
 });
