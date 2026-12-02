@@ -204,6 +204,11 @@ export function RydOrderDialog({
   const showSaveCard =
     !cardLocked && order.status !== "rejected" && cardChanged;
   const showSaveNote = order.status !== "pending" && noteChanged;
+  const decisions = locked
+    ? []
+    : RYD_DECISIONS.filter(({ status }) => status !== order.status);
+  const oddActions =
+    (decisions.length + Number(showSaveCard) + Number(showSaveNote)) % 2 === 1;
   const name =
     `${order.firstName} ${order.lastName}`.trim() || order.displayEmail;
 
@@ -264,41 +269,44 @@ export function RydOrderDialog({
       // Nothing to do on a sent order with no edits: leave the footer out.
       actions={
         (!locked || showSaveCard || showSaveNote) && (
-          <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end">
-            {!locked &&
-              RYD_DECISIONS.filter(({ status }) => status !== order.status).map(
-                ({ status, label, icon: Icon }) => (
-                  <RydReviewAction
-                    key={status}
-                    tooltip={
-                      busy
-                        ? busyExplanation
-                        : status === "verified"
-                          ? cardComplete
-                            ? "Verify this order and approve the card exactly as shown."
-                            : cardExplanation
-                          : "Prepare cancellation and refund email drafts, then confirm the cancellation."
-                    }
-                    type="button"
-                    size="sm"
-                    variant={
-                      status === "verified" && order.status === "pending"
-                        ? "primary"
-                        : "secondary"
-                    }
-                    leftIcon={<Icon aria-hidden />}
-                    disabled={busy || (status === "verified" && !cardComplete)}
-                    loading={pending === status}
-                    onClick={() =>
-                      status === "rejected"
-                        ? setCancelOpen(true)
-                        : decide(status)
-                    }
-                  >
-                    {label}
-                  </RydReviewAction>
-                ),
-              )}
+          // Two columns on phones: the decisions share a row at the bottom,
+          // with Verify on the right, and the saves sit above them. An odd
+          // one out spans the row.
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end">
+            {decisions.map(({ status, label, icon: Icon }) => (
+              <RydReviewAction
+                key={status}
+                tooltip={
+                  busy
+                    ? busyExplanation
+                    : status === "verified"
+                      ? cardComplete
+                        ? "Verify this order and approve the card exactly as shown."
+                        : cardExplanation
+                      : "Prepare cancellation and refund email drafts, then confirm the cancellation."
+                }
+                type="button"
+                size="sm"
+                triggerClassName={
+                  oddActions && !showSaveCard && !showSaveNote
+                    ? "col-span-2"
+                    : ""
+                }
+                variant={
+                  status === "verified" && order.status === "pending"
+                    ? "primary"
+                    : "secondary"
+                }
+                leftIcon={<Icon aria-hidden />}
+                disabled={busy || (status === "verified" && !cardComplete)}
+                loading={pending === status}
+                onClick={() =>
+                  status === "rejected" ? setCancelOpen(true) : decide(status)
+                }
+              >
+                {label}
+              </RydReviewAction>
+            ))}
             {showSaveCard && (
               <RydReviewAction
                 tooltip={
@@ -313,6 +321,7 @@ export function RydOrderDialog({
                 type="button"
                 size="sm"
                 variant="secondary"
+                triggerClassName={`max-sm:order-first ${oddActions ? "col-span-2" : ""}`}
                 leftIcon={<FiSave aria-hidden />}
                 disabled={
                   busy || (order.status === "verified" && !cardComplete)
@@ -332,6 +341,7 @@ export function RydOrderDialog({
                 }
                 type="button"
                 size="sm"
+                triggerClassName={`max-sm:order-first ${oddActions && !showSaveCard ? "col-span-2" : ""}`}
                 leftIcon={<FiSave aria-hidden />}
                 disabled={busy}
                 loading={pending === "note"}

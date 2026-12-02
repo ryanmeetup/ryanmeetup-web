@@ -8,9 +8,15 @@ export function RydReviewAction({
   disabled,
   loading,
   className,
+  triggerClassName,
   children,
   ...props
-}: ButtonProps & { children: string; tooltip: string }) {
+}: ButtonProps & {
+  children: string;
+  tooltip: string;
+  /** Classes for the outer element, which is what a parent grid or flex lays out. */
+  triggerClassName?: string;
+}) {
   const unavailable = Boolean(disabled || loading);
   const button = (
     <Button
@@ -24,7 +30,10 @@ export function RydReviewAction({
   );
 
   return (
-    <Tooltip content={tooltip} triggerClassName="w-full sm:w-auto">
+    <Tooltip
+      content={tooltip}
+      triggerClassName={`w-full sm:w-auto ${triggerClassName ?? ""}`}
+    >
       {unavailable ? (
         <span
           tabIndex={0}
