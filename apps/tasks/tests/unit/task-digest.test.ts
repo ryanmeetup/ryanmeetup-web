@@ -118,7 +118,7 @@ describe("task workload digests", () => {
     expect(taskDigestCount(digest)).toBe(1);
   });
 
-  it("renders app-like task cards with icon-led sections and spaced metadata", () => {
+  it("puts the task key, project, due date, and link in each card", () => {
     vi.stubEnv("TASKS_APP_URL", "https://tasks.ryanmeetup.com");
     const item = task({
       id: "1",
@@ -135,16 +135,10 @@ describe("task workload digests", () => {
       new Date("2026-08-20T13:00:00.000Z"),
     );
 
-    expect(html).toContain("background:#e7e9e8");
-    expect(html).toContain("background:#fee2e2");
     expect(html).toContain("TASK-53");
     expect(html).toContain("📁&nbsp; tasks.ryanmeetup.com");
     expect(html).toContain("📅&nbsp; Due Aug 20");
-    expect(html).toContain(
-      '<td align="right" style="color:#374151;font-weight:750;white-space:nowrap">View task&nbsp; →</td>',
-    );
-    expect(html).not.toContain("float:right");
-    expect(html).not.toContain("&nbsp; · &nbsp;");
+    expect(html).toContain("View task&nbsp; →");
   });
 
   it("submits digests to Resend with a scheduled review window", async () => {

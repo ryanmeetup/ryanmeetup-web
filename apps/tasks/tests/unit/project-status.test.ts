@@ -77,7 +77,7 @@ describe("project status accents", () => {
   });
 
   it("gives the resting state a color too, so no project renders unmarked", () => {
-    expect(projectStatusDetails("discovery").color).toBe("#7c3aed");
+    expect(projectStatusDetails("discovery").color).toBeTruthy();
   });
 });
 

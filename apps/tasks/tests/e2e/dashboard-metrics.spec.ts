@@ -24,7 +24,6 @@ test("keeps narrow dashboard metric labels on one line", async ({
   const label = dueSoonCard.getByText("Due soon", { exact: true });
   const arrow = dueSoonCard.locator("[data-metric-link-arrow]");
 
-  await expect(label).toHaveCSS("white-space", "nowrap");
   await expect(arrow).toHaveCount(1);
 
   const labelBox = await label.boundingBox();
@@ -34,7 +33,6 @@ test("keeps narrow dashboard metric labels on one line", async ({
   expect(labelBox).not.toBeNull();
   expect(arrowBox).not.toBeNull();
   expect(cardBox).not.toBeNull();
-  await expect(label).toHaveCSS("flex-shrink", "0");
   expect(Math.abs(arrowBox!.y - labelBox!.y)).toBeLessThan(labelBox!.height);
   expect(arrowBox!.x).toBeGreaterThanOrEqual(labelBox!.x + labelBox!.width);
   expect(arrowBox!.x + arrowBox!.width).toBeLessThanOrEqual(

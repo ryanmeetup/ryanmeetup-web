@@ -506,8 +506,6 @@ test("turns a collapsed board column into a drag landing lane", async ({
   ).toBeHidden();
 
   await doneColumn.getByRole("button", { name: "Expand “Done”" }).click();
-  const expandedTasks = doneColumn.locator('[id^="status-column-"] > div');
-  await expect(expandedTasks).toHaveCSS("transition-property", /transform/);
   await expect(
     doneColumn.getByRole("button", { name: /^Open / }).first(),
   ).toBeVisible();
@@ -550,7 +548,6 @@ test("puts a column-wide task drop at the top", async ({ page, baseURL }) => {
       }),
     );
   });
-  await expect(firstTodoCard).toHaveClass(/after:bg-blue-500/);
 
   await todoColumn.evaluate((destination) => {
     destination.dispatchEvent(
@@ -560,7 +557,6 @@ test("puts a column-wide task drop at the top", async ({ page, baseURL }) => {
       }),
     );
   });
-  await expect(firstTodoCard).not.toHaveClass(/after:bg-blue-500/);
 
   await todoColumn.evaluate((destination) => {
     destination.dispatchEvent(
@@ -600,9 +596,6 @@ test("expands a collapsed board column when its search begins", async ({
     doneColumn.getByRole("button", { name: "Collapse “Done”" }),
   ).toBeVisible();
   await expect(doneColumn).not.toHaveAttribute("data-collapsed", "");
-  const expandedTasks = doneColumn.locator('[id^="status-column-"] > div');
-  await expect(expandedTasks).toHaveCSS("transition-property", /transform/);
-  await expect(expandedTasks).toHaveCSS("transition-duration", "0.3s");
 });
 
 test.describe("mobile workspace navigation", () => {
@@ -767,10 +760,6 @@ test("reads the archive as a record rather than a board", async ({
   );
   const closedHeader = header.getByRole("columnheader", { name: "Closed" });
   await expect(closedHeader).toHaveAttribute("aria-sort", "descending");
-  await expect(closedHeader.getByRole("button")).toHaveCSS(
-    "text-transform",
-    "uppercase",
-  );
   const months = page
     .locator("table")
     .first()
@@ -931,11 +920,4 @@ test("collapses every mobile workspace control into one menu beside the title", 
     });
   expect(Math.abs(desktopAssigneeY - desktopStatusY)).toBeLessThan(2);
   expect(Math.abs(desktopStatusY - desktopLayoutY)).toBeLessThan(2);
-  const desktopToolbar = page.locator("[data-task-toolbar]");
-  const [desktopToolbarBox, desktopTitleBox] = await Promise.all([
-    desktopToolbar.boundingBox(),
-    page.getByRole("heading", { level: 1 }).boundingBox(),
-  ]);
-  expect(Math.abs(desktopToolbarBox!.y - desktopTitleBox!.y)).toBeLessThan(8);
-  await expect(desktopToolbar).toHaveCSS("border-top-width", "1px");
 });

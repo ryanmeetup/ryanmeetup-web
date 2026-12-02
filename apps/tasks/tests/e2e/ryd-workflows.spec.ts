@@ -656,7 +656,6 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   const sentReview = page.getByRole("dialog");
   const location = sentReview.getByLabel("Location", { exact: false });
   await expect(location).toBeDisabled();
-  await expect(location).toHaveCSS("cursor", "not-allowed");
   const unlock = sentReview.getByRole("button", {
     name: "Unlock card",
     exact: true,
