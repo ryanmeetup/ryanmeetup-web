@@ -73,26 +73,39 @@ function readRelease(fileName: string): ChangelogRelease {
   };
 }
 
-export const changelog = readdirSync(changelogDirectory)
-  .filter((fileName) => fileName.endsWith(".md"))
-  .map(readRelease)
-  .sort(compareReleaseVersions);
+let cachedChangelog: ChangelogRelease[] | undefined;
 
-const versions = new Set<string>();
-const slugs = new Set<string>();
+export function getChangelog(): ChangelogRelease[] {
+  // Markdown read through node:fs is outside the development module graph.
+  // Re-read it on each request so new releases and edits appear on refresh.
+  // Production release files are immutable for the lifetime of a deployment.
+  const cacheReleases = process.env.NODE_ENV !== "development";
+  if (cacheReleases && cachedChangelog) return cachedChangelog;
 
-for (const release of changelog) {
-  if (versions.has(release.releaseVersion)) {
-    throw new Error(`Duplicate changelog version ${release.releaseVersion}`);
+  const changelog = readdirSync(changelogDirectory)
+    .filter((fileName) => fileName.endsWith(".md"))
+    .map(readRelease)
+    .sort(compareReleaseVersions);
+
+  const versions = new Set<string>();
+  const slugs = new Set<string>();
+
+  for (const release of changelog) {
+    if (versions.has(release.releaseVersion)) {
+      throw new Error(`Duplicate changelog version ${release.releaseVersion}`);
+    }
+    if (slugs.has(release.slug)) {
+      throw new Error(`Duplicate changelog slug ${release.slug}`);
+    }
+    versions.add(release.releaseVersion);
+    slugs.add(release.slug);
   }
-  if (slugs.has(release.slug)) {
-    throw new Error(`Duplicate changelog slug ${release.slug}`);
-  }
-  versions.add(release.releaseVersion);
-  slugs.add(release.slug);
+
+  if (cacheReleases) cachedChangelog = changelog;
+  return changelog;
 }
 
-export const latestChangelogRelease = changelog[0];
+export const getLatestChangelogRelease = () => getChangelog()[0];
 
 export const findChangelogRelease = (slug: string) =>
-  changelog.find((release) => release.slug === slug);
+  getChangelog().find((release) => release.slug === slug);

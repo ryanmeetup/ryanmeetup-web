@@ -35,6 +35,12 @@ Each release entry must:
    work; and
 4. call out remaining beta limitations when they materially qualify the work.
 
+Date each entry for the changes it covers, using Git history when reconstructing
+a release. Keep `date` on the final day of its `dateLabel` range. Later changes
+belong in a new entry rather than being appended to an older release. The
+September–December 2026 work previously collected under `0.9.0` is split across
+`0.9.0`–`0.19.0`; the original September release keeps its published slug.
+
 Use a patch release when the work is mainly corrective. Use a minor release
 when users gain a new thing they can do or an existing workflow changes enough
 to deserve its own release story. Commit prefixes help with that judgment, but

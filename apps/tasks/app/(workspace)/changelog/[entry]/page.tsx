@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChangelogEntryPageClient } from "@/components/changelog";
-import { changelog, findChangelogRelease } from "@/lib/server/changelog";
+import { getChangelog, findChangelogRelease } from "@/lib/server/changelog";
 import { loadChangelogPage } from "@/lib/server/changelog-page-loader";
 import { pageTitle } from "@/lib/server/instance-settings";
 
@@ -37,7 +37,7 @@ export default async function ChangelogEntryPage({
       initialData={initialData}
       demoMode={demoMode}
       release={release}
-      changelog={changelog}
+      changelog={getChangelog()}
     />
   );
 }

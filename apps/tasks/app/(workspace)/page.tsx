@@ -21,7 +21,7 @@ import {
   loadWorkspacePage,
   redirectPreviewedGuest,
 } from "@/lib/server/workspace-page-loader";
-import { latestChangelogRelease } from "@/lib/server/changelog";
+import { getLatestChangelogRelease } from "@/lib/server/changelog";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: await pageTitle("Dashboard") } };
@@ -33,6 +33,7 @@ export default async function DashboardPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const query = await searchParams;
+  const latestChangelogRelease = getLatestChangelogRelease();
   const requestedGroupPreview =
     typeof query[ACCESS_PREVIEW_PARAM] === "string"
       ? query[ACCESS_PREVIEW_PARAM]

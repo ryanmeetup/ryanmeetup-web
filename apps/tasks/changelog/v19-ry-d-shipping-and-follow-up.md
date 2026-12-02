@@ -1,0 +1,51 @@
+---
+version: "0.19.0"
+slug: "v19-ry-d-shipping-and-follow-up"
+author: "Ryan Le"
+date: "2026-12-02"
+dateLabel: "December 1–2, 2026"
+title: "RY-D shipping, simpler follow-up, and visible bulk actions"
+summary: "Shipped orders link to carrier tracking, pending work stays together, and fulfillment and bulk actions are easier to finish from the queue."
+overview:
+  - Open carrier tracking from shipped RY-D orders
+  - Keep missing-detail orders pending and count the whole queue
+  - Use status cards to switch between focused queue views
+  - Mark generated orders sent from the fulfillment dialog
+---
+
+## New
+
+### Track shipped RY-Ds
+
+Shipped RY-D orders show their carrier and tracking number under Progress and
+in the order's review, with the shipping service and ship date. The number
+opens the carrier's live tracking page in a new tab.
+
+## Improved
+
+### Keep follow-up in Pending
+
+Needs more info is gone. When an order is missing details, email the buyer and
+leave it pending; orders that were waiting on more info are pending again.
+Pending orders are now amber.
+
+RY-D Verification's sidebar badge now matches its Pending total, including orders without a form submission.
+
+### Status cards choose the view
+
+The status cards at the top of RY-D now pick what you see, and each shows only
+its own views: Pending holds Follow-up and Unmatched submissions, and Verified
+holds the fulfillment stages. The separate Status menu is gone, and Refresh sits
+beside Upload orders.
+
+### Finish the fulfillment handoff from the draft
+
+After emailing fulfillment, use Mark all sent to fulfillment in the same dialog to update every included order, with saved progress and safe retries. Stage dialogs close once their orders save, and action dialogs include Cancel. Email draft dialogs share a clearer draft card, while Blank email lists each selected recipient by name.
+
+### Keep selection actions visible
+
+Select all sits at the top-left of each RY-D table, or above stacked rows and submission cards. Actions and the selected count stay visible; buttons are disabled until eligible rows are selected. Store Reviews follows the same pattern, with eligible actions shown directly.
+
+### A quieter upload reminder
+
+The upload-day callout has been removed from the RY-D page. The scheduled weekly upload email remains available.

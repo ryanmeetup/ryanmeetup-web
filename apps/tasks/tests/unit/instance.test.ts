@@ -190,12 +190,24 @@ describe("instance-scoped task keys", () => {
 describe("instance-scoped changelog versions", () => {
   it("renders release numbers under the task key prefix by default", async () => {
     await loadInstance({ NEXT_PUBLIC_TASK_KEY_PREFIX: "PRS" });
-    const { changelog, latestChangelogRelease } =
+    const { getChangelog, getLatestChangelogRelease } =
       await import("@/lib/server/changelog");
 
-    expect(latestChangelogRelease.version).toBe("PRS v0.9.0");
-    expect(latestChangelogRelease.releaseVersion).toBe("0.9.0");
+    const changelog = getChangelog();
+    const latestChangelogRelease = getLatestChangelogRelease();
+    expect(latestChangelogRelease.version).toBe("PRS v0.19.0");
+    expect(latestChangelogRelease.releaseVersion).toBe("0.19.0");
     expect(changelog.map((release) => release.version)).toEqual([
+      "PRS v0.19.0",
+      "PRS v0.18.0",
+      "PRS v0.17.0",
+      "PRS v0.16.0",
+      "PRS v0.15.0",
+      "PRS v0.14.0",
+      "PRS v0.13.0",
+      "PRS v0.12.0",
+      "PRS v0.11.0",
+      "PRS v0.10.0",
       "PRS v0.9.0",
       "PRS v0.8.1",
       "PRS v0.8.0",
@@ -214,9 +226,10 @@ describe("instance-scoped changelog versions", () => {
       NEXT_PUBLIC_TASK_KEY_PREFIX: "PRS",
       NEXT_PUBLIC_CHANGELOG_VERSION_PREFIX: "Workspace",
     });
-    const { latestChangelogRelease } = await import("@/lib/server/changelog");
+    const { getLatestChangelogRelease } =
+      await import("@/lib/server/changelog");
 
-    expect(latestChangelogRelease.version).toBe("Workspace v0.9.0");
+    expect(getLatestChangelogRelease().version).toBe("Workspace v0.19.0");
   });
 });
 

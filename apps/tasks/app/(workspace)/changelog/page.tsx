@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ChangelogPageClient } from "@/components/changelog";
 import { loadChangelogPage } from "@/lib/server/changelog-page-loader";
-import { changelog } from "@/lib/server/changelog";
+import { getChangelog } from "@/lib/server/changelog";
 import { pageTitle } from "@/lib/server/instance-settings";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,7 +18,7 @@ export default async function ChangelogPage({
     <ChangelogPageClient
       initialData={initialData}
       demoMode={demoMode}
-      changelog={changelog}
+      changelog={getChangelog()}
     />
   );
 }
