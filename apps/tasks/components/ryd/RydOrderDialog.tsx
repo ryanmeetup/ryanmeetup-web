@@ -207,8 +207,19 @@ export function RydOrderDialog({
   const decisions = locked
     ? []
     : RYD_DECISIONS.filter(({ status }) => status !== order.status);
-  const oddActions =
-    (decisions.length + Number(showSaveCard) + Number(showSaveNote)) % 2 === 1;
+  const showAskToVerify = canEmailRydOrder(order);
+  // On phones the actions fill two columns: Ask to verify and the saves on
+  // top, the decisions below. With an odd count, the first one spans the row.
+  const topActions = [
+    showAskToVerify && "ask",
+    showSaveCard && "card",
+    showSaveNote && "note",
+  ].filter(Boolean);
+  const spanning =
+    (topActions.length + decisions.length) % 2 === 1
+      ? (topActions[0] ?? "decision")
+      : null;
+  const spanClass = (key: string) => (spanning === key ? "col-span-2" : "");
   const name =
     `${order.firstName} ${order.lastName}`.trim() || order.displayEmail;
 
@@ -247,32 +258,31 @@ export function RydOrderDialog({
           {order.status === "verified" && <RydProductionChip order={order} />}
         </span>
       }
-      supportingActions={
-        canEmailRydOrder(order) && (
-          <RydReviewAction
-            tooltip={
-              busy
-                ? busyExplanation
-                : "Prepare an email draft asking the buyer for verification details. Contact is recorded only after you confirm it was sent."
-            }
-            size="sm"
-            variant="ghost"
-            className="w-full shrink-0 whitespace-nowrap sm:w-auto"
-            leftIcon={<FiMail aria-hidden />}
-            disabled={busy}
-            onClick={() => setEmailOpen(true)}
-          >
-            {rydReminderHasEvidence(order) ? "Ask for more" : "Ask to verify"}
-          </RydReviewAction>
-        )
-      }
       // Nothing to do on a sent order with no edits: leave the footer out.
       actions={
-        (!locked || showSaveCard || showSaveNote) && (
-          // Two columns on phones: the decisions share a row at the bottom,
-          // with Verify on the right, and the saves sit above them. An odd
-          // one out spans the row.
+        topActions.length + decisions.length > 0 && (
           <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end">
+            {showAskToVerify && (
+              <RydReviewAction
+                tooltip={
+                  busy
+                    ? busyExplanation
+                    : "Prepare an email draft asking the buyer for verification details. Contact is recorded only after you confirm it was sent."
+                }
+                type="button"
+                size="sm"
+                variant="secondary"
+                className="whitespace-nowrap"
+                triggerClassName={`max-sm:order-first ${spanClass("ask")}`}
+                leftIcon={<FiMail aria-hidden />}
+                disabled={busy}
+                onClick={() => setEmailOpen(true)}
+              >
+                {rydReminderHasEvidence(order)
+                  ? "Ask for more"
+                  : "Ask to verify"}
+              </RydReviewAction>
+            )}
             {decisions.map(({ status, label, icon: Icon }) => (
               <RydReviewAction
                 key={status}
@@ -287,11 +297,7 @@ export function RydOrderDialog({
                 }
                 type="button"
                 size="sm"
-                triggerClassName={
-                  oddActions && !showSaveCard && !showSaveNote
-                    ? "col-span-2"
-                    : ""
-                }
+                triggerClassName={spanClass("decision")}
                 variant={
                   status === "verified" && order.status === "pending"
                     ? "primary"
@@ -321,7 +327,7 @@ export function RydOrderDialog({
                 type="button"
                 size="sm"
                 variant="secondary"
-                triggerClassName={`max-sm:order-first ${oddActions ? "col-span-2" : ""}`}
+                triggerClassName={`max-sm:order-first ${spanClass("card")}`}
                 leftIcon={<FiSave aria-hidden />}
                 disabled={
                   busy || (order.status === "verified" && !cardComplete)
@@ -341,7 +347,7 @@ export function RydOrderDialog({
                 }
                 type="button"
                 size="sm"
-                triggerClassName={`max-sm:order-first ${oddActions && !showSaveCard ? "col-span-2" : ""}`}
+                triggerClassName={`max-sm:order-first ${spanClass("note")}`}
                 leftIcon={<FiSave aria-hidden />}
                 disabled={busy}
                 loading={pending === "note"}
