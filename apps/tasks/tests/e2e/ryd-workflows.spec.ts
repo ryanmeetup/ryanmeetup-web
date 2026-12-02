@@ -598,7 +598,7 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
     "801,Ryan,Fixture,ryan.fixture@example.test,36,✅",
   );
   const mail = await send
-    .getByRole("link", { name: "Open email", exact: true })
+    .getByRole("link", { name: "Open draft", exact: true })
     .getAttribute("href");
   expect(decodeURIComponent(mail!)).toContain("801 · Ryan Fixture");
   expect((await state(request)).snapshot).toBeNull();
@@ -814,7 +814,7 @@ test("ignores a previously saved email and generates fresh selected files withou
   ]);
   const draft = decodeURIComponent(
     (await send
-      .getByRole("link", { name: "Open email", exact: true })
+      .getByRole("link", { name: "Open draft", exact: true })
       .getAttribute("href"))!,
   );
   expect(draft).toContain("801 · Order placed by Ryan New");
@@ -944,7 +944,7 @@ test("generates a selected batch across pages while respecting the ready filter"
   expect(file.trim().split(/\r?\n/)).toHaveLength(13);
   const draft = decodeURIComponent(
     (await send
-      .getByRole("link", { name: "Open email", exact: true })
+      .getByRole("link", { name: "Open draft", exact: true })
       .getAttribute("href"))!,
   );
   for (let i = 0; i < 12; i++)
@@ -1145,7 +1145,7 @@ test("generates the linked Ryan recipient and rerolls a fresh gift email", async
     name: "Fulfillment email & CSV",
     exact: true,
   });
-  const email = dialog.getByRole("link", { name: "Open email", exact: true });
+  const email = dialog.getByRole("link", { name: "Open draft", exact: true });
   await expect(email).toBeVisible();
   const first = decodeURIComponent((await email.getAttribute("href"))!);
   expect(first).toContain("801 · Ryan Ericson (ordered by Brooke Ericson)");

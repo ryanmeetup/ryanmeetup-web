@@ -17,6 +17,8 @@ export function RydDraftCard({
   mail,
   draft,
   disabled,
+  lead,
+  copyAddresses = true,
   children,
   footer,
 }: {
@@ -26,6 +28,10 @@ export function RydDraftCard({
   mail: { to?: string[]; bcc?: string[] };
   draft: RydDraft;
   disabled?: boolean;
+  /** An action before Open draft, such as downloading an attachment. */
+  lead?: ReactNode;
+  /** Off when the heading already names a single recipient. */
+  copyAddresses?: boolean;
   /** Shown under the heading, such as who the draft is addressed to. */
   children?: ReactNode;
   /** Shown under the actions, such as a per-draft confirm. */
@@ -54,6 +60,7 @@ export function RydDraftCard({
         </p>
       </div>
       <div className="flex flex-col gap-2 sm:flex-row [&>*]:flex-1">
+        {lead}
         <Button.Link
           href={rydMailtoHref({ ...mail, ...draft })}
           size="xs"
@@ -64,7 +71,7 @@ export function RydDraftCard({
         >
           Open draft
         </Button.Link>
-        {recipients.length > 0 && (
+        {copyAddresses && recipients.length > 0 && (
           <CopyButton value={recipients.join(", ")} label="Addresses">
             Copy addresses
           </CopyButton>
