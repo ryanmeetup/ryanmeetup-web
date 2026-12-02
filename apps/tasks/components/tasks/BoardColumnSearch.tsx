@@ -17,7 +17,7 @@ export function BoardColumnSearch({
     <div className="relative">
       <FiSearch
         aria-hidden
-        className="absolute top-1/2 left-2.5 -translate-y-1/2 text-black/50 sm:left-3 dark:text-white/50"
+        className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-sm text-black/70 sm:left-3 sm:text-base dark:text-white/70"
       />
       <input
         type="search"
@@ -26,12 +26,12 @@ export function BoardColumnSearch({
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Search by title, ID, or description..."
-        className="h-8 w-full rounded-lg border border-black/10 bg-white pr-8 pl-8 text-sm outline-none focus:border-black/30 focus:ring-2 focus:ring-black/10 sm:h-9 sm:pr-9 sm:pl-9 dark:border-white/10 dark:bg-white/5 dark:focus:border-white/30 [&::-webkit-search-cancel-button]:appearance-none"
+        className="h-8 w-full rounded-lg border border-black/20 bg-white pr-8 pl-8 text-sm outline-none placeholder:text-black/70 focus:border-black/40 focus:ring-2 focus:ring-black/20 sm:h-10 sm:pr-10 sm:pl-10 dark:border-white/20 dark:bg-white/10 dark:placeholder:text-white/70 dark:focus:border-white/50 dark:focus:ring-white/20 [&::-webkit-search-cancel-button]:appearance-none"
       />
       {isPending && (
         <FiLoader
           aria-label={`Filtering ${statusName} tasks`}
-          className="absolute top-1/2 right-2.5 -translate-y-1/2 animate-spin text-black/50 motion-reduce:animate-none sm:right-3 dark:text-white/50"
+          className="absolute top-1/2 right-2.5 -translate-y-1/2 animate-spin text-black/70 motion-reduce:animate-none sm:right-3 dark:text-white/70"
         />
       )}
       {!isPending && query && (
