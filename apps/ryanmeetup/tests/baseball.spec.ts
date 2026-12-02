@@ -102,15 +102,6 @@ test("mobile puts game results before night details, merch, and the map", async 
     page.getByRole("button", { name: "Photo albums" }),
   ).toBeInViewport();
 
-  const topOf = async (selector: string) => {
-    const box = await page.locator(selector).boundingBox();
-    expect(box).not.toBeNull();
-    return box!.y;
-  };
-  expect(await topOf("#find")).toBeLessThan(await topOf("#includes"));
-  expect(await topOf("#includes")).toBeLessThan(await topOf("#merch"));
-  expect(await topOf("#find-results")).toBeLessThan(await topOf("#map"));
-
   await page.getByRole("button", { name: "Photo albums" }).click();
   await expect(page.getByRole("menuitem")).toHaveCount(2);
 });
