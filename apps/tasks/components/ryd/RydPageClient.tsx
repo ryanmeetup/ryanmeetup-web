@@ -18,6 +18,7 @@ import {
   FiRefreshCw,
   FiSettings,
   FiShoppingBag,
+  FiTruck,
   FiUpload,
 } from "react-icons/fi";
 import {
@@ -50,6 +51,7 @@ import {
 } from "@/lib/ryd/fulfillment-view";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import { RydSettingsDialog, RydUploadDialog } from "./RydDialogs";
+import { RydTrackingDialog } from "./RydTrackingDialog";
 import { RydFulfillmentFilters } from "./RydFulfillmentFilters";
 import { RydOrderDialog } from "./RydOrderDialog";
 import { RydOrdersSection } from "./RydOrdersSection";
@@ -128,7 +130,9 @@ export function RydPageClient({
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { queue, refresh, refreshState, reconcile, showOlderDone } =
     useRydQueueController(initialQueue);
-  const [dialog, setDialog] = useState<"upload" | "settings" | null>(null);
+  const [dialog, setDialog] = useState<
+    "upload" | "tracking" | "settings" | null
+  >(null);
   const [viewParam, setViewParam] = useQueryParamState("view");
   const [statusParam, setStatusParam] = useQueryParamState("status");
   const [productionParam, setProductionParam] =
@@ -217,6 +221,16 @@ export function RydPageClient({
                 onClick={() => setDialog("upload")}
               >
                 Upload orders
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                className="min-w-0 flex-1 sm:flex-none"
+                leftIcon={<FiTruck aria-hidden />}
+                onClick={() => setDialog("tracking")}
+              >
+                Upload tracking
               </Button>
               <IconButton
                 label={refreshState.pending ? "Refreshing..." : "Refresh"}
@@ -410,6 +424,12 @@ export function RydPageClient({
       )}
       {dialog === "upload" && (
         <RydUploadDialog onClose={() => setDialog(null)} onChanged={refresh} />
+      )}
+      {dialog === "tracking" && (
+        <RydTrackingDialog
+          onClose={() => setDialog(null)}
+          onChanged={refresh}
+        />
       )}
       {dialog === "settings" && canManageSettings && (
         <RydSettingsDialog

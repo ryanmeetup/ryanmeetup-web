@@ -385,10 +385,34 @@ uses, set in /admin/usage).
    It refuses orders not yet with fulfillment, normalizes the number (spaces
    removed, uppercase), and records a `tracking` audit event per changed
    order; a null number clears it. Moving an order back leaves its tracking
-   alone. There is no in-app upload yet: the first labels (Nov 30, 2026)
-   were backfilled from the label-printing export by matching each recipient
-   to the order's billing or card name, with the card's location settling
-   repeated names. The export has no order IDs.
+   alone.
+
+   **Upload tracking** beside Upload orders takes the shipping tool's label
+   export (columns read by name: Recipient, Tracking Number, Carrier,
+   Service, Ship Date, City, State, and Order ID when present; at most 500
+   rows). The browser parses it and reads every order fulfillment has from
+   `GET /api/ryd/tracking`, including done orders older than the queue's
+   window, then pairs each label in `lib/ryd/tracking-import.ts`:
+   - an Order ID matching an order or sales order number wins;
+   - else an order already holding that tracking number;
+   - else the recipient against the billing name or card name, ignoring case,
+     accents, and punctuation. One order is a match; several are settled by
+     the label's city or state against the card's location, or left to
+     choose.
+
+   Two labels claiming one order both go to a person. The review groups
+   labels as Choose an order, Not found (pick any shipped order from a
+   searchable list), Replaces tracking (off until ticked), Matched (ticked,
+   untick to skip), Already saved, and Rows without a label, which lists
+   each row's reason: the shipping tool's error (such as a Canadian address
+   refused as a US state), a voided or refunded label, an unknown carrier,
+   or a number repeated in the file. A missing Carrier is inferred for UPS
+   (`1Z…`) and USPS (`9…`, 20 to 26 digits). **Save tracking** sends the
+   chosen labels to `POST /api/ryd/tracking` in one all-or-nothing call.
+   Nothing is emailed.
+
+   The first labels (Nov 30, 2026) were backfilled with the same matching
+   before the upload existed.
    PRD's dashboard SQL is in
    [PRD_RYD_ORDER_TRACKING_SQL.md](PRD_RYD_ORDER_TRACKING_SQL.md).
 
