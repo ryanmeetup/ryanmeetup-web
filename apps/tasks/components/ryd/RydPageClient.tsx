@@ -9,7 +9,6 @@ import {
   IconButton,
   ManagementSurface,
   toast,
-  Tooltip,
 } from "@ryanmeetup/ui";
 import type { IconType } from "react-icons";
 import {
@@ -23,7 +22,6 @@ import {
   FiUpload,
 } from "react-icons/fi";
 import {
-  CountBadge,
   MetricLinkCard,
   WorkspacePageShell,
   type MetricBreakdownItem,
@@ -187,10 +185,6 @@ export function RydPageClient({
     () => rydFulfillmentCounts(queue.orders),
     [queue.orders],
   );
-  // Orders still in play: pending, plus verified ones short of Done. Built
-  // from the cards' own numbers so the badge always agrees with them.
-  const verifiedOpen = counts.verified - stageCounts.done;
-  const activeCount = counts.pending + verifiedOpen;
   // The same numbers as each card's sub-view chips, so the two always agree.
   const breakdowns: Partial<Record<RydOrderStatus, MetricBreakdownItem[]>> = {
     pending: (["follow-up", "unmatched"] as const).map((key) => {
@@ -240,25 +234,7 @@ export function RydPageClient({
         contentClassName="p-3 sm:p-6 lg:p-6 xl:p-8"
       >
         <ManagementSurface
-          title={
-            <>
-              RY-D Verification{" "}
-              <Tooltip
-                content={`Orders still in play: ${counts.pending} pending and ${verifiedOpen} verified but not done yet. Done and cancelled orders aren't counted.`}
-                placement="bottom"
-              >
-                {/* Focusable so keyboard users can open the tooltip too. */}
-                <span
-                  tabIndex={0}
-                  className="cursor-help rounded-full focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:focus-visible:ring-white/40"
-                >
-                  <CountBadge size="lg" label="open order" hideLabel>
-                    {activeCount}
-                  </CountBadge>
-                </span>
-              </Tooltip>
-            </>
-          }
+          title="RY-D Verification"
           description="Match each RY-D order to what the buyer sent the RY-dentification form, decide, then send fulfillment the orders they can start."
           actions={
             <div className="flex w-full items-center gap-2">
