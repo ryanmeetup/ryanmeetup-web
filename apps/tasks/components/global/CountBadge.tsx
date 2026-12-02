@@ -15,6 +15,14 @@ const sizeStyles = {
   },
 } as const;
 
+const alertSizeStyles = {
+  sm: {
+    ...sizeStyles.sm,
+    base: "h-6 text-xs sm:h-7 sm:text-sm",
+  },
+  lg: sizeStyles.lg,
+} as const;
+
 const ghostSizeStyles = {
   sm: {
     base: "text-xs sm:text-sm",
@@ -57,7 +65,12 @@ export function CountBadge({
    */
   variant?: "solid" | "ghost" | "alert";
 }) {
-  const styles = variant === "ghost" ? ghostSizeStyles[size] : sizeStyles[size];
+  const styles =
+    variant === "ghost"
+      ? ghostSizeStyles[size]
+      : variant === "alert"
+        ? alertSizeStyles[size]
+        : sizeStyles[size];
   const noun = label
     ? children === 1
       ? label
@@ -71,7 +84,7 @@ export function CountBadge({
         variant === "ghost"
           ? "leading-normal font-medium text-black/70 dark:text-white/70"
           : variant === "alert"
-            ? "rounded-full bg-red-600 leading-none font-semibold text-white"
+            ? "rounded-full bg-red-600 leading-none font-bold text-white"
             : "rounded-full bg-black/10 leading-none font-semibold text-black/70 dark:bg-white/10 dark:text-white/70"
       } ${styles.base} ${showNoun ? styles.labelled : styles.bare} ${className ?? ""}`}
     >
