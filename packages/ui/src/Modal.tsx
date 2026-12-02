@@ -104,7 +104,12 @@ const Modal = ({
           )
         }
       />
-      <ScrollRegion contentClassName={bodyClassName}>{children}</ScrollRegion>
+      <ScrollRegion
+        contentClassName={bodyClassName}
+        hasFooter={Boolean(actions || supportingActions || footerContent)}
+      >
+        {children}
+      </ScrollRegion>
       <EditorFooter
         actions={actions}
         supportingActions={supportingActions}

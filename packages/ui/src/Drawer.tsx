@@ -95,7 +95,10 @@ const Drawer = ({
               </div>
             }
           />
-          <ScrollRegion contentClassName={bodyClassName}>
+          <ScrollRegion
+            contentClassName={bodyClassName}
+            hasFooter={Boolean(footer)}
+          >
             {children}
           </ScrollRegion>
           {footer && (
