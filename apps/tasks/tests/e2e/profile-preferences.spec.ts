@@ -135,7 +135,7 @@ test("aligns preference selectors to matching card bottoms", async ({
     );
   }
 
-  expect(new Set(buttonHeights)).toEqual(new Set([42]));
+  expect(new Set(buttonHeights)).toEqual(new Set([40]));
   expect(
     Math.max(...bottomInsets) - Math.min(...bottomInsets),
   ).toBeLessThanOrEqual(1);

@@ -183,9 +183,9 @@ test("task form text stays compact and consistent across phone and desktop width
   const viewport = await page
     .locator('meta[name="viewport"]')
     .getAttribute("content");
-  expect(viewport).not.toMatch(
-    /user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\D|$)/,
-  );
+  // maximum-scale=1 deliberately stops iOS focus zoom on compact fields; iOS
+  // still allows pinch-to-zoom. Disabling scaling outright stays off limits.
+  expect(viewport).not.toMatch(/user-scalable\s*=\s*(?:no|0)/);
 });
 
 test("contact inputs, native textareas and field labels use the same phone scale", async ({
