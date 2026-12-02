@@ -113,7 +113,7 @@ in the URL; explicit review views, filters and review permalinks bypass the
 preview. This leaves related products closer to the purchase area without
 changing totals or product JSON-LD.
 
-Full review lists use numbered pages: the shared `Pagination` control from
+Full product review lists use numbered pages: the shared `Pagination` control from
 `@ryanmeetup/ui` and the shared `usePagination` hook, the same pair as the
 Tasks list views. Readers choose 10, 25 (the default) or 50 reviews per page,
 and the browser remembers that choice. Storage does the filtering, sorting,
@@ -123,11 +123,20 @@ the pager ("Showing 26–50 of 168 reviews") covers every match. Changing a
 filter, sort or search starts again at page one; a page number past the end
 lands on the last page. While a page loads, skeleton cards stand in for the
 results and paging is disabled; a failed read keeps the current page and offers
-a deliberate retry.
+a deliberate retry. The shop-wide `/reviews` feed instead has a **Load more
+reviews** button and a visible count. Each click appends the next batch to the
+same masonry list while keeping existing cards visible. The button shows its
+loading state and disappears after the final batch; a failed batch preserves
+the list and can be retried without duplicating cards. Search, filter and sort
+changes discard appended batches and start from page one.
 
 The page, page size, filters and search live in the URL, so a view can be
 shared. `/reviews` uses `page`, `pageSize`, `rating`, `source`, `sort` and
-`q`, and renders the requested page on the server. Product pages prefix their
+`q`, and renders the requested starting page on the server, including older
+numbered-page links. Loading more keeps this starting URL unchanged; appended
+batches last until a refresh or view change. The feed uses 25 reviews per batch
+by default and does not inherit a saved product-review page size. Explicit
+`pageSize` links still work. Product pages prefix their
 names (`reviewPage`, `reviewPageSize`, `reviewRating`, `reviewSource`,
 `reviewSort`) so they never collide with the product's own parameters; the
 server renders the first unfiltered page and the browser reads any other page

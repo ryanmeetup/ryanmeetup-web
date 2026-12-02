@@ -16,7 +16,6 @@ import type { ReviewFeedPage } from "@/lib/review-feed";
 import { PublicReviewCard } from "./PublicReviewCard";
 import { PublicReviewFilters } from "./PublicReviewFilters";
 import { ReviewCardSkeletons } from "./ReviewCardSkeletons";
-import { ReviewPagination } from "./ReviewPagination";
 import { usePublicReviewPages } from "./usePublicReviewPages";
 
 const RESULTS_ID = "review-feed-results";
@@ -39,7 +38,7 @@ const feedReviews = (page: ReviewFeedPage) => ({
   offset: page.offset,
 });
 
-/** Shop-wide public reviews in numbered pages. Storage searches, filters and sorts, so every page agrees. */
+/** Shop-wide public reviews, with more batches appended to the masonry list. */
 export function ReviewFeed({
   initial,
   initialView,
@@ -52,6 +51,7 @@ export function ReviewFeed({
     params: FEED_REVIEW_PARAMS,
     initialView,
     initialPage: feedReviews(initial),
+    mode: "load-more",
     readPage: async (view, _focus, signal) => {
       const query = writeReviewView(
         new URLSearchParams(),
@@ -98,7 +98,7 @@ export function ReviewFeed({
             value={input}
             onChange={(event) => setInput(event.target.value)}
             placeholder="Search by review, reviewer, or product..."
-            pending={typing || feed.pending}
+            pending={typing || (feed.pending && !feed.loadingMore)}
             pendingLabel="Loading review results"
             aria-controls={RESULTS_ID}
           />
@@ -124,7 +124,7 @@ export function ReviewFeed({
           label="Searching reviews"
           surface="page"
         >
-          {feed.pending ? (
+          {feed.pending && !feed.loadingMore ? (
             <ReviewCardSkeletons
               label="Finding matching reviews"
               columns="md:columns-2 xl:columns-3"
@@ -192,15 +192,31 @@ export function ReviewFeed({
           </Button>
         </div>
       )}
-      <ReviewPagination
-        resultsId={RESULTS_ID}
-        page={feed.page}
-        pageSize={feed.pageSize}
-        total={feed.total}
-        pending={feed.pending || !feed.ready}
-        onPageChange={feed.setPage}
-        onPageSizeChange={feed.setPageSize}
-      />
+      <div className="flex flex-col items-center gap-4">
+        <Text
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="text-sm"
+        >
+          {feed.loadingMore
+            ? "Loading more reviews..."
+            : `Showing ${reviews.length} of ${feed.total} reviews`}
+        </Text>
+        {feed.hasMore && !feed.error && (
+          <Button
+            variant="secondary"
+            className="w-full sm:w-auto"
+            aria-controls={RESULTS_ID}
+            loading={feed.loadingMore}
+            loadingText="Loading more reviews..."
+            disabled={typing || feed.pending || !feed.ready}
+            onClick={feed.loadMore}
+          >
+            Load more reviews
+          </Button>
+        )}
+      </div>
     </>
   );
 }

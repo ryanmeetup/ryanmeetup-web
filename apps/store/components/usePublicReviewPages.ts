@@ -48,9 +48,9 @@ function replaceView(params: ReviewViewParams, view: ReviewView) {
 }
 
 /**
- * Numbered public review pages for product pages and the shop feed. The URL
- * holds the page, page size, filters and search; storage filters, sorts and
- * counts, so each request reads only the page on screen.
+ * Public review batches. Product pages keep numbered navigation; the shop feed
+ * appends batches without changing its shareable starting view in the URL.
+ * Storage filters, sorts and counts every request.
  */
 export function usePublicReviewPages<T extends Review>({
   source,
@@ -58,6 +58,7 @@ export function usePublicReviewPages<T extends Review>({
   initialView,
   initialPage,
   readPage,
+  mode = "pages",
 }: {
   /** The server snapshot. A new one (another product design, a refresh) replaces everything loaded from the old one. */
   source: object;
@@ -66,13 +67,14 @@ export function usePublicReviewPages<T extends Review>({
   initialView: ReviewView;
   initialPage: ReviewListPage<T>;
   readPage: ReadPage<T>;
+  mode?: "pages" | "load-more";
 }) {
   const pagination = usePagination({
     pageParam: params.page,
     pageSizeParam: params.pageSize,
     defaultPageSize: PUBLIC_REVIEW_PAGE_SIZE,
     pageSizeOptions: REVIEW_PAGE_SIZE_OPTIONS,
-    storageKey: "ryanmeetup.reviews.page-size",
+    storageKey: mode === "pages" ? "ryanmeetup.reviews.page-size" : null,
   });
   const [rating] = useQueryParamState(params.rating);
   const [origin] = useQueryParamState(params.origin);
@@ -86,7 +88,18 @@ export function usePublicReviewPages<T extends Review>({
     [params.sort]: sort,
     [params.query]: query,
   };
-  const view = parseReviewView({ get: (name) => raw[name] || null }, params);
+  const urlView = parseReviewView({ get: (name) => raw[name] || null }, params);
+  const baseKey = reviewViewKey(urlView);
+  const [continuation, setContinuation] = useState<{
+    source: object;
+    baseKey: string;
+    page: number;
+  } | null>(null);
+  const continuing =
+    mode === "load-more" &&
+    continuation?.source === source &&
+    continuation.baseKey === baseKey;
+  const view = continuing ? { ...urlView, page: continuation.page } : urlView;
   const key = reviewViewKey(view);
 
   const [loaded, setLoaded] = useState<Loaded<T>>(() => ({
@@ -114,6 +127,11 @@ export function usePublicReviewPages<T extends Review>({
         };
   if (loaded.source !== source) setLoaded(current);
   const pending = current.key !== key && !error;
+  const appending =
+    continuing &&
+    current.view.page < view.page &&
+    reviewViewKey({ ...current.view, page: 1 }) ===
+      reviewViewKey({ ...view, page: 1 });
 
   const read = useRef(readPage);
   const latestSource = useRef(source);
@@ -135,8 +153,27 @@ export function usePublicReviewPages<T extends Review>({
           page: reviewPageNumber(page.offset, view.pageSize),
         };
         setError("");
-        setLoaded({ source, key: reviewViewKey(served), view: served, page });
-        if (served.page !== view.page) replaceView(params, served);
+        const reviews = appending
+          ? [
+              ...new Map(
+                [...current.page.reviews, ...page.reviews].map((review) => [
+                  review.id,
+                  review,
+                ]),
+              ).values(),
+            ]
+          : page.reviews;
+        setLoaded({
+          source,
+          key: reviewViewKey(served),
+          view: served,
+          page: { ...page, reviews },
+        });
+        if (served.page !== view.page) {
+          if (continuing)
+            setContinuation({ source, baseKey, page: served.page });
+          else replaceView(params, served);
+        }
       })
       .catch(() => {
         if (!controller.signal.aborted)
@@ -150,6 +187,7 @@ export function usePublicReviewPages<T extends Review>({
   /** Filters, sorts and searches always start again at page one. */
   function changeView(patch: Partial<Omit<ReviewView, "page" | "pageSize">>) {
     setError("");
+    setContinuation(null);
     replaceView(params, { ...view, ...patch, page: 1 });
   }
 
@@ -191,6 +229,19 @@ export function usePublicReviewPages<T extends Review>({
     reviews: current.page.reviews,
     total: current.page.total,
     pending,
+    loadingMore: pending && appending,
+    hasMore: current.view.page * current.view.pageSize < current.page.total,
+    loadMore: () => {
+      if (
+        mode !== "load-more" ||
+        !hydrated ||
+        pending ||
+        error ||
+        current.view.page * current.view.pageSize >= current.page.total
+      )
+        return;
+      setContinuation({ source, baseKey, page: current.view.page + 1 });
+    },
     error,
     /** Paging controls stay disabled until hydration can act on them. */
     ready: hydrated,
