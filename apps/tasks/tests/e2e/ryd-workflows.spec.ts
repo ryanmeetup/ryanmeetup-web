@@ -606,7 +606,7 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await expect(
     send.getByRole("button", { name: "Confirm email sent", exact: true }),
   ).toHaveCount(0);
-  await send.getByRole("button", { name: "Close", exact: true }).click();
+  await send.getByRole("button", { name: "Close dialog", exact: true }).click();
   await page.reload();
   await expect(
     page.getByRole("button", { name: "Resume fulfillment batch", exact: true }),
@@ -619,7 +619,7 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
     .getByRole("button", { name: "Generate email & CSV (1)", exact: true })
     .click();
   await expect(downloadLink).toHaveAttribute("href", /^blob:/);
-  await send.getByRole("button", { name: "Close", exact: true }).click();
+  await send.getByRole("button", { name: "Close dialog", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Ready to send 1", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -633,10 +633,8 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await handoff
     .getByRole("button", { name: "Mark sent to fulfillment", exact: true })
     .click();
-  await expect(
-    handoff.getByRole("status").filter({ hasText: "orders confirmed saved" }),
-  ).toContainText("1 of 1 orders confirmed saved");
-  await handoff.getByRole("button", { name: "Close", exact: true }).click();
+  // Saving every order closes the dialog.
+  await expect(handoff).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Sent to fulfillment 1", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -703,10 +701,8 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await making
     .getByRole("button", { name: "Mark in production", exact: true })
     .click();
-  await expect(
-    making.getByRole("status").filter({ hasText: "orders confirmed saved" }),
-  ).toContainText("1 of 1 orders confirmed saved");
-  await making.getByRole("button", { name: "Close", exact: true }).click();
+  // Saving every order closes the dialog.
+  await expect(making).toHaveCount(0);
   await expect(page).toHaveURL(/production=in-production/);
   await expect(
     page
@@ -721,9 +717,7 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await page.getByRole("button", { name: "Done", exact: true }).click();
   const done = page.getByRole("dialog", { name: "Mark done", exact: true });
   await done.getByRole("button", { name: "Mark done", exact: true }).click();
-  await expect(
-    done.getByRole("status").filter({ hasText: "orders confirmed saved" }),
-  ).toContainText("1 of 1 orders confirmed saved");
+  await expect(done).toHaveCount(0);
   const finished = await state(request);
   expect(finished.orders[0]).toMatchObject({
     status: "verified",
@@ -837,7 +831,7 @@ test("ignores a previously saved email and generates fresh selected files withou
       path: testInfo.outputPath(`new-batch-${width}.png`),
     });
   }
-  await send.getByRole("button", { name: "Close", exact: true }).click();
+  await send.getByRole("button", { name: "Close dialog", exact: true }).click();
   expect((await state(request)).snapshot).toEqual(oldDraft);
   expect(
     (await state(request)).orders.find(
@@ -975,12 +969,9 @@ test("generates a selected batch across pages while respecting the ready filter"
   }
   await markSent.click();
   await expect(
-    send
-      .getByRole("status")
-      .filter({ hasText: "orders marked sent to fulfillment" }),
-  ).toHaveText("12 of 12 orders marked sent to fulfillment.");
-  await expect(markSent).toHaveCount(0);
-  await send.getByRole("button", { name: "Close", exact: true }).click();
+    page.getByText("12 orders marked sent to fulfillment."),
+  ).toBeVisible();
+  await expect(send).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Sent to fulfillment 13", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -1067,8 +1058,8 @@ test("marks only the generated orders sent and safely retries an unconfirmed sav
     send.getByRole("button", { name: "Saving orders..." }),
   ).toBeDisabled();
   await expect(
-    send.getByRole("button", { name: "Close", exact: true }),
-  ).toBeDisabled();
+    send.getByRole("button", { name: "Close dialog", exact: true }),
+  ).toHaveCount(0);
   await expect(
     send.getByRole("button", { name: "Regenerate email & CSV" }),
   ).toBeDisabled();
@@ -1081,11 +1072,7 @@ test("marks only the generated orders sent and safely retries an unconfirmed sav
     "The save could not be confirmed.",
   );
   await send.getByRole("button", { name: "Retry remaining orders" }).click();
-  await expect(
-    send
-      .getByRole("status")
-      .filter({ hasText: "orders marked sent to fulfillment" }),
-  ).toHaveText("2 of 2 orders marked sent to fulfillment.");
+  await expect(send).toHaveCount(0);
   expect(bodies).toHaveLength(2);
   expect(bodies[1]).toEqual(bodies[0]);
   const saved = await state(request);
@@ -1102,7 +1089,6 @@ test("marks only the generated orders sent and safely retries an unconfirmed sav
       (order: { order_id: string }) => order.order_id === "803",
     ),
   ).toMatchObject({ production_sent_at: null });
-  await send.getByRole("button", { name: "Close", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Sent to fulfillment 2", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");

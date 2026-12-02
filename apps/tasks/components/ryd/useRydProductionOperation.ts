@@ -10,7 +10,10 @@ import {
 } from "@/lib/ryd/bulk-operations";
 import type { RydQueueOrder } from "@/lib/ryd/queue-types";
 
-/** Pin groups and retry IDs once; resume at the first unconfirmed group. */
+/**
+ * Pin groups and retry IDs once; resume at the first unconfirmed group. `run`
+ * resolves true once every group is confirmed saved.
+ */
 export function useRydProductionOperation(
   orders: RydQueueOrder[],
   action: RydProductionAction,
@@ -29,7 +32,8 @@ export function useRydProductionOperation(
   const [error, setError] = useState("");
   const total = groups.reduce((count, group) => count + group.moves.length, 0);
   async function run() {
-    if (running.current || cursor.current >= groups.length) return;
+    if (running.current) return false;
+    if (cursor.current >= groups.length) return true;
     running.current = true;
     setPending(true);
     setError("");
@@ -47,6 +51,7 @@ export function useRydProductionOperation(
         setCompleted((value) => value + group.moves.length);
         onApplied(result);
       }
+      return true;
     } catch (failure) {
       setError(
         errorMessage(
@@ -54,6 +59,7 @@ export function useRydProductionOperation(
           "This group could not be confirmed. Retry to resume safely.",
         ),
       );
+      return false;
     } finally {
       running.current = false;
       setPending(false);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { Button, ErrorCallout, Modal, Spinner } from "@ryanmeetup/ui";
+import { Button, ErrorCallout, Modal, Spinner, toast } from "@ryanmeetup/ui";
 import { FiDownload, FiMail, FiRefreshCw } from "react-icons/fi";
 import { CopyButton } from "@/components/global";
 import { mutate } from "@/lib/mutation-client";
@@ -28,9 +28,18 @@ export function RydSendDialog({
   const [attempt, setAttempt] = useState(0);
   const [orderIds] = useState(() => orders.map((order) => order.orderId));
   const operation = useRydProductionOperation(orders, "fulfillment", onApplied);
-  const done = operation.total > 0 && operation.completed === operation.total;
   const started =
     operation.pending || operation.completed > 0 || !!operation.error;
+
+  // Marking sent is the last step, so the dialog closes once it saves.
+  async function markSent() {
+    if (!(await operation.run())) return;
+    const count = operation.total;
+    toast.success(
+      `${count} order${count === 1 ? "" : "s"} marked sent to fulfillment.`,
+    );
+    onClose();
+  }
 
   function regenerate() {
     setPreview(null);
@@ -80,29 +89,17 @@ export function RydSendDialog({
       title="Fulfillment email & CSV"
       description="Download the CSV, attach it to the email, and send it from your email app. After sending, mark all included orders as sent to fulfillment below."
       actions={
-        <>
-          <Button
-            onClick={onClose}
-            variant={done ? "primary" : "secondary"}
-            disabled={operation.pending}
-            className="w-full sm:w-auto"
-          >
-            Close
-          </Button>
-          {!done && (
-            <Button
-              onClick={operation.run}
-              disabled={loading || !preview || operation.total === 0}
-              loading={operation.pending}
-              loadingText="Saving orders..."
-              className="w-full sm:w-auto"
-            >
-              {operation.error
-                ? "Retry remaining orders"
-                : "Mark all sent to fulfillment"}
-            </Button>
-          )}
-        </>
+        <Button
+          onClick={() => void markSent()}
+          disabled={loading || !preview || operation.total === 0}
+          loading={operation.pending}
+          loadingText="Saving orders..."
+          className="w-full sm:w-auto"
+        >
+          {operation.error
+            ? "Retry remaining orders"
+            : "Mark all sent to fulfillment"}
+        </Button>
       }
     >
       {loading && (
@@ -130,11 +127,6 @@ export function RydSendDialog({
       )}
       {preview && (
         <div className="space-y-6">
-          <p className="text-sm text-black/70 dark:text-white/70">
-            {preview.orderCount} selected{" "}
-            {preview.orderCount === 1 ? "order" : "orders"}. Mark them sent only
-            after you have emailed fulfillment.
-          </p>
           {started && (
             <p
               role="status"

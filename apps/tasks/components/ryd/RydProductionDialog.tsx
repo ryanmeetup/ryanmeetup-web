@@ -1,6 +1,6 @@
 "use client";
 
-import { ErrorCallout, Modal, ModalActions } from "@ryanmeetup/ui";
+import { ErrorCallout, Modal, ModalActions, toast } from "@ryanmeetup/ui";
 import type {
   RydProductionAction,
   RydProductionResult,
@@ -8,6 +8,21 @@ import type {
 import type { RydQueueOrder } from "@/lib/ryd/queue-types";
 import { useRydProductionOperation } from "./useRydProductionOperation";
 
+const LABELS: Record<RydProductionAction, string> = {
+  fulfillment: "Mark sent to fulfillment",
+  production: "Mark in production",
+  done: "Mark done",
+  back: "Move back one step",
+};
+
+const MOVED: Record<RydProductionAction, string> = {
+  fulfillment: "marked sent to fulfillment",
+  production: "marked in production",
+  done: "marked done",
+  back: "moved back one step",
+};
+
+/** A plain confirmation for a stage move; it closes once every order saves. */
 export function RydProductionDialog({
   orders,
   action,
@@ -20,61 +35,52 @@ export function RydProductionDialog({
   onClose: () => void;
 }) {
   const operation = useRydProductionOperation(orders, action, onApplied);
-  const done = operation.completed === operation.total;
-  const label =
-    action === "fulfillment"
-      ? "Mark sent to fulfillment"
-      : action === "production"
-        ? "Mark in production"
-        : action === "done"
-          ? "Mark done"
-          : "Move back one step";
+  const label = LABELS[action];
+  const count = operation.total;
+  const these = count === 1 ? "this order" : `these ${count} orders`;
+
+  async function run() {
+    if (!(await operation.run())) return;
+    toast.success(`${count} order${count === 1 ? "" : "s"} ${MOVED[action]}.`);
+    onClose();
+  }
+
   return (
     <Modal
       open
+      size="md"
       title={label}
-      description={
-        action === "fulfillment"
-          ? "Use this after you have emailed these orders to fulfillment. This moves the selected ready orders to Sent to fulfillment and records today as their send date."
-          : action === "production"
-            ? "Use this after fulfillment confirms the selected orders are being made. Only orders sent to fulfillment are included, and today is recorded as their production date."
-            : action === "done"
-              ? "Mark the selected orders finished. Only orders sent to fulfillment or in production are included."
-              : "Move the selected orders back one stage: Done → In production → Sent to fulfillment → Ready to send. A done order that skipped In production returns to Sent to fulfillment."
-      }
       setIsOpen={(open) => !open && !operation.pending && onClose()}
       closable={!operation.pending}
       actions={
         <ModalActions
-          confirmLabel={
-            done ? "Close" : operation.error ? "Retry remaining orders" : label
-          }
-          onConfirm={done ? onClose : operation.run}
-          onCancel={done ? undefined : onClose}
+          confirmLabel={operation.error ? "Retry remaining orders" : label}
+          onConfirm={() => void run()}
+          onCancel={onClose}
           pending={operation.pending}
           pendingLabel="Saving orders..."
         />
       }
     >
-      <div className="space-y-4">
-        <p
-          role="status"
-          aria-live="polite"
-          className="text-sm text-black/70 dark:text-white/70"
-        >
-          {operation.completed} of {operation.total} orders confirmed saved ·{" "}
-          {operation.groupCount} groups
-        </p>
-        <ErrorCallout>{operation.error}</ErrorCallout>
-        {operation.error && (
+      <p className="text-sm leading-relaxed text-black/70 dark:text-white/70">
+        {action === "fulfillment"
+          ? `Use this after you've emailed fulfillment. Moves ${these} to Sent to fulfillment, dated today.`
+          : action === "production"
+            ? `Use this once fulfillment confirms they're being made. Moves ${these} to In production, dated today.`
+            : action === "done"
+              ? `Marks ${these} finished.`
+              : `Moves ${these} back one stage: Done → In production → Sent to fulfillment → Ready to send.`}
+      </p>
+      {operation.error && (
+        <div className="mt-4 space-y-2">
+          <ErrorCallout>{operation.error}</ErrorCallout>
           <p className="text-sm text-black/70 dark:text-white/70">
-            Completed groups stay saved. The unconfirmed group may have saved
-            too; retry uses the same operation and cannot move it twice. A
-            changed order requires reloading and reviewing the remaining
-            selection.
+            {operation.completed} of {count} saved. Retry uses the same
+            operation, so nothing moves twice. If an order changed, close and
+            review the rest.
           </p>
-        )}
-      </div>
+        </div>
+      )}
     </Modal>
   );
 }
