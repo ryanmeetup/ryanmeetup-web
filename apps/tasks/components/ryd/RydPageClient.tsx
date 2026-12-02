@@ -44,9 +44,13 @@ import {
   type RydStatusParam,
   type RydView,
 } from "@/lib/ryd/queue-view";
-import { rydFulfillmentParam } from "@/lib/ryd/fulfillment-view";
+import {
+  rydFulfillmentCounts,
+  rydFulfillmentParam,
+} from "@/lib/ryd/fulfillment-view";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import { RydSettingsDialog, RydUploadDialog } from "./RydDialogs";
+import { RydFulfillmentFilters } from "./RydFulfillmentFilters";
 import { RydOrderDialog } from "./RydOrderDialog";
 import { RydOrdersSection } from "./RydOrdersSection";
 import { RYD_STATUS_ICONS, RYD_STATUS_TONES } from "./RydStatusChip";
@@ -139,8 +143,10 @@ export function RydPageClient({
     ReadonlySet<string>
   >(new Set());
   const view = rydView(viewParam);
-  const status = rydStatusParam(statusParam);
+  // Follow-up and Unmatched live inside the Pending group.
+  const status = view === "queue" ? rydStatusParam(statusParam) : "pending";
   const producing = view === "queue" && status === "verified";
+  const production = producing ? rydFulfillmentParam(productionParam) : null;
   const { setPage } = usePagination();
 
   // Clicking a card shows that status; clicking it again shows every order.
@@ -212,6 +218,16 @@ export function RydPageClient({
               >
                 Upload orders
               </Button>
+              <IconButton
+                label={refreshState.pending ? "Refreshing..." : "Refresh"}
+                disabled={refreshState.pending}
+                onClick={() => void refresh().catch(() => {})}
+              >
+                <FiRefreshCw
+                  aria-hidden
+                  className={`h-4 w-4 ${refreshState.pending ? "animate-spin motion-reduce:animate-none" : ""}`}
+                />
+              </IconButton>
               {canManageSettings && (
                 <IconButton
                   label="Settings"
@@ -292,53 +308,54 @@ export function RydPageClient({
                     mobileLabel={card.mobileLabel}
                     tone={RYD_STATUS_TONES[card.status]}
                     value={counts[card.status]}
-                    active={view === "queue" && status === card.param}
+                    active={status === card.param}
                     onClick={() => filterByStatus(card.param)}
                   />
                 );
               })}
             </div>
-            <div
-              className="flex flex-wrap items-center gap-2 border-b border-black/10 pb-4 dark:border-white/10"
-              role="group"
-              aria-label="View"
-            >
-              {(Object.keys(VIEW_LABELS) as RydView[]).map((key) => {
-                const Icon = VIEW_ICONS[key];
-                return (
-                  <FilterChip
-                    key={key}
-                    active={view === key}
-                    onClick={() => {
-                      setViewParam(key === "queue" ? "" : key);
-                      setPage(1);
-                    }}
-                    className="inline-flex items-center gap-1.5"
-                  >
-                    <Icon aria-hidden className="h-3 w-3" />
-                    {VIEW_LABELS[key]}{" "}
-                    {key === "follow-up"
-                      ? followUp.length
-                      : key === "unmatched"
-                        ? unmatched.length
-                        : ""}
-                  </FilterChip>
-                );
-              })}
-              <Button
-                type="button"
-                size="sm"
-                variant="secondary"
-                className="w-full sm:ml-auto sm:w-auto"
-                leftIcon={<FiRefreshCw aria-hidden />}
-                loading={refreshState.pending}
-                loadingText="Refreshing..."
-                disabled={refreshState.pending}
-                onClick={() => void refresh().catch(() => {})}
+            {/* Each card's own sub-views; Cancelled has none. */}
+            {status === "pending" && (
+              <div
+                className="flex flex-wrap items-center gap-2"
+                role="group"
+                aria-label="Pending view"
               >
-                Refresh
-              </Button>
-            </div>
+                {(Object.keys(VIEW_LABELS) as RydView[]).map((key) => {
+                  const Icon = VIEW_ICONS[key];
+                  return (
+                    <FilterChip
+                      key={key}
+                      active={view === key}
+                      onClick={() => {
+                        setViewParam(key === "queue" ? "" : key);
+                        setPage(1);
+                      }}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <Icon aria-hidden className="h-3 w-3" />
+                      {key === "queue" ? "All pending" : VIEW_LABELS[key]}{" "}
+                      {key === "follow-up"
+                        ? followUp.length
+                        : key === "unmatched"
+                          ? unmatched.length
+                          : counts.pending}
+                    </FilterChip>
+                  );
+                })}
+              </div>
+            )}
+            {producing && (
+              <RydFulfillmentFilters
+                stage={production}
+                counts={rydFulfillmentCounts(queue.orders)}
+                total={counts.verified}
+                onChange={(stage) => {
+                  setProductionParam(stage ?? "all");
+                  setPage(1);
+                }}
+              />
+            )}
 
             {view === "unmatched" ? (
               <RydUnmatchedSection
@@ -358,19 +375,15 @@ export function RydPageClient({
                 queue={queue}
                 followUp={followUp}
                 status={status}
-                production={
-                  producing ? rydFulfillmentParam(productionParam) : null
-                }
+                production={production}
                 sort={rydSortParam(sortParam)}
                 cardFilter={rydCardFilter(cardParam)}
-                verifiedCount={counts.verified}
                 selected={selected}
                 setSelected={setSelected}
                 refreshing={refreshState.pending}
                 refresh={refresh}
                 reconcile={reconcile}
                 showOlderDone={showOlderDone}
-                onStatusChange={setStatusParam}
                 onProductionChange={setProductionParam}
                 onSortChange={setSortParam}
                 onCardFilterChange={(value) =>

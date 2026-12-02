@@ -12,34 +12,30 @@ import {
 import { rydSelectedCardsFile } from "@/lib/ryd/card-export";
 import { downloadCsv } from "@/lib/ryd/csv";
 import {
-  rydFulfillmentCounts,
   rydFulfillmentStage,
   type RydFulfillmentStage,
 } from "@/lib/ryd/fulfillment-view";
 import { RYD_FULFILLMENT_LIMIT } from "@/lib/ryd/fulfillment";
 import type { RydQueue, RydQueueOrder } from "@/lib/ryd/queue-types";
 import { RydBlankEmailButton } from "./RydBlankEmailDialog";
-import { RydFulfillmentFilters } from "./RydFulfillmentFilters";
+import { RydFulfillmentGuide } from "./RydFulfillmentFilters";
 import { RydSelectionBar } from "./RydSelection";
 import type { RydSelectionActions } from "./useRydSelectionActions";
 
-/** The Verified view's handoff tools: stage filters, card CSVs, and moves. */
+/** The Verified view's handoff tools: stage guidance, card CSVs, and moves. */
 export function RydProductionPanel({
   queue,
   stage,
-  verifiedCount,
   listed,
   selectedOrders,
   actions,
   disabled,
   loadingOlder,
-  onStageChange,
   onShowOlder,
   onToggleAll,
 }: {
   queue: RydQueue;
   stage: RydFulfillmentStage | null;
-  verifiedCount: number;
   /** Every order matching the filters, across pages. */
   listed: RydQueueOrder[];
   selectedOrders: RydQueueOrder[];
@@ -47,7 +43,6 @@ export function RydProductionPanel({
   /** A search is still settling. */
   disabled: boolean;
   loadingOlder: boolean;
-  onStageChange: (stage: RydFulfillmentStage | null) => void;
   onShowOlder: () => void;
   onToggleAll: () => void;
 }) {
@@ -76,13 +71,10 @@ export function RydProductionPanel({
 
   return (
     <div className="space-y-3">
-      <RydFulfillmentFilters
+      <RydFulfillmentGuide
         stage={stage}
-        counts={rydFulfillmentCounts(queue.orders)}
-        total={verifiedCount}
         olderDone={queue.olderDone}
         loadingOlder={loadingOlder}
-        onChange={onStageChange}
         onShowOlder={onShowOlder}
       />
       {listed.length > 0 && (

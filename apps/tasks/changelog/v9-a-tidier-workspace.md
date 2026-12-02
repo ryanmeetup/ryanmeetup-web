@@ -124,6 +124,11 @@ one with no year waits for you to add it. Locations are written as city and
 state, such as "Brooklyn, NY", whenever both can be read. Verifying approves the card as
 shown and needs every line, so nothing prints with a blank.
 
+The status cards at the top of RY-D now pick what you see, and each shows only
+its own views: Pending holds Follow-up and Unmatched submissions, and Verified
+holds the fulfillment stages. The separate Status menu is gone, and Refresh sits
+beside Upload orders.
+
 In the Verified view, select orders in Ready to send or Sent to fulfillment,
 or Select all, and choose Download cards CSV for a four-column file in
 fulfillment's own wording (Order ID#, First & Last, Location, Date).

@@ -62,14 +62,6 @@ import { RydProductionPanel } from "./RydProductionPanel";
 import { RydSelectionBar } from "./RydSelection";
 import { useRydSelectionActions } from "./useRydSelectionActions";
 
-const STATUS_OPTIONS = Object.keys(RYD_STATUS_PARAMS).map((value) => {
-  const status = RYD_STATUS_PARAMS[value as keyof typeof RYD_STATUS_PARAMS];
-  return {
-    value,
-    label: status ? RYD_STATUS_LABELS[status] : "All open orders",
-  };
-});
-
 const MOVED_TO: Partial<Record<RydProductionAction, RydFulfillmentStage>> = {
   fulfillment: "sent-to-fulfillment",
   production: "in-production",
@@ -77,8 +69,9 @@ const MOVED_TO: Partial<Record<RydProductionAction, RydFulfillmentStage>> = {
 };
 
 /**
- * The order list behind the Orders and Follow-up views: search, the status or
- * fulfillment stage filter, and the bulk actions that fit what's listed.
+ * The order list behind the Orders and Follow-up views: search, the card
+ * filter, and the bulk actions that fit what's listed. The status and
+ * fulfillment stage are picked above it, by the stat cards and their chips.
  */
 export function RydOrdersSection({
   view,
@@ -89,14 +82,12 @@ export function RydOrdersSection({
   production,
   sort,
   cardFilter,
-  verifiedCount,
   selected,
   setSelected,
   refreshing,
   refresh,
   reconcile,
   showOlderDone,
-  onStatusChange,
   onProductionChange,
   onSortChange,
   onCardFilterChange,
@@ -111,14 +102,12 @@ export function RydOrdersSection({
   production: RydFulfillmentStage | null;
   sort: RydSort | null;
   cardFilter: RydCardFilter;
-  verifiedCount: number;
   selected: ReadonlySet<string>;
   setSelected: Dispatch<SetStateAction<ReadonlySet<string>>>;
   refreshing: boolean;
   refresh: () => Promise<void>;
   reconcile: (apply: (current: RydQueue) => RydQueue) => void;
   showOlderDone: () => Promise<void>;
-  onStatusChange: (status: RydStatusParam | "") => void;
   onProductionChange: (stage: RydFulfillmentStage | "all" | "") => void;
   onSortChange: (sort: string) => void;
   onCardFilterChange: (filter: RydCardFilter) => void;
@@ -339,21 +328,6 @@ export function RydOrdersSection({
               pendingLabel="Loading order results"
             />
           </div>
-          {view === "queue" && (
-            <DropdownSelect
-              variant="compact"
-              label="Status"
-              options={STATUS_OPTIONS}
-              value={status}
-              onChange={(value) => {
-                onStatusChange(
-                  value === "pending" ? "" : (value as RydStatusParam),
-                );
-                onProductionChange("");
-                setPage(1);
-              }}
-            />
-          )}
           <DropdownSelect
             variant="compact"
             label="Card"
@@ -370,16 +344,11 @@ export function RydOrdersSection({
               setPage(1);
             }}
           />
-          {(query ||
-            sort ||
-            cardFilter !== "all" ||
-            (view === "queue" && status !== "pending")) && (
+          {(query || sort || cardFilter !== "all") && (
             <ClearFiltersButton
               className="self-start sm:self-center"
               onClick={() => {
                 setQuery("");
-                onStatusChange("");
-                onProductionChange("");
                 onSortChange("");
                 onCardFilterChange("all");
                 setPage(1);
@@ -391,16 +360,11 @@ export function RydOrdersSection({
           <RydProductionPanel
             queue={queue}
             stage={production}
-            verifiedCount={verifiedCount}
             listed={sorted}
             selectedOrders={selectedOrders}
             actions={actions}
             disabled={searchPending}
             loadingOlder={loadingOlder}
-            onStageChange={(stage) => {
-              onProductionChange(stage ?? "all");
-              setPage(1);
-            }}
             onShowOlder={() => {
               setLoadingOlder(true);
               showOlderDone()
