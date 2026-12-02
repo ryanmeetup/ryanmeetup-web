@@ -122,9 +122,8 @@ export function RydRemindDialog({
       <ul className="space-y-4">
         {groups.map((group, index) => {
           const done = completed.has(group.key);
-          const name = single
-            ? group.label
-            : `${draft ? "Draft" : "Group"} ${index + 1}: ${group.label}`;
+          const noun = draft ? "Draft message" : "Group";
+          const name = single ? noun : `${noun} ${index + 1}`;
           const mail =
             group.addresses.length === 1
               ? { to: group.addresses }
@@ -132,10 +131,17 @@ export function RydRemindDialog({
           return (
             <li key={group.key}>
               <section
-                aria-label={name}
+                aria-labelledby={`${group.key}-name`}
                 className="space-y-3 rounded-2xl border border-black/10 p-4 dark:border-white/10"
               >
-                <p className="text-sm font-semibold">{name}</p>
+                <div>
+                  <h3 id={`${group.key}-name`} className="font-semibold">
+                    {name}
+                  </h3>
+                  <p className="text-sm text-black/70 dark:text-white/70">
+                    {group.label}
+                  </p>
+                </div>
                 {draft && (
                   <div className="rounded-xl border border-black/10 bg-black/[0.02] p-3 text-sm dark:border-white/10 dark:bg-white/[0.03]">
                     <p className="font-semibold">{group.draft.subject}</p>
@@ -144,28 +150,25 @@ export function RydRemindDialog({
                     </p>
                   </div>
                 )}
-                {draft && (
-                  <Button.Link
-                    href={rydMailtoHref({ ...mail, ...group.draft })}
-                    size="sm"
-                    variant="secondary"
-                    className="w-full"
-                    leftIcon={<FiMail aria-hidden />}
-                    prefetch={false}
-                    newTab
-                    disabled={pending !== null || done}
-                  >
-                    Open draft
-                  </Button.Link>
-                )}
-                {/* A mailto link needs a mail app, and long Bcc lists can
-                    outgrow what one accepts; copying always works. */}
-                <div className="flex flex-wrap items-center gap-x-1 gap-y-2 text-xs text-black/70 dark:text-white/70">
-                  {draft && <span>Draft didn&apos;t open?</span>}
+                {/* Copying is the fallback when no mail app takes the link, or
+                    a long Bcc list outgrows what one accepts. */}
+                <div className="flex flex-wrap gap-2">
+                  {draft && (
+                    <Button.Link
+                      href={rydMailtoHref({ ...mail, ...group.draft })}
+                      size="xs"
+                      className="w-full sm:w-auto"
+                      leftIcon={<FiMail aria-hidden />}
+                      prefetch={false}
+                      newTab
+                      disabled={pending !== null || done}
+                    >
+                      Open draft
+                    </Button.Link>
+                  )}
                   <CopyButton
                     value={group.addresses.join(", ")}
                     label="Addresses"
-                    variant="ghost"
                   >
                     Copy addresses
                   </CopyButton>
@@ -173,7 +176,6 @@ export function RydRemindDialog({
                     <CopyButton
                       value={`Subject: ${group.draft.subject}\n\n${group.draft.body}`}
                       label="Email"
-                      variant="ghost"
                     >
                       Copy email
                     </CopyButton>
