@@ -218,9 +218,12 @@ export function RydPageClient({
                 variant="secondary"
                 className="min-w-0 flex-1 sm:flex-none"
                 leftIcon={<FiUpload aria-hidden />}
+                aria-label="Upload orders"
                 onClick={() => setDialog("upload")}
               >
-                Upload orders
+                {/* Both labels fit a phone's header on one line each. */}
+                <span className="sm:hidden">Orders</span>
+                <span className="hidden sm:inline">Upload orders</span>
               </Button>
               <Button
                 type="button"
@@ -228,9 +231,12 @@ export function RydPageClient({
                 variant="secondary"
                 className="min-w-0 flex-1 sm:flex-none"
                 leftIcon={<FiTruck aria-hidden />}
+                aria-label="Upload tracking"
                 onClick={() => setDialog("tracking")}
               >
-                Upload tracking
+                {/* Both labels fit a phone's header on one line each. */}
+                <span className="sm:hidden">Tracking</span>
+                <span className="hidden sm:inline">Upload tracking</span>
               </Button>
               <IconButton
                 label={refreshState.pending ? "Refreshing..." : "Refresh"}
