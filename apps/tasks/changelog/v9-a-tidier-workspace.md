@@ -281,6 +281,7 @@ failed decisions stay selected for another try.
 
 Needs more info is gone. When an order is missing details, email the buyer and
 leave it pending; orders that were waiting on more info are pending again.
+Pending orders are now amber.
 
 Bulk verification now shares a form read across each group of orders, so large
 selections save faster. Unfinished cards and refused decisions stay selected,

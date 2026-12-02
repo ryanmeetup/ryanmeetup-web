@@ -28,7 +28,7 @@ import {
 
 /** One colour per status, shared by the chips, the stat cards, and the rows. */
 export const RYD_STATUS_TONES = {
-  pending: "blue",
+  pending: "amber",
   verified: "green",
   rejected: "red",
 } as const satisfies Record<RydOrderStatus, string>;
@@ -42,7 +42,7 @@ export const RYD_STATUS_ICONS: Record<RydOrderStatus, IconType> = {
 /** Border, fill, and text for anything tinted by status. */
 export const RYD_STATUS_TINTS: Record<RydOrderStatus, string> = {
   pending:
-    "border-blue-500/30 bg-blue-500/10 text-blue-800 dark:border-blue-400/30 dark:bg-blue-500/15 dark:text-blue-200",
+    "border-amber-500/35 bg-amber-500/15 text-amber-900 dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-100",
   verified:
     "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200",
   rejected:
@@ -51,7 +51,7 @@ export const RYD_STATUS_TINTS: Record<RydOrderStatus, string> = {
 
 /** Status-coloured text, for a label that sits on no tint of its own. */
 export const RYD_STATUS_TEXT: Record<RydOrderStatus, string> = {
-  pending: "text-blue-700 dark:text-blue-300",
+  pending: "text-amber-700 dark:text-amber-300",
   verified: "text-emerald-700 dark:text-emerald-300",
   rejected: "text-red-700 dark:text-red-300",
 };
