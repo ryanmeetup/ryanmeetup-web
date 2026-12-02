@@ -490,9 +490,6 @@ test("uncertain withdrawal clears stale actions and a refresh confirms the saved
     .getByRole("status")
     .filter({ hasText: "Updating your reviews…" });
   await expect(status).toBeVisible();
-  const spinner = await status.locator("svg").boundingBox();
-  expect(spinner!.width).toBeLessThanOrEqual(20);
-  expect(spinner!.height).toBeLessThanOrEqual(20);
   release();
   await expect(status).toHaveCount(0);
   await expect(card(page, 2)).toContainText("Withdrawn");

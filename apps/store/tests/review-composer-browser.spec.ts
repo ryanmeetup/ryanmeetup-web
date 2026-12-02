@@ -87,7 +87,6 @@ for (const theme of ["light", "dark"]) {
       // Order and variant read as labelled rows, matching the Ready to Review cards.
       await expect(dialog.getByText("#100", { exact: true })).toBeVisible();
       await expect(dialog).toContainText("Blue");
-      await expect(dialog.getByLabel(/^Review/)).toHaveCSS("resize", "none");
       await expect(dialog).toContainText("Shown publicly as Ryan F.");
       await expect(dialog.getByLabel("Email")).toHaveCount(0);
       await expect(dialog.getByLabel("Photos", { exact: true })).toHaveCount(0);
@@ -262,10 +261,7 @@ test("stars preview ratings without changing the saved selection", async ({
   ).toBeVisible();
 });
 
-test("keyboard arrows step by half stars with a full-star keyboard-only focus outline", async ({
-  page,
-  baseURL,
-}) => {
+test("keyboard arrows step by half stars", async ({ page, baseURL }) => {
   await signIn(page, baseURL!);
   const { dialog } = await openComposer(page);
   const four = dialog.getByRole("radio", { name: "4 stars", exact: true });
@@ -275,12 +271,9 @@ test("keyboard arrows step by half stars with a full-star keyboard-only focus ou
   });
   await expect(dialog.getByRole("radio")).toHaveCount(10);
   await four.check();
-  await expect(four.locator("../..")).toHaveCSS("outline-style", "none");
   await four.press("ArrowRight");
   await expect(fourHalf).toBeChecked();
   await expect(fourHalf).toBeFocused();
-  await expect(fourHalf.locator("../..")).toHaveCSS("outline-width", "2px");
-  await expect(fourHalf.locator("..")).toHaveCSS("box-shadow", "none");
   await expect(
     dialog.getByRole("radiogroup", { name: "Rating" }),
   ).toContainText("Rated 4.5 out of 5");

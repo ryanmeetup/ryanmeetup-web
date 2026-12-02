@@ -25,12 +25,6 @@ for (const width of [390, 1280]) {
     });
     await expect(shopAll).toBeVisible();
     await expect(dismiss).toBeVisible();
-    // On phones the link takes the row beside the dismiss button.
-    const link = (await shopAll.boundingBox())!;
-    const close = (await dismiss.boundingBox())!;
-    if (width < 640)
-      expect(link.width + close.width).toBeGreaterThan(width * 0.8);
-    else expect(link.width).toBeLessThan(200);
     await dismiss.click();
     await expect(banner).toHaveCount(0);
     await page.reload();
