@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Modal, ModalActions, Pill } from "@ryanmeetup/ui";
+import { Button, Heading, Modal } from "@ryanmeetup/ui";
 import { FiEdit3, FiMail } from "react-icons/fi";
 import { CopyButton } from "@/components/global";
 import { rydBlankEmailGroups } from "@/lib/ryd/bulk-operations";
@@ -24,74 +24,101 @@ export function RydBlankEmailDialog({
   const [selectedCount] = useState(orders.length);
   const people = groups.reduce((total, group) => total + group.length, 0);
   const left = selectedCount - people;
+  const single = groups.length === 1;
+
+  /** Open email and Copy addresses for one batch of recipients. */
+  function actionsFor(addresses: string[], closeOnOpen: boolean) {
+    const mail =
+      addresses.length === 1 ? { to: addresses } : { bcc: addresses };
+    return {
+      copy: (
+        <CopyButton value={addresses.join(", ")} label="Addresses">
+          Copy addresses
+        </CopyButton>
+      ),
+      open: (
+        <Button.Link
+          href={rydMailtoHref(mail)}
+          size="xs"
+          leftIcon={<FiMail aria-hidden />}
+          prefetch={false}
+          newTab
+          // Nothing is recorded, so once the mail app has it this is done.
+          onClick={closeOnOpen ? onClose : undefined}
+        >
+          Open email
+        </Button.Link>
+      ),
+    };
+  }
+  const only = single ? actionsFor(groups[0]!, true) : null;
 
   return (
     <Modal
       open
       setIsOpen={(open) => !open && onClose()}
-      size="lg"
+      size={single ? "md" : "lg"}
       title={`Email ${people} ${people === 1 ? "buyer" : "buyers"}`}
       description={
-        groups.length > 1
-          ? "Opens a blank email in your mail app with buyers in Bcc, so they can't see each other's addresses. Large selections are split so each email opens; send each one. Nothing is recorded here."
-          : "Opens a blank email in your mail app with buyers in Bcc, so they can't see each other's addresses. Nothing is recorded here."
+        !groups.length
+          ? undefined
+          : [
+              "Opens a blank email in your mail app with buyers in Bcc, so they can't see each other's addresses. Nothing is recorded here.",
+              single
+                ? ""
+                : "Large selections are split so each email opens; send each one.",
+              left > 0
+                ? `${left} selected order${left === 1 ? " shares" : "s share"} an address with another or ${left === 1 ? "has" : "have"} no usable email.`
+                : "",
+            ]
+              .filter(Boolean)
+              .join(" ")
       }
-      actions={<ModalActions confirmLabel="Close" onConfirm={onClose} />}
+      actions={
+        only ? (
+          // Primary on the right, and on top once stacked.
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            {only.copy}
+            {only.open}
+          </div>
+        ) : undefined
+      }
     >
       {!groups.length ? (
         <p className="text-sm text-black/70 dark:text-white/70">
           None of the selected orders has an email address that can be used.
         </p>
       ) : (
-        <ul className="space-y-4">
-          {groups.map((addresses, index) => {
-            const mail =
-              addresses.length === 1 ? { to: addresses } : { bcc: addresses };
-            const label =
-              groups.length > 1
-                ? `Email ${index + 1} of ${groups.length}`
-                : "Email";
-            return (
-              <li key={addresses[0]}>
-                <section
-                  aria-label={label}
-                  className="space-y-3 rounded-2xl border border-black/10 p-4 dark:border-white/10"
-                >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-semibold">{label}</p>
-                    <Pill variant="neutral" size="sm">
-                      {addresses.length}{" "}
-                      {addresses.length === 1 ? "buyer" : "buyers"}
-                    </Pill>
-                  </div>
-                  <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                    <Button.Link
-                      href={rydMailtoHref(mail)}
-                      size="xs"
-                      className="w-full sm:w-auto"
-                      leftIcon={<FiMail aria-hidden />}
-                      prefetch={false}
-                      newTab
+        !single && (
+          <ul className="space-y-4">
+            {groups.map((addresses, index) => {
+              const label = `Email ${index + 1} of ${groups.length}`;
+              const { copy, open } = actionsFor(addresses, false);
+              return (
+                <li key={addresses[0]}>
+                  <section
+                    aria-labelledby={`blank-email-${index}`}
+                    className="space-y-3 rounded-2xl border border-black/10 p-4 dark:border-white/10"
+                  >
+                    <Heading
+                      size="h3"
+                      variant="normal"
+                      bold
+                      id={`blank-email-${index}`}
+                      className="text-lg tracking-normal"
                     >
-                      Open email
-                    </Button.Link>
-                    <CopyButton value={addresses.join(", ")} label="Addresses">
-                      Copy addresses
-                    </CopyButton>
-                  </div>
-                </section>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      {groups.length > 0 && (
-        <p className="mt-4 text-xs text-black/70 dark:text-white/70">
-          Email didn&apos;t open? Copy the addresses into the Bcc field of your
-          mail app.
-          {left > 0 &&
-            ` ${left} selected order${left === 1 ? " shares" : "s share"} an address with another or ${left === 1 ? "has" : "have"} no usable email.`}
-        </p>
+                      {label}
+                    </Heading>
+                    <div className="flex flex-col gap-2 sm:flex-row [&>*]:flex-1">
+                      {open}
+                      {copy}
+                    </div>
+                  </section>
+                </li>
+              );
+            })}
+          </ul>
+        )
       )}
     </Modal>
   );
