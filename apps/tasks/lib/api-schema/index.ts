@@ -27,6 +27,7 @@ export {
   rydEmailsSchema,
   rydOrderIdsSchema,
   rydProductionSchema,
+  rydTrackingSchema,
   emptyObjectSchema,
 } from "./ryd";
 

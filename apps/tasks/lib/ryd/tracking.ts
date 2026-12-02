@@ -16,6 +16,9 @@ export type RydTracking = {
   shippedOn: string | null;
 };
 
+/** One order's label, as saved through `ryd_set_tracking`. */
+export type RydTrackingEntry = RydTracking & { orderId: string };
+
 export const RYD_CARRIER_LABELS: Record<RydCarrier, string> = {
   ups: "UPS",
   usps: "USPS",

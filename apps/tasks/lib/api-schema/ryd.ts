@@ -26,6 +26,12 @@ import {
   RYD_CARD_LIMITS,
   type RydCard,
 } from "@/lib/ryd/card";
+import { RYD_TRACKING_LIMIT } from "@/lib/ryd/tracking-import";
+import {
+  RYD_CARRIERS,
+  type RydCarrier,
+  type RydTrackingEntry,
+} from "@/lib/ryd/tracking";
 
 /**
  * Every line of a card, each a string within its limit. Completeness is the
@@ -380,4 +386,56 @@ export function rydReminderSchema(value: unknown) {
     });
   }
   return { operationId: value.operationId, targets };
+}
+
+/**
+ * Labels to save, one per order. Shape is checked here; the carrier, number,
+ * and whether the order has gone to fulfillment are the database's call.
+ */
+export function rydTrackingSchema(
+  value: unknown,
+): { entries: RydTrackingEntry[] } | null {
+  if (
+    !isJsonObject(value) ||
+    Object.keys(value).length !== 1 ||
+    !Array.isArray(value.entries) ||
+    !value.entries.length ||
+    value.entries.length > RYD_TRACKING_LIMIT
+  )
+    return null;
+  const entries: RydTrackingEntry[] = [];
+  const seen = new Set<string>();
+  for (const entry of value.entries) {
+    if (
+      !isJsonObject(entry) ||
+      Object.keys(entry).some(
+        (key) =>
+          !["orderId", "carrier", "number", "service", "shippedOn"].includes(
+            key,
+          ),
+      ) ||
+      typeof entry.orderId !== "string" ||
+      !entry.orderId.trim() ||
+      entry.orderId.length > 64 ||
+      seen.has(entry.orderId) ||
+      !(RYD_CARRIERS as readonly unknown[]).includes(entry.carrier) ||
+      typeof entry.number !== "string" ||
+      !/^[A-Z0-9]{8,40}$/.test(entry.number) ||
+      (entry.service != null &&
+        (typeof entry.service !== "string" || entry.service.length > 80)) ||
+      (entry.shippedOn != null &&
+        (typeof entry.shippedOn !== "string" ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(entry.shippedOn)))
+    )
+      return null;
+    seen.add(entry.orderId);
+    entries.push({
+      orderId: entry.orderId,
+      carrier: entry.carrier as RydCarrier,
+      number: entry.number,
+      service: (entry.service as string | null | undefined) ?? null,
+      shippedOn: (entry.shippedOn as string | null | undefined) ?? null,
+    });
+  }
+  return { entries };
 }
