@@ -14,6 +14,7 @@ import {
 import {
   AnimatedCollapse,
   Button,
+  Checkbox,
   DropdownSelect,
   IconButton,
   type DropdownSelectOption,
@@ -27,7 +28,6 @@ import { rydSubmissionFileIds } from "@/lib/ryd/submission-view";
 import { RydEmailLink } from "./RydEmailLink";
 import { RydResponseCards, RydSubmissionDetails } from "./RydSubmissionDetails";
 import { isRydContactEmail } from "@/lib/ryd/normalize";
-import { RydSelectCheckbox } from "./RydSelection";
 import { RydContactedChip } from "./RydStatusChip";
 import {
   EvidenceTile,
@@ -107,6 +107,7 @@ export function RydUnmatchedView({
     selected: ReadonlySet<string>;
     onToggle: (key: string) => void;
     disabled?: boolean;
+    selectAll: ReactNode;
   };
 }) {
   const [detailsKey, setDetailsKey] = useState<string | null>(null);
@@ -124,6 +125,7 @@ export function RydUnmatchedView({
       />
     ) : (
       <UnmatchedTable
+        selectAll={selection.selectAll}
         submitters={submitters}
         contacts={contacts}
         linkControl={linkControl}
@@ -135,6 +137,12 @@ export function RydUnmatchedView({
     );
   return (
     <div className="space-y-6">
+      {layout === "cards" && submitters.length > 0 && (
+        <label className="flex items-center gap-3 text-sm font-semibold">
+          {selection.selectAll}
+          Select all
+        </label>
+      )}
       {submitters.length > 0 && (
         <div inert={selection.disabled || undefined}>{results}</div>
       )}
@@ -225,11 +233,12 @@ export function RydUnmatchedView({
       submitter.submissions.find((s) => s.legalName)?.legalName ||
       submitter.email;
     return (
-      <RydSelectCheckbox
-        label={`Select ${name}`}
+      <Checkbox
+        className="align-middle"
+        aria-label={`Select ${name}`}
         checked={selection.selected.has(submitter.key)}
         disabled={selection.disabled || !isRydContactEmail(submitter.email)}
-        onToggle={() => selection.onToggle(submitter.key)}
+        onChange={() => selection.onToggle(submitter.key)}
       />
     );
   }
@@ -340,6 +349,7 @@ function UnmatchedCards({
 }
 
 function UnmatchedTable({
+  selectAll,
   submitters,
   contacts,
   linkControl,
@@ -347,7 +357,7 @@ function UnmatchedTable({
   contactControl,
   selectControl,
   detailControl,
-}: Controls) {
+}: Controls & { selectAll: ReactNode }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-black/10 dark:border-white/10">
       <div
@@ -368,9 +378,7 @@ function UnmatchedTable({
           </colgroup>
           <thead className={tableHeadClassName}>
             <tr>
-              <th className="py-3 pl-4">
-                <span className="sr-only">Selected</span>
-              </th>
+              <th className="py-3 pl-4">{selectAll}</th>
               <th className="px-4 py-3 font-semibold">Ryan</th>
               <th className="px-3 py-3 font-semibold">Sent</th>
               <th className="px-3 py-3 font-semibold">Evidence</th>

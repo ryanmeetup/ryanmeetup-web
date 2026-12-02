@@ -17,6 +17,8 @@ import {
   Pagination,
   PendingResults,
   SearchInput,
+  SelectAllCheckbox,
+  SelectionActions,
 } from "@ryanmeetup/ui";
 import {
   FiCheckCircle,
@@ -59,7 +61,6 @@ import { RydCancelDialog } from "./RydCancelDialog";
 import { RydOrderTable } from "./RydOrderTable";
 import { RydProductionDialog } from "./RydProductionDialog";
 import { RydProductionPanel } from "./RydProductionPanel";
-import { RydSelectionBar } from "./RydSelection";
 import { useRydSelectionActions } from "./useRydSelectionActions";
 
 const MOVED_TO: Partial<Record<RydProductionAction, RydFulfillmentStage>> = {
@@ -371,15 +372,16 @@ export function RydOrdersSection({
                 .catch(() => {})
                 .finally(() => setLoadingOlder(false));
             }}
-            onToggleAll={toggleAll}
+            onClearSelection={() => setSelected(new Set())}
           />
         )}
         {view === "queue" && !producing && sorted.length > 0 && (
-          <RydSelectionBar
+          <SelectionActions
             total={sorted.length}
             selectedCount={selectedOrders.length}
             disabled={searchPending || decisionPending}
-            onToggleAll={toggleAll}
+            scope="All filtered orders, across every page"
+            onClear={() => setSelected(new Set())}
           >
             {statusFilter !== "rejected" && emailSelectedButtons}
             {blankEmailButton}
@@ -404,19 +406,20 @@ export function RydOrdersSection({
                 {label}
               </Button>
             ))}
-          </RydSelectionBar>
+          </SelectionActions>
         )}
         {view === "follow-up" && sorted.length > 0 && (
-          <RydSelectionBar
+          <SelectionActions
             total={sorted.length}
             selectedCount={selectedOrders.length}
             disabled={searchPending}
-            onToggleAll={toggleAll}
+            scope="All filtered orders, across every page"
+            onClear={() => setSelected(new Set())}
           >
             {emailSelectedButtons}
             {blankEmailButton}
             {cancelSelectedButton}
-          </RydSelectionBar>
+          </SelectionActions>
         )}
         <PendingResults pending={searchPending} label="Loading orders">
           {filtered.length === 0 ? (
@@ -474,7 +477,19 @@ export function RydOrdersSection({
               selection={{
                 selected,
                 onToggle: toggle,
-                disabled: searchPending || moving !== null,
+                disabled: searchPending || decisionPending || moving !== null,
+                selectAll: (
+                  <SelectAllCheckbox
+                    total={sorted.length}
+                    selectedCount={selectedOrders.length}
+                    title="All filtered orders, across every page"
+                    disabled={
+                      searchPending || decisionPending || moving !== null
+                    }
+                    onToggleAll={toggleAll}
+                    className="align-middle"
+                  />
+                ),
               }}
               footer={
                 <Pagination

@@ -82,10 +82,16 @@ async function signIn(page: Page) {
   await expect(page.locator("[data-workspace-shell]")).toBeVisible();
 }
 
-async function expandBulkActions(page: Page) {
-  const toggle = page.getByRole("button", { name: /^Bulk actions/ });
-  if ((await toggle.getAttribute("aria-expanded")) === "false")
-    await toggle.click();
+async function expectNoSelection(page: Page) {
+  const actions = page.getByRole("region", {
+    name: "Selection actions",
+    exact: true,
+  });
+  await expect(actions).toBeVisible();
+  await expect(actions.getByRole("status")).toHaveText(/^0 of \d+ selected$/);
+  const buttons = await actions.getByRole("button").all();
+  expect(buttons.length).toBeGreaterThan(0);
+  for (const button of buttons) await expect(button).toBeDisabled();
 }
 
 test("keeps uploads available without an upload-day callout", async ({
@@ -578,7 +584,6 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await expect(
     page.getByRole("button", { name: "Ready to send 1", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
     .check();
@@ -611,7 +616,6 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await expect(
     page.getByRole("button", { name: "Resume fulfillment batch", exact: true }),
   ).toHaveCount(0);
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
     .check();
@@ -687,7 +691,6 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   });
   expect((await state(request)).snapshot).toBeNull();
   await page.goto("/ryd?status=verified&production=sent-to-fulfillment");
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
     .check();
@@ -710,7 +713,6 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
       .filter({ visible: true }),
   ).toBeVisible();
   expect((await state(request)).orders[0].production_started_at).not.toBeNull();
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
     .check();
@@ -777,7 +779,6 @@ test("ignores a previously saved email and generates fresh selected files withou
   });
   expect(moved.ok()).toBeTruthy();
   await page.goto("/ryd?status=verified&production=not-started");
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select Ryan New", exact: true })
     .check();
@@ -843,7 +844,6 @@ test("ignores a previously saved email and generates fresh selected files withou
   });
   expect(verified.ok()).toBeTruthy();
   await page.goto("/ryd?status=verified");
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select all 3", exact: true })
     .check();
@@ -904,7 +904,6 @@ test("generates a selected batch across pages while respecting the ready filter"
   ).toBeTruthy();
   await page.goto("/ryd?status=verified&pageSize=10");
   await expect(page.locator("table tbody tr")).toHaveCount(10);
-  await expandBulkActions(page);
   await expect(
     page.getByRole("button", { name: "Generate email & CSV (0)", exact: true }),
   ).toBeDisabled();
@@ -912,7 +911,7 @@ test("generates a selected batch across pages while respecting the ready filter"
     .getByRole("checkbox", { name: "Select all 12", exact: true })
     .check();
   await expect(
-    page.getByRole("checkbox", { name: "12 of 12 selected", exact: true }),
+    page.getByRole("checkbox", { name: "Select all 12", exact: true }),
   ).toBeChecked();
   const widths =
     testInfo.project.name === "chromium-mobile" ? [390] : [1024, 1280, 1536];
@@ -1010,7 +1009,6 @@ test("marks only the generated orders sent and safely retries an unconfirmed sav
   ).toBeTruthy();
   await verifyOrders(page, ["801", "802", "803"]);
   await page.goto("/ryd?status=verified");
-  await expandBulkActions(page);
   for (const name of ["Ryan First", "Ryan Second"])
     await page
       .getByRole("checkbox", { name: `Select ${name}`, exact: true })
@@ -1134,7 +1132,6 @@ test("generates the linked Ryan recipient and rerolls a fresh gift email", async
     ).ok(),
   ).toBeTruthy();
   await page.goto("/ryd?status=verified");
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select Brooke Ericson", exact: true })
     .check();
@@ -1258,11 +1255,21 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
     ).ok(),
   ).toBeTruthy();
   await page.goto("/ryd");
-  const bulk = page.getByRole("button", { name: /^Bulk actions/ });
-  await expect(bulk).toHaveAttribute("aria-expanded", "false");
+  const selectionActions = page.getByRole("region", {
+    name: "Selection actions",
+    exact: true,
+  });
+  const selectAll = page.getByRole("checkbox", {
+    name: "Select all 2",
+    exact: true,
+  });
+  await expectNoSelection(page);
+  await expect(page.getByRole("button", { name: /^Bulk actions/ })).toHaveCount(
+    0,
+  );
   await expect(
     page.getByRole("button", { name: "Email selected", exact: true }),
-  ).toHaveCount(0);
+  ).toBeDisabled();
   const compact = page.getByRole("list", { name: "Orders", exact: true });
   const table = page.getByRole("table", { name: "Orders", exact: true });
   for (const width of [360, 390, 640, 1024, 1280, 1536]) {
@@ -1287,10 +1294,12 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
     ).toBe(true);
     if (width < 1280) await expect(compact).toBeVisible();
     if (width === 1536) await expect(table).toBeVisible();
-    await bulk.evaluate((element) =>
-      element.scrollIntoView({ block: "center" }),
-    );
-    await expect(bulk).toHaveAttribute("aria-expanded", "false");
+    await expect(selectAll).toBeVisible();
+    await expectNoSelection(page);
+    if (width === 1536)
+      await expect(
+        table.getByRole("columnheader").first().getByRole("checkbox"),
+      ).toHaveAccessibleName("Select all 2");
     await page.screenshot({
       path: testInfo.outputPath(`ryd-orders-${width}.png`),
     });
@@ -1308,37 +1317,35 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
   await order
     .getByRole("checkbox", { name: `Select ${longName}`, exact: true })
     .check();
-  await expect(bulk).toContainText("1 selected");
-  await expect(bulk).toHaveAttribute("aria-expanded", "false");
-  await bulk.press("Enter");
-  await expect(bulk).toHaveAttribute("aria-expanded", "true");
-  const selectAll = page.getByRole("checkbox", {
-    name: "1 of 2 selected",
-    exact: true,
-  });
-  await expect(selectAll).toBeVisible();
+  await expect(selectionActions.getByRole("status")).toHaveText(
+    "1 of 2 selected",
+  );
   await expect(selectAll).toHaveJSProperty("indeterminate", true);
   await expect(
     page.getByRole("button", { name: "Email selected (1)", exact: true }),
   ).toBeEnabled();
-  await bulk.evaluate((element) => element.scrollIntoView({ block: "center" }));
-  await expect(
-    page.getByRole("button", { name: "Verify", exact: true }),
-  ).toBeInViewport();
-  await page.screenshot({ path: testInfo.outputPath("ryd-bulk-expanded.png") });
-  await bulk.click();
-  await expect(bulk).toHaveAttribute("aria-expanded", "false");
-  await expect(
-    page.getByRole("button", { name: "Email selected (1)", exact: true }),
-  ).toHaveCount(0);
+  await selectionActions.scrollIntoViewIfNeeded();
+  await page.screenshot({
+    path: testInfo.outputPath("ryd-selection-actions.png"),
+  });
+  await selectAll.focus();
+  await selectAll.press("Space");
+  await expect(selectAll).toBeChecked();
+  await expect(selectionActions.getByRole("status")).toHaveText(
+    "2 of 2 selected",
+  );
+  await selectAll.press("Space");
+  await expect(selectAll).not.toBeChecked();
+  await expectNoSelection(page);
   await expect(
     order.getByRole("checkbox", { name: `Select ${longName}`, exact: true }),
-  ).toBeChecked();
-  await bulk.press("Space");
-  await expect(selectAll).toBeVisible();
+  ).not.toBeChecked();
   await selectAll.check();
-  await expect(bulk).toContainText("2 selected");
-  await bulk.click();
+  await page
+    .getByRole("button", { name: "Clear selection", exact: true })
+    .click();
+  await expect(selectAll).not.toBeChecked();
+  await expectNoSelection(page);
   await page.getByRole("button", { name: "Sort orders", exact: false }).click();
   await page
     .getByRole("option", { name: "Z to A by surname", exact: true })
@@ -1349,7 +1356,7 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
     /Ryan Fixture/,
   ]);
   await page.reload();
-  await expect(bulk).toHaveAttribute("aria-expanded", "false");
+  await expectNoSelection(page);
   await expect(
     page.getByRole("button", { name: "Sort orders", exact: false }),
   ).toContainText("Z to A by surname");
@@ -1375,6 +1382,61 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
       .getByRole("dialog", { name: "Email Courtney", exact: true })
       .getByRole("heading", { name: "Email Courtney", exact: true }),
   ).toBeVisible();
+});
+
+test("keeps unmatched submission actions visible and enables them for selection in both layouts", async ({
+  page,
+  request,
+}, testInfo) => {
+  await reset(request);
+  await signIn(page);
+  await page.goto("/ryd?view=unmatched");
+  const selectionActions = page.getByRole("region", {
+    name: "Selection actions",
+    exact: true,
+  });
+  const selectAll = page.getByRole("checkbox", {
+    name: "Select all 1",
+    exact: true,
+  });
+  await expectNoSelection(page);
+  await selectAll.check();
+  await expect(
+    selectionActions.getByRole("button", {
+      name: "Email selected",
+      exact: true,
+    }),
+  ).toBeEnabled();
+  await expect(selectionActions.getByRole("status")).toHaveText(
+    "1 of 1 selected",
+  );
+  await page.getByRole("button", { name: "Table", exact: true }).click();
+  const table = page.getByRole("table", {
+    name: "Unmatched submissions",
+    exact: true,
+  });
+  await expect(
+    table.getByRole("columnheader").first().getByRole("checkbox"),
+  ).toBeChecked();
+  await selectAll.uncheck();
+  await expectNoSelection(page);
+  await selectAll.check();
+  await expect(
+    selectionActions.getByRole("button", {
+      name: "Mark contacted",
+      exact: true,
+    }),
+  ).toBeEnabled();
+  await page.screenshot({
+    path: testInfo.outputPath("unmatched-table-selection.png"),
+  });
+  await page.getByRole("button", { name: "Cards", exact: true }).click();
+  await expect(selectAll).toBeChecked();
+  await page
+    .getByRole("button", { name: "Clear selection", exact: true })
+    .click();
+  await expectNoSelection(page);
+  await expect(selectAll).not.toBeChecked();
 });
 
 test("sorts the production column by stage and sent date", async ({
@@ -1594,7 +1656,6 @@ test("decides selected orders together after confirming missing evidence", async
   await expect(
     page.getByText("Card unfinished").filter({ visible: true }),
   ).toHaveCount(1);
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select all 3", exact: true })
     .check();
@@ -1668,7 +1729,6 @@ test("keeps stale bulk reviews selected while saving the remaining orders", asyn
     ).ok(),
   ).toBeTruthy();
   await page.goto("/ryd");
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select all 2", exact: true })
     .check();
@@ -1786,7 +1846,6 @@ test("cancels selected orders after drafting fulfillment's refund request and th
     ).ok(),
   ).toBeTruthy();
   await page.goto("/ryd");
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select all 2", exact: true })
     .check();
@@ -1878,7 +1937,6 @@ test("emails every selected pending buyer in one Bcc draft and marks them contac
   await upload.getByRole("button", { name: "Upload", exact: true }).click();
   await expect(upload).toHaveCount(0);
   await page.goto("/ryd?status=pending");
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select all 2", exact: true })
     .check();
@@ -2156,7 +2214,6 @@ test("a partner downloads selected cards without moving them", async ({
   ).toHaveCount(0);
   await page.goto("/ryd?status=verified");
   await expect(cardWarning).toHaveCount(0);
-  await expandBulkActions(page);
   await page
     .getByRole("checkbox", { name: "Select Jamie Perez", exact: true })
     .check();

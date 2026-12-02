@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Tooltip, toast } from "@ryanmeetup/ui";
+import { Button, SelectionActions, Tooltip, toast } from "@ryanmeetup/ui";
 import {
   FiCheckSquare,
   FiCornerUpLeft,
@@ -19,7 +19,6 @@ import { RYD_FULFILLMENT_LIMIT } from "@/lib/ryd/fulfillment";
 import type { RydQueue, RydQueueOrder } from "@/lib/ryd/queue-types";
 import { RydBlankEmailButton } from "./RydBlankEmailDialog";
 import { RydFulfillmentGuide } from "./RydFulfillmentFilters";
-import { RydSelectionBar } from "./RydSelection";
 import type { RydSelectionActions } from "./useRydSelectionActions";
 
 /** The Verified view's handoff tools: stage guidance, card CSVs, and moves. */
@@ -32,7 +31,7 @@ export function RydProductionPanel({
   disabled,
   loadingOlder,
   onShowOlder,
-  onToggleAll,
+  onClearSelection,
 }: {
   queue: RydQueue;
   stage: RydFulfillmentStage | null;
@@ -44,7 +43,7 @@ export function RydProductionPanel({
   disabled: boolean;
   loadingOlder: boolean;
   onShowOlder: () => void;
-  onToggleAll: () => void;
+  onClearSelection: () => void;
 }) {
   const { moving, moveSelected, selectedReady } = actions;
   const busy = disabled || moving !== null;
@@ -78,11 +77,12 @@ export function RydProductionPanel({
         onShowOlder={onShowOlder}
       />
       {listed.length > 0 && (
-        <RydSelectionBar
+        <SelectionActions
           total={listed.length}
           selectedCount={selectedOrders.length}
           disabled={busy}
-          onToggleAll={onToggleAll}
+          scope="All filtered orders, across every page"
+          onClear={onClearSelection}
         >
           {shows("ready-to-send", "sent-to-fulfillment") && (
             // A disabled button gets no hover, so the wrapper carries the tooltip.
@@ -199,7 +199,7 @@ export function RydProductionPanel({
               Move back
             </Button>
           )}
-        </RydSelectionBar>
+        </SelectionActions>
       )}
     </div>
   );

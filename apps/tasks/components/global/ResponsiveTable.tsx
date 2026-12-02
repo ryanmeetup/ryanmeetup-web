@@ -11,6 +11,8 @@ export type ResponsiveTableColumn = {
   width?: string;
   /** Keep the header for screen readers only, as for an actions column. */
   hideLabel?: boolean;
+  /** Custom header content, such as the selection column's select-all checkbox. */
+  header?: ReactNode;
   /** Makes the header a sort menu. Stacked rows hide headers, so offer the same choices elsewhere there. */
   sort?: {
     groups: SortChoice<string>[][];
@@ -45,17 +47,25 @@ export function ResponsiveTable({
   children,
   layout = "fixed",
   className = "",
+  stackedSelection,
 }: {
   caption: string;
   columns: ResponsiveTableColumn[];
   children: ReactNode;
   layout?: "fixed" | "auto";
   className?: string;
+  /** Select all stays visible when column headers give way to stacked rows. */
+  stackedSelection?: ReactNode;
 }) {
   return (
     <div
       className={`overflow-hidden rounded-xl border border-black/10 dark:border-white/10 ${className}`}
     >
+      {stackedSelection && (
+        <div className="border-b border-black/10 p-4 @min-[54rem]:hidden dark:border-white/10">
+          {stackedSelection}
+        </div>
+      )}
       <table
         className={`${wide.table} ${layout === "fixed" ? wide.fixed : ""}`}
       >
@@ -84,11 +94,12 @@ export function ResponsiveTable({
                   scope="col"
                   className="px-3 py-3 font-semibold first:pl-4 last:pr-4"
                 >
-                  {column.hideLabel ? (
-                    <span className="sr-only">{column.label}</span>
-                  ) : (
-                    column.label
-                  )}
+                  {column.header ??
+                    (column.hideLabel ? (
+                      <span className="sr-only">{column.label}</span>
+                    ) : (
+                      column.label
+                    ))}
                 </th>
               ),
             )}

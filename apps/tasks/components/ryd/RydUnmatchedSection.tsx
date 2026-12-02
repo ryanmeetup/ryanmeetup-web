@@ -20,6 +20,8 @@ import {
   Pagination,
   PendingResults,
   SearchInput,
+  SelectAllCheckbox,
+  SelectionActions,
   toast,
 } from "@ryanmeetup/ui";
 import {
@@ -61,7 +63,6 @@ import {
   rydUnmatchedFilename,
 } from "@/lib/ryd/unmatched-export";
 import { RydContactDialog } from "./RydContactDialog";
-import { RydSelectionBar } from "./RydSelection";
 import { RYD_STATUS_ICONS, RYD_STATUS_TEXT } from "./RydStatusChip";
 import { RydUnmatchedLayoutToggle, RydUnmatchedView } from "./RydUnmatchedView";
 
@@ -358,18 +359,12 @@ export function RydUnmatchedSection({
           )}
         </div>
         {selectable.length > 0 && (
-          <RydSelectionBar
+          <SelectionActions
             total={selectable.length}
             scope="All contactable people matching this search, across pages"
             selectedCount={selectedSubmitters.length}
             disabled={busy}
-            onToggleAll={() =>
-              setSelected(
-                selectedSubmitters.length === selectable.length
-                  ? new Set()
-                  : new Set(selectable.map((s) => s.key)),
-              )
-            }
+            onClear={() => setSelected(new Set())}
           >
             <Button
               type="button"
@@ -396,7 +391,7 @@ export function RydUnmatchedSection({
             >
               Mark contacted
             </Button>
-          </RydSelectionBar>
+          </SelectionActions>
         )}
         <PendingResults
           pending={searchPending}
@@ -454,7 +449,27 @@ export function RydUnmatchedSection({
             contacting={contacting}
             onLink={link}
             onMarkContacted={(email) => markContacted([email])}
-            selection={{ selected, onToggle: toggle, disabled: busy }}
+            selection={{
+              selected,
+              onToggle: toggle,
+              disabled: busy,
+              selectAll: (
+                <SelectAllCheckbox
+                  total={selectable.length}
+                  selectedCount={selectedSubmitters.length}
+                  title="All contactable people matching this search, across pages"
+                  disabled={busy}
+                  onToggleAll={() =>
+                    setSelected(
+                      selectedSubmitters.length === selectable.length
+                        ? new Set()
+                        : new Set(selectable.map((s) => s.key)),
+                    )
+                  }
+                  className="align-middle"
+                />
+              ),
+            }}
             onRemove={setRemoving}
             onRestore={(submission) => setDismissed(submission, true)}
           />

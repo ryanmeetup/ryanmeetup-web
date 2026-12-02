@@ -189,6 +189,15 @@ uses, set in /admin/usage).
    before cards existed have no saved card; open and save one before
    they can be printed.
 
+   Select all is in the table's top-left header, or beside sorting above stacked
+   orders. Actions and the selected count stay visible, with buttons disabled
+   until eligible rows are selected. The header checkbox shows a mixed state for
+   a partial selection; Clear selection resets the count and disables the
+   actions again. Select all still includes every
+   order matching the current filters across pages. Unmatched submissions use
+   the same interaction, with Select all above the cards or in the table header,
+   and only contactable people included.
+
    Bulk decisions save in groups of up to 100 orders within a 512 KiB request.
    Suggested responses share one fresh Google Form read per group. Each group
    commits its accepted decisions and audit events together; stale orders,

@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { SelectAllCheckbox } from "@ryanmeetup/ui";
 import { groupSubmissions, type RydSubmission } from "@/lib/ryd/matching";
 import { derivePagination } from "@ryanmeetup/utils";
 import {
@@ -109,7 +110,15 @@ describe("RY-D submission views", () => {
         onRemove: () => {},
         onRestore: () => {},
         onMarkContacted: () => {},
-        selection: { selected: new Set<string>(), onToggle: () => {} },
+        selection: {
+          selected: new Set<string>(),
+          onToggle: () => {},
+          selectAll: createElement(SelectAllCheckbox, {
+            total: 1,
+            selectedCount: 0,
+            onToggleAll: () => {},
+          }),
+        },
       }),
     );
     expect(markup.match(/<img /g)).toHaveLength(4);

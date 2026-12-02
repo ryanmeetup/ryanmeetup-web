@@ -4,6 +4,7 @@ import type { SortChoice } from "@/components/global";
 import { FiAlertTriangle, FiCalendar, FiMail } from "react-icons/fi";
 import {
   Button,
+  Checkbox,
   CopyText,
   DropdownSelect,
   MetaLabel,
@@ -29,7 +30,6 @@ import {
   RydStatusChip,
 } from "./RydStatusChip";
 import { RydEmailLink } from "./RydEmailLink";
-import { RydSelectCheckbox } from "./RydSelection";
 
 /** Each column's choices, in groups the menu separates. */
 const SORT_CHOICES: Record<
@@ -110,6 +110,7 @@ export function RydOrderTable({
     selected: ReadonlySet<string>;
     onToggle: (orderId: string) => void;
     disabled?: boolean;
+    selectAll: ReactNode;
   };
   production?: boolean;
   /** Sits under the table, inside its border, without scrolling sideways. */
@@ -258,11 +259,12 @@ export function RydOrderTable({
   return (
     <div className="@container overflow-hidden rounded-2xl border border-black/10 dark:border-white/10">
       <div className="@5xl:hidden">
-        <div className="border-b border-black/10 p-4 dark:border-white/10">
+        <div className="flex items-center gap-3 border-b border-black/10 p-4 dark:border-white/10">
+          {selection?.selectAll}
           <DropdownSelect
             variant="compact"
             label="Sort orders"
-            className="w-full max-w-full justify-start"
+            className="min-w-0 flex-1 justify-start"
             value={rydSortValue(sort)}
             onChange={(value) => onSort(rydSortParam(value))}
             options={[{ value: "", label: "Queue order" }, ...sortOptions]}
@@ -281,11 +283,12 @@ export function RydOrderTable({
                 <div className="flex items-start gap-3">
                   {selection && (
                     <div className="flex min-h-6 shrink-0 items-center">
-                      <RydSelectCheckbox
-                        label={`Select ${name || order.displayEmail}`}
+                      <Checkbox
+                        className="align-middle"
+                        aria-label={`Select ${name || order.displayEmail}`}
                         checked={selection.selected.has(order.orderId)}
                         disabled={selection.disabled}
-                        onToggle={() => selection.onToggle(order.orderId)}
+                        onChange={() => selection.onToggle(order.orderId)}
                       />
                     </div>
                   )}
@@ -340,9 +343,7 @@ export function RydOrderTable({
           <thead className={tableHeadClassName}>
             <tr>
               {selection && (
-                <th className="py-3 pl-4">
-                  <span className="sr-only">Selected</span>
-                </th>
+                <th className="py-3 pl-4">{selection.selectAll}</th>
               )}
               <SortHeader
                 groups={SORT_CHOICES.name}
@@ -395,11 +396,12 @@ export function RydOrderTable({
                 >
                   {selection && (
                     <td className="py-2.5 pl-4">
-                      <RydSelectCheckbox
-                        label={`Select ${name || order.displayEmail}`}
+                      <Checkbox
+                        className="align-middle"
+                        aria-label={`Select ${name || order.displayEmail}`}
                         checked={selection.selected.has(order.orderId)}
                         disabled={selection.disabled}
-                        onToggle={() => selection.onToggle(order.orderId)}
+                        onChange={() => selection.onToggle(order.orderId)}
                       />
                     </td>
                   )}
