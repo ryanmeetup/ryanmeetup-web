@@ -89,17 +89,28 @@ export function RydSendDialog({
       title="Fulfillment email & CSV"
       description="Download the CSV, attach it to the email, and send it from your email app. After sending, mark all included orders as sent to fulfillment below."
       actions={
-        <Button
-          onClick={() => void markSent()}
-          disabled={loading || !preview || operation.total === 0}
-          loading={operation.pending}
-          loadingText="Saving orders..."
-          className="w-full sm:w-auto"
-        >
-          {operation.error
-            ? "Retry remaining orders"
-            : "Mark all sent to fulfillment"}
-        </Button>
+        <>
+          <Button
+            type="button"
+            variant="secondary"
+            className="w-full sm:w-auto"
+            disabled={operation.pending}
+            onClick={onClose}
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={() => void markSent()}
+            disabled={loading || !preview || operation.total === 0}
+            loading={operation.pending}
+            loadingText="Saving orders..."
+            className="w-full sm:w-auto"
+          >
+            {operation.error
+              ? "Retry remaining orders"
+              : "Mark all sent to fulfillment"}
+          </Button>
+        </>
       }
     >
       {loading && (

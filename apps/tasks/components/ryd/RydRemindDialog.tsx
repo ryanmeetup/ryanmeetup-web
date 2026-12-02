@@ -128,9 +128,19 @@ export function RydRemindDialog({
             pending={pending !== null}
             pendingLabel="Recording..."
             onConfirm={() => confirm(groups)}
-            onCancel={draft ? undefined : onClose}
+            onCancel={onClose}
           />
-        ) : undefined
+        ) : (
+          <Button
+            type="button"
+            variant="secondary"
+            className="w-full sm:w-auto"
+            disabled={pending !== null}
+            onClick={onClose}
+          >
+            Cancel
+          </Button>
+        )
       }
     >
       {!draft && groups.length > 0 && (

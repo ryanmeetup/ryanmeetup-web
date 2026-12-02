@@ -53,6 +53,7 @@ export function RydCancelDialog({
       closable={!pending}
       actions={
         <ModalActions
+          onCancel={onClose}
           confirmLabel={`Mark ${count} ${plural} cancelled`}
           confirmIcon={<FiX aria-hidden />}
           onConfirm={confirm}
