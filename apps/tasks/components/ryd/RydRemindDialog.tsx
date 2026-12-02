@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   Button,
   ErrorCallout,
+  Heading,
   Modal,
   ModalActions,
   toast,
@@ -134,14 +135,15 @@ export function RydRemindDialog({
                 aria-labelledby={`${group.key}-name`}
                 className="space-y-3 rounded-2xl border border-black/10 p-4 dark:border-white/10"
               >
-                <div>
-                  <h3 id={`${group.key}-name`} className="font-semibold">
-                    {name}
-                  </h3>
-                  <p className="text-sm text-black/70 dark:text-white/70">
-                    {group.label}
-                  </p>
-                </div>
+                <Heading
+                  size="h3"
+                  variant="normal"
+                  bold
+                  id={`${group.key}-name`}
+                  className="text-lg tracking-normal"
+                >
+                  {name}
+                </Heading>
                 {draft && (
                   <div className="rounded-xl border border-black/10 bg-black/[0.02] p-3 text-sm dark:border-white/10 dark:bg-white/[0.03]">
                     <p className="font-semibold">{group.draft.subject}</p>
@@ -152,12 +154,11 @@ export function RydRemindDialog({
                 )}
                 {/* Copying is the fallback when no mail app takes the link, or
                     a long Bcc list outgrows what one accepts. */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row [&>*]:flex-1">
                   {draft && (
                     <Button.Link
                       href={rydMailtoHref({ ...mail, ...group.draft })}
                       size="xs"
-                      className="w-full sm:w-auto"
                       leftIcon={<FiMail aria-hidden />}
                       prefetch={false}
                       newTab

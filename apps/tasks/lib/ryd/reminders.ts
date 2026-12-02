@@ -80,8 +80,8 @@ export function rydReminderGroups(orders: RydQueueOrder[]): RydReminderGroup[] {
       groups.push({
         key: `${hasSubmission ? "more" : "verify"}:${index}`,
         label: hasSubmission
-          ? "To buyers who sent something but need to send more"
-          : "To buyers who haven't sent anything yet",
+          ? "Sent something, needs more"
+          : "Nothing sent yet",
         targets: rows.map((order) => ({
           orderId: order.orderId,
           email: normalizeEmail(order.email),
