@@ -17,6 +17,7 @@ for (const file of [
   "ryd-cards.sql",
   "ryd-bulk-reviews.sql",
   "ryd-card-batches.sql",
+  "ryd-tracking.sql",
 ]) {
   const tap = spawnSync(
     "supabase",
