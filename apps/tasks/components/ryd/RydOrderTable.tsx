@@ -305,35 +305,42 @@ export function RydOrderTable({
                       />
                     </div>
                   )}
-                  <div className="min-w-0 flex-1">{identity}</div>
-                </div>
-                <dl
-                  className={`space-y-3 @2xl:grid @2xl:gap-4 @2xl:space-y-0 ${production ? "@2xl:grid-cols-2" : "@2xl:grid-cols-3"}`}
-                >
-                  {[
-                    { label: "Status", content: status },
-                    { label: "Form", content: form },
-                    { label: "Order", content: details },
-                    ...(production
-                      ? [
-                          {
-                            label: "Progress",
-                            content: <RydProgress order={order} />,
-                          },
-                        ]
-                      : []),
-                  ].map(({ label, content }) => (
-                    <div
-                      key={label}
-                      className="grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-3"
+                  {/* Details share the name's column so they line up under it. */}
+                  <div className="min-w-0 flex-1 space-y-3">
+                    {identity}
+                    <dl
+                      className={`space-y-3 @2xl:grid @2xl:gap-4 @2xl:space-y-0 ${production ? "@2xl:grid-cols-2" : "@2xl:grid-cols-3"}`}
                     >
-                      <MetaLabel as="dt" className="pt-0.5">
-                        {label}
-                      </MetaLabel>
-                      <dd className="min-w-0">{content}</dd>
-                    </div>
-                  ))}
-                </dl>
+                      {[
+                        { label: "Status", content: status },
+                        { label: "Form", content: form },
+                        { label: "Order", content: details },
+                        ...(production
+                          ? [
+                              {
+                                label: "Progress",
+                                content: <RydProgress order={order} />,
+                              },
+                            ]
+                          : []),
+                      ].map(({ label, content }) => (
+                        <div
+                          key={label}
+                          className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-2"
+                        >
+                          <MetaLabel
+                            as="dt"
+                            size="2xs"
+                            className="flex min-h-6 items-center"
+                          >
+                            {label}
+                          </MetaLabel>
+                          <dd className="min-w-0">{content}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </div>
                 {actions}
               </li>
             ),
