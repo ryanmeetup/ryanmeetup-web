@@ -317,7 +317,7 @@ const DropdownSelect = ({
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={handleInputKeyDown}
                 placeholder={searchPlaceholder}
-                className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-black/70 dark:placeholder:text-white/70"
+                className="min-w-0 flex-1 bg-transparent text-sm text-ellipsis outline-none placeholder:text-black/70 dark:placeholder:text-white/70"
               />
             </div>
           </div>

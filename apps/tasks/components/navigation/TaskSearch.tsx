@@ -259,7 +259,7 @@ export function TaskSearch({
             ? "Search by title, ID, or project..."
             : "Search by title or ID..."
         }
-        className={`h-8 w-full rounded-lg border border-black/20 bg-white pl-8 text-sm outline-none placeholder:text-black/70 focus:border-black/40 focus:ring-2 focus:ring-black/20 sm:h-10 sm:pr-20 sm:pl-10 dark:border-white/20 dark:bg-white/10 dark:placeholder:text-white/70 dark:focus:border-white/50 dark:focus:ring-white/20 [&::-webkit-search-cancel-button]:appearance-none ${isPending ? "pr-16" : query ? "pr-12" : "pr-3"}`}
+        className={`h-8 w-full rounded-lg border border-black/20 bg-white pl-8 text-sm text-ellipsis outline-none placeholder:text-black/70 focus:border-black/40 focus:ring-2 focus:ring-black/20 sm:h-10 sm:pr-20 sm:pl-10 dark:border-white/20 dark:bg-white/10 dark:placeholder:text-white/70 dark:focus:border-white/50 dark:focus:ring-white/20 [&::-webkit-search-cancel-button]:appearance-none ${isPending ? "pr-16" : query ? "pr-12" : "pr-3"}`}
       />
       {query && (
         <button

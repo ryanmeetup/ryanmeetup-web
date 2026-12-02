@@ -174,7 +174,7 @@ export function TagInput({
           placeholder={value.length === 0 ? placeholder : "Add another…"}
           disabled={disabled || atLimit}
           maxLength={maxTagLength}
-          className="min-w-36 flex-1 bg-transparent px-1 py-1 text-sm text-black outline-none placeholder:text-black/70 disabled:cursor-not-allowed disabled:opacity-60 dark:text-white dark:placeholder:text-white/70"
+          className="min-w-36 flex-1 bg-transparent px-1 py-1 text-sm text-ellipsis text-black outline-none placeholder:text-black/70 disabled:cursor-not-allowed disabled:opacity-60 dark:text-white dark:placeholder:text-white/70"
         />
       </div>
       <p className="text-xs text-black/70 dark:text-white/70">
