@@ -143,7 +143,7 @@ export function TagInput({
       <label className={getFieldLabelClasses()} htmlFor={inputId}>
         <span>{label}</span>
       </label>
-      <div className="flex min-h-11 flex-wrap items-center gap-2 rounded-lg border border-black/20 bg-white px-3 py-2 shadow-sm transition focus-within:ring-2 focus-within:ring-black/30 dark:border-white/20 dark:bg-white/10 dark:focus-within:ring-white/30">
+      <div className="flex min-h-8 flex-wrap items-center gap-2 rounded-lg border border-black/20 bg-white px-3 py-0.5 shadow-sm transition focus-within:ring-2 focus-within:ring-black/30 sm:min-h-10 dark:border-white/20 dark:bg-white/10 dark:focus-within:ring-white/30">
         <DndContext
           id={dndId}
           sensors={sensors}
@@ -174,7 +174,7 @@ export function TagInput({
           placeholder={value.length === 0 ? placeholder : "Add another…"}
           disabled={disabled || atLimit}
           maxLength={maxTagLength}
-          className="min-w-36 flex-1 bg-transparent px-1 py-1 text-sm text-ellipsis text-black outline-none placeholder:text-black/70 disabled:cursor-not-allowed disabled:opacity-60 dark:text-white dark:placeholder:text-white/70"
+          className="min-w-36 flex-1 bg-transparent px-1 py-0.5 text-sm text-ellipsis text-black outline-none placeholder:text-black/70 disabled:cursor-not-allowed disabled:opacity-60 dark:text-white dark:placeholder:text-white/70"
         />
       </div>
       <p className="text-xs text-black/70 dark:text-white/70">

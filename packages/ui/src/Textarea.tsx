@@ -44,8 +44,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         <textarea
           className={
             resizable
-              ? fieldControlBaseClasses
-              : `${fieldControlBaseClasses} resize-none`
+              ? `${fieldControlBaseClasses} py-2.5`
+              : `${fieldControlBaseClasses} resize-none py-2.5`
           }
           id={id}
           name={name}

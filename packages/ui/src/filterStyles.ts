@@ -14,6 +14,6 @@ const getFilterControlClasses = (active = false) =>
  * Pair with getFilterControlClasses; the label stays in sentence case.
  */
 const stackedFilterControlClasses =
-  "!grid grid-cols-[7rem_minmax(0,1fr)_auto] justify-stretch gap-3 px-3 py-2.5 text-left lg:!inline-flex lg:w-auto lg:justify-center lg:gap-2 lg:px-3 lg:py-1.5";
+  "!grid grid-cols-[7rem_minmax(0,1fr)_auto] justify-stretch gap-3 min-h-8 px-3 py-1 text-left sm:min-h-10 lg:!inline-flex lg:min-h-0 lg:w-auto lg:justify-center lg:gap-2 lg:px-3 lg:py-1.5";
 
 export { getFilterControlClasses, stackedFilterControlClasses };
