@@ -26,7 +26,7 @@ export {
 export { InstanceWordmark } from "./InstanceWordmark";
 export { ManagementCard, ManagementCardTitle } from "./ManagementCard";
 export type { ManagementCardAction } from "./ManagementCard";
-export { MetricLinkCard } from "./MetricLinkCard";
+export { MetricLinkCard, type MetricBreakdownItem } from "./MetricLinkCard";
 export { PageHeader } from "./PageHeader";
 export { OwnerSummary, PeopleStack, type StackPerson } from "./PeopleStack";
 export { ResourceOwnerSelect } from "./ResourceOwnerSelect";

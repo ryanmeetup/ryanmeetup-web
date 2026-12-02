@@ -20,6 +20,15 @@ export const RYD_FULFILLMENT_LABELS: Record<RydFulfillmentStage, string> = {
   done: "Done",
 };
 
+/** For narrow places, such as the Verified card's breakdown on a phone. */
+export const RYD_FULFILLMENT_SHORT_LABELS: Record<RydFulfillmentStage, string> =
+  {
+    "ready-to-send": "Ready",
+    "sent-to-fulfillment": "Sent",
+    "in-production": "In production",
+    done: "Done",
+  };
+
 export function rydFulfillmentStage(
   order: Pick<
     RydQueueOrder,

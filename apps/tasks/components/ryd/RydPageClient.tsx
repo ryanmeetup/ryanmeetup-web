@@ -25,6 +25,7 @@ import {
   CountBadge,
   MetricLinkCard,
   WorkspacePageShell,
+  type MetricBreakdownItem,
 } from "@/components/global";
 import { errorMessage } from "@/lib/presentation";
 import { RYD_STATUS_LABELS, type RydOrderStatus } from "@/lib/ryd/orders";
@@ -46,6 +47,9 @@ import {
   type RydView,
 } from "@/lib/ryd/queue-view";
 import {
+  RYD_FULFILLMENT_LABELS,
+  RYD_FULFILLMENT_SHORT_LABELS,
+  RYD_FULFILLMENT_STAGES,
   rydFulfillmentCounts,
   rydFulfillmentParam,
 } from "@/lib/ryd/fulfillment-view";
@@ -55,7 +59,11 @@ import { RydTrackingDialog } from "./RydTrackingDialog";
 import { RydFulfillmentFilters } from "./RydFulfillmentFilters";
 import { RydOrderDialog } from "./RydOrderDialog";
 import { RydOrdersSection } from "./RydOrdersSection";
-import { RYD_STATUS_ICONS, RYD_STATUS_TONES } from "./RydStatusChip";
+import {
+  RYD_FULFILLMENT_ICONS,
+  RYD_STATUS_ICONS,
+  RYD_STATUS_TONES,
+} from "./RydStatusChip";
 import { RydUnmatchedSection } from "./RydUnmatchedSection";
 import { useRydQueueController } from "./useRydQueueController";
 
@@ -178,6 +186,33 @@ export function RydPageClient({
   ).length;
   const followUp = useMemo(() => followUpOrders(queue), [queue]);
   const unmatched = useMemo(() => unmatchedSubmitters(queue), [queue]);
+  const stageCounts = useMemo(
+    () => rydFulfillmentCounts(queue.orders),
+    [queue.orders],
+  );
+  // The same numbers as each card's sub-view chips, so the two always agree.
+  const breakdowns: Partial<Record<RydOrderStatus, MetricBreakdownItem[]>> = {
+    pending: (["follow-up", "unmatched"] as const).map((key) => {
+      const Icon = VIEW_ICONS[key];
+      return {
+        key,
+        label: VIEW_LABELS[key],
+        shortLabel: key === "unmatched" ? "Unmatched" : undefined,
+        icon: <Icon className="h-3 w-3" />,
+        value: key === "follow-up" ? followUp.length : unmatched.length,
+      };
+    }),
+    verified: RYD_FULFILLMENT_STAGES.map((stage) => {
+      const Icon = RYD_FULFILLMENT_ICONS[stage];
+      return {
+        key: stage,
+        label: RYD_FULFILLMENT_LABELS[stage],
+        shortLabel: RYD_FULFILLMENT_SHORT_LABELS[stage],
+        icon: <Icon className="h-3 w-3" />,
+        value: stageCounts[stage],
+      };
+    }),
+  };
   const openOrder = queue.orders.find((order) => order.orderId === openOrderId);
 
   function applyChange(change: RydQueueChange) {
@@ -328,6 +363,7 @@ export function RydPageClient({
                     mobileLabel={card.mobileLabel}
                     tone={RYD_STATUS_TONES[card.status]}
                     value={counts[card.status]}
+                    breakdown={breakdowns[card.status]}
                     active={status === card.param}
                     onClick={() => filterByStatus(card.param)}
                   />
@@ -368,7 +404,7 @@ export function RydPageClient({
             {producing && (
               <RydFulfillmentFilters
                 stage={production}
-                counts={rydFulfillmentCounts(queue.orders)}
+                counts={stageCounts}
                 total={counts.verified}
                 onChange={(stage) => {
                   setProductionParam(stage ?? "all");

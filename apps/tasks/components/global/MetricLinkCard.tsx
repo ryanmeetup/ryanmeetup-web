@@ -14,6 +14,16 @@ const toneClasses = {
     "border-violet-400/70! bg-violet-50! dark:border-violet-300/55! dark:bg-violet-400/15!",
 };
 
+/** One read-only line under the value, such as a sub-view and its count. */
+export type MetricBreakdownItem = {
+  key: string;
+  label: string;
+  /** Shown below `md`, where three cards share a phone's width. */
+  shortLabel?: string;
+  icon?: ReactNode;
+  value: ReactNode;
+};
+
 const focusRing =
   "group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#f1f2ef] dark:focus-visible:ring-white/50 dark:focus-visible:ring-offset-[#101010]";
 
@@ -23,6 +33,7 @@ const focusRing =
  */
 export function MetricLinkCard({
   active = false,
+  breakdown,
   detail,
   href,
   icon,
@@ -33,6 +44,11 @@ export function MetricLinkCard({
   value,
 }: {
   active?: boolean;
+  /**
+   * What the value is made of. Spans, not a list, because the card may be a
+   * button; its text then reads as part of the button's name.
+   */
+  breakdown?: MetricBreakdownItem[];
   detail?: ReactNode;
   href?: string;
   icon: ReactNode;
@@ -77,6 +93,31 @@ export function MetricLinkCard({
       <p className="relative z-10 mt-4 font-cooper text-3xl leading-none sm:mt-5 sm:text-5xl">
         {value}
       </p>
+      {breakdown && breakdown.length > 0 && (
+        <span className="relative z-10 mt-3 block space-y-1 border-t border-black/10 pt-2 sm:mt-4 dark:border-white/10">
+          {breakdown.map((item) => (
+            <span
+              key={item.key}
+              className="flex items-center justify-between gap-2 text-2xs font-medium text-black/70 sm:text-xs dark:text-white/70"
+            >
+              <span className="flex min-w-0 items-center gap-1.5">
+                {item.icon && (
+                  <span aria-hidden className="hidden shrink-0 sm:inline">
+                    {item.icon}
+                  </span>
+                )}
+                <span className="truncate md:hidden">
+                  {item.shortLabel ?? item.label}
+                </span>
+                <span className="hidden truncate md:inline">{item.label}</span>
+              </span>
+              <span className="shrink-0 font-semibold text-black tabular-nums dark:text-white">
+                {item.value}
+              </span>
+            </span>
+          ))}
+        </span>
+      )}
       {detail && (
         <p className="mt-1 text-xs font-medium text-black/70 dark:text-white/70">
           {detail}
