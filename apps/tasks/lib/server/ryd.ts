@@ -7,7 +7,7 @@ import {
   type RydSettings,
   type RydSheetState,
 } from "@/lib/ryd/queue-types";
-import { groupSubmissions, type RydSubmission } from "@/lib/ryd/matching";
+import type { RydSubmission } from "@/lib/ryd/matching";
 import {
   rydUploadDueSince,
   rydUploadReminderFrom,
@@ -375,37 +375,27 @@ export async function loadRydQueue(
 }
 
 /**
- * Submitters with a form response nobody has handled yet: none of their
- * responses is linked to an order and none was set aside. A suggested match
- * still counts until someone confirms it. Null when the form cannot be read,
- * so the sidebar shows no badge rather than a misleading zero.
- *
- * Reads no orders, and shares the queue's brief Google form cache.
+ * The queue's Pending total, regardless of whether evidence has been matched.
+ * Read only order statuses so the badge does not depend on Google Forms.
  */
-export async function countUnhandledRydSubmitters(
+export async function countPendingRydOrders(
   admin: SupabaseClient,
-  options: RydGoogleReadOptions = {},
-): Promise<number | null> {
-  const [settings, integration, linksResult, dismissedKeys] = await Promise.all(
-    [
-      loadRydSettings(admin),
-      loadRydGoogleIntegration(),
-      readRydLinks(admin),
-      loadDismissedKeys(admin),
-    ],
+): Promise<number> {
+  const before = new Date(
+    Date.now() - RYD_DONE_WINDOW_DAYS * 86_400_000,
+  ).toISOString();
+  const result = await readRydRows((from, to) =>
+    admin
+      .from("ryd_orders")
+      .select("status")
+      .or("cleared_batch_id.is.null,status.eq.verified")
+      .or(`done_at.is.null,done_at.gte.${before}`)
+      .order("created_at", { ascending: false })
+      .order("order_id")
+      .range(from, to),
   );
-  if (linksResult.error) throw linksResult.error;
-  const { sheet, submissions } = await loadSheet(
-    integration,
-    settings,
-    options,
-  );
-  if (sheet.status !== "ok") return null;
-  const handled = new Set([
-    ...dismissedKeys,
-    ...linksResult.data.map((link) => link.submission_key),
-  ]);
-  return groupSubmissions(submissions).filter((submitter) =>
-    submitter.submissions.every((submission) => !handled.has(submission.key)),
+  if (result.error) throw result.error;
+  return result.data.filter(
+    (order) => rydOrderStatus(order.status) === "pending",
   ).length;
 }

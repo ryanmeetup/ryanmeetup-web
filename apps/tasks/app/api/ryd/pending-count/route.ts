@@ -1,19 +1,17 @@
 import { NextResponse } from "next/server";
-import { countUnhandledRydSubmitters, rydContext } from "@/lib/server/ryd";
+import { countPendingRydOrders, rydContext } from "@/lib/server/ryd";
 
 /**
- * The number on the sidebar's RY-D Verification entry: form submitters no
- * one has linked to an order or set aside. `null` when the form is not
- * connected or cannot be read. Same access as the queue, never cached.
+ * The number on the sidebar's RY-D Verification entry: all pending orders,
+ * including those without a form submission. Same access as the queue,
+ * never cached.
  */
-export async function GET(request?: Request) {
+export async function GET() {
   const context = await rydContext();
   if ("response" in context) return context.response;
   return NextResponse.json(
     {
-      pending: await countUnhandledRydSubmitters(context.admin, {
-        signal: request?.signal,
-      }),
+      pending: await countPendingRydOrders(context.admin),
     },
     { headers: { "cache-control": "no-store" } },
   );

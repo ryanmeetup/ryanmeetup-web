@@ -5,14 +5,14 @@ import { usePendingCount } from "./usePendingCount";
 const CHANGED_EVENT = "tasks:ryd-changed";
 
 /**
- * Tell the sidebar to re-count unhandled form responses after the RY-D queue
- * changes, so linking or setting one aside drops the badge immediately.
+ * Tell the sidebar to re-count pending orders after the RY-D queue changes,
+ * so imports and reviews update the badge immediately.
  */
 export function notifyRydChanged() {
   window.dispatchEvent(new Event(CHANGED_EVENT));
 }
 
-/** Form submitters nobody has linked to an order or set aside yet. */
+/** All pending orders, whether or not a form submission has been matched. */
 export function useRydPendingCount(enabled: boolean) {
   return usePendingCount("/api/ryd/pending-count", CHANGED_EVENT, enabled);
 }

@@ -15,11 +15,11 @@ Access setting, and every `/api/ryd` route answer as if they don't exist.
 Mutation routes check this switch and page access before reading the body, so
 even a malformed request returns 404 when RY-D is off.
 
-The sidebar entry carries a red badge counting form submitters with no response
-linked to an order or set aside, so a suggested match counts until someone
-confirms it. It reads `GET /api/ryd/pending-count`, which has the queue's access,
-reads no orders, and shares the queue's brief Google form cache. When the form
-is not connected or cannot be read, the count is `null` and no badge shows.
+The sidebar entry carries a red badge matching the queue's Pending total,
+including orders without a matched verification form. Unmatched form submissions
+do not add to the count. It reads `GET /api/ryd/pending-count`, which has the
+queue's access and reads only order statuses. The count remains available when
+Google Forms is disconnected or unavailable.
 
 ## Setting it up on an instance
 
