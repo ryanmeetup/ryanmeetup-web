@@ -389,6 +389,8 @@ uses, set in /admin/usage).
    were backfilled from the label-printing export by matching each recipient
    to the order's billing or card name, with the card's location settling
    repeated names. The export has no order IDs.
+   PRD's dashboard SQL is in
+   [PRD_RYD_ORDER_TRACKING_SQL.md](PRD_RYD_ORDER_TRACKING_SQL.md).
 
 ## Data
 
