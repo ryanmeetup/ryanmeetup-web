@@ -116,9 +116,9 @@ describe("RY-D upload reminder", () => {
   });
 
   it("mentions what's still waiting only when something is", () => {
-    expect(rydQueueSummary({ pending: 0, needsInfo: 0 })).toBeNull();
-    expect(rydQueueSummary({ pending: 3, needsInfo: 1 })).toBe(
-      "The queue still has 3 pending and 1 waiting on more info from earlier weeks.",
+    expect(rydQueueSummary({ pending: 0 })).toBeNull();
+    expect(rydQueueSummary({ pending: 3 })).toBe(
+      "The queue still has 3 pending from earlier weeks.",
     );
   });
 });

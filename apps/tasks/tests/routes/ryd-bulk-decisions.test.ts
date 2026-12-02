@@ -115,7 +115,7 @@ describe("RY-D bulk review boundary", () => {
       (
         await post({
           decisions: [
-            { orderId: "1", status: "needs_info", expectedStatus: "pending" },
+            { orderId: "1", status: "rejected", expectedStatus: "pending" },
           ],
         })
       ).status,
@@ -156,10 +156,16 @@ describe("RY-D bulk review boundary", () => {
       decisions: [
         {
           orderId: "1",
-          status: "needs_info",
+          status: "rejected",
           expectedStatus: "pending",
           note: "extra",
         },
+      ],
+    },
+    // Needs more info was retired.
+    {
+      decisions: [
+        { orderId: "1", status: "needs_info", expectedStatus: "pending" },
       ],
     },
     {

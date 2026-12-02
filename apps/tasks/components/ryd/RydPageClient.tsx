@@ -96,12 +96,6 @@ const STAT_CARDS: {
     mobileLabel: "Pending",
   },
   {
-    status: "needs_info",
-    param: "needs-info",
-    label: RYD_STATUS_LABELS.needs_info,
-    mobileLabel: "Needs info",
-  },
-  {
     status: "verified",
     param: "verified",
     label: RYD_STATUS_LABELS.verified,
@@ -293,7 +287,7 @@ export function RydPageClient({
             )}
 
             <div
-              className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+              className="grid grid-cols-3 gap-3"
               role="group"
               aria-label="Filter by status"
             >

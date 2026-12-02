@@ -161,7 +161,7 @@ describe("RY-D upload reminder worker", () => {
     expect(mocks.send).toHaveBeenCalledWith(
       expect.objectContaining({
         to: "one@example.test",
-        counts: { pending: 3, needsInfo: 1 },
+        counts: { pending: 3 },
         idempotencyKey: "ryd-upload-reminder/one/2026-10-20",
       }),
     );

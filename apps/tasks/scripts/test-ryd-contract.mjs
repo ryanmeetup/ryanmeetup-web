@@ -8,7 +8,7 @@ const appRoot = fileURLToPath(new URL("../", import.meta.url));
 const migration = await readFile(
   path.join(
     appRoot,
-    "supabase/migrations/20261119000000_ryd_in_production_stage.sql",
+    "supabase/migrations/20261201000000_ryd_retire_needs_info.sql",
   ),
   "utf8",
 );

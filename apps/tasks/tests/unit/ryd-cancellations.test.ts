@@ -117,6 +117,7 @@ describe("Cancelled status", () => {
     expect(RYD_STATUS_PARAMS.cancelled).toBe("rejected");
     expect(rydStatusParam("cancelled")).toBe("cancelled");
     expect(rydStatusParam("rejected")).toBe("cancelled");
+    expect(rydStatusParam("needs-info")).toBe("pending");
   });
 
   it("leaves cancelled orders out of follow-up", () => {
@@ -124,7 +125,7 @@ describe("Cancelled status", () => {
       followUpOrders({
         orders: [
           order({ status: "rejected" }),
-          order({ orderId: "2", status: "needs_info" }),
+          order({ orderId: "2", status: "pending" }),
         ],
       }).map((row) => row.orderId),
     ).toEqual(["2"]);

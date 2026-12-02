@@ -571,11 +571,7 @@ export function createRydFixture(json, readBody, profile) {
         // Mirrors the database: only orders still waiting on the buyer count.
         const marked = body.requested_targets.filter(({ orderId }) => {
           const order = state.orders.find((o) => o.order_id === orderId);
-          if (
-            !order ||
-            !["pending", "needs_info"].includes(order.status) ||
-            order.cleared_batch_id
-          )
+          if (!order || order.status !== "pending" || order.cleared_batch_id)
             return false;
           order.last_emailed_at = NOW;
           return true;

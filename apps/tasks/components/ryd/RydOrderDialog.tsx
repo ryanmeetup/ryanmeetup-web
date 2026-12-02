@@ -13,7 +13,6 @@ import {
   FiAlertTriangle,
   FiCheck,
   FiClock,
-  FiHelpCircle,
   FiInfo,
   FiLink,
   FiMail,
@@ -59,7 +58,6 @@ export const RYD_DECISIONS: {
   icon: IconType;
 }[] = [
   { status: "rejected", label: "Cancel order", icon: FiX },
-  { status: "needs_info", label: "Needs more info", icon: FiHelpCircle },
   { status: "verified", label: "Verify", icon: FiCheck },
 ];
 
@@ -279,9 +277,7 @@ export function RydOrderDialog({
                           ? cardComplete
                             ? "Verify this order and approve the card exactly as shown."
                             : cardExplanation
-                          : status === "rejected"
-                            ? "Prepare cancellation and refund email drafts, then confirm the cancellation."
-                            : "Mark this order as needing more information. Buyer emails are prepared separately."
+                          : "Prepare cancellation and refund email drafts, then confirm the cancellation."
                     }
                     type="button"
                     size="sm"

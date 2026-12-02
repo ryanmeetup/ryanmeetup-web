@@ -14,7 +14,7 @@ import {
 } from "@/lib/ryd/upload-reminder";
 import { withRydQueueMatches } from "@/lib/ryd/queue-reconciliation";
 import { rydCardDraft, savedRydCard } from "@/lib/ryd/card";
-import { rydOrderCell, type RydOrderStatus } from "@/lib/ryd/orders";
+import { rydOrderCell, rydOrderStatus } from "@/lib/ryd/orders";
 import { getAdminClient } from "./admin-client";
 import { apiError, forbidden, notFound } from "./api-response";
 import { authorize } from "./auth";
@@ -79,7 +79,8 @@ export type RydOrderRow = {
   last_name: string;
   email: string;
   raw: Record<string, string>;
-  status: RydOrderStatus;
+  /** Read through `rydOrderStatus`. */
+  status: string;
   note: string | null;
   decided_at: string | null;
   decided_by: string | null;
@@ -344,7 +345,7 @@ export async function loadRydQueue(
       displayEmail: rydOrderCell(row.raw, "email").trim() || row.email,
       email: row.email,
       total: rydOrderCell(row.raw, "total"),
-      status: row.status,
+      status: rydOrderStatus(row.status),
       note: row.note,
       decidedAt: row.decided_at,
       decidedBy: row.decided_by,

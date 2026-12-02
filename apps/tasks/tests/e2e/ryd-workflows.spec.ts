@@ -178,12 +178,7 @@ test("keeps order reviews bounded with collapsible, independently scrolling deta
     await expect(
       review.getByRole("button", { name: "Close dialog", exact: true }),
     ).toBeInViewport();
-    for (const name of [
-      "Cancel order",
-      "Needs more info",
-      "Verify",
-      "Save card",
-    ])
+    for (const name of ["Cancel order", "Verify", "Save card"])
       await expect(
         review.getByRole("button", { name, exact: true }),
       ).toBeInViewport({ ratio: 1 });
@@ -297,7 +292,7 @@ test("explains unavailable review actions on hover and keyboard focus", async ({
   // The disabled native button stays inert; its wrapper is a keyboard stop.
   await page.mouse.move(0, 0);
   await review
-    .getByRole("button", { name: "Needs more info", exact: true })
+    .getByRole("button", { name: "Cancel order", exact: true })
     .focus();
   await page.keyboard.press("Tab");
   await expect(unavailable).toBeFocused();

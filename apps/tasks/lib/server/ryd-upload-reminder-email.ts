@@ -2,19 +2,12 @@ import { tasksAppUrl } from "@/lib/app-url";
 import type { InstanceSettings } from "@/lib/instance";
 import { escapeHtml } from "./task-digest-email";
 
-export type RydUploadReminderCounts = { pending: number; needsInfo: number };
+export type RydUploadReminderCounts = { pending: number };
 
 /** What's still waiting, as a sentence, or null when the queue is clear. */
-export function rydQueueSummary({
-  pending,
-  needsInfo,
-}: RydUploadReminderCounts) {
-  const parts = [
-    pending ? `${pending} pending` : "",
-    needsInfo ? `${needsInfo} waiting on more info` : "",
-  ].filter(Boolean);
-  return parts.length
-    ? `The queue still has ${parts.join(" and ")} from earlier weeks.`
+export function rydQueueSummary({ pending }: RydUploadReminderCounts) {
+  return pending
+    ? `The queue still has ${pending} pending from earlier weeks.`
     : null;
 }
 

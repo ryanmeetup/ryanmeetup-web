@@ -90,8 +90,7 @@ uses, set in /admin/usage).
   slot's hour, through Resend with the digest's sender, to everyone who can
   open the page (`workspace_area_members('ryd')`: owners, plus the groups
   granted the page when it's restricted). It goes out every week, uploaded
-  or not, and says how many orders are still pending or waiting on more
-  info. The slot is claimed on `ryd_settings.upload_reminder_sent_on` before
+  or not, and says how many orders are still pending. The slot is claimed on `ryd_settings.upload_reminder_sent_on` before
   sending, so it's sent once; a run where every send failed gives it back.
 - **Banner.** From the slot until someone uploads, the page says it's upload
   day, with an Upload orders button.
@@ -160,8 +159,11 @@ uses, set in /admin/usage).
    links the submission by hand — from the order, or from **Unmatched
    submissions**. Within a confidence level, the buyer's own inbox or a quoted
    order outranks a pairing that rests on names.
-   Every order needs a person to press Verify, Needs more info, or Cancel
-   order.
+   Every order needs a person to press Verify or Cancel order. There is no
+   in-between status: when details are missing, email the buyer and leave the
+   order Pending. (Needs more info was retired in
+   `20261201000000_ryd_retire_needs_info.sql`, which moved its orders back to
+   Pending; old `?status=needs-info` links open Pending.)
    Select orders in the queue to apply one decision together, then confirm.
    The confirmation flags missing evidence and skips orders already with
    fulfillment or in production. Failed decisions remain selected to retry.
@@ -216,8 +218,8 @@ uses, set in /admin/usage).
    time window. All buyer follow-up goes by email.
 
    An order still pending with a suggested response isn't in Follow-up, since
-   it is waiting on a reviewer rather than the buyer. Mark it **Needs more
-   info** to chase it.
+   it is waiting on a reviewer rather than the buyer. Email the buyer from the
+   order to chase it.
 
    **Cancel orders** is for buyers who never verify. From the queue,
    Follow-up, or one order's review, it drafts two kinds of email: a request
@@ -232,7 +234,7 @@ uses, set in /admin/usage).
    is never emailed again. Orders already with fulfillment or in production
    can't be cancelled here.
 
-   The Pending and Needs more info queues also offer **Email selected** beside
+   The Pending queue also offers **Email selected** beside
    the decisions, so a reviewer can select all pending orders and nudge every
    buyer to verify in one Bcc draft without leaving the queue. It opens the
    same drafts and confirmation as Follow-up. **Mark contacted** beside it

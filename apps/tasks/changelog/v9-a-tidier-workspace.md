@@ -275,9 +275,12 @@ The Progress column sorts verified orders by handoff stage or production start d
 
 Large production selections save in bounded groups with visible progress and safe retries. Mixed backward moves save together. Unmatched emails confirm each sent draft independently, contact retries cannot count twice, and a person's responses link together. Actions wait while search results catch up.
 
-Select orders to verify, request more information, or reject them together.
+Select orders to verify or cancel them together.
 Confirm before saving; orders already with fulfillment stay protected, and
 failed decisions stay selected for another try.
+
+Needs more info is gone. When an order is missing details, email the buyer and
+leave it pending; orders that were waiting on more info are pending again.
 
 Bulk verification now shares a form read across each group of orders, so large
 selections save faster. Unfinished cards and refused decisions stay selected,

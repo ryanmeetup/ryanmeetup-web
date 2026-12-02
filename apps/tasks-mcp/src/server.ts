@@ -13,8 +13,8 @@ const rydFilters = {
   from: date.optional(),
   to: date.optional(),
   statuses: z
-    .array(z.enum(["pending", "verified", "needs_info", "rejected"]))
-    .max(4)
+    .array(z.enum(["pending", "verified", "rejected"]))
+    .max(3)
     .optional(),
   query: z.string().trim().max(200).optional(),
 };
@@ -130,7 +130,7 @@ export function createRmtServer() {
         assigneeIds: uuidList,
         priorities: z
           .array(z.enum(["low", "medium", "high", "urgent"]))
-          .max(4)
+          .max(3)
           .optional(),
         updatedFrom: date.optional(),
         updatedTo: date.optional(),

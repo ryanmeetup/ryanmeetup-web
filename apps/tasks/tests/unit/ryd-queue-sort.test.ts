@@ -111,7 +111,7 @@ describe("RY-D queue sorting", () => {
     const orders = [
       order({ orderId: "a", status: "rejected", lastName: "A" }),
       order({ orderId: "b", status: "pending", lastName: "Z" }),
-      order({ orderId: "c", status: "needs_info", lastName: "A" }),
+      order({ orderId: "c", status: "verified", lastName: "A" }),
       order({ orderId: "d", status: "pending", lastName: "B" }),
     ];
     expect(
@@ -305,10 +305,10 @@ describe("claimedElsewhere", () => {
 describe("linkableOrders", () => {
   it("drops linked orders and groups the rest by status, then name", () => {
     const orders = [
-      order({ orderId: "a", lastName: "Zed", status: "needs_info" }),
+      order({ orderId: "a", lastName: "Zed", status: "verified" }),
       order({ orderId: "b", lastName: "Bell", linkedKeys: ["k1"] }),
       order({ orderId: "c", lastName: "Young" }),
-      order({ orderId: "d", lastName: "Abel", status: "needs_info" }),
+      order({ orderId: "d", lastName: "Abel", status: "verified" }),
       order({ orderId: "e", lastName: "Finn" }),
     ];
     expect(ids(linkableOrders(orders))).toEqual(["e", "c", "d", "a"]);

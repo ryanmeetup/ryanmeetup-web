@@ -189,7 +189,7 @@ describe("RY-D bulk decisions", () => {
       .mockReset()
       .mockRejectedValueOnce(new Error("Synthetic lost connection"))
       .mockResolvedValueOnce(saved);
-    const result = await decideRydOrders(orders, [], "needs_info");
+    const result = await decideRydOrders(orders, [], "rejected");
     expect(mutate).toHaveBeenCalledTimes(2);
     expect(result.reviews).toEqual(saved.reviews);
     expect(result.failures).toHaveLength(100);

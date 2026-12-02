@@ -111,20 +111,15 @@ export async function runRydUploadReminder({
   if (claim.error) return result("failed", slotDate, claim.error.message);
   if (!claim.data?.length) return result("already_sent", slotDate);
 
-  const [members, pending, needsInfo] = await Promise.all([
+  const [members, pending] = await Promise.all([
     admin.rpc("workspace_area_members", { requested_area: "ryd" }),
     admin
       .from("ryd_orders")
       .select("order_id", { count: "exact", head: true })
       .eq("status", "pending")
       .is("cleared_batch_id", null),
-    admin
-      .from("ryd_orders")
-      .select("order_id", { count: "exact", head: true })
-      .eq("status", "needs_info")
-      .is("cleared_batch_id", null),
   ]);
-  const readFailure = members.error ?? pending.error ?? needsInfo.error;
+  const readFailure = members.error ?? pending.error;
   if (readFailure) {
     await releaseClaim(
       admin,
@@ -153,10 +148,7 @@ export async function runRydUploadReminder({
   }
 
   const instance = await getInstanceSettings();
-  const counts = {
-    pending: pending.count ?? 0,
-    needsInfo: needsInfo.count ?? 0,
-  };
+  const counts = { pending: pending.count ?? 0 };
   let sent = 0;
   let failed = 0;
   let lastError: string | null = null;

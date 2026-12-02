@@ -924,7 +924,7 @@ describe("RY-D routes", () => {
     const response = await PATCH(
       new Request(
         "http://localhost/api/ryd/orders/1001",
-        json({ status: "needs_info" }),
+        json({ status: "rejected" }),
       ),
       { params: Promise.resolve({ orderId: "1001" }) },
     );

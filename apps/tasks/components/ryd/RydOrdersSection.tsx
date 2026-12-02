@@ -235,7 +235,7 @@ export function RydOrdersSection({
         disabled={searchPending || decisionPending || !emailableSelected.length}
         title={
           selectedOrders.length && !emailableSelected.length
-            ? "Only pending and needs-more-info orders with a valid email are emailed."
+            ? "Only pending orders with a valid email are emailed."
             : undefined
         }
         onClick={() => setDialog("remind-selected")}

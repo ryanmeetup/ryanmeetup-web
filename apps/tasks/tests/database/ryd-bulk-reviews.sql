@@ -21,7 +21,7 @@ insert into public.ryd_orders(order_id, raw, first_import_id) select name, '{"pr
     'bulk-a', 'bulk-b', 'bulk-locked', 'bulk-stale', 'bulk-plain', 'bulk-missing', 'bulk-fatal-a', 'bulk-fatal-b'
   ]) name;
 update public.ryd_orders set status = 'verified', production_sent_at = now() where order_id = 'bulk-locked';
-update public.ryd_orders set status = 'needs_info' where order_id = 'bulk-stale';
+update public.ryd_orders set status = 'rejected' where order_id = 'bulk-stale';
 
 create function pg_temp.decision(id text, keys text[] default '{}', location text default 'Brooklyn')
 returns jsonb language sql as $$
@@ -45,6 +45,8 @@ select throws_ok($$select pg_temp.review((select jsonb_agg(pg_temp.decision('ord
   'RY400', null, 'oversized groups are refused');
 select throws_ok($$select pg_temp.review(jsonb_build_array(pg_temp.decision('bulk-a') || '{"note":"extra"}'::jsonb))$$,
   'RY400', null, 'unknown decision fields are refused');
+select throws_ok($$select pg_temp.review(jsonb_build_array(jsonb_build_object('orderId', 'bulk-a', 'status', 'needs_info', 'expectedStatus', 'pending')))$$,
+  'RY400', null, 'the retired needs-more-info decision is refused');
 update public.instance_settings set ryd_enabled = false where id;
 select throws_ok($$select pg_temp.review(jsonb_build_array(pg_temp.decision('bulk-a')))$$,
   '42501', null, 'database authority is rechecked even with service credentials');

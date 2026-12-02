@@ -5,7 +5,7 @@ import {
   type RyanPosition,
   type SocialLink,
 } from "./normalize";
-import { rydOrderCell, type RydOrderStatus } from "./orders";
+import { rydOrderCell, rydOrderStatus, type RydOrderStatus } from "./orders";
 
 /**
  * Who is buying RY-Ds, for reading back in Claude through the MCP connector.
@@ -24,7 +24,8 @@ export type RydInsightOrder = {
   last_name: string;
   email: string;
   raw: Record<string, string>;
-  status: RydOrderStatus;
+  /** Read through `rydOrderStatus`. */
+  status: string;
   note: string | null;
   decided_at: string | null;
   cleared_batch_id: string | null;
@@ -127,7 +128,7 @@ export function profileRydOrder(
     orderId: order.order_id,
     orderedAt: order.ordered_at,
     orderDate: orderDate(order.ordered_at),
-    status: order.status,
+    status: rydOrderStatus(order.status),
     sentToFulfillment: Boolean(order.cleared_batch_id),
     buyerFirstName,
     buyerLastName: order.last_name.trim(),

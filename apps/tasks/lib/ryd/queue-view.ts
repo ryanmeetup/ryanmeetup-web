@@ -20,14 +20,14 @@ import {
 export const RYD_STATUS_PARAMS = {
   all: null,
   pending: "pending",
-  "needs-info": "needs_info",
   verified: "verified",
   cancelled: "rejected",
 } as const satisfies Record<string, RydOrderStatus | null>;
 export type RydStatusParam = keyof typeof RYD_STATUS_PARAMS;
 
 export function rydStatusParam(value: string): RydStatusParam {
-  // Cancelled was called Rejected; keep old bookmarks working.
+  // Cancelled was called Rejected; keep old bookmarks working. Needs more
+  // info was retired, and its orders went back to Pending.
   if (value === "rejected") return "cancelled";
   return Object.hasOwn(RYD_STATUS_PARAMS, value)
     ? (value as RydStatusParam)
@@ -129,16 +129,15 @@ export function claimedElsewhere(
 }
 
 /**
- * Orders someone has to chase: asked for more, or still waiting with nothing
- * on the form that could be theirs. A cancelled order is settled.
+ * Orders someone has to chase: still waiting with nothing on the form that
+ * could be theirs. A decided order is settled.
  */
 export function followUpOrders(queue: Pick<RydQueue, "orders">) {
   return queue.orders.filter(
     (order) =>
-      order.status === "needs_info" ||
-      (order.status === "pending" &&
-        !order.linkedKeys.length &&
-        !order.suggestion),
+      order.status === "pending" &&
+      !order.linkedKeys.length &&
+      !order.suggestion,
   );
 }
 
@@ -153,7 +152,7 @@ export function canEmailRydOrder(
   order: Pick<RydQueueOrder, "status" | "email" | "sentToFulfillment">,
 ) {
   return (
-    (order.status === "pending" || order.status === "needs_info") &&
+    order.status === "pending" &&
     !order.sentToFulfillment &&
     isRydContactEmail(order.email)
   );
@@ -208,7 +207,6 @@ export function rydCounts(orders: RydQueueOrder[]) {
   const counts: Record<RydOrderStatus, number> = {
     pending: 0,
     verified: 0,
-    needs_info: 0,
     rejected: 0,
   };
   for (const order of orders) counts[order.status] += 1;
@@ -258,9 +256,8 @@ export function rydSortValue(sort: RydSort) {
 /** The workflow's order, not the alphabet's. */
 const STATUS_RANK: Record<RydOrderStatus, number> = {
   pending: 0,
-  needs_info: 1,
-  verified: 2,
-  rejected: 3,
+  verified: 1,
+  rejected: 2,
 };
 
 /** Surest pairing first: linked, then by confidence, then nothing found. */

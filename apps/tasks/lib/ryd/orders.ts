@@ -7,18 +7,23 @@ import {
 } from "./csv";
 import { normalizeEmail } from "./normalize";
 
-export const RYD_ORDER_STATUSES = [
-  "pending",
-  "verified",
-  "needs_info",
-  "rejected",
-] as const;
+export const RYD_ORDER_STATUSES = ["pending", "verified", "rejected"] as const;
 export type RydOrderStatus = (typeof RYD_ORDER_STATUSES)[number];
+
+/**
+ * A stored status as the app reads it. Orders were once marked Needs more
+ * info; a database the retirement migration hasn't reached yet can still hold
+ * one, and it reads as Pending, where that order now waits.
+ */
+export function rydOrderStatus(value: string): RydOrderStatus {
+  return (RYD_ORDER_STATUSES as readonly string[]).includes(value)
+    ? (value as RydOrderStatus)
+    : "pending";
+}
 
 export const RYD_STATUS_LABELS: Record<RydOrderStatus, string> = {
   pending: "Pending",
   verified: "Verified",
-  needs_info: "Needs more info",
   // Stored as `rejected`; the order was turned away and refunded.
   rejected: "Cancelled",
 };
