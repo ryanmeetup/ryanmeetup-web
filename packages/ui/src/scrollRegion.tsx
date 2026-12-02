@@ -7,9 +7,9 @@ import { MetaLabel } from "./MetaLabel";
 
 /**
  * The scrolling body shared by `Modal` and `Drawer`. A shade marks content
- * scrolled past at the top, and a matching shade plus a small "Scroll for
- * more" pill marks content still below, so nothing past the fold is missed.
- * With a footer below, the pill sits centered on the footer's top border;
+ * scrolled past at the top, and a fade into the panel plus a small "Scroll
+ * for more" pill marks content still below, so nothing past the fold is missed.
+ * With a footer below, the pill rides just above the footer's top border;
  * without one it sits just inside the bottom edge so the panel can't clip it.
  */
 export const ScrollRegion = ({
@@ -69,29 +69,25 @@ export const ScrollRegion = ({
           {children}
         </div>
       </div>
-      {scrollState.canScrollUp && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 bg-gradient-to-b from-black/15 to-transparent dark:from-black/45"
-        />
-      )}
-      {scrollState.canScrollDown && (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-6 bg-gradient-to-t from-black/15 to-transparent dark:from-black/45"
-          />
-          <MetaLabel
-            as="span"
-            size="2xs"
-            aria-hidden="true"
-            className={`pointer-events-none absolute left-1/2 z-10 flex -translate-x-1/2 items-center gap-0.5 rounded-full border border-black/10 bg-white py-0.5 pr-1.5 pl-2.5 dark:border-white/10 dark:bg-[#181818] ${hasFooter ? "bottom-0 translate-y-1/2" : "bottom-2"}`}
-          >
-            Scroll for more
-            <MdKeyboardArrowDown className="h-3.5 w-3.5" />
-          </MetaLabel>
-        </>
-      )}
+      {/* Both edges stay mounted and fade with opacity, so reaching the end
+          eases the cue away instead of snapping it off. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-6 bg-gradient-to-b from-black/15 to-transparent transition-opacity duration-300 ease-out motion-reduce:transition-none dark:from-black/45 ${scrollState.canScrollUp ? "opacity-100" : "opacity-0"}`}
+      />
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 bg-gradient-to-t from-white via-white/70 to-transparent transition-opacity duration-300 ease-out motion-reduce:transition-none dark:from-[#181818] dark:via-[#181818]/70 ${scrollState.canScrollDown ? "opacity-100" : "opacity-0"}`}
+      />
+      <MetaLabel
+        as="span"
+        size="2xs"
+        aria-hidden="true"
+        className={`pointer-events-none absolute left-1/2 z-10 flex -translate-x-1/2 items-center gap-0.5 rounded-full border border-black/10 bg-white py-0.5 pr-1.5 pl-2.5 transition-opacity duration-300 ease-out motion-reduce:transition-none dark:border-white/10 dark:bg-[#181818] ${hasFooter ? "bottom-0 translate-y-1/4" : "bottom-2"} ${scrollState.canScrollDown ? "opacity-100" : "opacity-0"}`}
+      >
+        Scroll for more
+        <MdKeyboardArrowDown className="h-3.5 w-3.5" />
+      </MetaLabel>
     </div>
   );
 };
