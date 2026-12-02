@@ -3,7 +3,7 @@ import { WEEKDAY_LABELS, zonedParts } from "@/lib/digest/digest-settings";
 /**
  * The weekly nudge to upload fulfillment's orders: a day and an hour in the
  * workspace's time zone (the one the task digest uses). Pure and client-safe:
- * the settings dialog, the page banner, and the worker share it.
+ * the settings dialog and the worker share it.
  */
 export type RydUploadReminder = {
   enabled: boolean;
@@ -66,12 +66,6 @@ export function rydHourLabel(hour: number) {
 /** "Tuesdays at 12 PM". */
 export function rydUploadReminderLabel(reminder: RydUploadReminder) {
   return `${WEEKDAY_LABELS[reminder.weekday]}s at ${rydHourLabel(reminder.hour)}`;
-}
-
-/** Keep banner text stable across server/browser locales and ICU punctuation. */
-export function rydUploadDueLabel(since: string, timeZone: string) {
-  const { weekday, hour } = zonedParts(new Date(since), timeZone);
-  return `${WEEKDAY_LABELS[weekday]} at ${rydHourLabel(hour)}`;
 }
 
 /** Whether `now` falls in the reminder's hour. */

@@ -88,7 +88,7 @@ async function expandBulkActions(page: Page) {
     await toggle.click();
 }
 
-test("dismisses the upload-day reminder until the next upload day", async ({
+test("keeps uploads available without an upload-day callout", async ({
   page,
   request,
 }) => {
@@ -98,11 +98,6 @@ test("dismisses the upload-day reminder until the next upload day", async ({
   const reminder = page
     .getByRole("status")
     .filter({ hasText: "It's upload day." });
-  await expect(reminder).toBeVisible();
-
-  await reminder
-    .getByRole("button", { name: "Dismiss upload reminder", exact: true })
-    .click();
   await expect(reminder).toHaveCount(0);
   await page.reload();
   await expect(
@@ -110,15 +105,14 @@ test("dismisses the upload-day reminder until the next upload day", async ({
   ).toBeVisible();
   await expect(reminder).toHaveCount(0);
 
-  // A different upload day is a new reminder.
-  await page.evaluate(() =>
-    localStorage.setItem(
-      "ryanmeetup.tasks.ryd.upload-due.dismissed.v1",
-      "2000-01-01T00:00:00.000Z",
-    ),
-  );
-  await page.reload();
-  await expect(reminder).toBeVisible();
+  await page
+    .getByRole("button", { name: "Upload orders", exact: true })
+    .click();
+  await expect(
+    page
+      .getByRole("dialog", { name: "Upload orders", exact: true })
+      .getByRole("heading", { name: "Upload orders", exact: true }),
+  ).toBeVisible();
 });
 
 test("keeps order reviews bounded with collapsible, independently scrolling details", async ({
@@ -1802,7 +1796,7 @@ test("emails every selected pending buyer in one Bcc draft and marks them contac
 test.describe("weekly upload reminder", () => {
   test.use({ locale: "de-DE", timezoneId: "Asia/Tokyo" });
 
-  test("saves the weekly upload reminder and displays its workspace-local time", async ({
+  test("saves the weekly upload reminder without an upload-day callout", async ({
     page,
     request,
   }, testInfo) => {
@@ -1852,24 +1846,18 @@ test.describe("weekly upload reminder", () => {
     const banner = page
       .getByRole("status")
       .filter({ hasText: "It's upload day." });
-    await expect(banner).toContainText(
-      "Nothing has been uploaded since Wednesday at 9 AM.",
-    );
-    // A full reload renders the due banner on the server before hydrating it.
+    await expect(banner).toHaveCount(0);
     await page.reload();
-    await expect(banner).toContainText(
-      "Nothing has been uploaded since Wednesday at 9 AM.",
-    );
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await expect(
       settings.getByRole("heading", { name: "RY-D settings", exact: true }),
     ).toBeVisible();
     await settings.getByRole("button", { name: "Cancel", exact: true }).click();
     await expect(settings).toHaveCount(0);
+    await expect(banner).toHaveCount(0);
     expect(hydrationErrors).toEqual([]);
-    await banner.scrollIntoViewIfNeeded();
     await page.screenshot({
-      path: testInfo.outputPath("upload-reminder-banner.png"),
+      path: testInfo.outputPath("upload-reminder-settings-saved.png"),
     });
   });
 });

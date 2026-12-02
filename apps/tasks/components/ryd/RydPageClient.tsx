@@ -51,7 +51,6 @@ import { RydOrderDialog } from "./RydOrderDialog";
 import { RydOrdersSection } from "./RydOrdersSection";
 import { RYD_STATUS_ICONS, RYD_STATUS_TONES } from "./RydStatusChip";
 import { RydUnmatchedSection } from "./RydUnmatchedSection";
-import { RydUploadDueNotice } from "./RydUploadDueNotice";
 import { useRydQueueController } from "./useRydQueueController";
 
 const GOOGLE_MESSAGES: Record<string, [ok: boolean, message: string]> = {
@@ -276,14 +275,6 @@ export function RydPageClient({
                   </Button>
                 )}
               </div>
-            )}
-
-            {queue.uploadDueSince && (
-              <RydUploadDueNotice
-                since={queue.uploadDueSince}
-                timeZone={queue.timeZone}
-                onUpload={() => setDialog("upload")}
-              />
             )}
 
             <div
