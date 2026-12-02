@@ -15,6 +15,7 @@ import {
 import { withRydQueueMatches } from "@/lib/ryd/queue-reconciliation";
 import { rydCardDraft, savedRydCard } from "@/lib/ryd/card";
 import { rydOrderCell, rydOrderStatus } from "@/lib/ryd/orders";
+import { rydTrackingFrom } from "@/lib/ryd/tracking";
 import { getAdminClient } from "./admin-client";
 import { apiError, forbidden, notFound } from "./api-response";
 import { authorize } from "./auth";
@@ -94,6 +95,11 @@ export type RydOrderRow = {
   card_last_name: string | null;
   card_location: string | null;
   card_ryan_since: string | null;
+  /** NULL until the order ships. */
+  tracking_carrier: string | null;
+  tracking_number: string | null;
+  tracking_service: string | null;
+  shipped_on: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -119,6 +125,10 @@ const ORDER_COLUMNS = [
   "card_last_name",
   "card_location",
   "card_ryan_since",
+  "tracking_carrier",
+  "tracking_number",
+  "tracking_service",
+  "shipped_on",
   "created_at",
   "updated_at",
 ].join(", ");
@@ -355,6 +365,7 @@ export async function loadRydQueue(
       productionSentAt: row.production_sent_at,
       productionStartedAt: row.production_started_at,
       doneAt: row.done_at,
+      tracking: rydTrackingFrom(row),
       linkedKeys: linkedByOrder.get(row.order_id) ?? [],
       suggestion: null,
     })),

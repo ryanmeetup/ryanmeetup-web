@@ -154,6 +154,12 @@ whatever their order's status, and lists each buyer once. A large selection is
 split into several emails so each one still opens. Nothing is recorded as
 contacted.
 
+### Track shipped RY-Ds
+
+Shipped RY-D orders show their carrier and tracking number under Progress and
+in the order's review, with the shipping service and ship date. The number
+opens the carrier's live tracking page in a new tab.
+
 ## Improved
 
 ### Create from the header

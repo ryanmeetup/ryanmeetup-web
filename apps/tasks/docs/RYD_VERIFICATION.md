@@ -373,6 +373,23 @@ uses, set in /admin/usage).
    the dialog's local retry keys. Search-pending actions and checkboxes stay
    disabled until the results catch up.
 
+7. **Tracking.** A shipped order shows its carrier and tracking number under
+   its Progress chip and in the review's Order details, with the label's
+   service and ship date. The number opens the carrier's public tracking page
+   (UPS, USPS, FedEx, or DHL) in a new tab. Delivery status is never stored;
+   the carrier's page is the only place it stays current.
+
+   Tracking is written through `ryd_set_tracking` (from
+   `20261202000000_ryd_order_tracking.sql`), which takes a batch of
+   `{orderId, carrier, number, service?, shippedOn?}` and saves all or none.
+   It refuses orders not yet with fulfillment, normalizes the number (spaces
+   removed, uppercase), and records a `tracking` audit event per changed
+   order; a null number clears it. Moving an order back leaves its tracking
+   alone. There is no in-app upload yet: the first labels (Nov 30, 2026)
+   were backfilled from the label-printing export by matching each recipient
+   to the order's billing or card name, with the card's location settling
+   repeated names. The export has no order IDs.
+
 ## Data
 
 Form answers and uploads are **not copied** into the database. Authorized

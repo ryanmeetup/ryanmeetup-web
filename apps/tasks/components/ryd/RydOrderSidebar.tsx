@@ -18,6 +18,7 @@ import {
   FiMail,
   FiPackage,
   FiSend,
+  FiTruck,
   FiUnlock,
 } from "react-icons/fi";
 import { rydCardProblems, type RydCard } from "@/lib/ryd/card";
@@ -26,6 +27,7 @@ import type { RydQueueOrder } from "@/lib/ryd/queue-types";
 import { RydCardFields } from "./RydCardFields";
 import { RydEmailLink } from "./RydEmailLink";
 import { rydProductionSummary } from "./RydStatusChip";
+import { RydTrackingLink, rydTrackingDetail } from "./RydTrackingLink";
 
 function ReviewSection({
   title,
@@ -191,6 +193,16 @@ export function RydOrderSidebar({
           {order.status === "verified" && (
             <Detail icon={FiPackage} label="Progress">
               {rydProductionSummary(order)}
+            </Detail>
+          )}
+          {order.tracking && (
+            <Detail icon={FiTruck} label="Tracking">
+              <RydTrackingLink tracking={order.tracking} />
+              {rydTrackingDetail(order.tracking) && (
+                <span className="block text-black/70 dark:text-white/70">
+                  {rydTrackingDetail(order.tracking)}
+                </span>
+              )}
             </Detail>
           )}
           {order.lastEmailedAt && (

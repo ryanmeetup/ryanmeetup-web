@@ -1,6 +1,7 @@
 import type { RydCard, RydCardHint } from "./card";
 import type { RydMatchSuggestion, RydSubmission } from "./matching";
 import type { RydOrderStatus } from "./orders";
+import type { RydTracking } from "./tracking";
 import type { RydUploadReminder } from "./upload-reminder";
 
 /** What the RY-D page receives from the server, and re-reads after each change. */
@@ -37,6 +38,8 @@ export type RydQueueOrder = {
   productionStartedAt: string | null;
   /** When the order was finished. */
   doneAt: string | null;
+  /** The shipping label, once fulfillment has shipped the order. */
+  tracking?: RydTracking | null;
   linkedKeys: string[];
   suggestion: RydMatchSuggestion | null;
   /** The saved card, or the draft read from the export until one is saved. */

@@ -30,6 +30,19 @@ import {
   RydStatusChip,
 } from "./RydStatusChip";
 import { RydEmailLink } from "./RydEmailLink";
+import { RydTrackingLink } from "./RydTrackingLink";
+
+/** The stage chip, with the carrier link under it once the order ships. */
+function RydProgress({ order }: { order: RydQueueOrder }) {
+  return (
+    <div className="flex min-w-0 flex-col items-start gap-1.5">
+      <RydProductionChip order={order} />
+      {order.tracking && (
+        <RydTrackingLink tracking={order.tracking} className="text-xs" />
+      )}
+    </div>
+  );
+}
 
 /** Each column's choices, in groups the menu separates. */
 const SORT_CHOICES: Record<
@@ -305,7 +318,7 @@ export function RydOrderTable({
                       ? [
                           {
                             label: "Progress",
-                            content: <RydProductionChip order={order} />,
+                            content: <RydProgress order={order} />,
                           },
                         ]
                       : []),
@@ -411,7 +424,7 @@ export function RydOrderTable({
                   <td className="px-3 py-2.5">{details}</td>
                   {production && (
                     <td className="px-3 py-2.5">
-                      <RydProductionChip order={order} />
+                      <RydProgress order={order} />
                     </td>
                   )}
                   <td className="px-4 py-2.5">{actions}</td>
