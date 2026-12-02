@@ -91,7 +91,7 @@ export function RydUnmatchedSection({
   onLinked: (orderId: string) => void;
 }) {
   const [layoutParam, setLayoutParam] = useQueryParamState("layout");
-  const layout = layoutParam === "table" ? "table" : "cards";
+  const layout = layoutParam === "cards" ? "cards" : "table";
   const [linking, setLinking] = useState<string | null>(null);
   const [removing, setRemoving] = useState<RydSubmission | null>(null);
   const [dismissing, setDismissing] = useState<string | null>(null);
@@ -326,7 +326,7 @@ export function RydUnmatchedSection({
               <RydUnmatchedLayoutToggle
                 layout={layout}
                 onChange={(next) =>
-                  setLayoutParam(next === "cards" ? "" : next)
+                  setLayoutParam(next === "table" ? "" : next)
                 }
               />
             </div>

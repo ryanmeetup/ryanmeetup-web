@@ -482,7 +482,7 @@ test("previews evidence images above the review and preserves unsaved changes", 
   );
 
   await reset(request, { evidenceFiles: [imageFile, pdfFile] });
-  await page.goto("/ryd?view=unmatched&layout=table");
+  await page.goto("/ryd?view=unmatched");
   await page
     .getByRole("button", { name: "Preview uploaded image 1", exact: true })
     .click();
@@ -1390,7 +1390,7 @@ test("keeps unmatched submission actions visible and enables them for selection 
 }, testInfo) => {
   await reset(request);
   await signIn(page);
-  await page.goto("/ryd?view=unmatched");
+  await page.goto("/ryd?view=unmatched&layout=cards");
   const selectionActions = page.getByRole("region", {
     name: "Selection actions",
     exact: true,
