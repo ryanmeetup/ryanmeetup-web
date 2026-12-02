@@ -48,7 +48,7 @@ type GeocodeResult = {
 const ALL = "all";
 const SEARCH_DEBOUNCE_MS = 400;
 // The search field and filter buttons share one height so the row lines up.
-const FILTER_HEIGHT = "h-10";
+const FILTER_HEIGHT = "h-8 sm:h-10";
 const PAGE_SIZE_OPTIONS = [5, 10, 25, 50] as const;
 const DEFAULT_PAGE_SIZE = PAGE_SIZE_OPTIONS[0];
 
@@ -267,7 +267,6 @@ const TeamFinder = ({ teams }: TeamFinderProps) => {
             placeholder="Search by team, venue, city, state, or zip/postal code..."
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
-            inputClassName={FILTER_HEIGHT}
             pending={isPending}
             pendingLabel="Searching teams"
           />
