@@ -1910,7 +1910,9 @@ test("emails every selected pending buyer in one Bcc draft and marks them contac
   expect(href).toContain("second@example.test");
   expect(href).toContain("third@example.test");
   expect(href).toContain("One quick step before we make your RY-D");
-  await remind.getByRole("button", { name: "Close", exact: true }).click();
+  await remind
+    .getByRole("button", { name: "Close dialog", exact: true })
+    .click();
   await expect(remind).toHaveCount(0);
 
   await page
@@ -1923,13 +1925,11 @@ test("emails every selected pending buyer in one Bcc draft and marks them contac
   await expect(contacted.getByRole("link", { name: "Open draft" })).toHaveCount(
     0,
   );
+  // A single group confirms from the footer, and recording it closes the dialog.
   await contacted
-    .getByRole("button", { name: "Mark group 1 as contacted", exact: true })
+    .getByRole("button", { name: "Mark contacted", exact: true })
     .click();
-  await expect(
-    contacted.getByRole("button", { name: "Contact recorded" }),
-  ).toBeDisabled();
-  await contacted.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(contacted).toHaveCount(0);
   await expect(
     page.getByText(/^Last contacted /).filter({ visible: true }),
   ).toHaveCount(2);

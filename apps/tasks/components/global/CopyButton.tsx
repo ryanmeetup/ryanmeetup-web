@@ -13,10 +13,13 @@ export function CopyButton({
   value,
   label,
   children,
+  variant = "secondary",
 }: {
   value: string;
   label: string;
   children?: ReactNode;
+  /** A labelled button only; ghost suits a fallback beside a main action. */
+  variant?: "secondary" | "ghost";
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -44,7 +47,7 @@ export function CopyButton({
       <Button
         type="button"
         size="xs"
-        variant="secondary"
+        variant={variant}
         leftIcon={icon}
         onClick={copy}
         aria-label={copied ? `${label} copied` : undefined}
