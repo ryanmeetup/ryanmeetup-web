@@ -180,16 +180,15 @@ export function RydPageClient({
   }, [googleParam, setGoogleParam]);
 
   const counts = useMemo(() => rydCounts(queue.orders), [queue.orders]);
-  // Finished all round: fulfillment has been told and the RY-D is made.
-  const activeCount = queue.orders.filter(
-    (order) => !(order.doneAt && order.sentToFulfillment),
-  ).length;
   const followUp = useMemo(() => followUpOrders(queue), [queue]);
   const unmatched = useMemo(() => unmatchedSubmitters(queue), [queue]);
   const stageCounts = useMemo(
     () => rydFulfillmentCounts(queue.orders),
     [queue.orders],
   );
+  // Orders still in play: pending, plus verified ones short of Done. Built
+  // from the cards' own numbers so the badge always agrees with them.
+  const activeCount = counts.pending + counts.verified - stageCounts.done;
   // The same numbers as each card's sub-view chips, so the two always agree.
   const breakdowns: Partial<Record<RydOrderStatus, MetricBreakdownItem[]>> = {
     pending: (["follow-up", "unmatched"] as const).map((key) => {
