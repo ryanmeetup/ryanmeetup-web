@@ -75,52 +75,80 @@ export function RydBlankEmailDialog({
               .join(" ")
       }
       actions={
-        only ? (
-          // Primary on the right, and on top once stacked.
-          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-            {only.copy}
-            {only.open}
-          </div>
-        ) : undefined
+        // Primary on the right, and on top once stacked.
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Button type="button" variant="secondary" size="xs" onClick={onClose}>
+            Cancel
+          </Button>
+          {only?.copy}
+          {only?.open}
+        </div>
       }
     >
       {!groups.length ? (
         <p className="text-sm text-black/70 dark:text-white/70">
           None of the selected orders has an email address that can be used.
         </p>
+      ) : single ? (
+        <RecipientList addresses={groups[0]!} label="Recipients" />
       ) : (
-        !single && (
-          <ul className="space-y-4">
-            {groups.map((addresses, index) => {
-              const label = `Email ${index + 1} of ${groups.length}`;
-              const { copy, open } = actionsFor(addresses, false);
-              return (
-                <li key={addresses[0]}>
-                  <section
-                    aria-labelledby={`blank-email-${index}`}
-                    className="space-y-3 rounded-2xl border border-black/10 p-4 dark:border-white/10"
+        <ul className="space-y-4">
+          {groups.map((addresses, index) => {
+            const label = `Email ${index + 1} of ${groups.length}`;
+            const { copy, open } = actionsFor(addresses, false);
+            return (
+              <li key={addresses[0]}>
+                <section
+                  aria-labelledby={`blank-email-${index}`}
+                  className="space-y-3 rounded-2xl border border-black/10 p-4 dark:border-white/10"
+                >
+                  <Heading
+                    size="h3"
+                    variant="normal"
+                    bold
+                    id={`blank-email-${index}`}
+                    className="text-lg tracking-normal"
                   >
-                    <Heading
-                      size="h3"
-                      variant="normal"
-                      bold
-                      id={`blank-email-${index}`}
-                      className="text-lg tracking-normal"
-                    >
-                      {label}
-                    </Heading>
-                    <div className="flex flex-col gap-2 sm:flex-row [&>*]:flex-1">
-                      {open}
-                      {copy}
-                    </div>
-                  </section>
-                </li>
-              );
-            })}
-          </ul>
-        )
+                    {label}
+                  </Heading>
+                  <RecipientList
+                    addresses={addresses}
+                    label={`Recipients of email ${index + 1}`}
+                  />
+                  <div className="flex flex-col gap-2 sm:flex-row [&>*]:flex-1">
+                    {open}
+                    {copy}
+                  </div>
+                </section>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </Modal>
+  );
+}
+
+/** Who the email goes to, scrolling within its rules once the list is long. */
+function RecipientList({
+  addresses,
+  label,
+}: {
+  addresses: string[];
+  label: string;
+}) {
+  return (
+    <ul
+      aria-label={label}
+      tabIndex={0}
+      className="max-h-56 divide-y divide-black/10 overflow-y-auto border-y border-black/10 text-sm focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:divide-white/10 dark:border-white/10 dark:focus-visible:ring-white/40"
+    >
+      {addresses.map((address) => (
+        <li key={address} className="py-2 break-all">
+          {address}
+        </li>
+      ))}
+    </ul>
   );
 }
 
