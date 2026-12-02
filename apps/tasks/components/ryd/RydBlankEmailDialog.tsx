@@ -141,7 +141,7 @@ export function RydBlankEmailDialog({
   );
 }
 
-/** Who the email goes to, scrolling within its rules once the list is long. */
+/** Who the email goes to. A long list scrolls with the dialog body. */
 function RecipientList({
   addresses,
   label,
@@ -152,8 +152,7 @@ function RecipientList({
   return (
     <ul
       aria-label={label}
-      tabIndex={0}
-      className="max-h-56 divide-y divide-black/10 overflow-y-auto border-y border-black/10 text-sm focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:divide-white/10 dark:border-white/10 dark:focus-visible:ring-white/40"
+      className="divide-y divide-black/10 text-sm dark:divide-white/10"
     >
       {addresses.map((address) => (
         <li key={address} className="py-2 break-all">
