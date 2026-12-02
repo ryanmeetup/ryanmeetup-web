@@ -3,7 +3,7 @@ import { BryanChecker } from "@/components/global";
 import { ThemeProvider, ThemeScript, ToastHost } from "@ryanmeetup/ui";
 
 // Types
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { SITE_NAME, SITE_URL } from "@/utils/metadata";
 
 // Utilities
@@ -79,6 +79,13 @@ export const metadata: Metadata = {
     "meet other ryans",
     "ryan meetup organization",
   ],
+};
+
+// Fields use the compact text-sm size on touch screens too, which iOS would
+// otherwise zoom into on focus. maximumScale stops that zoom; iOS still
+// allows pinch-to-zoom.
+export const viewport: Viewport = {
+  maximumScale: 1,
 };
 
 export default function RootLayout({

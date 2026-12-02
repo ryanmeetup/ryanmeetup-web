@@ -2,7 +2,9 @@
 
 The Tasks app uses a compact interface scale defined in `app/globals.css`.
 It applies to both instances. Shared UI inherits this scale inside Tasks;
-the public sites retain their own defaults. Keep browser and text zoom enabled.
+the public sites retain their own defaults. Entered text matches its
+placeholder on touch screens too; each root layout sets `maximumScale: 1` so
+iOS does not zoom into a field on focus. Keep browser text zoom working.
 
 | Role             | Utility                         | Size / line height         | Use                                                                                             |
 | ---------------- | ------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------- |

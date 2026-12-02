@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { ThemeProvider, ThemeScript } from "@ryanmeetup/ui";
 import { InstanceProvider } from "@/components/global";
@@ -69,6 +69,13 @@ export async function generateMetadata(): Promise<Metadata> {
     },
   };
 }
+
+// Fields use the compact text-sm size on touch screens too, which iOS would
+// otherwise zoom into on focus. maximumScale stops that zoom; iOS still
+// allows pinch-to-zoom.
+export const viewport: Viewport = {
+  maximumScale: 1,
+};
 
 export default async function RootLayout({
   children,

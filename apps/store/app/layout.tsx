@@ -55,9 +55,13 @@ export const metadata: Metadata = {
 };
 
 // The theme is forced dark, so the browser chrome and native controls match it.
+// Fields use the compact text-sm size on touch screens too, which iOS would
+// otherwise zoom into on focus. maximumScale stops that zoom; iOS still
+// allows pinch-to-zoom.
 export const viewport: Viewport = {
   themeColor: "#171717",
   colorScheme: "dark",
+  maximumScale: 1,
 };
 
 // The header menu is on every page, including the error pages, so a Shopify outage
