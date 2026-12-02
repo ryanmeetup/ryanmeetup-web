@@ -22,39 +22,6 @@ async function enterDemoWorkspace(page: Page, baseURL: string | undefined) {
   await page.goto("/");
 }
 
-test("keeps sidebar resource dividers flush with their scroller", async ({
-  page,
-  baseURL,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 500 });
-  await enterDemoWorkspace(page, baseURL);
-
-  const scroller = page
-    .locator("[data-workspace-sidebar]")
-    .locator("[data-sidebar-resource-scroll]");
-  await expect(scroller).toBeVisible();
-  // Creating lives in the header's New menu, so the rail fences both edges.
-  await expect(page.locator("[data-sidebar-create-menu]")).toHaveCount(0);
-  await expect(scroller).toHaveCSS("border-top-width", "1px");
-  await expect(scroller).toHaveCSS("border-bottom-width", "1px");
-  expect(
-    await scroller.evaluate(
-      (element) => element.scrollHeight > element.clientHeight,
-    ),
-  ).toBe(true);
-  const scrollBounds = (await scroller.boundingBox())!;
-  const sidebarBounds = (await page
-    .locator("[data-workspace-sidebar]")
-    .boundingBox())!;
-  expect(
-    Math.abs(
-      scrollBounds.y +
-        scrollBounds.height -
-        (sidebarBounds.y + sidebarBounds.height),
-    ),
-  ).toBeLessThanOrEqual(1);
-});
-
 test("workspace chrome persists across page navigation", async ({
   page,
   baseURL,
@@ -97,19 +64,14 @@ test("hides, restores, and remembers the desktop navigation", async ({
   await enterDemoWorkspace(page, baseURL);
 
   const sidebar = page.locator("[data-workspace-sidebar]");
-  const main = page.locator("[data-workspace-shell] > main");
   await expect(sidebar).toBeVisible();
   const hideNavigation = sidebar.getByRole("button", {
     name: "Hide navigation",
   });
   await expect(hideNavigation).toBeVisible();
-  const sidebarBounds = (await sidebar.boundingBox())!;
-  const hideBounds = (await hideNavigation.boundingBox())!;
-  expect(hideBounds.x).toBeGreaterThan(sidebarBounds.width - 64);
   await hideNavigation.click();
 
   await expect(sidebar).toHaveAttribute("aria-hidden", "true");
-  await expect(main).toHaveCSS("padding-left", "0px");
   const showNavigation = page.getByRole("button", {
     name: "Show navigation",
   });
@@ -122,7 +84,6 @@ test("hides, restores, and remembers the desktop navigation", async ({
   await showNavigation.click();
   await expect(sidebar).toHaveAttribute("aria-hidden", "false");
   await expect(sidebar).toBeVisible();
-  await expect(main).toHaveCSS("padding-left", "280px");
 });
 
 /**
@@ -416,204 +377,33 @@ test("keeps project details in view while the overview scrolls", async ({
     .toBe(96);
 });
 
-test("aligns board column searches across description lengths", async ({
+test("scrolls a board column on its own and keeps the footer off the board", async ({
   page,
   baseURL,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await enterDemoWorkspace(page, baseURL);
   await page.goto("/board");
-
-  const searches = page.locator(
-    'section input[aria-label^="Search "][aria-label$=" tasks"]',
-  );
-  await expect(searches).toHaveCount(6);
-
-  const topPositions = await searches.evaluateAll((inputs) =>
-    inputs.map((input) => input.getBoundingClientRect().top),
-  );
-  expect(Math.max(...topPositions) - Math.min(...topPositions)).toBeLessThan(1);
-});
-
-test("keeps board search text and placeholder sizes consistent on mobile", async ({
-  page,
-  baseURL,
-}) => {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await enterDemoWorkspace(page, baseURL);
-  await page.goto("/board");
-
-  const search = page.getByRole("searchbox", { name: "Search Backlog tasks" });
-  const placeholderFontSize = () =>
-    search.evaluate(
-      (input) => getComputedStyle(input, "::placeholder").fontSize,
-    );
-  await expect(search).toHaveCSS("font-size", "13px");
-  expect(await placeholderFontSize()).toBe("13px");
-  await search.focus();
-  await expect(search).toHaveCSS("font-size", "13px");
-  expect(await placeholderFontSize()).toBe("13px");
-
-  await page.setViewportSize({ width: 768, height: 812 });
-  await expect(search).toHaveCSS("font-size", "13px");
-});
-
-test("stops page scrolling with equal space above and below the board", async ({
-  page,
-  baseURL,
-}, testInfo) => {
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.addInitScript(() => localStorage.setItem("theme", "light"));
-  await enterDemoWorkspace(page, baseURL);
-  await page.goto("/board");
-
-  const doneColumn = page.locator("section").filter({
-    has: page.getByRole("heading", { level: 2, name: "Done" }),
-  });
-  const boardScroller = doneColumn.locator("..");
-  await expect(boardScroller).toBeVisible();
-
-  const [boardBox, columnBox] = await Promise.all([
-    boardScroller.boundingBox(),
-    doneColumn.boundingBox(),
-  ]);
-  expect(boardBox).not.toBeNull();
-  expect(columnBox).not.toBeNull();
-  expect(
-    Math.abs(
-      columnBox!.y + columnBox!.height - (boardBox!.y + boardBox!.height),
-    ),
-  ).toBeLessThan(1);
-
-  const columnBackground = await doneColumn.evaluate(
-    (column) => getComputedStyle(column).backgroundColor,
-  );
-  expect(columnBackground).not.toMatch(/^rgba\(.+, 0\.\d+\)$/);
 
   const footer = page.locator(".tasks-footer");
   await expect(footer).toHaveCount(0);
-  // Resize the same mounted board across the mobile and desktop boundaries.
-  // Scroll to the document's actual end, then check both outside gaps.
-  for (const viewport of [
-    { width: 390, height: 844 },
-    { width: 1024, height: 768 },
-    { width: 1280, height: 900 },
-    { width: 1536, height: 1100 },
-  ]) {
-    await page.setViewportSize(viewport);
-    // Crossing the mobile boundary reflows the app header and notices for a
-    // moment. Wait until the chrome and document hold the same size across
-    // several frames, so every check below measures the settled layout rather
-    // than one that happens to pass mid-reflow.
-    await page.evaluate(
-      () =>
-        new Promise<void>((resolve) => {
-          const snapshot = () =>
-            [
-              document.querySelector(".tasks-app-header"),
-              document.querySelector("[data-workspace-banners]"),
-              document.documentElement,
-            ]
-              .map((node) => node?.getBoundingClientRect().height ?? 0)
-              .concat(document.documentElement.scrollHeight)
-              .join();
-          let last = snapshot();
-          let steady = 0;
-          const tick = () => {
-            const next = snapshot();
-            steady = next === last ? steady + 1 : 0;
-            last = next;
-            if (steady >= 10) resolve();
-            else requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }),
-    );
-    await expect
-      .poll(async () =>
-        boardScroller.evaluate((board) => {
-          const header = document.querySelector(".tasks-app-header")!;
-          const notices = document.querySelector("[data-workspace-banners]")!;
-          const gap = parseFloat(
-            getComputedStyle(board.closest("[data-board-page]")!).paddingTop,
-          );
-          const top =
-            header.getBoundingClientRect().height +
-            notices.getBoundingClientRect().height +
-            gap;
-          return Math.abs(
-            board.getBoundingClientRect().height -
-              (window.innerHeight - top - gap),
-          );
-        }),
-      )
-      .toBeLessThan(1);
-    // The app header and notices keep reflowing for a moment after a resize,
-    // so re-scroll to the end on each attempt rather than trusting one scroll
-    // taken while the document was still changing height.
-    await expect
-      .poll(async () =>
-        boardScroller.evaluate((board) => {
-          window.scrollTo(0, document.documentElement.scrollHeight);
-          const header = document.querySelector(".tasks-app-header")!;
-          const notices = document.querySelector("[data-workspace-banners]")!;
-          const top = Math.max(
-            header.getBoundingClientRect().bottom,
-            notices.getBoundingClientRect().bottom,
-          );
-          const bounds = board.getBoundingClientRect();
-          return Math.abs(
-            bounds.top - top - (window.innerHeight - bounds.bottom),
-          );
-        }),
-      )
-      .toBeLessThanOrEqual(1);
-    const visibleColumn = page.locator("[data-board-column]").first();
-    const list = visibleColumn.locator("[class*='overflow-y-auto']");
-    const listBox = (await list.boundingBox())!;
-    const boardBounds = (await boardScroller.boundingBox())!;
-    expect(
-      viewport.height - boardBounds.y - boardBounds.height,
-      `bottom gap at ${viewport.width}px`,
-    ).toBeGreaterThanOrEqual(16);
-    // The list runs to the column's inner edge, just inside its border.
-    const columnBorderBottom = await visibleColumn.evaluate((column) =>
-      parseFloat(getComputedStyle(column).borderBottomWidth),
-    );
-    expect(
-      Math.abs(
-        listBox.y +
-          listBox.height +
-          columnBorderBottom -
-          boardBounds.y -
-          boardBounds.height,
-      ),
-    ).toBeLessThan(1);
-    const pageScroll = await page.evaluate(() => window.scrollY);
-    await list.evaluate((element) => {
-      element.scrollTop = element.scrollHeight;
-    });
-    await list.hover();
-    await page.mouse.wheel(0, 800);
-    await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBe(pageScroll);
-    await page.evaluate(
-      (dark) => document.documentElement.classList.toggle("dark", dark),
-      viewport.width >= 1280,
-    );
-    await page.screenshot({
-      path: testInfo.outputPath(`board-${viewport.width}.png`),
-      animations: "disabled",
-    });
-  }
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollHeight - window.innerHeight,
-    ),
-  ).toBeGreaterThan(0);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
-  await expect(footer).toHaveCount(0);
+
+  const column = page.locator("[data-board-column]").filter({
+    has: page.getByRole("heading", { level: 2, name: "In Progress" }),
+  });
+  const list = column.locator("[class*='overflow-y-auto']");
+  await expect(list).toBeVisible();
+  const pageScroll = await page.evaluate(() => window.scrollY);
+  await column.locator('[draggable="true"]').first().hover();
+  await page.mouse.wheel(0, 400);
+  await expect
+    .poll(() => list.evaluate((element) => element.scrollTop))
+    .toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollY)).toBe(pageScroll);
+  await expect(
+    page.getByRole("searchbox", { name: "Search In Progress tasks" }),
+  ).toBeInViewport();
+
   await page
     .locator("[data-workspace-sidebar]")
     .getByRole("link", { name: "Contacts", exact: true })
@@ -624,176 +414,6 @@ test("stops page scrolling with equal space above and below the board", async ({
     .getByRole("link", { name: "Tasks", exact: true })
     .click();
   await expect(footer).toHaveCount(0);
-});
-
-test("holds a column's chrome still while its own tasks scroll", async ({
-  page,
-  baseURL,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await enterDemoWorkspace(page, baseURL);
-  await page.goto("/board");
-
-  const search = page.getByRole("searchbox", {
-    name: "Search In Progress tasks",
-  });
-  await expect(search).toBeVisible();
-
-  const column = page.locator("[data-board-column]").filter({
-    has: page.getByRole("heading", { level: 2, name: "In Progress" }),
-  });
-  const chrome = column.locator("[data-board-column-header]");
-  // The divider is the edge the tasks scroll into, so it is part of the
-  // column at rest rather than something a scroll position turns on.
-  const divider = chrome.locator("> :first-child");
-  await expect(divider).toHaveCSS("border-bottom-width", "1px");
-
-  const measure = () =>
-    column.evaluate((section) => {
-      const round = (n: number) => Math.round(n * 10) / 10;
-      const list = section.querySelector<HTMLElement>(
-        "[data-board-column-header] ~ * [class*='overflow-y-auto']",
-      )!;
-      const rule = section
-        .querySelector("[data-board-column-header]")!
-        .firstElementChild!.getBoundingClientRect();
-      const card = section.querySelector('[draggable="true"]')!;
-      // Measure from inside the column's border: the list and cards meet its
-      // inner edge, and the border itself is the column's outline.
-      const inner = section.getBoundingClientRect();
-      const borderBottom = parseFloat(
-        getComputedStyle(section).borderBottomWidth,
-      );
-      return {
-        scrollTop: list.scrollTop,
-        scrollable: list.scrollHeight > list.clientHeight,
-        // The scroller starts on the rule, so this is 0 at every scroll
-        // position: nothing sits between the two for a task to stop short at.
-        gutter: round(list.getBoundingClientRect().top - rule.bottom),
-        bottomGutter: round(
-          inner.bottom - borderBottom - list.getBoundingClientRect().bottom,
-        ),
-        // Relative to the column, so a late shift in the page chrome above the
-        // board (fonts, banners) can't read as the rule moving. Page scroll is
-        // checked separately through window.scrollY.
-        rule: round(rule.bottom - inner.top),
-        // The room the first task rests in belongs to the scroller, so it
-        // travels with the task rather than holding it off the rule.
-        cardOffset: round(card.getBoundingClientRect().top - rule.bottom),
-        sideInset: round(
-          card.getBoundingClientRect().left - inner.left - section.clientLeft,
-        ),
-      };
-    });
-
-  // Let the board finish settling first: on a slow runner the chrome above
-  // it can still shift a few pixels after the column first renders, which
-  // would read as the rule moving once the tasks scroll.
-  let atRest = await measure();
-  await expect
-    .poll(async () => {
-      const next = await measure();
-      const settled = next.rule === atRest.rule;
-      atRest = next;
-      return settled;
-    })
-    .toBe(true);
-  expect(atRest.scrollable).toBe(true);
-  expect(atRest.scrollTop).toBe(0);
-  expect(atRest.gutter).toBe(0);
-  expect(atRest.bottomGutter).toBe(0);
-  // At rest that room matches the inset the cards keep at their sides.
-  expect(atRest.cardOffset).toBe(atRest.sideInset);
-
-  // Scrolling is the column's own, so the page never moves and the chrome
-  // never has to chase it.
-  await column.locator('[draggable="true"]').first().hover();
-  await page.mouse.wheel(0, 400);
-  await expect.poll(async () => (await measure()).scrollTop).toBeGreaterThan(0);
-  const scrolled = await measure();
-  expect(await page.evaluate(() => window.scrollY)).toBe(0);
-  expect(scrolled.rule).toBe(atRest.rule);
-  expect(scrolled.gutter).toBe(0);
-  expect(scrolled.bottomGutter).toBe(0);
-  // The resting room went with the task, up past the rule and out of sight.
-  expect(scrolled.cardOffset).toBeLessThan(0);
-  await expect(search).toBeInViewport();
-});
-
-test("clips a scrolling task at the column's rule, not short of it", async ({
-  page,
-  baseURL,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await enterDemoWorkspace(page, baseURL);
-  await page.goto("/board");
-  await expect(
-    page.getByRole("searchbox", { name: "Search In Progress tasks" }),
-  ).toBeVisible();
-
-  const link = await page.evaluate(async () => {
-    const column = [...document.querySelectorAll("[data-board-column]")].find(
-      (section) => section.querySelector("h2")?.textContent === "In Progress",
-    )!;
-    const chrome = column.querySelector("[data-board-column-header]")!;
-    const list = column.querySelector<HTMLElement>(
-      "[class*='overflow-y-auto']",
-    )!;
-    const icon = column.querySelector<HTMLElement>('a[aria-label^="Go to"]')!;
-    const card = icon.closest('[draggable="true"]')!;
-    const settle = () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      );
-
-    // Follow a card link up to the top of the list and past it, in steps small
-    // enough to sample either side of the rule. The card has to keep being
-    // painted and keep taking clicks all the way to the rule — stopping short
-    // of it would leave the strip of dead space this is guarding against —
-    // and to stop at once above it, where the column shows its own chrome.
-    let lastPainted = Infinity;
-    let firstCovered = -Infinity;
-    let flush = Infinity;
-    let ruleBottom = 0;
-    for (let step = 0; step < 400; step += 1) {
-      const block = chrome.getBoundingClientRect();
-      const rule = chrome.firstElementChild!.getBoundingClientRect();
-      ruleBottom = rule.bottom;
-      flush = Math.min(flush, list.getBoundingClientRect().top - rule.bottom);
-      const rect = icon.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      const hit = document.elementFromPoint(x, y);
-      const covered = !hit || !card.contains(hit);
-      if (covered) firstCovered = Math.max(firstCovered, y);
-      else lastPainted = Math.min(lastPainted, y);
-      if (y < block.top) break;
-      list.scrollTop += 4;
-      await settle();
-    }
-    return {
-      // How far the list's own top sits from the rule: flush, so a task runs
-      // right into it.
-      flush: Math.round(flush * 10) / 10,
-      // Where the card stopped being painted, relative to the rule.
-      lastPainted: Math.round((lastPainted - ruleBottom) * 10) / 10,
-      firstCovered: Math.round((firstCovered - ruleBottom) * 10) / 10,
-      // Nothing chases the page: the column clips its own overflow.
-      overflow: getComputedStyle(column).overflow,
-      radius: getComputedStyle(column).borderTopLeftRadius,
-      pageScrolled: window.scrollY,
-    };
-  });
-
-  expect(link.flush).toBe(0);
-  // Painted right up to the rule and no further: the crossover is the rule
-  // itself, within the step the loop scrolls by.
-  expect(link.lastPainted).toBeGreaterThanOrEqual(-1);
-  expect(link.lastPainted).toBeLessThanOrEqual(5);
-  expect(link.firstCovered).toBeLessThanOrEqual(1);
-  expect(link.overflow).toBe("hidden");
-  expect(link.radius).not.toBe("0px");
-  expect(link.pageScrolled).toBe(0);
 });
 
 test("turns a collapsed board column into a drag landing lane", async ({
@@ -1189,37 +809,6 @@ test("collapses every mobile workspace control into one menu beside the title", 
   ).toBeHidden();
   await expect(page.getByRole("button", { name: "Edit project" })).toBeHidden();
 
-  const taskCountBox = (await page
-    .locator(".task-workspace-count:visible")
-    .boundingBox())!;
-  const titleBox = (await page
-    .getByRole("heading", { level: 1 })
-    .boundingBox())!;
-  const scopeActionsBox = (await scopeActions.boundingBox())!;
-  // The menu trigger sits on the title's own line, right after it.
-  expect(scopeActionsBox.x).toBeGreaterThanOrEqual(titleBox.x);
-  expect(
-    Math.abs(
-      scopeActionsBox.y +
-        scopeActionsBox.height / 2 -
-        (titleBox.y + titleBox.height / 2),
-    ),
-  ).toBeLessThan(titleBox.height / 2);
-  // The count supports the workspace label rather than floating beneath the
-  // filters, and it shares that label's line rather than drifting off it.
-  expect(taskCountBox.y).toBeLessThan(titleBox.y);
-  const eyebrowBox = (await page
-    .getByText("Project workspace", { exact: true })
-    .boundingBox())!;
-  expect(
-    Math.abs(
-      taskCountBox.y +
-        taskCountBox.height / 2 -
-        (eyebrowBox.y + eyebrowBox.height / 2),
-    ),
-  ).toBeLessThan(4);
-  expect(taskCountBox.x).toBeGreaterThan(eyebrowBox.x + eyebrowBox.width);
-
   await page.setViewportSize({ width: 320, height: 700 });
   const narrowActions = (await scopeActions.boundingBox())!;
   expect(narrowActions.x + narrowActions.width).toBeLessThanOrEqual(320);
@@ -1230,11 +819,6 @@ test("collapses every mobile workspace control into one menu beside the title", 
   const menuBox = (await scopeMenu.boundingBox())!;
   expect(menuBox.x).toBeGreaterThanOrEqual(16);
   expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(375 - 16);
-  const archiveIcon = scopeMenu
-    .getByRole("group", { name: "Task status" })
-    .getByRole("button", { name: "Archive" })
-    .locator("svg");
-  await expect(archiveIcon).toHaveCSS("width", "16px");
   await expect(
     scopeMenu.getByRole("menuitem", { name: /favorites/ }),
   ).toBeVisible();

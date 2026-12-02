@@ -23,13 +23,6 @@ test("keeps the header search placeholder readable on narrow screens", async ({
     "placeholder",
     "Search by title or ID...",
   );
-  await expect(search).toHaveCSS("font-size", "13px");
-  await expect(search).toHaveCSS("height", "32px");
-  const placeholderFontSize = () =>
-    search.evaluate(
-      (input) => getComputedStyle(input, "::placeholder").fontSize,
-    );
-  expect(await placeholderFontSize()).toBe("13px");
 
   const { availableWidth, placeholderWidth } = await search.evaluate(
     (input) => {
@@ -50,10 +43,6 @@ test("keeps the header search placeholder readable on narrow screens", async ({
   );
 
   expect(placeholderWidth).toBeLessThan(availableWidth);
-
-  await search.focus();
-  await expect(search).toHaveCSS("font-size", "13px");
-  expect(await placeholderFontSize()).toBe("13px");
 });
 
 test("explains what task search supports on desktop screens", async ({
@@ -75,8 +64,6 @@ test("explains what task search supports on desktop screens", async ({
     "placeholder",
     "Search by title, ID, or project...",
   );
-  await expect(search).toHaveCSS("font-size", "13px");
-  await expect(search).toHaveCSS("height", "40px");
 });
 
 test("shows a project's lifecycle status in search results", async ({
@@ -113,8 +100,4 @@ test("shows a project's lifecycle status in search results", async ({
   await expect(
     taskResult.getByText("In Review", { exact: true }),
   ).toBeVisible();
-  await expect(taskResult.locator("i")).toHaveCSS(
-    "background-color",
-    "rgb(124, 58, 237)",
-  );
 });

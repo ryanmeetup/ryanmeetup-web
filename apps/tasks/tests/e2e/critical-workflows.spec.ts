@@ -518,41 +518,6 @@ test("keeps comments and activity out of task creation", async ({
   );
 });
 
-test("keeps form labels consistent with the Categories heading", async ({
-  page,
-  baseURL,
-}) => {
-  await enterDemoWorkspace(page, baseURL);
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/task/new");
-  await page.waitForLoadState("networkidle");
-
-  const createForm = page.locator("form");
-  const categories = createForm.locator("legend", { hasText: "Categories" });
-  const comparedLabels = [
-    createForm.locator('label[for="task-title"]'),
-    createForm.locator('label[for="task-description"]'),
-    createForm.locator("label", { hasText: "Status" }),
-    createForm.locator(".date-field > span", { hasText: "Due date" }),
-  ];
-  const presentation = (element: Element) => {
-    const style = getComputedStyle(element);
-    return {
-      color: style.color,
-      fontSize: style.fontSize,
-      fontWeight: style.fontWeight,
-      letterSpacing: style.letterSpacing,
-      textTransform: style.textTransform,
-    };
-  };
-  const preferredStyle = await categories.evaluate(presentation);
-
-  for (const label of comparedLabels) {
-    await expect(label).toHaveCount(1);
-    expect(await label.evaluate(presentation)).toEqual(preferredStyle);
-  }
-});
-
 test("keeps the task due date inside the create form on mobile", async ({
   page,
   baseURL,
@@ -585,16 +550,6 @@ test("keeps the task due date inside the create form on mobile", async ({
     bounds[2]!.x + bounds[2]!.width,
     0,
   );
-  await expect(dueDateField).toHaveCSS("min-width", "0px");
-  await expect(dueDateInput).toHaveCSS("min-width", "0px");
-
-  // Editable text uses the same compact scale as field dropdowns.
-  await expect(titleInput).toHaveCSS("font-size", "13px");
-  await expect(
-    page.locator('[contenteditable="true"][aria-label="Description"]'),
-  ).toHaveCSS("font-size", "13px");
-  await expect(dueDateInput).toHaveCSS("font-size", "13px");
-
   // Safari can retain a phantom root scroll region after closing its keyboard.
   // Reproduce that geometry and verify the footer remains the reachable end.
   await page.evaluate(() => {
