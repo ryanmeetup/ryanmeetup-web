@@ -5,7 +5,8 @@ import { Button, Heading, Modal } from "@ryanmeetup/ui";
 import { FiEdit3, FiMail } from "react-icons/fi";
 import { CopyButton } from "@/components/global";
 import { rydBlankEmailGroups } from "@/lib/ryd/bulk-operations";
-import { rydMailtoHref } from "@/lib/ryd/emails";
+import { rydMailtoHref, rydNamedAddress } from "@/lib/ryd/emails";
+import { normalizeEmail } from "@/lib/ryd/normalize";
 import type { RydQueueOrder } from "@/lib/ryd/queue-types";
 
 /**
@@ -21,6 +22,17 @@ export function RydBlankEmailDialog({
 }) {
   // Pin recipients to the selection the dialog opened with.
   const [groups] = useState(() => rydBlankEmailGroups(orders));
+  // Who each address belongs to, for the list and for copying.
+  const [named] = useState(() => {
+    const names = new Map<string, string>();
+    for (const order of orders) {
+      const key = normalizeEmail(order.email);
+      const name = [order.firstName, order.lastName].filter(Boolean).join(" ");
+      if (name && !names.has(key)) names.set(key, name);
+    }
+    return (address: string) =>
+      rydNamedAddress(names.get(normalizeEmail(address)) ?? "", address);
+  });
   const [selectedCount] = useState(orders.length);
   const people = groups.reduce((total, group) => total + group.length, 0);
   const left = selectedCount - people;
@@ -32,7 +44,7 @@ export function RydBlankEmailDialog({
       addresses.length === 1 ? { to: addresses } : { bcc: addresses };
     return {
       copy: (
-        <CopyButton value={addresses.join(", ")} label="Addresses">
+        <CopyButton value={addresses.map(named).join(", ")} label="Addresses">
           Copy addresses
         </CopyButton>
       ),
@@ -90,7 +102,7 @@ export function RydBlankEmailDialog({
           None of the selected orders has an email address that can be used.
         </p>
       ) : single ? (
-        <RecipientList addresses={groups[0]!} label="Recipients" />
+        <RecipientList addresses={groups[0]!.map(named)} label="Recipients" />
       ) : (
         <ul className="space-y-4">
           {groups.map((addresses, index) => {
@@ -112,7 +124,7 @@ export function RydBlankEmailDialog({
                     {label}
                   </Heading>
                   <RecipientList
-                    addresses={addresses}
+                    addresses={addresses.map(named)}
                     label={`Recipients of email ${index + 1}`}
                   />
                   <div className="flex flex-col gap-2 sm:flex-row [&>*]:flex-1">

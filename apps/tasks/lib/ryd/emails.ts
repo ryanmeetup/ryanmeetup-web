@@ -185,3 +185,17 @@ export function rydMailtoHref({
   const query = params.join("&");
   return `mailto:${recipients(to).map(encodeURIComponent).join(",")}${query ? `?${query}` : ""}`;
 }
+
+/**
+ * `Name <email>`, the form mail apps accept in a recipient field. A name with
+ * characters that would end the address early is quoted; no name leaves the
+ * bare address.
+ */
+export function rydNamedAddress(name: string, email: string) {
+  const clean = name
+    .replace(/["\\<>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!clean) return email;
+  return `${/[,;:@()[\]]/.test(clean) ? `"${clean}"` : clean} <${email}>`;
+}

@@ -4,6 +4,7 @@ import {
   rydBuyerEmail,
   rydFulfillmentEmail,
   rydMailtoHref,
+  rydNamedAddress,
   rydUnmatchedEmail,
 } from "@/lib/ryd/emails";
 
@@ -160,6 +161,23 @@ describe("RY-D email drafts", () => {
     );
     expect(rydMailtoHref({ to: ["a@example.com"] })).toBe(
       "mailto:a%40example.com",
+    );
+  });
+});
+
+describe("rydNamedAddress", () => {
+  it("pairs a name with its address the way mail apps accept", () => {
+    expect(rydNamedAddress("Ryan Smith", "ryan@example.test")).toBe(
+      "Ryan Smith <ryan@example.test>",
+    );
+    expect(rydNamedAddress("Smith, Ryan", "ryan@example.test")).toBe(
+      '"Smith, Ryan" <ryan@example.test>',
+    );
+    expect(rydNamedAddress(' Ryan "R" <x> ', "ryan@example.test")).toBe(
+      "Ryan R x <ryan@example.test>",
+    );
+    expect(rydNamedAddress("  ", "ryan@example.test")).toBe(
+      "ryan@example.test",
     );
   });
 });
