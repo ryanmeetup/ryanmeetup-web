@@ -61,7 +61,9 @@ export function RydUnmatchedLayoutToggle({
       options={LAYOUTS}
       value={layout}
       onChange={onChange}
-      className="shrink-0 self-start"
+      // Full width on phones, like the buttons stacked above it.
+      fill
+      className="shrink-0 sm:inline-grid sm:w-auto sm:self-start"
     />
   );
 }
