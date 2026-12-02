@@ -165,11 +165,28 @@ export function RydUnmatchedView({
     </div>
   );
 
-  function detailControl(submitter: RydSubmitter, remainingFiles?: number) {
+  function detailControl(
+    submitter: RydSubmitter,
+    remainingFiles?: number,
+    iconOnly = false,
+  ) {
     const name =
       submitter.submissions.find((s) => s.legalName)?.legalName ||
       submitter.email ||
       "unnamed submitter";
+    if (iconOnly)
+      return (
+        <IconButton
+          label={`View responses from ${name}`}
+          tooltip="View responses"
+          variant="subtle"
+          size="sm"
+          disabled={selection.disabled}
+          onClick={() => setDetailsKey(submitter.key)}
+        >
+          <FiEye aria-hidden />
+        </IconButton>
+      );
     return (
       <Button
         type="button"
@@ -245,7 +262,26 @@ export function RydUnmatchedView({
     );
   }
 
-  function contactControl(submitter: RydSubmitter) {
+  function contactControl(submitter: RydSubmitter, iconOnly = false) {
+    const disabled =
+      selection.disabled ||
+      linking !== null ||
+      busy !== null ||
+      contacting ||
+      !isRydContactEmail(submitter.email);
+    if (iconOnly)
+      return (
+        <IconButton
+          label={`Mark ${submitter.email} as contacted`}
+          tooltip="Mark contacted"
+          variant="subtle"
+          size="sm"
+          disabled={disabled}
+          onClick={() => onMarkContacted(submitter.email)}
+        >
+          <FiCheck aria-hidden />
+        </IconButton>
+      );
     return (
       <Button
         type="button"
@@ -254,13 +290,7 @@ export function RydUnmatchedView({
         leftIcon={<FiCheck aria-hidden />}
         aria-label={`Mark ${submitter.email} as contacted`}
         loadingText="Marking..."
-        disabled={
-          selection.disabled ||
-          linking !== null ||
-          busy !== null ||
-          contacting ||
-          !isRydContactEmail(submitter.email)
-        }
+        disabled={disabled}
         onClick={() => onMarkContacted(submitter.email)}
       >
         Mark contacted
@@ -274,11 +304,12 @@ type Controls = {
   contacts: RydQueue["contacts"];
   linkControl: (submitter: RydSubmitter) => ReactNode;
   removeControl: (submission: RydSubmission) => ReactNode;
-  contactControl: (submitter: RydSubmitter) => ReactNode;
+  contactControl: (submitter: RydSubmitter, iconOnly?: boolean) => ReactNode;
   selectControl: (submitter: RydSubmitter) => ReactNode;
   detailControl: (
     submitter: RydSubmitter,
     remainingFiles?: number,
+    iconOnly?: boolean,
   ) => ReactNode;
 };
 
@@ -372,11 +403,11 @@ function UnmatchedTable({
           <caption className="sr-only">Unmatched submissions</caption>
           <colgroup>
             <col className="w-10" />
-            <col className="w-[18%]" />
-            <col className="w-[13%]" />
-            <col className="w-[20%]" />
-            <col className="w-[21%]" />
-            <col className="w-[24%]" />
+            <col className="w-[16%]" />
+            <col className="w-[16%]" />
+            <col />
+            <col />
+            <col className="w-64" />
           </colgroup>
           <thead className={tableHeadClassName}>
             <tr>
@@ -385,9 +416,7 @@ function UnmatchedTable({
               <th className="px-3 py-3 font-semibold">Sent</th>
               <th className="px-3 py-3 font-semibold">Evidence</th>
               <th className="px-3 py-3 font-semibold">Links and notes</th>
-              <th className="px-4 py-3 text-right font-semibold">
-                <span className="sr-only">Actions</span>
-              </th>
+              <th className="px-4 py-3 text-right font-semibold">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-black/10 dark:divide-white/10">
@@ -511,10 +540,10 @@ function UnmatchedTable({
                     )}
                   </td>
                   <td className="px-4 py-2.5">
-                    <div className="flex flex-col items-end gap-2 whitespace-nowrap">
+                    <div className="flex items-center justify-end gap-2 whitespace-nowrap">
                       {linkControl(submitter)}
-                      {contactControl(submitter)}
-                      {detailControl(submitter)}
+                      {contactControl(submitter, true)}
+                      {detailControl(submitter, undefined, true)}
                     </div>
                   </td>
                 </tr>
