@@ -223,6 +223,26 @@ export function RydPageClient({
           ? "Add the RY-dentification form in RY-D settings to see what buyers sent."
           : "Connect the Google account that owns the RY-dentification form to see what buyers sent.";
 
+  const iconActions = (
+    <>
+      <IconButton
+        label={refreshState.pending ? "Refreshing..." : "Refresh"}
+        disabled={refreshState.pending}
+        onClick={() => void refresh().catch(() => {})}
+      >
+        <FiRefreshCw
+          aria-hidden
+          className={`h-4 w-4 ${refreshState.pending ? "animate-spin motion-reduce:animate-none" : ""}`}
+        />
+      </IconButton>
+      {canManageSettings && (
+        <IconButton label="Settings" onClick={() => setDialog("settings")}>
+          <FiSettings aria-hidden className="h-4 w-4" />
+        </IconButton>
+      )}
+    </>
+  );
+
   return (
     <>
       <WorkspacePageShell
@@ -235,6 +255,13 @@ export function RydPageClient({
       >
         <ManagementSurface
           title="RY-D Verification"
+          titleActions={
+            // Phones keep these beside the heading so the upload buttons can
+            // share the full row below; wider screens show them with actions.
+            <div className="flex items-center gap-2 sm:hidden">
+              {iconActions}
+            </div>
+          }
           description="Match each RY-D order to what the buyer sent the RY-dentification form, decide, then send fulfillment the orders they can start."
           actions={
             <div className="flex w-full items-center gap-2">
@@ -264,24 +291,9 @@ export function RydPageClient({
                 <span className="sm:hidden">Tracking</span>
                 <span className="hidden sm:inline">Upload tracking</span>
               </Button>
-              <IconButton
-                label={refreshState.pending ? "Refreshing..." : "Refresh"}
-                disabled={refreshState.pending}
-                onClick={() => void refresh().catch(() => {})}
-              >
-                <FiRefreshCw
-                  aria-hidden
-                  className={`h-4 w-4 ${refreshState.pending ? "animate-spin motion-reduce:animate-none" : ""}`}
-                />
-              </IconButton>
-              {canManageSettings && (
-                <IconButton
-                  label="Settings"
-                  onClick={() => setDialog("settings")}
-                >
-                  <FiSettings aria-hidden className="h-4 w-4" />
-                </IconButton>
-              )}
+              <div className="hidden items-center gap-2 sm:flex">
+                {iconActions}
+              </div>
             </div>
           }
         >

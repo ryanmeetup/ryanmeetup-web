@@ -5,6 +5,11 @@ export type ManagementSurfaceProps = {
   title: ReactNode;
   /** Compact status or control displayed beside the page title. */
   titleAccessory?: ReactNode;
+  /**
+   * Controls pinned to the right end of the title line, such as icon buttons
+   * that should stay beside the heading when `actions` wrap below it.
+   */
+  titleActions?: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
@@ -19,6 +24,7 @@ export type ManagementSurfaceProps = {
 const ManagementSurface = ({
   title,
   titleAccessory,
+  titleActions,
   description,
   actions,
   children,
@@ -36,6 +42,11 @@ const ManagementSurface = ({
             </Heading>
             {titleAccessory && (
               <div className="flex shrink-0 items-center">{titleAccessory}</div>
+            )}
+            {titleActions && (
+              <div className="ml-auto flex shrink-0 items-center gap-2">
+                {titleActions}
+              </div>
             )}
           </div>
           {description && (
