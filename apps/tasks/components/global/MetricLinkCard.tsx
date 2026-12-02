@@ -18,7 +18,7 @@ const toneClasses = {
 export type MetricBreakdownItem = {
   key: string;
   label: string;
-  /** Shown below `md`, where three cards share a phone's width. */
+  /** Shown from `sm` to `md`, where three cards share a tablet's width. */
   shortLabel?: string;
   icon?: ReactNode;
   value: ReactNode;
@@ -46,7 +46,9 @@ export function MetricLinkCard({
   active?: boolean;
   /**
    * What the value is made of. Spans, not a list, because the card may be a
-   * button; its text then reads as part of the button's name.
+   * button; its text then reads as part of the button's name. Hidden below
+   * `sm`, where a card is too narrow for a label and a count side by side;
+   * pair it with sub-view chips that carry the same numbers there.
    */
   breakdown?: MetricBreakdownItem[];
   detail?: ReactNode;
@@ -94,15 +96,15 @@ export function MetricLinkCard({
         {value}
       </p>
       {breakdown && breakdown.length > 0 && (
-        <span className="relative z-10 mt-3 block space-y-1 border-t border-black/10 pt-2 sm:mt-4 dark:border-white/10">
+        <span className="relative z-10 mt-4 hidden space-y-1 border-t border-black/10 pt-2 sm:block dark:border-white/10">
           {breakdown.map((item) => (
             <span
               key={item.key}
-              className="flex items-center justify-between gap-2 text-2xs font-medium text-black/70 sm:text-xs dark:text-white/70"
+              className="flex items-center justify-between gap-2 text-xs font-medium text-black/70 dark:text-white/70"
             >
               <span className="flex min-w-0 items-center gap-1.5">
                 {item.icon && (
-                  <span aria-hidden className="hidden shrink-0 sm:inline">
+                  <span aria-hidden className="shrink-0">
                     {item.icon}
                   </span>
                 )}
