@@ -118,6 +118,19 @@
   }
 }
 
+/* The zoom check reads the field's own size, not its placeholder's, so hand
+   placeholders back the 14px field size the floor above would otherwise
+   inflate. This keeps an empty input matching RichTextarea's drawn
+   placeholder. It sits in the base layer so a `placeholder:text-*` utility
+   can still choose a different size. */
+@layer base {
+  @media (any-pointer: coarse) {
+    :is(input, textarea)::placeholder {
+      font-size: 0.875rem;
+    }
+  }
+}
+
 /* The native <details> counterpart to the UI package's AnimatedCollapse: the
    same 200ms height-and-fade reveal instead of a snap. interpolate-size lets
    the height travel to the auto keyword, and content-visibility is carried
