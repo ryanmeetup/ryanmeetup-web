@@ -581,9 +581,12 @@ export function RydOrdersSection({
           onClose={() => setDialog(null)}
         />
       )}
-      {dialog === "send" && actions.fulfillmentOrderIds && (
+      {dialog === "send" && actions.fulfillmentOrders && (
         <RydSendDialog
-          orderIds={actions.fulfillmentOrderIds}
+          orders={actions.fulfillmentOrders}
+          onApplied={(result) =>
+            actions.productionApplied(result, "fulfillment")
+          }
           onClose={() => setDialog(null)}
         />
       )}

@@ -299,12 +299,16 @@ uses, set in /admin/usage).
    no email or CSV is saved, no orders or evidence are reserved, no stage
    changes, and no Google Sheet is updated. Closing the dialog discards its
    generated content. You can select different orders and generate another
-   email immediately, with no resume, replace, discard, or send-confirmation
-   workflow. Previously saved historical records do not interfere.
+   email immediately, with no resume, replace, or discard workflow. Previously
+   saved historical records do not interfere.
 
-   **All stage changes are manual.** After sending the email yourself, select
-   its orders and **Mark sent to fulfillment**. This records only their stage
-   change; it does not save or send an email. The orders leave Ready to send
+   **All stage changes are manual.** After sending the email yourself, click
+   **Mark all sent to fulfillment** in the dialog to move exactly the orders
+   included in that email. The dialog shows saved progress and lets you retry
+   unconfirmed groups safely; closing and regeneration are disabled while saving,
+   and regeneration stays disabled once a stage change has been attempted.
+   You can also select ready orders in the queue and **Mark sent to fulfillment**.
+   This records only their stage change; it does not save or send an email. The orders leave Ready to send
    only when you move them. If you leave them ready, they can appear in another
    generated email. The server rechecks every selected ID at generation time
    and refuses missing, unverified, already-sent, or done orders.

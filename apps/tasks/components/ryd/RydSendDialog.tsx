@@ -8,12 +8,17 @@ import { mutate } from "@/lib/mutation-client";
 import { errorMessage } from "@/lib/presentation";
 import { rydMailtoHref } from "@/lib/ryd/emails";
 import type { RydFulfillmentPreview } from "@/lib/ryd/fulfillment";
+import type { RydProductionResult } from "@/lib/ryd/bulk-operations";
+import type { RydQueueOrder } from "@/lib/ryd/queue-types";
+import { useRydProductionOperation } from "./useRydProductionOperation";
 
 export function RydSendDialog({
-  orderIds,
+  orders,
+  onApplied,
   onClose,
 }: {
-  orderIds: string[];
+  orders: RydQueueOrder[];
+  onApplied: (result: RydProductionResult) => void;
   onClose: () => void;
 }) {
   const [preview, setPreview] = useState<RydFulfillmentPreview | null>(null);
@@ -21,6 +26,11 @@ export function RydSendDialog({
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [attempt, setAttempt] = useState(0);
+  const [orderIds] = useState(() => orders.map((order) => order.orderId));
+  const operation = useRydProductionOperation(orders, "fulfillment", onApplied);
+  const done = operation.total > 0 && operation.completed === operation.total;
+  const started =
+    operation.pending || operation.completed > 0 || !!operation.error;
 
   function regenerate() {
     setPreview(null);
@@ -64,14 +74,35 @@ export function RydSendDialog({
   return (
     <Modal
       open
-      setIsOpen={(open) => !open && onClose()}
+      setIsOpen={(open) => !open && !operation.pending && onClose()}
+      closable={!operation.pending}
       size="lg"
       title="Fulfillment email & CSV"
-      description="Download the CSV, attach it to the email, and send it from your email app. Nothing is saved here. Move the orders to Sent to fulfillment yourself after sending."
+      description="Download the CSV, attach it to the email, and send it from your email app. After sending, mark all included orders as sent to fulfillment below."
       actions={
-        <Button onClick={onClose} className="w-full sm:w-auto">
-          Close
-        </Button>
+        <>
+          <Button
+            onClick={onClose}
+            variant={done ? "primary" : "secondary"}
+            disabled={operation.pending}
+            className="w-full sm:w-auto"
+          >
+            Close
+          </Button>
+          {!done && (
+            <Button
+              onClick={operation.run}
+              disabled={loading || !preview || operation.total === 0}
+              loading={operation.pending}
+              loadingText="Saving orders..."
+              className="w-full sm:w-auto"
+            >
+              {operation.error
+                ? "Retry remaining orders"
+                : "Mark all sent to fulfillment"}
+            </Button>
+          )}
+        </>
       }
     >
       {loading && (
@@ -80,6 +111,14 @@ export function RydSendDialog({
         </div>
       )}
       <ErrorCallout>{error}</ErrorCallout>
+      <ErrorCallout>{operation.error}</ErrorCallout>
+      {operation.error && (
+        <p className="mt-2 text-sm text-black/70 dark:text-white/70">
+          Completed groups stay saved. Retry safely to confirm the remaining
+          orders. If an order has changed, close and reload the queue to review
+          it.
+        </p>
+      )}
       {!preview && !loading && (
         <Button
           variant="secondary"
@@ -93,15 +132,25 @@ export function RydSendDialog({
         <div className="space-y-6">
           <p className="text-sm text-black/70 dark:text-white/70">
             {preview.orderCount} selected{" "}
-            {preview.orderCount === 1 ? "order" : "orders"}. Their stages stay
-            unchanged until you move them manually.
+            {preview.orderCount === 1 ? "order" : "orders"}. Mark them sent only
+            after you have emailed fulfillment.
           </p>
+          {started && (
+            <p
+              role="status"
+              className="text-sm text-black/70 dark:text-white/70"
+            >
+              {operation.completed} of {operation.total} orders marked sent to
+              fulfillment.
+            </p>
+          )}
           <Button
             size="xs"
             variant="secondary"
             className="w-full sm:w-auto"
             leftIcon={<FiRefreshCw aria-hidden />}
             onClick={regenerate}
+            disabled={started}
           >
             Regenerate email &amp; CSV
           </Button>

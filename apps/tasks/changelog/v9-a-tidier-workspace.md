@@ -236,7 +236,7 @@ Single and bulk buyer emails share one draft workflow. Select all in the Pending
 
 Generated files include only verified orders that have not already gone to fulfillment. Orders already sent, completed orders, and orders still being checked stay out of the next file and email draft. Fulfillment emails name the Ryan from linked form responses and identify the buyer separately for gifts. Regenerate refreshes the selected draft from the form.
 
-Verified opens to Ready to send, followed by Sent to fulfillment, In production, and Done. Select ready orders across pages and choose Generate email & CSV to prepare exactly that selection for your email app. Emails and files are generated on demand, with no saved drafts or replacement prompts. Every stage change is manual: mark orders Sent to fulfillment after emailing them, Mark in production once fulfillment confirms they're being made, and Done when they're finished. Each stage shows the date it began, and In production can be skipped.
+Verified opens to Ready to send, followed by Sent to fulfillment, In production, and Done. Select ready orders across pages and choose Generate email & CSV to prepare exactly that selection for your email app. Emails and files are generated on demand, with no saved drafts or replacement prompts. After emailing fulfillment, use Mark all sent to fulfillment in the same dialog to update every included order, with saved progress and safe retries. Every stage change is manual: mark orders Sent to fulfillment after emailing them, Mark in production once fulfillment confirms they're being made, and Done when they're finished. Each stage shows the date it began, and In production can be skipped.
 
 ### Keep email-less submissions separate
 

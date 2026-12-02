@@ -962,6 +962,154 @@ test("generates a selected batch across pages while respecting the ready filter"
     name: "ryd_generate_fulfillment",
     body: { requested_orders: expect.arrayContaining(["801", "812"]) },
   });
+  const markSent = send.getByRole("button", {
+    name: "Mark all sent to fulfillment",
+    exact: true,
+  });
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(markSent).toBeInViewport();
+    await page.screenshot({
+      path: testInfo.outputPath(`mark-all-sent-${width}.png`),
+    });
+  }
+  await markSent.click();
+  await expect(
+    send
+      .getByRole("status")
+      .filter({ hasText: "orders marked sent to fulfillment" }),
+  ).toHaveText("12 of 12 orders marked sent to fulfillment.");
+  await expect(markSent).toHaveCount(0);
+  await send.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Sent to fulfillment 13", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  expect(
+    (await state(request)).orders.filter(
+      (order: { production_sent_at: string | null }) =>
+        order.production_sent_at,
+    ),
+  ).toHaveLength(13);
+});
+
+test("marks only the generated orders sent and safely retries an unconfirmed save", async ({
+  page,
+  request,
+}) => {
+  await reset(request);
+  await signIn(page);
+  expect(
+    (
+      await page.request.post("/api/ryd/imports", {
+        multipart: {
+          operationId: "00000000-0000-4000-8000-000000000833",
+          file: {
+            name: "handoff.csv",
+            mimeType: "text/csv",
+            buffer: Buffer.from(
+              "OrderId,BillFirstName,BillLastName,BillEmail\r\n" +
+                "801,Ryan,First,first@example.test\r\n" +
+                "802,Ryan,Second,second@example.test\r\n" +
+                "803,Ryan,Later,later@example.test\r\n",
+            ),
+          },
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
+  await verifyOrders(page, ["801", "802", "803"]);
+  await page.goto("/ryd?status=verified");
+  await expandBulkActions(page);
+  for (const name of ["Ryan First", "Ryan Second"])
+    await page
+      .getByRole("checkbox", { name: `Select ${name}`, exact: true })
+      .check();
+  await page
+    .getByRole("button", { name: "Generate email & CSV (2)", exact: true })
+    .click();
+  const send = page.getByRole("dialog", {
+    name: "Fulfillment email & CSV",
+    exact: true,
+  });
+  const markSent = send.getByRole("button", {
+    name: "Mark all sent to fulfillment",
+    exact: true,
+  });
+  await expect(markSent).toBeEnabled();
+  expect(
+    (await state(request)).orders.every(
+      (order: { production_sent_at: string | null }) =>
+        !order.production_sent_at,
+    ),
+  ).toBeTruthy();
+
+  const bodies: unknown[] = [];
+  let release!: () => void;
+  const heldResponse = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/ryd/production", async (route) => {
+    bodies.push(route.request().postDataJSON());
+    const response = await route.fetch();
+    if (bodies.length === 1) {
+      // The server saves, but its confirmation never reaches the browser.
+      await heldResponse;
+      await route.fulfill({
+        status: 503,
+        json: { error: "The save could not be confirmed." },
+      });
+    } else {
+      await route.fulfill({ response });
+    }
+  });
+  await markSent.click();
+  await expect(
+    send.getByRole("button", { name: "Saving orders..." }),
+  ).toBeDisabled();
+  await expect(
+    send.getByRole("button", { name: "Close", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    send.getByRole("button", { name: "Regenerate email & CSV" }),
+  ).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await expect(
+    send.getByRole("heading", { name: "Fulfillment email & CSV", exact: true }),
+  ).toBeVisible();
+  release();
+  await expect(send.getByRole("alert")).toContainText(
+    "The save could not be confirmed.",
+  );
+  await send.getByRole("button", { name: "Retry remaining orders" }).click();
+  await expect(
+    send
+      .getByRole("status")
+      .filter({ hasText: "orders marked sent to fulfillment" }),
+  ).toHaveText("2 of 2 orders marked sent to fulfillment.");
+  expect(bodies).toHaveLength(2);
+  expect(bodies[1]).toEqual(bodies[0]);
+  const saved = await state(request);
+  for (const orderId of ["801", "802"])
+    expect(
+      saved.orders.find(
+        (order: { order_id: string }) => order.order_id === orderId,
+      ),
+    ).toMatchObject({
+      production_sent_at: expect.any(String),
+    });
+  expect(
+    saved.orders.find(
+      (order: { order_id: string }) => order.order_id === "803",
+    ),
+  ).toMatchObject({ production_sent_at: null });
+  await send.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Sent to fulfillment 2", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Sent to fulfillment 2", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
 });
 
 test("generates the linked Ryan recipient and rerolls a fresh gift email", async ({

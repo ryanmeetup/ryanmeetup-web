@@ -49,8 +49,8 @@ export function useRydSelectionActions({
   onProductionMoved: (action: RydProductionAction) => void;
 }) {
   const [dialog, setDialog] = useState<RydOrderDialogKind | null>(null);
-  const [fulfillmentOrderIds, setFulfillmentOrderIds] = useState<
-    string[] | null
+  const [fulfillmentOrders, setFulfillmentOrders] = useState<
+    RydQueueOrder[] | null
   >(null);
   const [emailOrder, setEmailOrder] = useState<RydQueueOrder | null>(null);
   const [deciding, setDeciding] = useState<RydOrderStatus | null>(null);
@@ -142,8 +142,11 @@ export function useRydSelectionActions({
     setProductionOperation({ action, orders: selectedOrders });
   }
 
-  function productionApplied(result: RydProductionResult) {
-    if (productionOperation) onProductionMoved(productionOperation.action);
+  function productionApplied(
+    result: RydProductionResult,
+    action = productionOperation?.action,
+  ) {
+    if (action) onProductionMoved(action);
     const saved = new Map(result.orders.map((order) => [order.orderId, order]));
     reconcile((current) => ({
       ...current,
@@ -168,14 +171,14 @@ export function useRydSelectionActions({
 
   const selectedReady = readyForRydFulfillment(selectedOrders);
   function sendSelected() {
-    setFulfillmentOrderIds(selectedReady.map((order) => order.orderId));
+    setFulfillmentOrders(selectedReady);
     setDialog("send");
   }
 
   return {
     dialog,
     setDialog,
-    fulfillmentOrderIds,
+    fulfillmentOrders,
     emailOrder,
     setEmailOrder,
     // Ticked by hand overrides the day's pause, but only orders still waiting
