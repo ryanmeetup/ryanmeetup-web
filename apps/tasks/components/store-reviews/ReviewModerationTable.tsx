@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { FiClock } from "react-icons/fi";
 import {
   Button,
@@ -59,10 +59,11 @@ type TableProps = {
   onPhotoSelect: PhotoChoice;
   sort: ModerationSort;
   onSort: (sort: ModerationSort) => void;
+  selectAll: ReactNode;
 };
 type RowProps = Omit<
   TableProps,
-  "reviews" | "staffNames" | "sort" | "onSort"
+  "reviews" | "staffNames" | "sort" | "onSort" | "selectAll"
 > & { review: ModerationReview; onHistory: (review: ModerationReview) => void };
 
 /** The status column already says edit or new review, so a row's buttons can drop that word. */
@@ -336,6 +337,7 @@ export const moderationSortChoices: Record<
 function moderationColumns(
   sort: ModerationSort,
   onSort: (sort: ModerationSort) => void,
+  selectAll: ReactNode,
 ): ResponsiveTableColumn[] {
   const sortable = (key: ModerationSortKey) => ({
     groups: [moderationSortChoices[key]] as SortChoice<string>[][],
@@ -344,7 +346,15 @@ function moderationColumns(
   });
   // Auto layout sizes columns to content: the review text is capped in its cell, the reviewer date stays on one line.
   return [
-    { label: "Review" },
+    {
+      label: "Review",
+      header: (
+        <span className="flex items-center gap-3">
+          <span className="hidden @min-[54rem]:inline-flex">{selectAll}</span>
+          Review
+        </span>
+      ),
+    },
     { label: "Product", sort: sortable("product") },
     { label: "Photos", width: "w-20" },
     { label: "Reviewer", sort: sortable("submitted") },
@@ -359,6 +369,7 @@ export function ReviewModerationTable({
   staffNames,
   sort,
   onSort,
+  selectAll,
   ...props
 }: TableProps) {
   const [history, setHistory] = useState<ModerationReview | null>(null);
@@ -366,7 +377,13 @@ export function ReviewModerationTable({
     <>
       <ResponsiveTable
         caption="Store reviews"
-        columns={moderationColumns(sort, onSort)}
+        columns={moderationColumns(sort, onSort, selectAll)}
+        stackedSelection={
+          <label className="flex items-center gap-3 text-sm font-semibold">
+            {selectAll}
+            Select all
+          </label>
+        }
         layout="auto"
         className="relative overflow-x-auto"
       >

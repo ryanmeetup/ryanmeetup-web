@@ -18,6 +18,7 @@ import {
   Pagination,
   PendingResults,
   SearchInput,
+  SelectAllCheckbox,
   Spinner,
   Text,
 } from "@ryanmeetup/ui";
@@ -287,7 +288,6 @@ export function ReviewModerationQueue({
             selectedIds={queue.selectedIds}
             disabled={locked || searchPending}
             searching={searching}
-            onToggleAll={() => queue.toggleAll(reviews)}
             onClear={queue.clearSelected}
             onAction={(action) => queue.selectBulk(action, reviews)}
           />
@@ -307,6 +307,20 @@ export function ReviewModerationQueue({
                 onSort={changeSort}
                 selectedIds={queue.selectedIds}
                 onToggleReview={queue.toggleReview}
+                selectAll={
+                  <SelectAllCheckbox
+                    total={reviews.length}
+                    selectedCount={
+                      reviews.filter((review) =>
+                        queue.selectedIds.has(review.id),
+                      ).length
+                    }
+                    aria-label={`Select all ${reviews.length} ${searching ? "matching" : "loaded"} reviews`}
+                    title="Select all loaded reviews matching the filters on this page"
+                    disabled={locked || searchPending}
+                    onToggleAll={() => queue.toggleAll(reviews)}
+                  />
+                }
                 onSelect={queue.select}
                 onPhotoSelect={queue.selectPhoto}
               />

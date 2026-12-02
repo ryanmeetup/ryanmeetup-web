@@ -92,9 +92,23 @@ test.beforeEach(async ({ request }) => {
   ).toBeTruthy();
 });
 
+async function expectNoSelection(page: Page) {
+  const actions = page.getByRole("region", {
+    name: "Selection actions",
+    exact: true,
+  });
+  await expect(actions).toBeVisible();
+  await expect(actions.getByRole("status")).toHaveText(/^0 of \d+ selected$/);
+  const buttons = await actions.getByRole("button").all();
+  expect(buttons.length).toBeGreaterThan(0);
+  for (const button of buttons) await expect(button).toBeDisabled();
+}
+
 async function bulkAction(page: Page, label: string) {
-  await page.getByRole("button", { name: "Bulk actions", exact: true }).click();
-  await page.getByRole("menuitem", { name: label, exact: true }).click();
+  await page
+    .getByRole("region", { name: "Selection actions", exact: true })
+    .getByRole("button", { name: label, exact: true })
+    .click();
 }
 const selectLoaded = (page: Page) =>
   page.getByRole("checkbox", { name: /^Select all \d+ loaded reviews$/ });
@@ -106,20 +120,39 @@ test("bulk selection publishes only eligible selected reviews and keeps hidden r
   await signIn(page);
   await page.goto("/store-reviews");
   await queue(page, "All reviews");
+  await expectNoSelection(page);
   await expect(
-    page.getByRole("button", { name: "Bulk actions", exact: true }),
+    page.getByRole("button", {
+      name: "Publish waiting reviews (0)",
+      exact: true,
+    }),
   ).toBeDisabled();
+  await card(page, 1).getByRole("checkbox").check();
+  await expect(selectLoaded(page)).toHaveJSProperty("indeterminate", true);
+  await expect(
+    page
+      .getByRole("region", { name: "Selection actions", exact: true })
+      .getByRole("button", {
+        name: "Publish waiting reviews (1)",
+        exact: true,
+      }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Hide reviews (0)", exact: true }),
+  ).toBeDisabled();
+  await page
+    .getByRole("button", { name: "Clear selection", exact: true })
+    .click();
+  await expect(selectLoaded(page)).not.toBeChecked();
   await selectLoaded(page).check();
   await expect(
-    page.getByText("4 of 4 loaded reviews selected", { exact: true }),
+    page.getByText("4 of 4 selected", { exact: true }),
   ).toBeVisible();
   await bulkAction(page, "Publish waiting reviews (3)");
   await expect(
     successToast(page, "Publish waiting reviews: saved 3 of 3."),
   ).toBeVisible();
-  await expect(
-    page.getByText("0 of 4 loaded reviews selected", { exact: true }),
-  ).toBeVisible();
+  await expectNoSelection(page);
   const { calls, reviews } = await state(request);
   expect(
     calls.map((call: { p_review_id: string }) => call.p_review_id),
@@ -322,9 +355,7 @@ test("bulk selection covers the displayed page and clears on page and filter cha
   await page.goto("/store-reviews");
   await selectLoaded(page).check();
   await page.getByRole("button", { name: "Next page", exact: true }).click();
-  await expect(
-    page.getByText("0 of 10 loaded reviews selected", { exact: true }),
-  ).toBeVisible();
+  await expectNoSelection(page);
   await expect(selectLoaded(page)).not.toBeChecked();
   await selectLoaded(page).check();
   await bulkAction(page, "Publish waiting reviews (10)");
@@ -339,9 +370,7 @@ test("bulk selection covers the displayed page and clears on page and filter cha
   ).toEqual(Array.from({ length: 10 }, (_, i) => id(i + 11)));
   await selectLoaded(page).check();
   await queue(page, "All reviews");
-  await expect(
-    page.getByRole("button", { name: "Bulk actions", exact: true }),
-  ).toBeDisabled();
+  await expectNoSelection(page);
 });
 
 test("bulk decisions skip conflicts and report a partial success without retrying", async ({
@@ -422,7 +451,7 @@ test("bulk controls and reason dialogs fit mobile and desktop in both themes", a
       });
       await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
       await expect(
-        page.getByText("3 of 3 loaded reviews selected", { exact: true }),
+        page.getByText("3 of 3 selected", { exact: true }),
       ).toBeVisible();
       await page.screenshot({
         path: testInfo.outputPath(`bulk-${theme}-${width}.png`),

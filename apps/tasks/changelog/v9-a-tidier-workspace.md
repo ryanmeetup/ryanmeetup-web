@@ -167,9 +167,10 @@ and each option follows your preferred form layout.
 The RY-D queue switches to stacked orders when space is tight, keeping names,
 emails, status, form matches, order details, and review actions visible without
 sideways scrolling. Sorting, selection, follow-up emails, and production progress
-stay available in the compact layout. Bulk selection tools start collapsed behind
-Bulk actions; expand them when needed, and collapse them without losing your
-selection.
+stay available in the compact layout. Select all sits at the top-left of each
+table, or above stacked rows and submission cards. Actions and the selected count
+stay visible; buttons are disabled until eligible rows are selected.
+Store Reviews follows the same pattern, with eligible actions shown directly.
 
 ### More pages for phones
 
