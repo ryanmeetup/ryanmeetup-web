@@ -1,9 +1,10 @@
 "use client";
 
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useId, useState, type ReactNode } from "react";
 import { FiCheck, FiChevronDown, FiMinus, FiPlus } from "react-icons/fi";
 import {
+  AnimatedCollapse,
   Avatar,
   type AvatarProps,
   getFilterControlClasses,
@@ -16,7 +17,12 @@ export type InclusionFilterOption = {
   avatar?: AvatarProps;
   /** Swatch for options that carry one of their own, such as a status. */
   color?: string | null;
-  group?: { color?: string | null; icon?: ReactNode; label: string };
+  group?: {
+    color?: string | null;
+    icon?: ReactNode;
+    label: string;
+    defaultCollapsed?: boolean;
+  };
   label: string;
   value: string;
 };
@@ -54,6 +60,18 @@ export function InclusionFilterMenu({
   const included = new Set(includedValues);
   const excluded = new Set(excludedValues);
   const active = included.size > 0 || excluded.size > 0;
+  const optionRuns = orderedOptions.reduce<
+    {
+      group?: InclusionFilterOption["group"];
+      options: InclusionFilterOption[];
+    }[]
+  >((runs, option) => {
+    const last = runs[runs.length - 1];
+    if (last && last.group?.label === option.group?.label)
+      last.options.push(option);
+    else runs.push({ group: option.group, options: [option] });
+    return runs;
+  }, []);
   const summary = active
     ? [
         included.size ? `${included.size} included` : "",
@@ -106,69 +124,112 @@ export function InclusionFilterMenu({
           <span className="w-16 text-center">Exclude</span>
         </MetaLabel>
         <div ref={setScrollElement} className="max-h-64 overflow-y-auto">
-          {orderedOptions.map((option, index) => {
-            const showGroup =
-              option.group &&
-              option.group.label !== orderedOptions[index - 1]?.group?.label;
-            const accessibleLabel = option.group
-              ? `${option.group.label}: ${option.label}`
-              : option.label;
+          {optionRuns.map(({ group, options: runOptions }) => (
+            <InclusionFilterGroup
+              key={`${group?.label ?? ""}:${runOptions[0].value}`}
+              group={group}
+            >
+              {runOptions.map((option) => {
+                const accessibleLabel = option.group
+                  ? `${option.group.label}: ${option.label}`
+                  : option.label;
 
-            return (
-              <Fragment key={option.value}>
-                {showGroup && (
-                  <MetaLabel
-                    as="div"
-                    size="2xs"
-                    className="mt-2 mb-1 flex items-center gap-2 border-b border-black/10 px-2 pb-2 first:mt-0 dark:border-white/10"
+                return (
+                  <div
+                    key={option.value}
+                    className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-black/5 dark:hover:bg-white/10"
                   >
-                    {option.group?.icon}
-                    {option.group?.color && (
+                    {option.avatar && <Avatar {...option.avatar} size="sm" />}
+                    {option.color && (
                       <i
                         aria-hidden
-                        className="h-2 w-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: option.group.color }}
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: option.color }}
                       />
                     )}
-                    <span className="truncate">{option.group?.label}</span>
-                  </MetaLabel>
-                )}
-                <div className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-black/5 dark:hover:bg-white/10">
-                  {option.avatar && <Avatar {...option.avatar} size="sm" />}
-                  {option.color && (
-                    <i
-                      aria-hidden
-                      className="h-2.5 w-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: option.color }}
-                    />
-                  )}
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium">
-                    {option.label}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label={`${included.has(option.value) ? "Stop including" : "Include"} ${accessibleLabel}`}
-                    aria-pressed={included.has(option.value)}
-                    onClick={() => include(option.value)}
-                    className="grid h-8 w-16 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:border-emerald-500/30 aria-pressed:bg-emerald-500/15 aria-pressed:text-emerald-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-emerald-300"
-                  >
-                    {included.has(option.value) ? <FiCheck /> : <FiPlus />}
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`${excluded.has(option.value) ? "Stop excluding" : "Exclude"} ${accessibleLabel}`}
-                    aria-pressed={excluded.has(option.value)}
-                    onClick={() => exclude(option.value)}
-                    className="grid h-8 w-16 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:border-red-500/30 aria-pressed:bg-red-500/15 aria-pressed:text-red-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-red-300"
-                  >
-                    <FiMinus />
-                  </button>
-                </div>
-              </Fragment>
-            );
-          })}
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                      {option.label}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label={`${included.has(option.value) ? "Stop including" : "Include"} ${accessibleLabel}`}
+                      aria-pressed={included.has(option.value)}
+                      onClick={() => include(option.value)}
+                      className="grid h-8 w-16 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:border-emerald-500/30 aria-pressed:bg-emerald-500/15 aria-pressed:text-emerald-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-emerald-300"
+                    >
+                      {included.has(option.value) ? <FiCheck /> : <FiPlus />}
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`${excluded.has(option.value) ? "Stop excluding" : "Exclude"} ${accessibleLabel}`}
+                      aria-pressed={excluded.has(option.value)}
+                      onClick={() => exclude(option.value)}
+                      className="grid h-8 w-16 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:border-red-500/30 aria-pressed:bg-red-500/15 aria-pressed:text-red-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-red-300"
+                    >
+                      <FiMinus />
+                    </button>
+                  </div>
+                );
+              })}
+            </InclusionFilterGroup>
+          ))}
         </div>
       </PopoverPanel>
     </Popover>
+  );
+}
+
+function InclusionFilterGroup({
+  group,
+  children,
+}: {
+  group: InclusionFilterOption["group"];
+  children: ReactNode;
+}) {
+  const panelId = useId();
+  const [expanded, setExpanded] = useState(!group?.defaultCollapsed);
+  if (!group) return <>{children}</>;
+
+  const heading = (
+    <>
+      {group.icon}
+      {group.color && (
+        <i
+          aria-hidden
+          className="h-2 w-2 shrink-0 rounded-full"
+          style={{ backgroundColor: group.color }}
+        />
+      )}
+      <MetaLabel
+        as="span"
+        size="2xs"
+        className="min-w-0 flex-1 truncate group-hover:text-black dark:group-hover:text-white"
+      >
+        {group.label}
+      </MetaLabel>
+    </>
+  );
+  const headingClasses =
+    "mt-2 mb-1 flex items-center gap-2 border-b border-black/10 px-2 pb-2 first:mt-0 dark:border-white/10";
+
+  return (
+    <Fragment>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={panelId}
+        onClick={() => setExpanded((current) => !current)}
+        className={`${headingClasses} group w-full rounded-none bg-transparent pt-2 text-left text-xs text-black/70 transition-colors hover:text-black focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black/70 dark:text-white/70 dark:hover:text-white dark:focus-visible:outline-white/70`}
+      >
+        {heading}
+        <FiChevronDown
+          aria-hidden
+          className={`shrink-0 transition-transform duration-200 motion-reduce:transition-none ${expanded ? "" : "-rotate-90"}`}
+        />
+      </button>
+      <AnimatedCollapse id={panelId} open={expanded}>
+        {children}
+      </AnimatedCollapse>
+    </Fragment>
   );
 }

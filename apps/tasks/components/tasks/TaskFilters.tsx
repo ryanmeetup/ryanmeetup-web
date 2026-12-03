@@ -69,6 +69,10 @@ export function TaskFilters({
     options.favoriteProjectIds,
   );
   const favoriteProjectIds = new Set(currentFavoriteIds);
+  const sortedProjects = sortFavoriteProjectsFirst(
+    projects,
+    currentFavoriteIds,
+  );
   const {
     count,
     categories: categorySelection,
@@ -169,13 +173,23 @@ export function TaskFilters({
             label: "No project",
             value: "none",
           },
-          ...sortFavoriteProjectsFirst(projects, currentFavoriteIds).map(
-            (item) => ({
+          ...sortedProjects
+            .filter((project) => !isClosedProjectStatus(project.status))
+            .map((item) => ({
               group: projectOptionGroup(favoriteProjectIds.has(item.id)),
-              label: `${item.name}${isClosedProjectStatus(item.status) ? " (closed)" : ""}`,
+              label: item.name,
               value: item.id,
-            }),
-          ),
+            })),
+          ...sortedProjects
+            .filter((project) => isClosedProjectStatus(project.status))
+            .map((item) => ({
+              group: {
+                label: "Closed projects",
+                defaultCollapsed: true,
+              },
+              label: item.name,
+              value: item.id,
+            })),
         ]}
         includedValues={selections.project.included}
         excludedValues={selections.project.excluded}

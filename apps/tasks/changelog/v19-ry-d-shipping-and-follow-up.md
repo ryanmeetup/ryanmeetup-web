@@ -23,6 +23,10 @@ opens the carrier's live tracking page in a new tab.
 
 ## Improved
 
+### Expand and collapse dropdown sections
+
+Grouped dropdown sections expand and collapse independently, including each category under Tags and project favorites. Sections start expanded; Closed projects starts collapsed. Selections stay active when their section is collapsed.
+
 ### Keep follow-up in Pending
 
 Needs more info is gone. When an order is missing details, email the buyer and
