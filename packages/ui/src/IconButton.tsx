@@ -5,12 +5,15 @@ import type {
   ReactElement,
   ReactNode,
 } from "react";
+import { Spinner } from "./Spinner";
 import { Tooltip } from "./Tooltip";
 import { getFilterControlClasses } from "./filterStyles";
 
 export type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
   label: string;
+  /** Swaps the icon for a spinner and blocks clicks while the action runs. */
+  loading?: boolean;
   size?: "sm" | "md";
   variant?:
     "subtle" | "overlay" | "plain" | "edit" | "archive" | "danger" | "filter";
@@ -87,7 +90,9 @@ const withTooltip = (
 const IconButton = ({
   children,
   className,
+  disabled,
   label,
+  loading = false,
   size = "sm",
   tooltip,
   tooltipPlacement = "top",
@@ -101,9 +106,11 @@ const IconButton = ({
       {...buttonProps}
       type={type}
       aria-label={label}
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
       className={getIconButtonClasses(size, variant, className)}
     >
-      {children}
+      {loading ? <Spinner size={16} /> : children}
     </button>
   );
 
