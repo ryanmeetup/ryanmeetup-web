@@ -247,6 +247,10 @@ new styling conventions.
 - A `Kicker` or uppercase label above a heading must add information the
   heading lacks: a date, price, count, status, or tier. Never use one to
   restate the page or section name.
+- A subtitle or dialog description must help someone decide or act. Leave it
+  out when it restates the title, describes what the button does, or counts a
+  list that is already visible. When removing one, check the component's other
+  states for the same problem.
 - Avoid adding arbitrary font families or duplicating font assets in apps.
 
 ### Color and surfaces
@@ -395,15 +399,15 @@ Rules:
   state, show a loading spinner in the input while the query is pending, and
   expose the same pending state over the main results area with `aria-busy`, a
   visible loading status, and temporarily disabled/dimmed stale results.
-- Every search placeholder, including the search box inside a `DropdownSelect`
-  or `MultiSelect` menu, follows the template "Search by x, y, or z..." and
-  names only fields the search actually matches, ending in three dots. One
-  field is fine ("Search by tag name..."). Keep the list honest: when the
 - Match a field's height to where it sits. Page-level fields and toolbars use
   the shared 32px on phones and 40px from `sm`. A search box inside a menu or
   popover stays 32px at every width: pass `compact` to `SearchInput`, and keep
   the built-in search in `DropdownSelect` and `MultiSelect` at `h-8`. When
   changing a shared field height, check open menus as well as pages.
+- Every search placeholder, including the search box inside a `DropdownSelect`
+  or `MultiSelect` menu, follows the template "Search by x, y, or z..." and
+  names only fields the search actually matches, ending in three dots. One
+  field is fine ("Search by tag name..."). Keep the list honest: when the
   haystack changes, update the placeholder.
 - Labels must remain visible; placeholders supplement labels and do not replace
   them.
