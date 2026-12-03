@@ -360,6 +360,28 @@ test("bulk selection covers the displayed page and clears on page and filter cha
   await expectNoSelection(page);
 });
 
+test("reviews cannot be ticked until the page can record the selection", async ({
+  page,
+}) => {
+  await signIn(page);
+  let release = () => {};
+  const scriptsAllowed = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await scriptsAllowed;
+    await route.continue();
+  });
+  await page.goto("/store-reviews", { waitUntil: "commit" });
+  await expect(selectLoaded(page)).toBeDisabled();
+  await expect(card(page, 1).getByRole("checkbox")).toBeDisabled();
+  release();
+  await selectLoaded(page).check();
+  await expect(
+    page.getByText("3 of 3 selected", { exact: true }),
+  ).toBeVisible();
+});
+
 test("bulk decisions skip conflicts and report a partial success without retrying", async ({
   page,
   request,

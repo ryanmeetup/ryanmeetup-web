@@ -12,6 +12,7 @@ import {
   MetaLabel,
   RatingStars,
 } from "@ryanmeetup/ui";
+import { useHydrated } from "@ryanmeetup/hooks";
 import { ReviewVerificationBadge } from "@ryanmeetup/reviews/ui";
 import {
   ResponsiveTable,
@@ -254,6 +255,7 @@ function ReviewRow({
   onHistory,
 }: RowProps) {
   const photoRevision = moderationDisplayRevision(review);
+  const hydrated = useHydrated();
   return (
     <ResponsiveTableRow data-testid={`review-${review.id}`}>
       {/* Selection stays at the start of the row, whichever column comes first. */}
@@ -263,7 +265,7 @@ function ReviewRow({
             <Checkbox
               aria-label={`Select review for ${review.item.productTitle}`}
               checked={selectedIds.has(review.id)}
-              disabled={disabled}
+              disabled={disabled || !hydrated}
               onChange={() => onToggleReview(review.id)}
             />
           </span>

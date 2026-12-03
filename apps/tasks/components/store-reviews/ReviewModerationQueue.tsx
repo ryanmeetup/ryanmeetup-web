@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent } from "react";
 import { FiMessageSquare, FiRefreshCw } from "react-icons/fi";
 import {
+  useHydrated,
   usePagination,
   useQueryParamState,
   useSearchFilter,
@@ -64,6 +65,7 @@ export function ReviewModerationQueue({
   staffNames: Record<string, string>;
 }) {
   const queue = useReviewModeration(initial);
+  const hydrated = useHydrated();
   const {
     page: requestedPage,
     pageSize,
@@ -317,7 +319,8 @@ export function ReviewModerationQueue({
                     }
                     aria-label={`Select all ${reviews.length} ${searching ? "matching" : "loaded"} reviews`}
                     title="Select all loaded reviews matching the filters on this page"
-                    disabled={locked || searchPending}
+                    // A tick before hydration would show but select nothing.
+                    disabled={!hydrated || locked || searchPending}
                     onToggleAll={() => queue.toggleAll(reviews)}
                   />
                 }
