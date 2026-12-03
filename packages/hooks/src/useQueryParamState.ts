@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 
 const queryChangeEvent = "ryanmeetup:query-change";
 
@@ -48,20 +48,29 @@ const subscribe = (onStoreChange: () => void) => {
 
 const getSnapshot = () => window.location.search;
 const getServerSnapshot = () => "";
+const subscribeLocal = () => () => {};
 
 type QueryParamUpdate = string | ((currentValue: string) => string);
 
-/** Keeps a piece of UI state shareable without triggering a Next.js navigation. */
-const useQueryParamState = (name: string, defaultValue = "") => {
+/** Keeps UI state shareable; pass null for an ephemeral picker search. */
+const useQueryParamState = (name: string | null, defaultValue = "") => {
+  const [localValue, setLocalValue] = useState(defaultValue);
   const search = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
+    name === null ? subscribeLocal : subscribe,
+    name === null ? getServerSnapshot : getSnapshot,
     getServerSnapshot,
   );
-  const value = new URLSearchParams(search).get(name) ?? defaultValue;
+  const value =
+    name === null
+      ? localValue
+      : (new URLSearchParams(search).get(name) ?? defaultValue);
 
   const setValue = useCallback(
     (update: QueryParamUpdate) => {
+      if (name === null) {
+        setLocalValue(update);
+        return;
+      }
       const url = new URL(window.location.href);
       const currentValue = url.searchParams.get(name) ?? defaultValue;
       const nextValue =

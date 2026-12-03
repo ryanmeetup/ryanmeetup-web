@@ -6,7 +6,7 @@ import { useDebouncedQueryParam } from "./useDebouncedQueryParam";
 type SearchFilterOptions<T> = {
   data: T[];
   buildHaystack: (item: T) => string;
-  queryParam?: string;
+  queryParam?: string | null;
   debounceMs?: number;
 };
 

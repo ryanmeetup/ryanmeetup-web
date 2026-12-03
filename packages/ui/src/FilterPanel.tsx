@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { FiChevronDown, FiFilter } from "react-icons/fi";
+import { FiChevronDown, FiFilter, FiX } from "react-icons/fi";
 import { AnimatedCollapse } from "./AnimatedCollapse";
 import { Card } from "./Card";
 import { ClearFiltersButton } from "./ClearFiltersButton";
+import { FilterChip } from "./FilterChip";
+
+export type ActiveFilter = {
+  id: string;
+  label: string;
+  onRemove: () => void;
+};
 
 export type FilterPanelProps = {
   children: ReactNode;
@@ -19,6 +26,8 @@ export type FilterPanelProps = {
   preferenceStorageKey?: string;
   /** Short status at the end of the toggle row, such as a result count. */
   summary?: ReactNode;
+  /** Removable selections that remain visible while the controls are collapsed. */
+  activeFilters?: ActiveFilter[];
 };
 
 const FilterPanel = ({
@@ -32,6 +41,7 @@ const FilterPanel = ({
   onClear,
   preferenceStorageKey,
   summary,
+  activeFilters = [],
 }: FilterPanelProps) => {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const panelId = useId();
@@ -106,13 +116,37 @@ const FilterPanel = ({
       ) : (
         toggle
       )}
+      {activeFilters.length > 0 && (
+        <div
+          role="group"
+          aria-label="Active filters"
+          className="flex flex-wrap items-center gap-2 px-4 pb-4"
+        >
+          {activeFilters.map((filter) => (
+            <FilterChip
+              key={filter.id}
+              active
+              variant="soft"
+              aria-label={`Remove filter: ${filter.label}`}
+              onClick={filter.onRemove}
+              className="inline-flex max-w-full items-center gap-2 text-left"
+            >
+              <span className="min-w-0 break-words">{filter.label}</span>
+              <FiX aria-hidden className="shrink-0" />
+            </FilterChip>
+          ))}
+          {onClear && <ClearFiltersButton onClick={onClear} />}
+        </div>
+      )}
       <AnimatedCollapse id={panelId} open={expanded}>
         <div className="pb-4">
           <div
             className={`flex items-center gap-2 overflow-x-auto px-4 pb-1 ${controlsClassName ?? ""}`}
           >
             {children}
-            {count > 0 && onClear && <ClearFiltersButton onClick={onClear} />}
+            {count > 0 && onClear && activeFilters.length === 0 && (
+              <ClearFiltersButton onClick={onClear} />
+            )}
           </div>
         </div>
       </AnimatedCollapse>

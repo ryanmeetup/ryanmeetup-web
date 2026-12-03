@@ -48,6 +48,13 @@ import {
 import { deliversWork } from "@/lib/tasks/status-outcome";
 import { isClosedProjectStatus } from "@/lib/resources/project-status";
 
+const timeOptions = [
+  { label: "Any time", value: "all" },
+  { label: "Past 24 hours", value: "day" },
+  { label: "Past 7 days", value: "week" },
+  { label: "Past 30 days", value: "month" },
+];
+
 export function ActivityPageClient({
   initialData,
   demoMode,
@@ -322,6 +329,70 @@ export function ActivityPageClient({
     timeFilter,
   ]);
 
+  const activeFilters = [
+    {
+      key: "project",
+      label: "Project",
+      included: includedProjectValues,
+      excluded: excludedProjectValues,
+      setIncluded: setProjectFilter,
+      setExcluded: setExcludedProjects,
+      format: (value: string) => (value === "none" ? "No project" : value),
+    },
+    {
+      key: "person",
+      label: "Person",
+      included: includedPersonValues,
+      excluded: excludedPersonValues,
+      setIncluded: setPersonFilter,
+      setExcluded: setExcludedPeople,
+      format: (value: string) => (value === "system" ? "System" : value),
+    },
+    {
+      key: "event",
+      label: "Event",
+      included: includedEventValues,
+      excluded: excludedEventValues,
+      setIncluded: setKindFilter,
+      setExcluded: setExcludedEvents,
+      format: (value: string) =>
+        ACTIVITY_EVENT_OPTIONS.find((option) => option.value === value)
+          ?.label ?? value,
+    },
+    {
+      key: "move",
+      label: "Status",
+      included: includedMoveValues,
+      excluded: excludedMoveValues,
+      setIncluded: setMoveFilter,
+      setExcluded: setExcludedMoves,
+      format: (value: string) => {
+        const option = moveOptions.find((option) => option.value === value);
+        return option ? `${option.group.label}: ${option.label}` : value;
+      },
+    },
+  ].flatMap((definition) =>
+    (["included", "excluded"] as const).flatMap((kind) =>
+      definition[kind].map((value) => ({
+        id: `${definition.key}:${kind}:${value}`,
+        label: `${kind === "excluded" ? "Exclude " : ""}${definition.label}: ${definition.format(value)}`,
+        onRemove: () =>
+          setFilter(
+            kind === "included"
+              ? definition.setIncluded
+              : definition.setExcluded,
+            definition[kind].filter((item) => item !== value).join(","),
+          ),
+      })),
+    ),
+  );
+  if (timeFilter !== "all")
+    activeFilters.push({
+      id: "when",
+      label: `When: ${timeOptions.find((option) => option.value === timeFilter)?.label ?? timeFilter}`,
+      onRemove: () => setFilter(setTimeFilter, "all"),
+    });
+
   return (
     <>
       <WorkspacePageShell
@@ -351,6 +422,7 @@ export function ActivityPageClient({
             collapseOnMobile
             className="!border-black/15 !bg-black/[0.035] shadow-black/5 dark:!border-white/10 dark:!bg-white/5"
             count={filterCount}
+            activeFilters={activeFilters}
             controlsClassName="grid grid-cols-1 gap-3 overflow-visible sm:grid-cols-2 lg:flex lg:gap-2 lg:overflow-x-auto"
             onClear={clearFilters}
             preferenceStorageKey={filterPanelsExpandedPreferenceKey}
@@ -442,12 +514,7 @@ export function ActivityPageClient({
               value={timeFilter}
               onChange={(value) => setFilter(setTimeFilter, value)}
               stackLabelOnMobile
-              options={[
-                { label: "Any time", value: "all" },
-                { label: "Past 24 hours", value: "day" },
-                { label: "Past 7 days", value: "week" },
-                { label: "Past 30 days", value: "month" },
-              ]}
+              options={timeOptions}
             />
           </FilterPanel>
 

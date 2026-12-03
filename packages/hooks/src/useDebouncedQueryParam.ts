@@ -4,7 +4,8 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { useQueryParamState } from "./useQueryParamState";
 
 type DebouncedQueryParamOptions = {
-  queryParam?: string;
+  /** Null keeps the debounced value local to a picker instead of the URL. */
+  queryParam?: string | null;
   debounceMs?: number;
   /** The field's starting text when the URL has no value, such as a legacy parameter. */
   initialValue?: string;
