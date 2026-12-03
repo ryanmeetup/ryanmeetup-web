@@ -64,7 +64,7 @@ import { TaskEditor } from "./TaskEditor";
 import { NewTaskModal } from "./NewTaskModal";
 import { TaskPriorityBadge } from "./TaskPriorityBadge";
 import { closesWork, deliversWork } from "@/lib/tasks/status-outcome";
-import { statusNeedingReason } from "@/lib/tasks/task-status-reason";
+import { useTaskMoves } from "@/hooks/useTaskMoves";
 import { StatusReasonDialog } from "./StatusReasonDialog";
 
 export function TaskPageClient({
@@ -94,9 +94,6 @@ export function TaskPageClient({
     draft: TaskDraft;
   } | null>(null);
   const [taskDeleting, setTaskDeleting] = useState(false);
-  const [closingStatusId, setClosingStatusId] = useState<string | null>(null);
-  const [reasonStatus, setReasonStatus] = useState<Status | null>(null);
-  const [closeReason, setCloseReason] = useState("");
   const conversationTopRef = useRef<HTMLDivElement>(null);
   const [conversationHeight, setConversationHeight] = useState<number>();
   const pageTitle = useInstancePageTitle();
@@ -240,37 +237,10 @@ export function TaskPageClient({
     }
   }
 
-  /** Reports whether the move landed, so a rejected one keeps its reason. */
-  async function closeTask(target: Status, reason: string) {
-    setClosingStatusId(target.id);
-    try {
-      await mutations.move(task.id, target.id, undefined, "after", reason);
-      toast.successWithLink(`Task moved to ${target.name}:`, {
-        href: taskPath(task),
-        linkLabel: taskKey(task),
-      });
-      return true;
-    } catch (error) {
-      toast.error(errorMessage(error, "The task could not be moved."));
-      return false;
-    } finally {
-      setClosingStatusId(null);
-    }
-  }
-
+  const moves = useTaskMoves({ getData, mutations });
+  const closingStatusId = moves.pendingIds.has(task.id) ? task.status_id : null;
   function requestClose(target: Status | undefined) {
-    if (!target) return;
-    // Same rule as a board drop: a status that demands a reason gets one first.
-    if (statusNeedingReason(data.statuses, target.id, task.status_id)) {
-      setReasonStatus(target);
-      return;
-    }
-    void closeTask(target, "");
-  }
-
-  function closeReasonDialog() {
-    setReasonStatus(null);
-    setCloseReason("");
+    if (target) void moves.move(task.id, target.id);
   }
 
   async function copyLink() {
@@ -710,19 +680,7 @@ export function TaskPageClient({
           duplicateOf={duplicateSource}
         />
       )}
-      <StatusReasonDialog
-        status={reasonStatus}
-        reason={closeReason}
-        onReasonChange={setCloseReason}
-        pending={closingStatusId !== null}
-        onCancel={closeReasonDialog}
-        onConfirm={() => {
-          if (!reasonStatus) return;
-          void closeTask(reasonStatus, closeReason).then((done) => {
-            if (done) closeReasonDialog();
-          });
-        }}
-      />
+      <StatusReasonDialog {...moves.dialog} />
       <ConfirmationDialog
         open={Boolean(taskPendingDelete)}
         setOpen={(open) => {

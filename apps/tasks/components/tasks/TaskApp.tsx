@@ -8,7 +8,7 @@ import {
   useQueryParamState,
   useSearchFilter,
 } from "@ryanmeetup/hooks";
-import type { Status, Task } from "@/lib/tasks/task-types";
+import type { Task } from "@/lib/tasks/task-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import { WorkspacePageShell } from "@/components/global";
 import { TaskFilterBar } from "./TaskFilterBar";
@@ -21,7 +21,7 @@ import { useTaskFilters } from "@/hooks/useTaskFilters";
 import { useCollapsedStatuses } from "@/hooks/useCollapsedStatuses";
 import { useBoardAutoScroll } from "@/hooks/useBoardAutoScroll";
 import { createTaskMutationService } from "@/lib/tasks/task-mutations";
-import { taskKey, taskPath, parseTaskKey } from "@/lib/tasks/task-key";
+import { taskKey, parseTaskKey } from "@/lib/tasks/task-key";
 import { errorMessage } from "@/lib/presentation";
 import {
   deriveVisibleTasks,
@@ -39,7 +39,8 @@ import { useTaskEditorController } from "@/hooks/useTaskEditorController";
 import { useTaskBoardDrag } from "@/hooks/useTaskBoardDrag";
 import { TaskBoardView } from "./TaskBoardView";
 import { StatusReasonDialog } from "./StatusReasonDialog";
-import { statusNeedingReason } from "@/lib/tasks/task-status-reason";
+import { useTaskMoves } from "@/hooks/useTaskMoves";
+import { useTaskQuickActions } from "@/hooks/useTaskQuickActions";
 import { projectPath } from "@/lib/resources/project-route";
 import { withAccessPreview } from "@/lib/access/access-preview";
 import type { SavedTaskViewsState } from "@/lib/tasks/saved-task-views";
@@ -47,15 +48,6 @@ import { SavedTaskViews } from "./SavedTaskViews";
 import { useSavedTaskViews } from "./useSavedTaskViews";
 
 type View = "board" | "list";
-
-/** A board drop, held while its status asks the mover for a reason. */
-type PendingMove = {
-  id: string;
-  statusId: string;
-  targetId?: string;
-  edge: "before" | "after";
-  status?: Status;
-};
 
 export function TaskApp({
   initialData,
@@ -91,9 +83,6 @@ export function TaskApp({
   const [projectEditId, setProjectEditId] = useState<string | null>(null);
   const [taskPendingDelete, setTaskPendingDelete] = useState<Task | null>(null);
   const [taskDeleting, setTaskDeleting] = useState(false);
-  const [pendingMove, setPendingMove] = useState<PendingMove | null>(null);
-  const [moveReason, setMoveReason] = useState("");
-  const [moveSaving, setMoveSaving] = useState(false);
   const boardScrollRef = useRef<HTMLDivElement>(null);
   const {
     setQuery: setSearch,
@@ -231,62 +220,15 @@ export function TaskApp({
     }
   }
 
-  /** Reports whether the move landed, so a rejected one keeps its reason. */
-  async function commitMove(move: PendingMove, reason: string) {
-    const { id, statusId, targetId, edge } = move;
-    const task = getData().tasks.find((item) => item.id === id);
-    const destination = data.statuses.find((item) => item.id === statusId);
-    const movedToNewColumn = Boolean(task && task.status_id !== statusId);
-    try {
-      await mutations.move(id, statusId, targetId, edge, reason);
+  const moves = useTaskMoves({
+    getData,
+    mutations,
+    onMoved: async () => {
       if (!demoMode && view === "list") await loadTaskPage(true);
-      if (movedToNewColumn && destination && task) {
-        toast.successWithLink(`Task moved to ${destination.name}:`, {
-          href: taskPath(task),
-          linkLabel: taskKey(task),
-        });
-      }
-      return true;
-    } catch (error) {
-      toast.error(errorMessage(error, "The task could not be moved."));
-      return false;
-    }
-  }
-
-  async function moveTask(
-    id: string,
-    statusId: string,
-    targetId?: string,
-    edge: "before" | "after" = "after",
-  ) {
-    const task = getData().tasks.find((item) => item.id === id);
-    const reasonStatus = task
-      ? statusNeedingReason(data.statuses, statusId, task.status_id)
-      : null;
-    // A dragged card carries no explanation, so the move waits for one rather
-    // than reaching a server that would reject it.
-    if (reasonStatus) {
-      setPendingMove({ id, statusId, targetId, edge, status: reasonStatus });
-      return;
-    }
-    await commitMove({ id, statusId, targetId, edge }, "");
-  }
-
-  async function confirmPendingMove() {
-    if (!pendingMove) return;
-    setMoveSaving(true);
-    try {
-      if (await commitMove(pendingMove, moveReason)) closePendingMove();
-    } finally {
-      setMoveSaving(false);
-    }
-  }
-
-  function closePendingMove() {
-    setPendingMove(null);
-    setMoveReason("");
-  }
-  const boardDrag = useTaskBoardDrag(moveTask);
+    },
+  });
+  const quick = useTaskQuickActions({ getData, mutations });
+  const boardDrag = useTaskBoardDrag(moves.move);
   useBoardAutoScroll(Boolean(boardDrag.state.draggedTaskId), boardScrollRef);
 
   return (
@@ -410,6 +352,17 @@ export function TaskApp({
                 onExpandStatus={expandStatusSection}
                 onCreate={editor.openCreate}
                 onOpen={editor.openEdit}
+                actions={{
+                  currentProfileId: data.currentProfile.id,
+                  statuses,
+                  readOnly: Boolean(data.accessPreview),
+                  pendingIds: new Set([
+                    ...quick.pendingIds,
+                    ...moves.pendingIds,
+                  ]),
+                  move: moves.move,
+                  update: quick.update,
+                }}
               />
             ) : (
               <TaskListView
@@ -487,14 +440,7 @@ export function TaskApp({
           onRename: filters.setProject,
         }}
       />
-      <StatusReasonDialog
-        status={pendingMove?.status ?? null}
-        reason={moveReason}
-        onReasonChange={setMoveReason}
-        pending={moveSaving}
-        onCancel={closePendingMove}
-        onConfirm={() => void confirmPendingMove()}
-      />
+      <StatusReasonDialog {...moves.dialog} />
     </>
   );
 }

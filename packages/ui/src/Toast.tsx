@@ -181,6 +181,44 @@ const toast = Object.assign(
         options,
       );
     },
+    successWithAction(
+      message: ReactNode,
+      {
+        actionLabel,
+        onAction,
+        link,
+        ...options
+      }: ToastOptions & {
+        actionLabel: string;
+        onAction: () => void;
+        link?: { href: string; label: ReactNode };
+      },
+    ) {
+      return hotToast.success(
+        (t) => (
+          <span className="flex flex-wrap items-center gap-3">
+            {link ? (
+              <LinkedToastMessage href={link.href} linkLabel={link.label}>
+                {message}
+              </LinkedToastMessage>
+            ) : (
+              <span>{message}</span>
+            )}
+            <button
+              type="button"
+              className="rounded-sm font-semibold underline decoration-current/50 underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              onClick={() => {
+                hotToast.dismiss(t.id);
+                onAction();
+              }}
+            >
+              {actionLabel}
+            </button>
+          </span>
+        ),
+        options,
+      );
+    },
   },
 );
 

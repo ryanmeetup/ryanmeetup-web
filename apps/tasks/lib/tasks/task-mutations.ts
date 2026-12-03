@@ -322,6 +322,7 @@ export function createTaskMutationService(context: MutationContext) {
       targetId?: string,
       edge: "before" | "after" = "after",
       reason = "",
+      restorePosition?: number,
     ) {
       const snapshot = context.getData();
       const original = snapshot.tasks.find((task) => task.id === id);
@@ -358,6 +359,14 @@ export function createTaskMutationService(context: MutationContext) {
             2
           : destination[index].board_position + 1024;
       }
+      if (restorePosition !== undefined) position = restorePosition;
+      const movedTask: Task = {
+        ...original,
+        status_id: statusId,
+        board_position: position,
+        ...completionLifecycle(statusId, snapshot.statuses, original),
+        updated_at: new Date().toISOString(),
+      };
       context.setData((current) =>
         withRecordedRows(
           // Demo mode has no move transaction, so it records its own reason
@@ -374,15 +383,7 @@ export function createTaskMutationService(context: MutationContext) {
           {
             ...current,
             tasks: current.tasks.map((task) =>
-              task.id === id
-                ? {
-                    ...task,
-                    status_id: statusId,
-                    board_position: position,
-                    ...completionLifecycle(statusId, current.statuses, task),
-                    updated_at: new Date().toISOString(),
-                  }
-                : task,
+              task.id === id ? movedTask : task,
             ),
           },
         ),
@@ -410,6 +411,7 @@ export function createTaskMutationService(context: MutationContext) {
               ),
             }),
           );
+          return result.task;
         } catch (error) {
           context.setData((current) => ({
             ...current,
@@ -420,6 +422,7 @@ export function createTaskMutationService(context: MutationContext) {
           throw error;
         }
       }
+      return movedTask;
     },
   };
 }

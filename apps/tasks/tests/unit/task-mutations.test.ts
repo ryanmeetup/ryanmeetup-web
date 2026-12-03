@@ -169,14 +169,19 @@ describe("task mutations", () => {
     ]);
   });
 
-  it("shows the rows a server-backed move recorded without a reload", async () => {
+  it("restores a requested position and returns the canonical move with its recorded rows", async () => {
     const task = {
       id: "task-1",
       status_id: "todo",
       board_position: 1024,
     } as unknown as Task;
     vi.mocked(mutate).mockResolvedValue({
-      task: { ...task, status_id: "declined" },
+      task: {
+        ...task,
+        status_id: "declined",
+        board_position: 4096,
+        updated_at: "2026-08-31T12:00:00.000Z",
+      },
       activity: {
         id: "activity-1",
         task_id: task.id,
@@ -210,14 +215,20 @@ describe("task mutations", () => {
       },
     });
 
-    await service.move(
+    const moved = await service.move(
       task.id,
       "declined",
       undefined,
       "after",
       "Venue said no.",
+      4096,
     );
 
+    expect(
+      JSON.parse(vi.mocked(mutate).mock.calls.at(-1)![1]!.body as string),
+    ).toMatchObject({ boardPosition: 4096 });
+    expect(moved).toEqual(data.tasks[0]);
+    expect(moved?.updated_at).toBe("2026-08-31T12:00:00.000Z");
     expect(data.activity).toMatchObject([{ id: "activity-1" }]);
     expect(data.comments).toMatchObject([{ body: "Venue said no." }]);
   });

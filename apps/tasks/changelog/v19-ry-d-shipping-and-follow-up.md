@@ -15,6 +15,14 @@ overview:
 
 ## New
 
+### Take quick actions from task cards
+
+Use a task card's actions menu to change its status or priority, assign yourself without removing other assignees, or copy its link.
+
+### Undo a task move
+
+Board moves and task-page completion actions offer Undo for eight seconds. Undo restores the previous status and board position, asks for a reason when that status requires one, and refuses to overwrite a task changed since the move.
+
 ### Track shipped RY-Ds
 
 Shipped RY-D orders show their carrier and tracking number under Progress and

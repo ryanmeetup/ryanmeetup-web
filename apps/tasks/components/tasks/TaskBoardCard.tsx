@@ -12,6 +12,10 @@ import { TaskDueDate } from "./TaskDueDate";
 import { TaskKeyBadge } from "./TaskKeyBadge";
 import { TaskPriorityBadge } from "./TaskPriorityBadge";
 import { closesWork } from "@/lib/tasks/status-outcome";
+import {
+  TaskCardActions,
+  type TaskCardActionController,
+} from "./TaskCardActions";
 
 export type TaskDropEdge = "before" | "after";
 
@@ -29,6 +33,7 @@ type TaskBoardCardProps = {
   onDrop: (task: Task, draggedTaskId: string, edge: TaskDropEdge) => void;
   onDragEnd: () => void;
   onOpen: (task: Task) => void;
+  actions: TaskCardActionController;
 };
 
 function edgeFromPointer(clientY: number, element: HTMLElement): TaskDropEdge {
@@ -82,13 +87,18 @@ export function TaskBoardCard({
   onDrop,
   onDragEnd,
   onOpen,
+  actions,
 }: TaskBoardCardProps) {
   const completedSubtasks = subtasks.filter((item) => item.is_completed).length;
 
   return (
     <div
-      draggable
+      draggable={!actions.readOnly && !actions.pendingIds.has(task.id)}
       onDragStart={(event) => {
+        if (actions.readOnly || actions.pendingIds.has(task.id)) {
+          event.preventDefault();
+          return;
+        }
         onDragStart(task.id);
         event.dataTransfer.setData("text/task-id", task.id);
         event.dataTransfer.effectAllowed = "move";
@@ -137,6 +147,13 @@ export function TaskBoardCard({
           >
             <FiExternalLink aria-hidden="true" />
           </Link>
+          <TaskCardActions
+            task={task}
+            assignedToMe={people.some(
+              (person) => person.id === actions.currentProfileId,
+            )}
+            controller={actions}
+          />
         </span>
       </div>
       <h3 className="text-task-title font-semibold text-black dark:text-white">

@@ -7,6 +7,7 @@ import { TaskBoardCard } from "./TaskBoardCard";
 import { BoardColumn } from "./BoardColumn";
 import type { TaskBoardDropTarget } from "@/hooks/useTaskBoardDrag";
 import { useBoardViewportHeight } from "@/hooks/useBoardViewportHeight";
+import type { TaskCardActionController } from "./TaskCardActions";
 
 function indexByTask<T extends { task_id: string }>(rows: T[]) {
   const index = new Map<string, T[]>();
@@ -26,6 +27,7 @@ export function TaskBoardView({
   onExpandStatus,
   onCreate,
   onOpen,
+  actions,
 }: {
   data: WorkspaceData;
   tasks: Task[];
@@ -50,6 +52,7 @@ export function TaskBoardView({
   onExpandStatus: (id: string) => void;
   onCreate: (statusId: string) => void;
   onOpen: (task: Task) => void;
+  actions: TaskCardActionController;
 }) {
   useBoardViewportHeight(scrollRef);
   const model = useMemo(() => {
@@ -110,6 +113,7 @@ export function TaskBoardView({
         onDrop={drag.dropOnTask}
         onDragEnd={drag.cleanup}
         onOpen={onOpen}
+        actions={actions}
       />
     );
   };
