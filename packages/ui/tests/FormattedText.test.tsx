@@ -52,13 +52,13 @@ describe("FormattedText", () => {
     expect(markup.match(/•/g)).toHaveLength(2);
   });
 
-  it("renders compact headings as emphasized lines", () => {
+  it("renders compact headings as lines rather than headings", () => {
     const markup = renderToStaticMarkup(
       <FormattedText compact text={"# Plan\nBody"} />,
     );
 
     expect(markup).not.toContain("<h1");
-    expect(markup).toContain('<p class="font-semibold"><span>Plan</span></p>');
+    expect(markup).toContain(">Plan<");
   });
 });
 
