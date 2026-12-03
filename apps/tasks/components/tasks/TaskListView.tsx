@@ -79,13 +79,17 @@ export function TaskListView({
       }),
   };
   return (
-    <Card size="none" className="overflow-hidden">
+    <Card size="none" className="@container overflow-hidden">
       {loading && (
         <span className="sr-only" role="status">
           Loading tasks
         </span>
       )}
-      <div className="md:hidden" aria-busy={loading}>
+      <div
+        data-task-list-cards=""
+        className="@min-[1400px]:hidden"
+        aria-busy={loading}
+      >
         <div className="flex items-center justify-between gap-3 border-b border-black/10 bg-black/[0.025] px-4 py-3 dark:border-white/10 dark:bg-white/[0.025]">
           <MetaLabel size="2xs">{archived ? "Archive" : "Tasks"}</MetaLabel>
           <DropdownSelect
@@ -103,7 +107,6 @@ export function TaskListView({
               { label: "Due", value: "due" },
               { label: "Priority", value: "priority" },
             ]}
-            className="tracking-caps-tight uppercase"
           />
         </div>
         <div className="divide-y divide-black/5 dark:divide-white/5">
@@ -119,7 +122,12 @@ export function TaskListView({
           )}
         </div>
       </div>
-      <div className="hidden overflow-x-auto md:block" aria-busy={loading}>
+      {/* Seven columns need 1400px of actual content space, including when the sidebar is open. */}
+      <div
+        data-task-list-table=""
+        className="hidden overflow-x-auto @min-[1400px]:block"
+        aria-busy={loading}
+      >
         <table className="w-full min-w-[1400px] table-fixed text-left">
           <colgroup>
             <col className="w-[34%]" />

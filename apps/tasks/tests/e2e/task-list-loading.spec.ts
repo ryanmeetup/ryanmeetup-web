@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 test("replaces archive rows with ten placeholders while closed-date sorting loads", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
   await page.goto("/login");
   await page.getByLabel("Username").fill("member@example.com");
   await page.getByLabel(/^Password/).fill("correct-horse-battery");
@@ -32,12 +33,11 @@ test("replaces archive rows with ten placeholders while closed-date sorting load
     table.getByRole("heading", { name: "Nothing archived yet" }),
   ).toHaveCount(0);
 
-  for (const width of [375, 1024, 1280, 1536]) {
+  for (const width of [375, 1024, 1280, 1536, 1920]) {
     await page.setViewportSize({ width, height: 844 });
-    const skeletons =
-      width < 768
-        ? page.locator("main .md\\:hidden [data-task-list-skeleton]")
-        : table.locator("tbody > tr[data-task-list-skeleton]");
+    const skeletons = (await page.locator("[data-task-list-cards]").isVisible())
+      ? page.locator("[data-task-list-cards] [data-task-list-skeleton]")
+      : table.locator("tbody > tr[data-task-list-skeleton]");
     await expect(skeletons).toHaveCount(10);
     await expect(skeletons.first()).toBeVisible();
   }

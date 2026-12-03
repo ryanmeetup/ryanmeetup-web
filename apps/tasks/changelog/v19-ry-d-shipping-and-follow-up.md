@@ -39,6 +39,10 @@ Existing-task editors offer Save changes, Discard changes, or Keep editing when 
 
 Search inside filter menus by option or section name, including collapsed sections. Active selections stay visible as removable chips when the filters are tucked away, and collapsed sections show their included and excluded counts.
 
+### Task lists fit the space available
+
+The task list keeps its card layout on tablets and smaller desktop panels. The full table appears when there is room for all seven columns, with sorting and pagination available in either layout.
+
 ### Keep follow-up in Pending
 
 Needs more info is gone. When an order is missing details, email the buyer and

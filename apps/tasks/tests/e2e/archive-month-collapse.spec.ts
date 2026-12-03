@@ -26,6 +26,7 @@ test("collapses a whole archive month on desktop and mobile", async ({
   page,
   baseURL,
 }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
   await openDemoArchive(page, baseURL);
 
   const desktopMonth = page.getByRole("button", { name: monthName }).first();

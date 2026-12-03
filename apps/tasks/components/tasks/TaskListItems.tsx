@@ -102,7 +102,7 @@ function Assignees({
 }) {
   if (people.length === 0) return compact ? null : <>Unassigned</>;
   return (
-    <span className="inline-flex min-w-0 items-center gap-1.5">
+    <span className="inline-flex max-w-full min-w-0 flex-wrap items-center gap-1.5">
       <span className="flex shrink-0 -space-x-1.5">
         {people.slice(0, 3).map((person) => (
           <Tooltip
@@ -118,7 +118,7 @@ function Assignees({
           </Tooltip>
         ))}
       </span>
-      <span className="truncate">
+      <span className="min-w-0 break-words">
         {people.map((person) => profileDisplayName(person)).join(", ")}
       </span>
     </span>

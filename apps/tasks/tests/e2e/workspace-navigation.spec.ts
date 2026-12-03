@@ -723,6 +723,7 @@ test("reads the archive as a record rather than a board", async ({
   page,
   baseURL,
 }) => {
+  await page.setViewportSize({ width: 1920, height: 900 });
   await enterDemoWorkspace(page, baseURL);
   await page.goto("/board");
 
