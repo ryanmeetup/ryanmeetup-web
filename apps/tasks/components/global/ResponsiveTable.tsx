@@ -30,6 +30,8 @@ const wide = {
   table: "block w-full text-left text-sm @min-[54rem]:table",
   // Fixed honours each column's width; auto lets columns size to their content.
   fixed: "@min-[54rem]:table-fixed",
+  flush:
+    "[&_tbody>tr]:px-6 @min-[54rem]:[&_tr>:first-child]:pl-6 @min-[54rem]:[&_tr>:last-child]:pr-6",
   head: `sr-only ${tableHeadTone} @min-[54rem]:not-sr-only @min-[54rem]:table-header-group`,
   body: "block @min-[54rem]:table-row-group",
   row: "grid gap-3 border-t border-black/10 p-4 first:border-t-0 dark:border-white/10 @min-[54rem]:table-row @min-[54rem]:p-0 @min-[54rem]:first:border-t",
@@ -47,6 +49,7 @@ export function ResponsiveTable({
   children,
   layout = "fixed",
   className = "",
+  flush = false,
   stackedSelection,
 }: {
   caption: string;
@@ -54,12 +57,14 @@ export function ResponsiveTable({
   children: ReactNode;
   layout?: "fixed" | "auto";
   className?: string;
+  /** Drops the frame and matches a dialog's 24px inset, for a table that fills its body. */
+  flush?: boolean;
   /** Select all stays visible when column headers give way to stacked rows. */
   stackedSelection?: ReactNode;
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-black/10 dark:border-white/10 ${className}`}
+      className={`${flush ? wide.flush : "overflow-hidden rounded-xl border border-black/10 dark:border-white/10"} ${className}`}
     >
       {stackedSelection && (
         <div className="border-b border-black/10 p-4 @min-[54rem]:hidden dark:border-white/10">

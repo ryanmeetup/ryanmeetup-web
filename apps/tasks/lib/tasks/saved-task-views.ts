@@ -1,6 +1,7 @@
 import type { TaskQueryFilters } from "./task-query";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import { profileDisplayName } from "@/lib/presentation";
+import { projectStatusDetails } from "@/lib/resources/project-status";
 import {
   categoryTagFilterValue,
   readableTaskFilterValue,
@@ -73,6 +74,16 @@ export function savedViewSettingsEqual(
   );
 }
 
+/** The plain "All tasks" board, which leaves nothing worth saving. */
+export function isDefaultTaskView(settings: SavedTaskViewSettings) {
+  return (
+    settings.view === "board" &&
+    settings.sort === "updated" &&
+    settings.visibility === "active" &&
+    Object.values(settings.filters).every((values) => values.length === 0)
+  );
+}
+
 type ViewResources = Pick<
   WorkspaceData,
   "categories" | "projects" | "profiles" | "statuses"
@@ -100,7 +111,7 @@ function resolveValue(
           ? "Overdue"
           : ["7", "14", "30"].includes(id)
             ? `Next ${id} days`
-            : id,
+            : id[0].toUpperCase() + id.slice(1),
       value: id,
     };
   if (resource === "profiles" && id === "unassigned")
@@ -144,11 +155,44 @@ export function savedViewUnavailable(
   );
 }
 
+export type SavedViewSummaryValue = {
+  id: string;
+  label: string;
+  color?: string | null;
+  /** Names what the color means, such as a project's status. */
+  status?: string;
+};
+
+export type SavedViewSummaryRow = {
+  kind: (typeof dimensions)[number][0] | "tags";
+  excluded: boolean;
+  label: string;
+  values: SavedViewSummaryValue[];
+};
+
+function summaryDetails(
+  id: string,
+  resource: (typeof dimensions)[number][4],
+  data: ViewResources,
+): Pick<SavedViewSummaryValue, "color" | "status"> {
+  if (resource === "projects") {
+    const project = data.projects.find((item) => item.id === id);
+    if (!project) return {};
+    const { color, label } = projectStatusDetails(project.status);
+    return { color, status: label };
+  }
+  if (resource === "categories" || resource === "statuses") {
+    const item = data[resource].find((candidate) => candidate.id === id);
+    return item ? { color: item.color } : {};
+  }
+  return {};
+}
+
 export function savedViewSummary(
   settings: SavedTaskViewSettings,
   data: ViewResources,
 ) {
-  const rows: { label: string; value: string }[] = [];
+  const rows: SavedViewSummaryRow[] = [];
   for (const [included, , , label, resource] of dimensions) {
     const excluded =
       `excluded${included[0].toUpperCase()}${included.slice(1)}` as keyof TaskQueryFilters;
@@ -159,14 +203,16 @@ export function savedViewSummary(
       const values = settings.filters[key] as string[];
       if (values.length)
         rows.push({
+          kind: included,
+          excluded: prefix === "Exclude",
           label: `${prefix} ${label.toLowerCase()}`,
-          value: values
-            .map(
-              (id) =>
-                resolveValue(id, resource, data)?.label ??
-                "Unavailable selection",
-            )
-            .join(", "),
+          values: values.map((id) => ({
+            id,
+            label:
+              resolveValue(id, resource, data)?.label ??
+              "Unavailable selection",
+            ...summaryDetails(id, resource, data),
+          })),
         });
     }
   }
@@ -176,13 +222,19 @@ export function savedViewSummary(
   ] as const) {
     if (settings.filters[key].length)
       rows.push({
+        kind: "tags",
+        excluded: key === "excludedTags",
         label,
-        value: settings.filters[key]
-          .map(
-            ({ categoryId, tag }) =>
-              `${data.categories.find((category) => category.id === categoryId)?.name ?? "Unavailable category"}: ${tag}`,
-          )
-          .join(", "),
+        values: settings.filters[key].map((selection) => {
+          const category = data.categories.find(
+            (item) => item.id === selection.categoryId,
+          );
+          return {
+            id: categoryTagFilterValue(selection),
+            label: `${category?.name ?? "Unavailable category"}: ${selection.tag}`,
+            color: category?.color,
+          };
+        }),
       });
   }
   return rows;

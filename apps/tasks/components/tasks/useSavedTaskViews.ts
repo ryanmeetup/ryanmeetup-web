@@ -9,6 +9,7 @@ import { errorMessage } from "@/lib/presentation";
 import { savedTaskViewCreateSchema } from "@/lib/api-schema";
 import {
   applySavedViewParams,
+  isDefaultTaskView,
   normalizeSavedViewSettings,
   savedViewSettingsEqual,
   type SavedTaskView,
@@ -200,6 +201,10 @@ export function useSavedTaskViews({
     modified: Boolean(
       selected && !savedViewSettingsEqual(selected.settings, current),
     ),
+    /** Whether saving would keep anything the selected or default view lacks. */
+    hasChanges: selected
+      ? !savedViewSettingsEqual(selected.settings, current)
+      : !isDefaultTaskView(current),
     snapshot: () => normalizeSavedViewSettings(current),
   };
 }

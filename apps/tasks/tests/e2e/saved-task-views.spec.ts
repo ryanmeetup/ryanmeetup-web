@@ -19,12 +19,14 @@ async function enterDemo(page: Page, baseURL: string | undefined, query = "") {
 }
 
 async function saveView(page: Page, name: string, asNew = false) {
-  await page
-    .getByRole("button", {
-      name: asNew ? "Save as new" : "Save view",
-      exact: true,
-    })
-    .click();
+  if (asNew) {
+    await page.getByRole("button", { name: "Saved view actions" }).click();
+    await page
+      .getByRole("menuitem", { name: "Save as new", exact: true })
+      .click();
+  } else {
+    await page.getByRole("button", { name: "Save view", exact: true }).click();
+  }
   const dialog = page.getByRole("dialog", { name: "Save view", exact: true });
   await dialog.getByRole("textbox", { name: "View name" }).fill(name);
   await dialog.getByRole("button", { name: "Save view", exact: true }).click();
@@ -32,7 +34,7 @@ async function saveView(page: Page, name: string, asNew = false) {
 }
 
 async function chooseView(page: Page, name: string) {
-  await page.getByRole("button", { name: /^Views/ }).click();
+  await page.getByRole("button", { name: /^View / }).click();
   await page.getByRole("option", { name, exact: true }).click();
 }
 
@@ -44,7 +46,7 @@ test("only a resolved access preview disables personal saved views", async ({
   await page.getByLabel(/^Password/).fill("correct-horse-battery");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.locator("[data-workspace-shell]")).toBeVisible();
-  await page.goto("/board?viewAsGroup=No+such+group");
+  await page.goto("/board?viewAsGroup=No+such+group&view=list");
   await expect(
     page.getByRole("button", { name: "Save view", exact: true }),
   ).toBeEnabled();
@@ -57,6 +59,60 @@ test("only a resolved access preview disables personal saved views", async ({
   await expect(
     page.getByRole("button", { name: "Retry saved views", exact: true }),
   ).toHaveCount(0);
+});
+
+test("saved view buttons show progress until the request finishes", async ({
+  page,
+}, testInfo) => {
+  let release = () => {};
+  let view = { id: "focus", name: "", settings: {} };
+  await page.route("**/api/saved-task-views**", async (route) => {
+    await new Promise<void>((resolve) => (release = resolve));
+    view = { ...view, ...route.request().postDataJSON() };
+    await route.fulfill({ json: { view } });
+  });
+  await page.goto("/login");
+  await page.getByLabel("Username").fill("member@example.com");
+  await page.getByLabel(/^Password/).fill("correct-horse-battery");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.locator("[data-workspace-shell]")).toBeVisible();
+  await page.goto("/board");
+  const saveNew = page.getByRole("button", { name: "Save view", exact: true });
+  await expect(saveNew).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: /^View .*All tasks/ }),
+  ).toBeVisible();
+  await page
+    .getByRole("group", { name: "Task layout" })
+    .getByRole("button", { name: "List" })
+    .click();
+  await expect(
+    page.getByRole("button", { name: /^View .*Unsaved view/ }),
+  ).toBeVisible();
+  await saveNew.click();
+  const save = page.getByRole("dialog", { name: "Save view", exact: true });
+  await save.getByRole("textbox", { name: "View name" }).fill("Focus");
+  await save.getByRole("button", { name: "Save view", exact: true }).click();
+  await expect(save.locator("button[aria-busy=true]")).toBeDisabled();
+  release();
+  await expect(save).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Saved view actions" }).click();
+  await page.getByRole("menuitem", { name: "Manage saved views" }).click();
+  const manage = page.getByRole("dialog", { name: "Saved views", exact: true });
+  const busy = manage.locator("button[aria-busy=true]");
+  await manage.getByRole("button", { name: "Rename Focus" }).click();
+  await manage.getByRole("textbox").fill("Deep focus");
+  await manage.getByRole("button", { name: "Save name" }).click();
+  await expect(busy).toHaveAccessibleName("Save name");
+  await page.screenshot({ path: testInfo.outputPath("renaming.png") });
+  release();
+  await manage.getByRole("button", { name: "Delete Deep focus" }).click();
+  await manage.getByRole("button", { name: "Delete view" }).click();
+  await expect(busy).toContainText("Deleting…");
+  await page.screenshot({ path: testInfo.outputPath("deleting.png") });
+  release();
+  await expect(manage.getByText("No saved views yet.")).toBeVisible();
 });
 
 test("demo storage failure explains the cause and retry preserves task filters", async ({
@@ -129,7 +185,7 @@ test("saved exclusions and layout survive reload and replace current filters", a
   await expect(page).toHaveURL(/savedView=Life/);
   await page.reload();
   await expect(
-    page.getByRole("button", { name: /^Views.*Life improvements/ }),
+    page.getByRole("button", { name: /^View .*Life improvements/ }),
   ).toBeVisible();
   await chooseView(page, "All tasks");
   await expect(page).not.toHaveURL(/excludeProjects=/);
@@ -168,14 +224,17 @@ test("changes are explicit, resettable, updatable, and can be saved as another v
   await saveView(page, "Immediate focus");
   const layout = page.getByRole("group", { name: "Task layout" });
   await layout.getByRole("button", { name: "List" }).click();
-  await expect(page.getByText("Modified", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Saved view actions" }).click();
-  await page.getByRole("menuitem", { name: "Reset changes" }).click();
+  await expect(
+    page.getByRole("button", { name: "Save changes", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect(layout.getByRole("button", { name: "Board" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
-  await expect(page.getByText("Modified", { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Save changes", exact: true }),
+  ).toBeDisabled();
   await layout.getByRole("button", { name: "List" }).click();
   await page.getByRole("button", { name: "Saved view actions" }).click();
   await page
@@ -185,8 +244,10 @@ test("changes are explicit, resettable, updatable, and can be saved as another v
     .getByRole("dialog", { name: "Save view", exact: true })
     .getByRole("button", { name: "Cancel", exact: true })
     .click();
-  await page.getByRole("button", { name: "Update view", exact: true }).click();
-  await expect(page.getByText("Modified", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Save changes", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Save changes", exact: true }),
+  ).toBeDisabled();
   await saveView(page, "Focus list", true);
   await chooseView(page, "Immediate focus");
   await expect(layout.getByRole("button", { name: "List" })).toHaveAttribute(
@@ -199,19 +260,38 @@ test("changes are explicit, resettable, updatable, and can be saved as another v
   await page
     .getByRole("button", { name: "Rename Immediate focus", exact: true })
     .click();
-  const rename = page.getByRole("dialog", { name: "Rename view", exact: true });
-  await rename.getByRole("textbox", { name: "View name" }).fill("Work on now");
-  await rename.getByRole("button", { name: "Save name", exact: true }).click();
+  const manage = page.getByRole("dialog", { name: "Saved views", exact: true });
+  const nameField = manage.getByRole("textbox", {
+    name: "New name for Immediate focus",
+  });
+  await expect(nameField).toBeFocused();
+  // Escape backs out of the row and leaves the list open.
+  await nameField.press("Escape");
+  await expect(nameField).toHaveCount(0);
   await expect(
-    page.getByRole("button", { name: "Rename Work on now", exact: true }),
-  ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Delete Work on now", exact: true })
+    manage.getByRole("button", { name: "Rename Immediate focus", exact: true }),
+  ).toBeFocused();
+  await manage
+    .getByRole("button", { name: "Rename Immediate focus", exact: true })
     .click();
-  await page
-    .getByRole("dialog", { name: "Delete view", exact: true })
+  await nameField.fill("Work on now");
+  await manage.getByRole("button", { name: "Save name", exact: true }).click();
+  await expect(
+    manage.getByRole("button", { name: "Rename Work on now", exact: true }),
+  ).toBeVisible();
+  const deleteView = manage.getByRole("button", {
+    name: "Delete Work on now",
+    exact: true,
+  });
+  await deleteView.click();
+  await manage.getByRole("button", { name: "Cancel", exact: true }).click();
+  await deleteView.click();
+  await manage
     .getByRole("button", { name: "Delete view", exact: true })
     .click();
+  await expect(
+    manage.getByRole("heading", { name: "Saved views" }),
+  ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Rename Work on now", exact: true }),
   ).toHaveCount(0);
@@ -223,7 +303,7 @@ test("changes are explicit, resettable, updatable, and can be saved as another v
     await page.setViewportSize({ width, height: 900 });
     const controls = page.getByRole("region", { name: "Saved task views" });
     await expect(
-      controls.getByRole("button", { name: "Update view", exact: true }),
+      controls.getByRole("button", { name: "Save changes", exact: true }),
     ).toBeVisible();
     await expect
       .poll(() =>
@@ -264,7 +344,7 @@ test("save modal summarizes exclusions, validates names, and fits boundary width
       ).toBeVisible();
       const controlStyles = await Promise.all(
         [
-          controls.getByRole("button", { name: /^Views/ }),
+          controls.getByRole("button", { name: /^View / }),
           controls.getByRole("button", { name: "Save view", exact: true }),
           controls.getByRole("button", {
             name: "Saved view actions",

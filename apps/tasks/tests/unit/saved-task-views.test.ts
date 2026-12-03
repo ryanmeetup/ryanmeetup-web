@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { demoData } from "@/lib/workspace/demo-data";
+import { projectStatusDetails } from "@/lib/resources/project-status";
 import {
   savedTaskViewCreateSchema,
   savedTaskViewPatchSchema,
 } from "@/lib/api-schema";
 import {
   applySavedViewParams,
+  isDefaultTaskView,
   savedViewSettingsEqual,
   savedViewSummary,
   savedViewUnavailable,
@@ -66,6 +68,15 @@ describe("saved task views", () => {
     expect(saved.filters.excludedProjects).toEqual([demoData.projects[0].id]);
   });
 
+  it("treats any filter, layout, or sort change as worth saving", () => {
+    expect(isDefaultTaskView(settings())).toBe(true);
+    expect(isDefaultTaskView({ ...settings(), view: "list" })).toBe(false);
+    expect(isDefaultTaskView({ ...settings(), sort: "due" })).toBe(false);
+    const filtered = settings();
+    filtered.filters.excludedProjects = [demoData.projects[0].id];
+    expect(isDefaultTaskView(filtered)).toBe(false);
+  });
+
   it("uses current names after a project rename", () => {
     const saved = settings();
     saved.filters.projects = [demoData.projects[0].id];
@@ -82,8 +93,16 @@ describe("saved task views", () => {
     );
     expect(params.get("project")).toBe("Renamed project");
     expect(savedViewSummary(saved, data)).toContainEqual({
+      kind: "projects",
+      excluded: false,
       label: "Include project",
-      value: "Renamed project",
+      values: [
+        expect.objectContaining({
+          id: demoData.projects[0].id,
+          label: "Renamed project",
+          status: projectStatusDetails(demoData.projects[0].status).label,
+        }),
+      ],
     });
   });
 
