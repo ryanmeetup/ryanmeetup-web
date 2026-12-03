@@ -169,6 +169,11 @@ export function TaskPageClient({
 
   async function saveTask(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    await saveEditedTask();
+  }
+
+  async function saveEditedTask(onSaved?: () => void) {
+    if (taskSaving) return false;
     const validationMessage = taskDraftValidationMessage(draft, {
       statuses: data.statuses,
       currentStatusId: task.status_id,
@@ -176,7 +181,7 @@ export function TaskPageClient({
     if (validationMessage) {
       setTaskMessage(validationMessage);
       toast.error(validationMessage);
-      return;
+      return false;
     }
     setTaskMessage("");
     setTaskSaving(true);
@@ -188,10 +193,13 @@ export function TaskPageClient({
         href: taskPath(saved.task),
         linkLabel: taskKey(saved.task),
       });
+      onSaved?.();
+      return true;
     } catch (error) {
       const message = errorMessage(error, "The task could not be saved.");
       setTaskMessage(message);
       toast.error(message);
+      return false;
     } finally {
       setTaskSaving(false);
     }
@@ -670,6 +678,7 @@ export function TaskPageClient({
           saving: taskSaving,
           message: taskMessage,
           onSubmit: saveTask,
+          onSave: saveEditedTask,
         }}
         view={taskEditorView(data)}
         mode={{

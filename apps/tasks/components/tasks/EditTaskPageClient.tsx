@@ -101,7 +101,8 @@ export function EditTaskPageClient({
       priority: task.priority,
     },
     afterSave: (saved, outcome) => {
-      if (!outcome.createAnother) router.push(taskPath(saved.task));
+      if (!outcome.createAnother && !outcome.leaving)
+        router.push(taskPath(saved.task));
     },
   });
 

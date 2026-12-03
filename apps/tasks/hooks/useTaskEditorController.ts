@@ -61,7 +61,7 @@ export function useTaskEditorController({
   };
   afterSave: (
     saved: SavedTask,
-    outcome: { editing: boolean; createAnother: boolean },
+    outcome: { editing: boolean; createAnother: boolean; leaving: boolean },
   ) => void | Promise<void>;
 }) {
   const [open, setOpen] = useState(Boolean(initialEditing));
@@ -212,7 +212,11 @@ export function useTaskEditorController({
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     event.stopPropagation();
-    if (saveInFlight.current) return;
+    await save();
+  }
+
+  async function save(onSaved?: () => void) {
+    if (saveInFlight.current) return false;
     const validationMessage = taskDraftValidationMessage(draft, {
       statuses: data.statuses,
       currentStatusId: editing?.status_id ?? null,
@@ -221,7 +225,7 @@ export function useTaskEditorController({
       setMessage(validationMessage);
       toast.error(validationMessage);
       queueMicrotask(() => setOpen(true));
-      return;
+      return false;
     }
     setMessage("");
     saveInFlight.current = true;
@@ -246,6 +250,7 @@ export function useTaskEditorController({
       await afterSave(saved, {
         editing: Boolean(editing),
         createAnother: !editing && createAnother,
+        leaving: Boolean(onSaved),
       });
       if (!editing && createAnother) {
         touched.current = false;
@@ -285,10 +290,13 @@ export function useTaskEditorController({
         toast.error(
           `${detailFailures} ${detailFailures === 1 ? "task detail" : "task details"} could not be added${createAnother ? "." : ". Open the task to retry."}`,
         );
+      onSaved?.();
+      return true;
     } catch (error) {
       const nextMessage = errorMessage(error, "The task could not be saved.");
       setMessage(nextMessage);
       toast.error(nextMessage);
+      return false;
     } finally {
       saveInFlight.current = false;
       setSaving(false);
@@ -297,7 +305,7 @@ export function useTaskEditorController({
 
   return {
     modal: { open, setOpen, detailsOpen, setDetailsOpen },
-    form: { draft, setDraft, saving, message, onSubmit: submit },
+    form: { draft, setDraft, saving, message, onSubmit: submit, onSave: save },
     mode: editing
       ? ({ kind: "edit", task: editing } as const)
       : ({

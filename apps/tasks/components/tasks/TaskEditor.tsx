@@ -1,6 +1,12 @@
 "use client";
 
-import type { Dispatch, FormEvent, ReactNode, SetStateAction } from "react";
+import {
+  useState,
+  type Dispatch,
+  type FormEvent,
+  type ReactNode,
+  type SetStateAction,
+} from "react";
 import {
   AnimatedCollapse,
   Button,
@@ -16,6 +22,7 @@ import {
   RichTextarea,
   toast,
   Tooltip,
+  UnsavedChangesDialog,
 } from "@ryanmeetup/ui";
 import {
   FiChevronDown,
@@ -37,6 +44,8 @@ import { TaskFields } from "./TaskFields";
 import type { TaskEditorController } from "@/hooks/useTaskEditorController";
 import { EditorSurface, type EditorCrumb } from "@/components/global";
 import { isClosedProjectStatus } from "@/lib/resources/project-status";
+import { taskDraftFingerprint } from "@/lib/tasks/task-draft-changes";
+import { useUnsavedChanges } from "@/hooks/useUnsavedChanges";
 
 const priorities: Priority[] = ["low", "medium", "high", "urgent"];
 
@@ -53,6 +62,7 @@ export type TaskEditorFormState = {
   saving: boolean;
   message: string;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void | Promise<void>;
+  onSave?: (onSaved?: () => void) => Promise<boolean>;
 };
 
 export type TaskEditorViewModel = {
@@ -129,7 +139,7 @@ export function TaskEditor(props: TaskEditorProps) {
       : props.mode.kind === "edit"
         ? props.mode.onDuplicate
         : undefined;
-  const { open, setOpen, detailsOpen, setDetailsOpen } = modal;
+  const { open, setOpen: changeOpen, detailsOpen, setDetailsOpen } = modal;
   const { draft, setDraft, saving, message, onSubmit } = form;
   const {
     statuses,
@@ -146,6 +156,38 @@ export function TaskEditor(props: TaskEditorProps) {
   const titledTask = editing ?? duplicatedFrom;
   const showSupplementalDetails = props.showSupplementalDetails ?? true;
   const showTaskPageLink = props.showTaskPageLink ?? true;
+  const session = open && editing ? editing.id : null;
+  const fingerprint = taskDraftFingerprint({
+    ...draft,
+    status_reason:
+      editing && draft.status_id !== editing.status_id
+        ? draft.status_reason
+        : "",
+  });
+  const [baseline, setBaseline] = useState({ session, fingerprint });
+  if (baseline.session !== session) setBaseline({ session, fingerprint });
+  const unsaved = useUnsavedChanges(
+    Boolean(
+      session &&
+      baseline.session === session &&
+      baseline.fingerprint !== fingerprint,
+    ),
+  );
+  const setOpen = (next: boolean) => {
+    if (saving) return;
+    if (next) changeOpen(true);
+    else unsaved.request(() => changeOpen(false));
+  };
+  async function saveBeforeLeaving() {
+    const element = document.getElementById("task-editor-form");
+    if (element instanceof HTMLFormElement && !element.checkValidity()) {
+      unsaved.keepEditing();
+      requestAnimationFrame(() => element.reportValidity());
+      return;
+    }
+    if (!form.onSave || !(await form.onSave(unsaved.leave)))
+      unsaved.keepEditing();
+  }
   const supplementalDetailsOpen = showSupplementalDetails && detailsOpen;
   async function copyTaskLink() {
     if (!editing) return;
@@ -613,17 +655,27 @@ export function TaskEditor(props: TaskEditorProps) {
       : ({ presentation: "modal" } as const);
 
   return (
-    <EditorSurface
-      {...surface}
-      open={open}
-      setOpen={setOpen}
-      title={title}
-      size={supplementalDetailsOpen ? "2xl" : "lg"}
-      panelClassName="transition-[max-width] duration-300 ease-out motion-reduce:transition-none"
-      supportingActions={supportingActions}
-      actions={actions}
-    >
-      {body}
-    </EditorSurface>
+    <>
+      <EditorSurface
+        {...surface}
+        open={open}
+        setOpen={setOpen}
+        closable={!saving}
+        title={title}
+        size={supplementalDetailsOpen ? "2xl" : "lg"}
+        panelClassName="transition-[max-width] duration-300 ease-out motion-reduce:transition-none"
+        supportingActions={supportingActions}
+        actions={actions}
+      >
+        {body}
+      </EditorSurface>
+      <UnsavedChangesDialog
+        open={unsaved.confirmOpen}
+        pending={saving}
+        onKeepEditing={unsaved.keepEditing}
+        onDiscard={unsaved.leave}
+        onSave={() => void saveBeforeLeaving()}
+      />
+    </>
   );
 }

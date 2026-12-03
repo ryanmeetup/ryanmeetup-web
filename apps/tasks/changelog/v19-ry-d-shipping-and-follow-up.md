@@ -2,8 +2,8 @@
 version: "0.19.0"
 slug: "v19-ry-d-shipping-and-follow-up"
 author: "Ryan Le"
-date: "2026-12-02"
-dateLabel: "December 1–2, 2026"
+date: "2026-12-03"
+dateLabel: "December 1–3, 2026"
 title: "RY-D shipping, simpler follow-up, and visible bulk actions"
 summary: "Shipped orders link to carrier tracking, pending work stays together, and fulfillment and bulk actions are easier to finish from the queue."
 overview:
@@ -30,6 +30,10 @@ Grouped dropdown sections expand and collapse independently, including each cate
 ### Roomier mobile task columns
 
 Task board columns are wider on phones, with part of the next column still visible so it is clear there is more to scroll through.
+
+### Protect task edits before leaving
+
+Existing-task editors offer Save changes, Discard changes, or Keep editing when you try to leave with unsaved edits. Refreshing or closing the browser also warns before losing changes.
 
 ### Keep follow-up in Pending
 
