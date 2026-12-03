@@ -571,7 +571,10 @@ test("puts a column-wide task drop at the top", async ({ page, baseURL }) => {
     todoColumn.getByRole("button", { name: "Open Confirm launch venue" }),
   ).toBeVisible();
   await expect(
-    todoColumn.locator('[draggable="true"]').first().getByRole("button"),
+    todoColumn
+      .locator('[draggable="true"]')
+      .first()
+      .getByRole("button", { name: /^Open / }),
   ).toHaveAccessibleName("Open Confirm launch venue");
 });
 

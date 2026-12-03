@@ -192,6 +192,7 @@ test("Undo asks for a reason when returning to a status that requires one", asyn
     localStorage.setItem(key, JSON.stringify(workspace));
   });
   await page.reload();
+  await page.waitForLoadState("networkidle");
   await page
     .getByRole("button", {
       name: "Actions for Confirm launch venue",
