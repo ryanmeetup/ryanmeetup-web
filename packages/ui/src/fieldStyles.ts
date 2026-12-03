@@ -6,7 +6,8 @@ const fieldLabelMutedClasses = "text-black dark:text-white";
 const getFieldLabelClasses = (muted = true) =>
   `${fieldLabelBaseClasses} ${muted ? fieldLabelMutedClasses : ""}`.trim();
 
-// One control height across every app: 32px on phones, 40px from `sm`.
+// One height for page-level controls in every app: 32px on phones, 40px from `sm`.
+// Search boxes inside menus stay 32px at every width.
 // Single-line controls take this; a control that can wrap uses the min-height.
 const fieldControlHeightClasses = "h-8 sm:h-10";
 const fieldControlMinHeightClasses = "min-h-8 sm:min-h-10";

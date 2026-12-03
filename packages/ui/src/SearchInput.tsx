@@ -6,6 +6,8 @@ export type SearchInputProps = Omit<
   InputProps,
   "type" | "leadingIcon" | "trailingAction"
 > & {
+  /** Keeps the field at 32px inside a menu or popover. */
+  compact?: boolean;
   /** True while the debounced query is still settling. */
   pending?: boolean;
   /** Announced while `pending`, e.g. "Loading contact results". */
@@ -21,6 +23,7 @@ export type SearchInputProps = Omit<
  * in `PendingResults` with the same flag.
  */
 const SearchInput = ({
+  compact = false,
   pending = false,
   pendingLabel,
   hideLabel = true,
@@ -33,7 +36,7 @@ const SearchInput = ({
       hideLabel={hideLabel}
       leadingIcon={<FiSearch aria-hidden />}
       aria-busy={pending}
-      inputClassName={`pr-10 ${inputClassName ?? ""}`}
+      inputClassName={`${pending ? "pr-10" : "pr-4"} ${compact ? "sm:!h-8" : ""} ${inputClassName ?? ""}`}
     />
     {pending && (
       <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-black/70 dark:text-white/70">

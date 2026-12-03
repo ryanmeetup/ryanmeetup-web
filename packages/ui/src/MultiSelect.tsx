@@ -201,7 +201,7 @@ const MultiSelect = ({
               <label className="sr-only" htmlFor={searchId}>
                 {searchPlaceholder}
               </label>
-              <div className="flex h-8 items-center gap-2 rounded-lg border border-black/15 bg-white px-3 focus-within:ring-2 focus-within:ring-black/20 sm:h-10 dark:border-white/15 dark:bg-white/10 dark:focus-within:ring-white/20">
+              <div className="flex h-8 items-center gap-2 rounded-lg border border-black/15 bg-white px-3 focus-within:ring-2 focus-within:ring-black/20 dark:border-white/15 dark:bg-white/10 dark:focus-within:ring-white/20">
                 <FiSearch
                   aria-hidden
                   className="shrink-0 text-black/50 dark:text-white/50"

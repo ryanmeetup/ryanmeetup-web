@@ -399,6 +399,11 @@ Rules:
   or `MultiSelect` menu, follows the template "Search by x, y, or z..." and
   names only fields the search actually matches, ending in three dots. One
   field is fine ("Search by tag name..."). Keep the list honest: when the
+- Match a field's height to where it sits. Page-level fields and toolbars use
+  the shared 32px on phones and 40px from `sm`. A search box inside a menu or
+  popover stays 32px at every width: pass `compact` to `SearchInput`, and keep
+  the built-in search in `DropdownSelect` and `MultiSelect` at `h-8`. When
+  changing a shared field height, check open menus as well as pages.
   haystack changes, update the placeholder.
 - Labels must remain visible; placeholders supplement labels and do not replace
   them.
