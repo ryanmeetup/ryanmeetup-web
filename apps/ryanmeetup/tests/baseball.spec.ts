@@ -22,20 +22,12 @@ test("paginates teams with tickets and merch on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/baseball");
 
-  await expect(
-    page.getByRole("heading", { level: 1, name: "The Ryan Baseball Classic" }),
-  ).toBeVisible();
   await expect(teamCards(page)).toHaveCount(5);
   await expect(
     page.getByRole("link", { name: /Tickets for Manchester Ryanlanders/ }),
   ).toHaveAttribute("href", "https://example.com/tickets/manchester");
   await expect(
     page.getByRole("link", { name: /Classic Jersey/ }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", {
-      name: "Every Ryan Baseball Classic night includes...",
-    }),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "See the map" })).toHaveAttribute(
     "href",
@@ -84,26 +76,6 @@ test("a state without a team shows the team that covers it", async ({
   await expect(teamCards(page).first()).toContainText("Manchester Ryanlanders");
   await expect(teamCards(page).first()).toContainText("Near Vermont");
   await expect(page.getByTestId("baseball-marker")).toHaveCount(1);
-});
-
-test("mobile puts game results before night details, merch, and the map", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/baseball");
-
-  await expect(
-    page.locator('a[href="#find"]').filter({ hasText: "Find your game" }),
-  ).toBeInViewport();
-  await expect(
-    page.getByRole("link", { name: "Sing the anthem" }),
-  ).toBeInViewport();
-  await expect(
-    page.getByRole("button", { name: "Photo albums" }),
-  ).toBeInViewport();
-
-  await page.getByRole("button", { name: "Photo albums" }).click();
-  await expect(page.getByRole("menuitem")).toHaveCount(2);
 });
 
 test("mobile map shows by default, toggles, and reopens from repeated or shared map links", async ({

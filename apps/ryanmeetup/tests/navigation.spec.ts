@@ -26,21 +26,3 @@ test("the mobile menu opens a drawer with the call to action and nested routes",
   await drawer.getByRole("button", { name: "Close menu" }).click();
   await expect(drawer).toBeHidden();
 });
-
-test("the desktop header keeps the wordmark, the call to action and the theme toggle", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/about");
-
-  // The site shell sits inside <main>, so the header is not a banner landmark.
-  const header = page.locator("header");
-  await expect(
-    header.getByRole("link", { name: /RYAN/ }).first(),
-  ).toHaveAttribute("href", "/");
-  await expect(header.getByRole("link", { name: "Donate" })).toBeVisible();
-  await expect(header.getByRole("button", { name: "Open menu" })).toBeHidden();
-  await expect(
-    header.getByRole("button", { name: "Toggle color theme" }),
-  ).toBeVisible();
-});

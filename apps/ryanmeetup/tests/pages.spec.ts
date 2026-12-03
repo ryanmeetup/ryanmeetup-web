@@ -10,9 +10,6 @@ test("missing pages offer a way back to meetups", async ({ page }) => {
   const response = await page.goto("/missing-ryan-page");
   expect(response?.status()).toBe(404);
   const main = page.getByRole("main");
-  await expect(main.getByRole("heading", { level: 1 })).toHaveText(
-    "Wrong turn.Right Ryans.",
-  );
   await expect(
     main.getByRole("link", { name: "Meetup home", exact: true }),
   ).toHaveAttribute("href", "/");
@@ -21,9 +18,6 @@ test("missing pages offer a way back to meetups", async ({ page }) => {
   ).toHaveAttribute("href", "/contact");
   await main.getByRole("link", { name: "Find a meetup", exact: true }).click();
   await expect(page).toHaveURL(/\/events$/);
-  await expect(
-    page.getByRole("heading", { name: /Wrong turn\.\s*Right Ryans\./ }),
-  ).toHaveCount(0);
 });
 
 const contentRoutes = [

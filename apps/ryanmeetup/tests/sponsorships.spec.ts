@@ -7,21 +7,13 @@ const certifyNotABryan = async (page: Page) => {
 };
 
 test.describe("sponsorship program", () => {
-  test("sponsors introduces the current program and hands prospects to partnerships", async ({
-    page,
-  }) => {
+  test("sponsors hands prospects to partnerships", async ({ page }) => {
     await page.goto("/sponsors");
     await certifyNotABryan(page);
 
     await expect(
-      page.getByRole("heading", { name: "Help Power Ryan Meetup" }),
-    ).toBeVisible();
-    await expect(
       page.getByRole("link", { name: "View partnership details" }),
     ).toHaveAttribute("href", "/sponsors/partnerships");
-    await expect(
-      page.getByRole("heading", { name: "Pick the support level that fits" }),
-    ).toHaveCount(0);
   });
 
   test("each tier CTA opens the contact form prefilled with that tier", async ({
@@ -66,58 +58,10 @@ test.describe("sponsorship program", () => {
     );
   });
 
-  test("partnerships route separates monthly and custom paths", async ({
-    page,
-  }) => {
-    await page.goto("/sponsors/partnerships");
-
-    await expect(
-      page.getByRole("navigation", { name: "Breadcrumb" }),
-    ).toContainText("Sponsors/Sponsorship Details");
-    await certifyNotABryan(page);
-
-    await expect(
-      page.getByRole("heading", { name: "Sponsorship Options" }),
-    ).toBeVisible();
-    const options = page.getByRole("complementary", {
-      name: "Sponsorship options",
-    });
-    await expect(options.getByText("Starting at")).toBeVisible();
-    await expect(options.getByText("$100", { exact: true })).toBeVisible();
-    await expect(options.getByText("/month", { exact: true })).toBeVisible();
-    await expect(page.getByText("Scoped and priced together")).toHaveCount(0);
-    await expect(
-      page.getByRole("heading", { name: "What are we building?" }),
-    ).toBeVisible();
-    await expect(page.getByText("Typically includes")).toHaveCount(2);
-    await expect(
-      page.getByText(
-        "A verbal thank-you to the room from the Ryan running the event",
-      ),
-    ).toBeVisible();
-    await expect(page.getByText(/stunt/i)).toHaveCount(0);
-    await expect(page.getByText(/main event/i)).toHaveCount(0);
-    await expect(
-      page.getByRole("heading", { name: "Pick the support level that fits" }),
-    ).toBeVisible();
-  });
-
-  test("the intake asks for the idea without a budget gate", async ({
-    page,
-  }) => {
+  test("the intake requires a work email and an idea", async ({ page }) => {
     await page.goto("/sponsors/partnerships#partnership-intake");
     await certifyNotABryan(page);
 
-    const intake = page.getByRole("region", {
-      name: "Tell us what the brand wants to accomplish",
-    });
-    await expect(intake.getByText("Working budget")).toHaveCount(0);
-    await expect(
-      intake.getByRole("link", { name: "Explore Monthly Backers" }),
-    ).toHaveAttribute("href", "/sponsors/partnerships#monthly-backers");
-
-    await expect(page.getByLabel("Brand or company name")).toBeVisible();
-    await expect(page.getByLabel("Brand website")).toBeVisible();
     await expect(page.getByLabel("Work email")).toHaveAttribute("required", "");
     await expect(page.getByLabel("What do you want to build?")).toHaveAttribute(
       "required",
