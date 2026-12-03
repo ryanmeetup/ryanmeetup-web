@@ -6,6 +6,7 @@ import {
   type Page,
   type Locator,
 } from "@playwright/test";
+import { expectNoSelection, showSelectionActions } from "./selection-actions";
 
 async function downloadedCsv(page: Page, link: Locator) {
   const pending = page.waitForEvent("download");
@@ -195,18 +196,6 @@ async function signIn(page: Page) {
     .fill("synthetic-password");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page.locator("[data-workspace-shell]")).toBeVisible();
-}
-
-async function expectNoSelection(page: Page) {
-  const actions = page.getByRole("region", {
-    name: "Selection actions",
-    exact: true,
-  });
-  await expect(actions).toBeVisible();
-  await expect(actions.getByRole("status")).toHaveText(/^0 of \d+ selected$/);
-  const buttons = await actions.getByRole("button").all();
-  expect(buttons.length).toBeGreaterThan(0);
-  for (const button of buttons) await expect(button).toBeDisabled();
 }
 
 test("keeps uploads available without an upload-day callout", async ({
@@ -635,15 +624,7 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
 }, testInfo) => {
   test.setTimeout(60_000);
   async function selectionAction(name: string) {
-    const actions = page.getByRole("region", {
-      name: "Selection actions",
-      exact: true,
-    });
-    const expand = actions.getByRole("button", {
-      name: "Show actions",
-      exact: true,
-    });
-    if (await expand.isVisible()) await expand.click();
+    const actions = await showSelectionActions(page);
     await actions.getByRole("button", { name, exact: true }).click();
   }
   await reset(request);
@@ -900,6 +881,7 @@ test("ignores a previously saved email and generates fresh selected files withou
   await page
     .getByRole("checkbox", { name: "Select Ryan New", exact: true })
     .check();
+  await showSelectionActions(page);
   await page
     .getByRole("button", { name: "Generate email & CSV (1)", exact: true })
     .click();
@@ -965,6 +947,7 @@ test("ignores a previously saved email and generates fresh selected files withou
   await page
     .getByRole("checkbox", { name: "Select all 3", exact: true })
     .check();
+  await showSelectionActions(page);
   await page
     .getByRole("button", { name: "Generate email & CSV (3)", exact: true })
     .click();
@@ -1022,6 +1005,7 @@ test("generates a selected batch across pages while respecting the ready filter"
   ).toBeTruthy();
   await page.goto("/ryd?status=verified&pageSize=10");
   await expect(page.locator("table tbody tr")).toHaveCount(10);
+  await showSelectionActions(page);
   await expect(
     page.getByRole("button", { name: "Generate email & CSV (0)", exact: true }),
   ).toBeDisabled();
@@ -1131,6 +1115,7 @@ test("marks only the generated orders sent and safely retries an unconfirmed sav
     await page
       .getByRole("checkbox", { name: `Select ${name}`, exact: true })
       .check();
+  await showSelectionActions(page);
   await page
     .getByRole("button", { name: "Generate email & CSV (2)", exact: true })
     .click();
@@ -1253,6 +1238,7 @@ test("generates the linked Ryan recipient and rerolls a fresh gift email", async
   await page
     .getByRole("checkbox", { name: "Select Brooke Ericson", exact: true })
     .check();
+  await showSelectionActions(page);
   await page
     .getByRole("button", { name: "Generate email & CSV (1)", exact: true })
     .click();
@@ -1777,6 +1763,7 @@ test("decides selected orders together after confirming missing evidence", async
   await page
     .getByRole("checkbox", { name: "Select all 3", exact: true })
     .check();
+  await showSelectionActions(page);
   await page.getByRole("button", { name: "Verify", exact: true }).click();
   const confirm = page.getByRole("dialog", {
     name: "Verify 2 orders?",
@@ -1850,6 +1837,7 @@ test("keeps stale bulk reviews selected while saving the remaining orders", asyn
   await page
     .getByRole("checkbox", { name: "Select all 2", exact: true })
     .check();
+  await showSelectionActions(page);
   await page.getByRole("button", { name: "Verify", exact: true }).click();
   const confirm = page.getByRole("dialog", {
     name: "Verify 2 orders?",
@@ -1967,6 +1955,7 @@ test("cancels selected orders after drafting fulfillment's refund request and th
   await page
     .getByRole("checkbox", { name: "Select all 2", exact: true })
     .check();
+  await showSelectionActions(page);
   await page
     .getByRole("button", { name: "Cancel orders", exact: true })
     .click();
@@ -2058,6 +2047,7 @@ test("emails every selected pending buyer in one Bcc draft and marks them contac
   await page
     .getByRole("checkbox", { name: "Select all 2", exact: true })
     .check();
+  await showSelectionActions(page);
   await page
     .getByRole("button", { name: "Email selected (2)", exact: true })
     .click();
@@ -2335,6 +2325,7 @@ test("a partner downloads selected cards without moving them", async ({
   await page
     .getByRole("checkbox", { name: "Select Jamie Perez", exact: true })
     .check();
+  await showSelectionActions(page);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page

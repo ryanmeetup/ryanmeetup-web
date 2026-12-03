@@ -8,6 +8,7 @@ import {
   DEMO_PREVIEW_COOKIE,
   DEMO_PREVIEW_VALUE,
 } from "../../lib/demo-preview";
+import { expectNoSelection, showSelectionActions } from "./selection-actions";
 
 const project = "https://reviewstestprojectxx.supabase.co";
 const fixture = `http://127.0.0.1:${process.env.PLAYWRIGHT_REVIEWS_SUPABASE_PORT ?? 54349}`;
@@ -92,23 +93,9 @@ test.beforeEach(async ({ request }) => {
   ).toBeTruthy();
 });
 
-async function expectNoSelection(page: Page) {
-  const actions = page.getByRole("region", {
-    name: "Selection actions",
-    exact: true,
-  });
-  await expect(actions).toBeVisible();
-  await expect(actions.getByRole("status")).toHaveText(/^0 of \d+ selected$/);
-  const buttons = await actions.getByRole("button").all();
-  expect(buttons.length).toBeGreaterThan(0);
-  for (const button of buttons) await expect(button).toBeDisabled();
-}
-
 async function bulkAction(page: Page, label: string) {
-  await page
-    .getByRole("region", { name: "Selection actions", exact: true })
-    .getByRole("button", { name: label, exact: true })
-    .click();
+  const actions = await showSelectionActions(page);
+  await actions.getByRole("button", { name: label, exact: true }).click();
 }
 const selectLoaded = (page: Page) =>
   page.getByRole("checkbox", { name: /^Select all \d+ loaded reviews$/ });
