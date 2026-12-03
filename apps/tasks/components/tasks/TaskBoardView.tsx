@@ -122,10 +122,11 @@ export function TaskBoardView({
     // The document ends with the board framed by the page's top and bottom
     // insets. Task lists can keep scrolling at that natural page limit;
     // scrolling back up still reveals the heading and filters.
+    // Snapping is off during a drag, where it would fight the edge auto-scroll.
     <div
       ref={scrollRef}
       data-board-scroller=""
-      className="-mx-4 flex h-[calc(100dvh-var(--board-top-inset,6rem)-var(--board-bottom-inset,2rem))] min-h-80 flex-none scroll-px-4 flex-nowrap items-stretch gap-3 overflow-x-auto overscroll-x-contain px-4 sm:-mx-6 sm:scroll-px-6 sm:gap-4 sm:px-6 lg:-mx-8 lg:scroll-px-8 lg:px-8"
+      className={`-mx-4 flex h-[calc(100dvh-var(--board-top-inset,6rem)-var(--board-bottom-inset,2rem))] min-h-80 flex-none scroll-px-4 flex-nowrap items-stretch gap-3 overflow-x-auto overscroll-x-contain px-4 sm:-mx-6 sm:scroll-px-6 sm:gap-4 sm:px-6 lg:-mx-8 lg:scroll-px-8 lg:px-8 ${drag.state.draggedTaskId === null ? "snap-x snap-mandatory sm:snap-proximity" : ""}`}
     >
       {statuses.map((status) => (
         <BoardColumn
