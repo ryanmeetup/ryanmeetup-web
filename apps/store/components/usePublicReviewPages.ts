@@ -1,7 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { usePagination, useQueryParamState } from "@ryanmeetup/hooks";
+import { useEffect, useRef, useState } from "react";
+import {
+  useHydrated,
+  usePagination,
+  useQueryParamState,
+} from "@ryanmeetup/hooks";
 import {
   DEFAULT_REVIEW_VIEW,
   PUBLIC_REVIEW_PAGE_SIZE,
@@ -30,15 +34,6 @@ type ReadPage<T> = (
   focusReviewId: string | null,
   signal: AbortSignal,
 ) => Promise<ReviewListPage<T>>;
-
-const noSubscription = () => () => {};
-/** False while hydrating, when URL hooks still report the server's empty query; true once the real URL is readable. */
-const useHydrated = () =>
-  useSyncExternalStore(
-    noSubscription,
-    () => true,
-    () => false,
-  );
 
 /** Rewrites the list's parameters in one history entry, so a filter and its page reset land together. */
 function replaceView(params: ReviewViewParams, view: ReviewView) {
@@ -115,6 +110,7 @@ export function usePublicReviewPages<T extends Review>({
     reviewId: string;
     result: Promise<boolean | null>;
   } | null>(null);
+  // While hydrating, URL hooks still report the server's empty query.
   const hydrated = useHydrated();
   const current =
     loaded.source === source
