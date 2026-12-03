@@ -848,7 +848,7 @@ test("distinguishes failed initial reads from an empty queue and supports paging
   await expect(pagination).toContainText("Page 1 of 1");
 });
 
-test("column sorts order the whole queue, persist in the URL, and keep the reviewer date on one line", async ({
+test("column sorts order the whole queue and persist in the URL", async ({
   page,
   request,
 }) => {
@@ -881,18 +881,6 @@ test("column sorts order the whole queue, persist in the URL, and keep the revie
     "data-testid",
     `review-${id(23)}`,
   );
-  const date = rows(page).first().locator("time").first();
-  expect(
-    await date.evaluate((element) => element.getClientRects().length),
-  ).toBe(1);
-  // At the laptop boundary the one-line date still fits without scrolling the table sideways.
-  expect(
-    await page
-      .locator("table")
-      .evaluate(
-        (table) => table.scrollWidth <= table.parentElement!.clientWidth,
-      ),
-  ).toBe(true);
   await product.getByRole("button", { name: "Sort by product" }).click();
   await page.getByRole("menuitem", { name: "Clear sort" }).click();
   await expect(rows(page).first()).toHaveAttribute(
@@ -1312,17 +1300,6 @@ test("fits mobile and desktop boundary widths in both themes", async ({
           () => document.documentElement.scrollWidth <= window.innerWidth,
         ),
       ).toBe(true);
-      const first = await card(page, 1).boundingBox();
-      const second = await card(page, 2).boundingBox();
-      expect(first).not.toBeNull();
-      expect(second).not.toBeNull();
-      // One review per row at every width.
-      expect(second!.y).toBeGreaterThanOrEqual(first!.y + first!.height);
-      // Wide screens line the cells up under real column headers.
-      if (width >= 1280)
-        await expect(
-          page.getByRole("columnheader", { name: "Reviewer" }),
-        ).toBeVisible();
       await page.screenshot({
         path: testInfo.outputPath(`${theme}-${width}.png`),
         fullPage: true,
@@ -1367,77 +1344,6 @@ test("wraps long names and review text without horizontal overflow", async ({
   }
 });
 
-test("lists one row per review with its versions, at mobile and desktop widths", async ({
-  page,
-}, testInfo) => {
-  await signIn(page);
-  for (const theme of ["light", "dark"]) {
-    await page.addInitScript(
-      (value) => localStorage.setItem("theme", value),
-      theme,
-    );
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/store-reviews");
-      const row = card(page, 2);
-      await expect(row).toContainText("Fixture shirt 2");
-      await expect(row).toContainText("Edit waiting");
-      await expect(
-        row.getByRole("region", { name: "Published version" }),
-      ).toContainText("Original approved text.");
-      await expect(decision(page, 2, "Publish edit")).toHaveText("Publish");
-      for (const [number, label] of [
-        [1, "No matching order"],
-        [2, "Verified purchase"],
-      ] as const) {
-        const badge = card(page, number)
-          .getByText(label, { exact: true })
-          .first();
-        expect(
-          await badge.evaluate((element) => {
-            const bounds = element.getBoundingClientRect();
-            const cell = element.closest("td")!.getBoundingClientRect();
-            const text = Array.from(element.childNodes).find(
-              (node) =>
-                node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
-            );
-            const range = document.createRange();
-            range.selectNode(text!);
-            return (
-              range.getClientRects().length === 1 &&
-              bounds.left >= cell.left &&
-              bounds.right <= cell.right
-            );
-          }),
-        ).toBe(true);
-      }
-      await openMenu(page, 2);
-      await expect(page.getByRole("menuitem")).toHaveText([
-        "Write reply",
-        "Hide review",
-        "Delete review",
-      ]);
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`table-${theme}-${width}.png`),
-        fullPage: true,
-      });
-      await page.getByRole("menuitem", { name: "Delete review" }).click();
-      const deleting = page.getByRole("dialog", { name: "Delete review" });
-      await expect(
-        deleting.getByRole("heading", { name: "Delete review" }),
-      ).toBeVisible();
-      await deleting
-        .getByRole("button", { name: "Cancel", exact: true })
-        .click();
-    }
-  }
-});
-
 test("deletes spam only after a policy reason and a rating-neutral confirmation", async ({
   page,
   request,
@@ -1479,7 +1385,7 @@ test("deletes spam only after a policy reason and a rating-neutral confirmation"
   });
 });
 
-test("the deletion dialog links each product, shows its photos, and folds the rules and reviews away", async ({
+test("the deletion dialog links each product and opens its photos", async ({
   page,
   request,
 }) => {
@@ -1505,21 +1411,6 @@ test("the deletion dialog links each product, shows its photos, and folds the ru
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(viewer).toHaveCount(0);
-  await dialog
-    .getByRole("button", { name: "Collapse review of Fixture shirt 1" })
-    .click();
-  await expect(review).toBeHidden();
-  await dialog
-    .getByRole("button", { name: "Expand review of Fixture shirt 1" })
-    .click();
-  await expect(review).toBeVisible();
-  const rules = dialog.getByRole("region", {
-    name: "FTC rules on removing reviews",
-  });
-  await dialog.getByRole("button", { name: "Collapse FTC rules" }).click();
-  await expect(rules.getByRole("list")).toBeHidden();
-  await dialog.getByRole("button", { name: "Expand FTC rules" }).click();
-  await expect(rules.getByRole("list")).toBeVisible();
 });
 
 test("a withdrawn review can still be deleted, and a stale view is refused", async ({

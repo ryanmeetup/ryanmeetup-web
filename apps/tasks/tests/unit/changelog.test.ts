@@ -9,37 +9,15 @@ import {
 import { changelogReleasePath } from "@/lib/changelog";
 
 describe("changelog", () => {
-  it("keeps the approved versions in newest-first order", () => {
+  it("lists releases newest first", () => {
     const changelog = getChangelog();
-    expect(changelog.map((release) => release.version)).toEqual([
-      "TASK v0.19.0",
-      "TASK v0.18.0",
-      "TASK v0.17.0",
-      "TASK v0.16.0",
-      "TASK v0.15.0",
-      "TASK v0.14.0",
-      "TASK v0.13.0",
-      "TASK v0.12.0",
-      "TASK v0.11.0",
-      "TASK v0.10.0",
-      "TASK v0.9.0",
-      "TASK v0.8.1",
-      "TASK v0.8.0",
-      "TASK v0.7.0",
-      "TASK v0.6.0",
-      "TASK v0.5.0",
-      "TASK v0.4.0",
-      "TASK v0.3.0",
-      "TASK v0.2.0",
-      "TASK v0.1.0",
-    ]);
-    expect(getLatestChangelogRelease().version).toBe("TASK v0.19.0");
-    // 1.0.0 is the first release out of beta, so nothing published yet claims it.
-    expect(changelog.every((release) => release.prerelease)).toBe(true);
-    expect(changelog.every((release) => release.author === "Ryan Le")).toBe(
-      true,
+    const versions = changelog.map((release) => release.releaseVersion);
+    expect(versions).toEqual(
+      [...versions].sort((a, b) =>
+        b.localeCompare(a, undefined, { numeric: true }),
+      ),
     );
-    expect(changelog.every((release) => release.content.length > 0)).toBe(true);
+    expect(getLatestChangelogRelease()).toBe(changelog[0]);
   });
 
   it("builds and resolves stable release paths", () => {

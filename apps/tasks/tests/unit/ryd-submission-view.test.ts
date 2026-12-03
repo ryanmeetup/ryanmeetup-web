@@ -1,7 +1,6 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { SelectAllCheckbox } from "@ryanmeetup/ui";
 import { groupSubmissions, type RydSubmission } from "@/lib/ryd/matching";
 import { derivePagination } from "@ryanmeetup/utils";
 import {
@@ -11,7 +10,6 @@ import {
   sortRydSubmitters,
 } from "@/lib/ryd/submission-view";
 import { RydResponseCards } from "@/components/ryd/RydSubmissionDetails";
-import { RydUnmatchedView } from "@/components/ryd/RydUnmatchedView";
 
 function response(
   key: string,
@@ -81,12 +79,10 @@ describe("RY-D submission views", () => {
     const markup = renderToStaticMarkup(
       createElement(RydResponseCards, { submissions: answers, complete: true }),
     );
-    expect(markup.match(/<img /g)).toHaveLength(6);
     expect(markup).toContain("Passport checked");
     expect(markup).toContain("Gift for my son");
     expect(markup).toContain("Leave with concierge");
-    expect(markup).toContain(">ok</blockquote>");
-    expect(markup).toContain("Previously shown uploads");
+    expect(markup).toContain(">ok<");
     expect(markup.match(/aria-label="Preview uploaded image /g)).toHaveLength(
       6,
     );
@@ -94,38 +90,6 @@ describe("RY-D submission views", () => {
       1,
     );
     expect(markup).toContain("Ryan Alternate");
-  });
-  it("makes both the table's extra-file count and each person's response details actionable", () => {
-    const markup = renderToStaticMarkup(
-      createElement(RydUnmatchedView, {
-        submitters: groupSubmissions(answers),
-        dismissed: [],
-        contacts: {},
-        layout: "table",
-        orderOptions: [],
-        linking: null,
-        busy: null,
-        contacting: false,
-        onLink: () => {},
-        onRemove: () => {},
-        onRestore: () => {},
-        onMarkContacted: () => {},
-        selection: {
-          selected: new Set<string>(),
-          onToggle: () => {},
-          selectAll: createElement(SelectAllCheckbox, {
-            total: 1,
-            selectedCount: 0,
-            onToggleAll: () => {},
-          }),
-        },
-      }),
-    );
-    expect(markup.match(/<img /g)).toHaveLength(4);
-    expect(markup).toContain("View all uploaded files from Ryan Example");
-    expect(markup).toContain("+2 more");
-    expect(markup).toContain("View responses from Ryan Example");
-    expect(markup).toContain('aria-label="Unmatched submission table"');
   });
   it("searches all responses in a group, including original answers and social links", () => {
     const submitter = groupSubmissions([

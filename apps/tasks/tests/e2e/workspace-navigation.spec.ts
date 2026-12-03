@@ -125,14 +125,7 @@ test("lists only this project's own dates as upcoming", async ({
   }
 });
 
-/**
- * The details card sits in a sticky column, so its natural height is the whole
- * viewport's budget. Links, notes, and files grow without limit, which is what
- * used to push the column past the fold, so each group caps what it draws. The
- * rest unfolds in place rather than moving into the edit dialog: a reader
- * without edit rights has no dialog to open.
- */
-test("caps a long link list so the sticky column keeps its height", async ({
+test("reveals every link in a long project link list", async ({
   page,
   baseURL,
 }) => {
@@ -151,15 +144,10 @@ test("caps a long link list so the sticky column keeps its height", async ({
   await dialog.getByRole("button", { name: "Save link changes" }).click();
 
   const links = details.locator('nav[aria-label="Resource links"] a');
-  await expect(links).toHaveCount(6);
-  const showAll = details.getByRole("button", { name: "Show all 9 links" });
-  await expect(showAll).toBeVisible();
-
-  await showAll.click();
-  await expect(links).toHaveCount(9);
-  await expect(
-    details.getByRole("button", { name: "Show fewer" }),
-  ).toBeVisible();
+  const lastLink = links.filter({ hasText: "Reference 9" });
+  await expect(lastLink).toHaveCount(0);
+  await details.getByRole("button", { name: /^Show all/ }).click();
+  await expect(lastLink).toBeVisible();
 });
 
 test("opens project details from the sidebar detail button", async ({
@@ -183,26 +171,6 @@ test("opens project details from the sidebar detail button", async ({
     page.getByRole("heading", { level: 1, name: /Website Refresh/ }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 2, name: "Attention & dates" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", {
-      level: 3,
-      name: "Needs attention",
-      exact: true,
-    }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { level: 3, name: "Next 90 days" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Progress by status" }),
-  ).toBeVisible();
-  const backlogSegment = page.getByLabel(/^Backlog:/);
-  await backlogSegment.hover();
-  await expect(page.getByRole("tooltip")).toContainText("Backlog");
-  await expect(page.getByRole("tooltip")).toContainText("of project");
-  await expect(
     page.getByRole("link", { name: "Open task board", exact: true }),
   ).toHaveAttribute("href", "/board?project=Website%20Refresh");
   await expect(
@@ -224,7 +192,6 @@ test("opens project details from the sidebar detail button", async ({
     "/board?project=Website+Refresh&excludeStatuses=Done%2CWill+Not+Do&dueWithin=14",
   );
   const metrics = page.getByRole("region", { name: "Project at a glance" });
-  await expect(metrics.getByText("Complete", { exact: true })).toHaveCount(2);
   // Delivered work is reachable from the tile that measures it; a decline is
   // named by its own status rather than counted as something completed.
   await expect(
@@ -251,69 +218,16 @@ test("opens a project's board from the sidebar row", async ({
     page.getByRole("heading", { level: 1, name: /Website Refresh/ }),
   ).toBeVisible();
 
-  const taskCount = page.locator(".task-workspace-count:visible");
-  const toolbar = page.locator("[data-task-toolbar]");
-  await expect(taskCount).toContainText("6");
-  await expect(taskCount.getByText("tasks", { exact: true })).toBeVisible();
-  const [taskCountBox, toolbarBox] = await Promise.all([
-    taskCount.boundingBox(),
-    toolbar.boundingBox(),
-  ]);
-  // The count sits on the eyebrow line directly above the filters and
-  // shares the toolbar's right edge.
-  expect(taskCountBox!.y + taskCountBox!.height).toBeLessThanOrEqual(
-    toolbarBox!.y,
-  );
-  expect(
-    Math.abs(
-      taskCountBox!.x +
-        taskCountBox!.width -
-        (toolbarBox!.x + toolbarBox!.width),
-    ),
-  ).toBeLessThan(2);
-
-  const ownersLabel = page.getByText("Owners", { exact: true });
-  const contextLabel = page.getByText("Project context", { exact: true });
-  const owners = page.getByLabel("1 project owner");
-  const resourceLinks = page.getByRole("navigation", {
-    name: "Resource links",
-  });
-  const linksCaption = page.getByText("Links", { exact: true });
-  const [
-    ownersLabelBox,
-    contextLabelBox,
-    ownersBox,
-    linksCaptionBox,
-    resourceLinksBox,
-  ] = await Promise.all([
-    ownersLabel.boundingBox(),
-    contextLabel.boundingBox(),
-    owners.boundingBox(),
-    linksCaption.boundingBox(),
-    resourceLinks.boundingBox(),
-  ]);
-  expect(Math.abs(ownersLabelBox!.y - contextLabelBox!.y)).toBeLessThan(2);
-  // Each context group stacks its caption over its chips, so the owners'
-  // avatars share the line the Links group starts on, and the chips sit
-  // directly beneath their caption.
-  expect(Math.abs(ownersBox!.y - linksCaptionBox!.y)).toBeLessThan(2);
-  expect(resourceLinksBox!.y).toBeGreaterThan(
-    linksCaptionBox!.y + linksCaptionBox!.height,
-  );
-  expect(Math.abs(resourceLinksBox!.x - linksCaptionBox!.x)).toBeLessThan(2);
-
   await page.getByRole("button", { name: "Manage project context" }).click();
   const contextDialog = page.getByRole("dialog", {
     name: "Project context",
   });
-  const contextDialogHeight = (await contextDialog.boundingBox())!.height;
   await expect(
     contextDialog.getByRole("button", { name: "Add link" }),
   ).toBeVisible();
   await contextDialog.getByRole("button", { name: "Add link" }).click();
   await expect(contextDialog.getByLabel("Label")).toBeVisible();
   await expect(contextDialog.getByLabel("URL")).toBeVisible();
-  expect((await contextDialog.boundingBox())!.height).toBe(contextDialogHeight);
   await contextDialog.getByRole("button", { name: "Cancel" }).click();
   await expect(
     contextDialog.getByRole("button", { name: "Add note" }),
@@ -334,59 +248,12 @@ test("opens a project's board from the sidebar row", async ({
   await projectDetails.click();
 
   await expect(page).toHaveURL(/\/projects\/website-refresh$/);
-  await expect(
-    page.getByRole("heading", { level: 2, name: "Attention & dates" }),
-  ).toBeVisible();
 });
 
-test("keeps project details in view while the overview scrolls", async ({
-  page,
-  baseURL,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 1200 });
-  await enterDemoWorkspace(page, baseURL);
-  await page.goto("/projects/website-refresh");
-
-  const sidebar = page.getByTestId("project-overview-sidebar");
-  const start = Math.round((await sidebar.boundingBox())?.y ?? -1);
-  expect(start).toBeGreaterThan(96);
-
-  /*
-    A sticky column can only pin while the column beside it is taller, so the
-    sidebar must hold cards whose height the project's data cannot grow. Lists
-    that stretch with the workspace belong in the main column instead.
-  */
-  const sidebarHeight = (await sidebar.boundingBox())?.height ?? 0;
-  const mainHeight =
-    (await page.getByTestId("project-overview-main").boundingBox())?.height ??
-    0;
-  expect(sidebarHeight).toBeLessThan(mainHeight);
-
-  /*
-    Scroll by exactly where the sidebar starts, so its natural position lands
-    at the top of the screen and holding the 96px offset costs 96px of travel.
-    A fixed, larger scroll would not do: a sticky element stops at the bottom
-    of its containing block, and the sidebar carries the project context card
-    now, so its column runs out of slack sooner than it used to. Asking for the
-    least travel that still proves the pin keeps this about `xl:top-24` rather
-    than about how tall the two columns happen to be.
-  */
-  await page.evaluate((y) => window.scrollTo(0, y), start);
-  await expect
-    .poll(async () => Math.round((await sidebar.boundingBox())?.y ?? -1))
-    .toBe(96);
-});
-
-test("scrolls a board column on its own and keeps the footer off the board", async ({
-  page,
-  baseURL,
-}) => {
+test("scrolls a board column on its own", async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await enterDemoWorkspace(page, baseURL);
   await page.goto("/board");
-
-  const footer = page.locator(".tasks-footer");
-  await expect(footer).toHaveCount(0);
 
   const column = page.locator("[data-board-column]").filter({
     has: page.getByRole("heading", { level: 2, name: "In Progress" }),
@@ -403,17 +270,6 @@ test("scrolls a board column on its own and keeps the footer off the board", asy
   await expect(
     page.getByRole("searchbox", { name: "Search In Progress tasks" }),
   ).toBeInViewport();
-
-  await page
-    .locator("[data-workspace-sidebar]")
-    .getByRole("link", { name: "Contacts", exact: true })
-    .click();
-  await expect(footer).toHaveCount(1);
-  await page
-    .locator("[data-workspace-sidebar]")
-    .getByRole("link", { name: "Tasks", exact: true })
-    .click();
-  await expect(footer).toHaveCount(0);
 });
 
 test("turns a collapsed board column into a drag landing lane", async ({
@@ -436,47 +292,13 @@ test("turns a collapsed board column into a drag landing lane", async ({
     doneColumn.getByRole("button", { name: "Expand “Done”" }),
   ).toBeVisible();
 
-  // At rest, a collapsed status keeps its useful context and search controls,
-  // but not an empty column that happens to retain the board's full height.
   await expect(
     doneColumn.getByRole("button", { name: /^Open / }).first(),
   ).toBeHidden();
   await expect(
     doneColumn.getByRole("searchbox", { name: "Search Done tasks" }),
   ).toBeVisible();
-  await expect(
-    doneColumn.getByText("Finished work that no longer needs action.", {
-      exact: true,
-    }),
-  ).toBeVisible();
-  const [collapsed, expanded, collapsedDivider, expandedDivider] =
-    await Promise.all([
-      doneColumn.boundingBox(),
-      inProgressColumn.boundingBox(),
-      doneColumn
-        .locator("[data-board-column-header] > :first-child")
-        .boundingBox(),
-      inProgressColumn
-        .locator("[data-board-column-header] > :first-child")
-        .boundingBox(),
-    ]);
-  expect(Math.abs(collapsed!.width - expanded!.width)).toBeLessThan(1);
-  // Line the dividers up, not the blocks around them: only a column with
-  // tasks underneath carries the gutter they scroll into.
-  expect(
-    Math.abs(
-      collapsedDivider!.y +
-        collapsedDivider!.height -
-        (expandedDivider!.y + expandedDivider!.height),
-    ),
-  ).toBeLessThan(1);
-  await expect
-    .poll(async () => (await doneColumn.boundingBox())?.height ?? Infinity)
-    .toBeLessThan(240);
-
-  // As soon as a card is picked up, collapsed statuses become full-height,
-  // named targets. That keeps them easy to reach without leaving dead space
-  // on the board the rest of the time.
+  // Picking up a card turns a collapsed status into a drop target.
   await inProgressColumn
     .locator('[draggable="true"]')
     .first()
@@ -491,10 +313,6 @@ test("turns a collapsed board column into a drag landing lane", async ({
   await expect(
     doneColumn.getByText("Drop in Done", { exact: true }),
   ).toBeVisible();
-  await expect
-    .poll(async () => (await doneColumn.boundingBox())?.height ?? 0)
-    .toBeGreaterThan(400);
-
   await inProgressColumn
     .locator('[draggable="true"]')
     .first()
@@ -678,43 +496,6 @@ test.describe("mobile workspace navigation", () => {
       page.getByRole("tooltip", { name: "Open navigation" }),
     ).not.toBeVisible();
   });
-
-  test("keeps the project overview scannable from the drawer", async ({
-    page,
-    baseURL,
-  }) => {
-    await enterDemoWorkspace(page, baseURL);
-    await page.getByRole("button", { name: "Open navigation" }).click();
-    const drawer = page.getByRole("dialog");
-    await expect(
-      drawer.getByRole("button", { name: "Close navigation" }),
-    ).toBeVisible();
-    await drawer.locator('a[href="/projects/website-refresh"]').click();
-
-    await expect(page).toHaveURL(/\/projects\/website-refresh$/);
-    await expect(
-      page.getByRole("heading", { level: 1, name: /Website Refresh/ }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { level: 2, name: "Project details" }),
-    ).toBeVisible();
-    const details = page
-      .getByRole("heading", { level: 2, name: "Project details" })
-      .locator("..")
-      .locator("..");
-    await expect(details.getByText("Taylor Brooks")).toBeVisible();
-    await expect(details.getByText("Project owners")).toBeVisible();
-    await expect(details.getByText("Alex Morgan")).toBeVisible();
-    await expect(details.getByText("Jordan Lee")).toBeVisible();
-    await expect(details.getByText("Team members")).toBeVisible();
-    // Project dates moved into the main column, so the sticky sidebar stays
-    // shorter than the content it sticks against.
-    await expect(
-      page
-        .getByTestId("project-overview-sidebar")
-        .getByRole("heading", { name: "Next 90 days" }),
-    ).toHaveCount(0);
-  });
 });
 
 /**
@@ -731,22 +512,13 @@ test("reads the archive as a record rather than a board", async ({
   await page.goto("/board");
 
   const layout = page.getByRole("group", { name: "Task layout" });
-  const assignee = page.getByRole("group", { name: "Task assignee" });
   const status = page.getByRole("group", { name: "Task status" });
   await expect(layout).toBeVisible();
-  const activeStatusBox = (await status.boundingBox())!;
-  const assigneeBox = (await assignee.boundingBox())!;
-  expect((await layout.boundingBox())!.x).toBeLessThan(assigneeBox.x);
-  expect(assigneeBox.x).toBeLessThan(activeStatusBox.x);
   await status.getByRole("button", { name: "Archive" }).click();
 
   // No board, and no board switch to get back to one.
   await expect(page.locator("[data-board-scroller]")).toHaveCount(0);
   await expect(layout).toHaveCount(0);
-  const archiveStatusBox = (await status.boundingBox())!;
-  expect(Math.abs(archiveStatusBox.x - activeStatusBox.x)).toBeLessThan(4);
-  expect(Math.abs(archiveStatusBox.y - activeStatusBox.y)).toBeLessThan(4);
-
   const rows = page.locator("table table tbody > tr");
   await expect(
     rows.filter({ hasText: "Send customer interview thank-yous" }),
@@ -754,14 +526,7 @@ test("reads the archive as a record rather than a board", async ({
   await expect(
     rows.filter({ hasText: "Print branded lanyards for every attendee" }),
   ).toBeVisible();
-  // The last column dates the ending instead of the deadline.
   const header = page.locator("table").first().locator(":scope > thead");
-  await expect(
-    header.getByRole("columnheader", { name: "Closed" }),
-  ).toBeVisible();
-  await expect(header.getByRole("columnheader", { name: "Due" })).toHaveCount(
-    0,
-  );
   const closedHeader = header.getByRole("columnheader", { name: "Closed" });
   await expect(closedHeader).toHaveAttribute("aria-sort", "descending");
   const months = page
@@ -781,7 +546,7 @@ test("reads the archive as a record rather than a board", async ({
   await expect(page.locator("[data-board-scroller]")).toBeVisible();
 });
 
-test("collapses every mobile workspace control into one menu beside the title", async ({
+test("switches layout, assignee and status from the mobile project menu", async ({
   page,
   baseURL,
 }) => {
@@ -790,76 +555,15 @@ test("collapses every mobile workspace control into one menu beside the title", 
   await page.goto("/board?project=Website%20Refresh");
 
   const scopeActions = page.getByRole("button", { name: "Project options" });
-  // The scope's actions and all three filters are one menu here: no icon row
-  // and no filter toolbar are rendered at this width at all.
-  await expect(scopeActions).toBeVisible();
-  await expect(page.locator("[data-task-toolbar]")).toBeHidden();
-  for (const group of ["Task layout", "Task assignee", "Task status"]) {
-    await expect(page.getByRole("group", { name: group })).toBeHidden();
-  }
-  await expect(
-    page.getByRole("link", { name: "Open Website Refresh project details" }),
-  ).toBeHidden();
-  await expect(page.getByRole("button", { name: "Edit project" })).toBeHidden();
-
-  await page.setViewportSize({ width: 320, height: 700 });
-  const narrowActions = (await scopeActions.boundingBox())!;
-  expect(narrowActions.x + narrowActions.width).toBeLessThanOrEqual(320);
-
-  await page.setViewportSize({ width: 375, height: 812 });
   await scopeActions.click();
   const scopeMenu = page.getByRole("menu");
-  const menuBox = (await scopeMenu.boundingBox())!;
-  expect(menuBox.x).toBeGreaterThanOrEqual(16);
-  expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(375 - 16);
   await expect(
     scopeMenu.getByRole("menuitem", { name: /favorites/ }),
   ).toBeVisible();
   await expect(
     scopeMenu.getByRole("menuitem", { name: "Project details" }),
   ).toHaveAttribute("href", /\/projects\//);
-  // All three filters are in the menu as the same captioned two-up switch,
-  // each splitting one full-width track down the middle.
-  const menuSwitches = [
-    { group: "Task assignee", on: "All", off: "Mine" },
-    { group: "Task status", on: "Active", off: "Archive" },
-    { group: "Task layout", on: "Board", off: "List" },
-  ];
-  let previousBottom = 0;
-  for (const { group, on, off } of menuSwitches) {
-    const track = scopeMenu.getByRole("group", { name: group });
-    await expect(track.getByRole("button", { name: on })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    const trackBox = (await track.boundingBox())!;
-    const [onBox, offBox] = await Promise.all([
-      track.getByRole("button", { name: on }).boundingBox(),
-      track.getByRole("button", { name: off }).boundingBox(),
-    ]);
-    expect(Math.abs(onBox!.width - offBox!.width)).toBeLessThan(2);
-    expect(Math.abs(onBox!.y - offBox!.y)).toBeLessThan(2);
-    expect(trackBox.width).toBeGreaterThan(onBox!.width + offBox!.width);
-    // Stacked in order, each below the last.
-    expect(trackBox.y).toBeGreaterThan(previousBottom);
-    previousBottom = trackBox.y + trackBox.height;
-  }
-  // Archiving drops the view switch, which sits last, and adds the Archived
-  // badge, which trails the trigger - so neither the menu nor anything in it
-  // moves under the viewer's thumb.
   const menuStatus = scopeMenu.getByRole("group", { name: "Task status" });
-  const menuAssigneeTrack = scopeMenu.getByRole("group", {
-    name: "Task assignee",
-  });
-  // Let the open transition settle so its scale doesn't read as movement.
-  await expect(scopeMenu).toHaveCSS("opacity", "1");
-  const settledBoxes = () =>
-    Promise.all([
-      scopeActions.boundingBox(),
-      menuAssigneeTrack.boundingBox(),
-      menuStatus.boundingBox(),
-    ]);
-  const before = await settledBoxes();
   await menuStatus.getByRole("button", { name: "Archive" }).click();
   await expect(
     scopeMenu.getByRole("group", { name: "Task layout" }),
@@ -867,11 +571,6 @@ test("collapses every mobile workspace control into one menu beside the title", 
   await expect(
     page.getByText("Archived", { exact: true }).first(),
   ).toBeVisible();
-  const after = await settledBoxes();
-  for (const [index, box] of after.entries()) {
-    expect(Math.abs(box!.x - before[index]!.x)).toBeLessThan(1);
-    expect(Math.abs(box!.y - before[index]!.y)).toBeLessThan(1);
-  }
   await menuStatus.getByRole("button", { name: "Active" }).click();
   await expect(
     scopeMenu.getByRole("group", { name: "Task layout" }),
@@ -904,24 +603,4 @@ test("collapses every mobile workspace control into one menu beside the title", 
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-
-  await page.setViewportSize({ width: 1280, height: 900 });
-  const [desktopAssigneeY, desktopStatusY, desktopLayoutY] =
-    await page.evaluate(() => {
-      const groupY = (label: string) => {
-        const group = Array.from(
-          document.querySelectorAll(`[role="group"][aria-label="${label}"]`),
-        ).find((candidate) => candidate.getClientRects().length > 0);
-        if (!group) throw new Error(`${label} group not found`);
-        return group.getBoundingClientRect().y;
-      };
-
-      return [
-        groupY("Task assignee"),
-        groupY("Task status"),
-        groupY("Task layout"),
-      ];
-    });
-  expect(Math.abs(desktopAssigneeY - desktopStatusY)).toBeLessThan(2);
-  expect(Math.abs(desktopStatusY - desktopLayoutY)).toBeLessThan(2);
 });

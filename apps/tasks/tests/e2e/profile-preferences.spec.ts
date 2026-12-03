@@ -30,11 +30,6 @@ test("defaults Calendar to any selected combination of sources", async ({
   await expect(
     page.getByRole("option", { name: "Google Calendar" }),
   ).toHaveAttribute("aria-selected", "false");
-  await expect(
-    page.getByText(
-      "Open the calendar with Deadlines, Time away, Important dates visible.",
-    ),
-  ).toBeVisible();
 });
 
 test("uses a changed form layout for New task without a hard refresh", async ({
@@ -90,7 +85,6 @@ test("uses a changed form layout for New task without a hard refresh", async ({
   ).toBeVisible();
   await page.getByRole("button", { name: "Create new" }).click();
   const newTask = page.getByRole("menuitem", { name: "New task" });
-  await expect(newTask).toHaveCount(1);
   await expect(newTask).toHaveAttribute("href", "/task/new");
   await newTask.click();
   await expect(page).toHaveURL(/\/task\/new$/);

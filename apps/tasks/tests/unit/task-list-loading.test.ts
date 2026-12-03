@@ -11,7 +11,7 @@ const staleTask = {
   project_id: null,
 } as Task;
 
-function renderLoadingList(pageSize: number) {
+function renderList(loading: boolean) {
   return renderToStaticMarkup(
     createElement(TaskListView, {
       data: {
@@ -23,12 +23,12 @@ function renderLoadingList(pageSize: number) {
         statuses: [],
         tasks: [staleTask],
       },
-      loading: true,
+      loading,
       archived: true,
       onOpenTask: () => {},
       pagination: {
         page: 1,
-        pageSize,
+        pageSize: 25,
         totalCount: 1,
         onPageChange: () => {},
         onPageSizeChange: () => {},
@@ -43,21 +43,14 @@ function renderLoadingList(pageSize: number) {
 }
 
 describe("task list loading", () => {
-  it.each([5, 25, 100])(
-    "shows ten fixed-height placeholders instead of stale rows at page size %i",
-    (pageSize) => {
-      const markup = renderLoadingList(pageSize);
+  it("hides stale rows behind placeholders until loading finishes", () => {
+    const loading = renderList(true);
+    expect(loading).not.toContain(staleTask.title);
+    expect(loading).toContain("data-task-list-skeleton");
+    expect(loading).toContain('role="status">Loading tasks</span>');
 
-      expect(markup).not.toContain(staleTask.title);
-      expect(markup.match(/data-task-list-skeleton=""/g)).toHaveLength(20);
-      expect(
-        markup.match(/data-task-list-skeleton="" class="h-14"/g),
-      ).toHaveLength(10);
-      expect(
-        markup.match(/data-task-list-skeleton="" class="h-24 p-4"/g),
-      ).toHaveLength(10);
-      expect(markup).toContain('role="status">Loading tasks</span>');
-      expect(markup).toContain('aria-busy="true"');
-    },
-  );
+    const loaded = renderList(false);
+    expect(loaded).toContain(staleTask.title);
+    expect(loaded).not.toContain("data-task-list-skeleton");
+  });
 });

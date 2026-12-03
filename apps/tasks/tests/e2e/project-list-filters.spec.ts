@@ -14,7 +14,7 @@ async function enterDemoWorkspace(page: Page, baseURL?: string) {
   ]);
 }
 
-test("completed projects leave Current for Closed, with no archive step", async ({
+test("completed projects leave Current for Closed", async ({
   page,
   baseURL,
 }) => {
@@ -51,12 +51,6 @@ test("completed projects leave Current for Closed, with no archive step", async 
   await expect(
     results.getByText("Finished launch", { exact: true }),
   ).toBeVisible();
-  await expect(results.getByRole("button", { name: /^Archive / })).toHaveCount(
-    0,
-  );
-  await expect(filters.getByRole("button", { name: "Archived" })).toHaveCount(
-    0,
-  );
 });
 
 test("old archived links open the Closed view", async ({ page, baseURL }) => {

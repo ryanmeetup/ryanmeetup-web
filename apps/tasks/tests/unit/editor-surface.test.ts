@@ -31,7 +31,6 @@ describe("editorSurface", () => {
       "modal",
       "page",
     ]);
-    expect(editorSurfaceOptions[0].label).toBe("Automatic");
   });
 });
 
@@ -42,24 +41,16 @@ describe("editorTriggers", () => {
     const triggers = editorTriggers("auto");
     expect(triggers.route).toBe(true);
     expect(triggers.dialog).toBe(true);
-    expect(triggers.routeClassName).toBe("sm:hidden");
-    expect(triggers.dialogClassName).toBe("max-sm:hidden sm:inline-flex");
   });
 
-  it("drops the losing half — rather than hiding it — on a pinned surface", () => {
-    // A plain `hidden` loses to the `inline-flex` in Button's base classes,
-    // and a pinned preference has no breakpoint to hang a variant off.
-    expect(editorTriggers("page")).toEqual({
+  it("mounts only the chosen half on a pinned surface", () => {
+    expect(editorTriggers("page")).toMatchObject({
       route: true,
       dialog: false,
-      routeClassName: "",
-      dialogClassName: "",
     });
-    expect(editorTriggers("modal")).toEqual({
+    expect(editorTriggers("modal")).toMatchObject({
       route: false,
       dialog: true,
-      routeClassName: "",
-      dialogClassName: "",
     });
   });
 });

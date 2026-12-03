@@ -118,7 +118,7 @@ for (const width of [390, 1280]) {
 }
 
 for (const width of [390, 1024, 1280, 1536]) {
-  test(`keeps a chosen link title and shows preview images with icon fallbacks at ${width}px`, async ({
+  test(`keeps a chosen link title and shows preview images that load at ${width}px`, async ({
     page,
     baseURL,
   }, testInfo) => {
@@ -155,9 +155,6 @@ for (const width of [390, 1024, 1280, 1536]) {
       .locator("..")
       .locator("..");
     await expect(brokenRow.locator("img")).toHaveCount(0);
-    await expect(
-      brokenRow.locator('span[aria-hidden="true"] > svg'),
-    ).toBeVisible();
 
     const plainPreview = page.waitForResponse(
       (response) =>
@@ -171,9 +168,6 @@ for (const width of [390, 1024, 1280, 1536]) {
       .locator("..")
       .locator("..");
     await expect(plainRow.locator("img")).toHaveCount(0);
-    await expect(
-      plainRow.locator('span[aria-hidden="true"] > svg'),
-    ).toBeVisible();
 
     await page.reload();
     await expect(

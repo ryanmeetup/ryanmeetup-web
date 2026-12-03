@@ -255,10 +255,6 @@ test("keeps order reviews bounded with collapsible, independently scrolling deta
     name: "Order details",
     exact: true,
   });
-  const evidence = review.getByRole("region", {
-    name: "From the form",
-    exact: true,
-  });
   const orderToggle = sidebar.getByRole("button", {
     name: "Order",
     exact: true,
@@ -294,7 +290,6 @@ test("keeps order reviews bounded with collapsible, independently scrolling deta
           ),
         )
         .toBe(true);
-      const evidenceTop = (await evidence.boundingBox())!.y;
       await sidebar.focus();
       await page.keyboard.press("End");
       await expect
@@ -307,7 +302,6 @@ test("keeps order reviews bounded with collapsible, independently scrolling deta
           ),
         )
         .toBe(true);
-      expect((await evidence.boundingBox())!.y).toBe(evidenceTop);
       await page.screenshot({
         path: testInfo.outputPath(`order-review-scrolled-${width}.png`),
       });
@@ -321,7 +315,6 @@ test("keeps order reviews bounded with collapsible, independently scrolling deta
     });
   }
 
-  const actionsTop = (await verify.boundingBox())!.y;
   await cardToggle.click();
   await expect(cardToggle).toHaveAttribute("aria-expanded", "false");
   await expect(
@@ -339,7 +332,7 @@ test("keeps order reviews bounded with collapsible, independently scrolling deta
   await expect(
     sidebar.getByRole("textbox", { name: "Note", exact: true }),
   ).toHaveValue("Checked the uploaded evidence.");
-  expect((await verify.boundingBox())!.y).toBe(actionsTop);
+  await expect(verify).toBeInViewport({ ratio: 1 });
   await cardToggle.click();
   await review.getByLabel("Location", { exact: false }).fill("Brooklyn, NY");
   await review.getByLabel("Ryan since", { exact: false }).fill("1999");

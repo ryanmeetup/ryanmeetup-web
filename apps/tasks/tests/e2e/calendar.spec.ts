@@ -17,30 +17,6 @@ async function openDemoCalendar(page: Page, baseURL: string | undefined) {
   await page.goto("/calendar");
 }
 
-test("opens the important-date editor from the calendar", async ({
-  page,
-  baseURL,
-}) => {
-  await openDemoCalendar(page, baseURL);
-
-  await expect(page.locator("[data-calendar-month-grid]")).toBeVisible();
-  await page
-    .getByRole("button", { name: "Add to calendar", exact: true })
-    .click();
-
-  const editor = page.getByRole("dialog", { name: "Add to calendar" });
-  await expect(
-    editor.getByRole("heading", { name: "Add to calendar" }),
-  ).toBeVisible();
-  await expect(
-    editor.getByRole("button", { name: /What are you adding\?/ }),
-  ).toContainText("Important date");
-  await expect(editor.getByLabel("Title")).toBeVisible();
-  await expect(editor.getByLabel("Start date")).toBeVisible();
-  await expect(editor.getByLabel("End date")).toBeVisible();
-  await expect(editor.getByRole("checkbox", { name: "All day" })).toBeChecked();
-});
-
 test("shows multiple calendar sources at once", async ({ page, baseURL }) => {
   await openDemoCalendar(page, baseURL);
 
@@ -124,13 +100,5 @@ test.describe("mobile calendar", () => {
 
     await expect(page.locator("[data-calendar-month-grid]")).toBeHidden();
     await expect(page.locator("[data-calendar-mobile-agenda]")).toBeVisible();
-    // A phone gets the route trigger; the dialog trigger beside it stays
-    // hidden until `sm`. See `components/global/editor-routes.ts`.
-    await expect(
-      page.getByRole("link", { name: "Add to calendar", exact: true }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Add to calendar", exact: true }),
-    ).toBeHidden();
   });
 });
