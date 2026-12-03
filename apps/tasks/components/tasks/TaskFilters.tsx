@@ -212,7 +212,14 @@ export function TaskFilters({
           : value;
         return {
           id: `${definition.key}:${kind}:${value}`,
-          label: `${kind === "excluded" ? "Exclude " : ""}${definition.label}: ${name}`,
+          label: name,
+          group: {
+            id: `${definition.key}:${kind}`,
+            label:
+              kind === "excluded"
+                ? `Exclude ${definition.label.toLowerCase()}`
+                : definition.label,
+          },
           onRemove: () =>
             update(
               definition.key,

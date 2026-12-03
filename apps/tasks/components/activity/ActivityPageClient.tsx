@@ -375,7 +375,14 @@ export function ActivityPageClient({
     (["included", "excluded"] as const).flatMap((kind) =>
       definition[kind].map((value) => ({
         id: `${definition.key}:${kind}:${value}`,
-        label: `${kind === "excluded" ? "Exclude " : ""}${definition.label}: ${definition.format(value)}`,
+        label: definition.format(value),
+        group: {
+          id: `${definition.key}:${kind}`,
+          label:
+            kind === "excluded"
+              ? `Exclude ${definition.label.toLowerCase()}`
+              : definition.label,
+        },
         onRemove: () =>
           setFilter(
             kind === "included"
@@ -389,7 +396,10 @@ export function ActivityPageClient({
   if (timeFilter !== "all")
     activeFilters.push({
       id: "when",
-      label: `When: ${timeOptions.find((option) => option.value === timeFilter)?.label ?? timeFilter}`,
+      label:
+        timeOptions.find((option) => option.value === timeFilter)?.label ??
+        timeFilter,
+      group: { id: "when", label: "When" },
       onRemove: () => setFilter(setTimeFilter, "all"),
     });
 

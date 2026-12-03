@@ -51,6 +51,12 @@ Existing-task editors offer Save changes, Discard changes, or Keep editing when 
 
 Search inside filter menus by option or section name, including collapsed sections. Active selections stay visible as removable chips when the filters are tucked away, and collapsed sections show their included and excluded counts.
 
+On the task board and activity feed, active filters share a label such as “Exclude project” instead of repeating it on every chip. Each value still has its own clear button.
+
+### Manage saved views in one place
+
+Saved views now open as a table showing each view's people, projects, and other filters, with included and excluded choices marked. Rename or delete a view without leaving the list. Save changes turns blue when a view has something to save, and Reset takes it back to how you saved it.
+
 ### Task lists fit the space available
 
 The task list keeps its card layout on tablets and smaller desktop panels. The full table appears when there is room for all seven columns, with sorting and pagination available in either layout.

@@ -121,7 +121,7 @@ test("active chips and section counts survive collapsed filters", async ({
     .click();
   await expect(
     chips.getByRole("button", {
-      name: "Remove filter: Exclude Tags: Product / Tools: Bug",
+      name: "Remove filter: Exclude tags: Product / Tools: Bug",
       exact: true,
     }),
   ).toBeVisible();
@@ -131,3 +131,77 @@ test("active chips and section counts survive collapsed filters", async ({
     .click();
   await expect(chips).toHaveCount(0);
 });
+
+for (const path of ["/board", "/activity"]) {
+  test(`active filters share labels and clear individually on ${path}`, async ({
+    page,
+  }, testInfo) => {
+    const projectParam = path === "/activity" ? "projects" : "project";
+    await page.goto(
+      `${path}?${projectParam}=none&excludeProjects=Website%20Refresh,Fall%20Launch`,
+    );
+    const chips = page.getByRole("group", {
+      name: "Active filters",
+      exact: true,
+    });
+    const excluded = chips.getByRole("group", {
+      name: "Exclude project",
+      exact: true,
+    });
+    const included = chips.getByRole("group", { name: "Project", exact: true });
+    await expect(
+      excluded.getByText("Exclude project:", { exact: true }),
+    ).toHaveCount(1);
+    await expect(excluded.getByRole("button")).toHaveText([
+      "Website Refresh",
+      "Fall Launch",
+    ]);
+    await expect(included.getByRole("button")).toHaveText(["No project"]);
+    const filters = page.getByRole("button", { name: /^Filters/ });
+    await expect(filters).toHaveAttribute("aria-expanded", "false");
+
+    for (const width of [390, 1024, 1280, 1536]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const dark of [true, false]) {
+        await page.evaluate(
+          (enabled) =>
+            document.documentElement.classList.toggle("dark", enabled),
+          dark,
+        );
+        await expect
+          .poll(() => chips.evaluate((el) => el.scrollWidth <= el.clientWidth))
+          .toBe(true);
+        await chips.screenshot({
+          animations: "disabled",
+          path: testInfo.outputPath(
+            `grouped-${width}-${dark ? "dark" : "light"}.png`,
+          ),
+        });
+      }
+    }
+
+    await excluded
+      .getByRole("button", {
+        name: "Remove filter: Exclude project: Website Refresh",
+        exact: true,
+      })
+      .press("Enter");
+    await expect(excluded.getByRole("button")).toHaveText(["Fall Launch"]);
+    expect(new URL(page.url()).searchParams.get("excludeProjects")).toBe(
+      "Fall Launch",
+    );
+    await excluded
+      .getByRole("button", {
+        name: "Remove filter: Exclude project: Fall Launch",
+        exact: true,
+      })
+      .click();
+    await expect(excluded).toHaveCount(0);
+    await expect(included.getByRole("button")).toHaveText(["No project"]);
+    expect(new URL(page.url()).searchParams.get("excludeProjects")).toBeNull();
+    await chips
+      .getByRole("button", { name: "Clear filters", exact: true })
+      .click();
+    await expect(chips).toHaveCount(0);
+  });
+}

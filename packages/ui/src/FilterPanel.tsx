@@ -10,6 +10,8 @@ import { FilterChip } from "./FilterChip";
 export type ActiveFilter = {
   id: string;
   label: string;
+  /** Selections with the same group id share one visible label. */
+  group?: { id: string; label: string };
   onRemove: () => void;
 };
 
@@ -46,6 +48,19 @@ const FilterPanel = ({
   const [expanded, setExpanded] = useState(defaultExpanded);
   const panelId = useId();
   const summaryId = useId();
+  const filterGroups = new Map<
+    string,
+    { label?: string; filters: ActiveFilter[] }
+  >();
+  for (const filter of activeFilters) {
+    const key = filter.group
+      ? `group:${filter.group.id}`
+      : `filter:${filter.id}`;
+    const group = filterGroups.get(key);
+    if (group) group.filters.push(filter);
+    else
+      filterGroups.set(key, { label: filter.group?.label, filters: [filter] });
+  }
 
   useEffect(() => {
     const mobileQuery = collapseOnMobile
@@ -122,18 +137,36 @@ const FilterPanel = ({
           aria-label="Active filters"
           className="flex flex-wrap items-center gap-2 px-4 pb-4"
         >
-          {activeFilters.map((filter) => (
-            <FilterChip
-              key={filter.id}
-              active
-              variant="soft"
-              aria-label={`Remove filter: ${filter.label}`}
-              onClick={filter.onRemove}
-              className="inline-flex max-w-full items-center gap-2 text-left"
+          {Array.from(filterGroups, ([key, group]) => (
+            <div
+              key={key}
+              role={group.label ? "group" : undefined}
+              aria-label={group.label}
+              className={
+                group.label
+                  ? "flex max-w-full min-w-0 flex-wrap items-center gap-1 rounded-2xl border border-black/10 bg-black/5 p-1 dark:border-white/10 dark:bg-white/5"
+                  : "contents"
+              }
             >
-              <span className="min-w-0 break-words">{filter.label}</span>
-              <FiX aria-hidden className="shrink-0" />
-            </FilterChip>
+              {group.label && (
+                <span className="px-2 py-1 text-xs font-semibold text-black/70 dark:text-white/70">
+                  {group.label}:
+                </span>
+              )}
+              {group.filters.map((filter) => (
+                <FilterChip
+                  key={filter.id}
+                  active
+                  variant="soft"
+                  aria-label={`Remove filter: ${group.label ? `${group.label}: ` : ""}${filter.label}`}
+                  onClick={filter.onRemove}
+                  className="inline-flex max-w-full min-w-0 items-center gap-2 text-left"
+                >
+                  <span className="min-w-0 break-words">{filter.label}</span>
+                  <FiX aria-hidden className="shrink-0" />
+                </FilterChip>
+              ))}
+            </div>
           ))}
           {onClear && <ClearFiltersButton onClick={onClear} />}
         </div>
