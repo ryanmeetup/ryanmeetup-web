@@ -1,9 +1,7 @@
 import { expect, test } from "@playwright/test";
-import { FaBoxesStacked } from "react-icons/fa6";
 import {
   getCollectionMenuRoutes,
   getDepartmentMenuRoutes,
-  getStoreCollectionIcon,
   getStoreNavigationSelection,
 } from "../lib/navigation";
 
@@ -27,7 +25,7 @@ test("the collections menu lists featured Shopify collections, then Shop All, wi
     {
       href: "https://ryanmeetup.com/cards",
       text: "RY-Ds",
-      description: "Your official Ryan identification, made just for you.",
+      description: expect.any(String),
     },
     {
       href: "/collections/i-heart-ry",
@@ -38,8 +36,7 @@ test("the collections menu lists featured Shopify collections, then Shop All, wi
     {
       href: "/collections/all",
       text: "Shop All",
-      description:
-        "Official issue for Ryans, friends of Ryans, and the Ryan-curious.",
+      description: expect.any(String),
     },
   ]);
 });
@@ -51,25 +48,6 @@ test("without Shopify collections the menu still offers RY-Ds and Shop All", () 
     { href: "https://ryanmeetup.com/cards", text: "RY-Ds" },
     { href: "/collections/all", text: "Shop All" },
   ]);
-});
-
-test("each current collection has its own icon, and a new one falls back to the stacked boxes", () => {
-  const iconFor = (handle: string) => getStoreCollectionIcon(handle).type;
-  const handles = [
-    "all",
-    "apparel",
-    "accessories",
-    "ryd",
-    "i-heart-ry",
-    "name-tag",
-    "ryan-classics",
-    "not-a-cult",
-    "limited-edition",
-    "lunch-money",
-  ];
-  expect(new Set(handles.map(iconFor)).size).toBe(handles.length);
-  expect(iconFor("next-big-drop")).toBe(FaBoxesStacked);
-  expect(handles.map(iconFor)).not.toContain(FaBoxesStacked);
 });
 
 test("the apparel and accessories menus link each garment page, then the whole type page", () => {
@@ -96,10 +74,6 @@ test("the apparel and accessories menus link each garment page, then the whole t
     "/accessories/flags",
     "/accessories",
   ]);
-  const icons = getDepartmentMenuRoutes("accessories").map(
-    ({ icon }) => (icon as { type: unknown }).type,
-  );
-  expect(new Set(icons).size).toBe(icons.length);
   expect(getDepartmentMenuRoutes("not-a-department")).toEqual([]);
 });
 

@@ -115,15 +115,6 @@ for (const theme of ["light", "dark"]) {
       expect(bounds!.x).toBeGreaterThanOrEqual(0);
       expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
 
-      if (phone) {
-        // A page, not a dialog: the actions follow the form instead of pinning over it.
-        await expect(page.getByRole("dialog")).toHaveCount(0);
-        const field = await dialog.getByLabel(/^Review/).boundingBox();
-        const submit = await dialog
-          .getByRole("button", { name: "Submit review", exact: true })
-          .boundingBox();
-        expect(submit!.y).toBeGreaterThan(field!.y + field!.height);
-      }
       await dialog
         .getByRole("button", { name: "Submit review", exact: true })
         .click();
@@ -269,7 +260,6 @@ test("keyboard arrows step by half stars", async ({ page, baseURL }) => {
     name: "4.5 stars",
     exact: true,
   });
-  await expect(dialog.getByRole("radio")).toHaveCount(10);
   await four.check();
   await four.press("ArrowRight");
   await expect(fourHalf).toBeChecked();

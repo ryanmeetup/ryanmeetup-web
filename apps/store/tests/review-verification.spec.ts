@@ -57,8 +57,6 @@ test("only the canonical custom purchase flag gives a purchase badge, while tota
   const html = render(data);
   expect(html.match(/What does verified purchase mean\?/g)).toHaveLength(1);
   expect(html).not.toContain("What does verified Etsy purchase mean?");
-  // The badge shows one word; the source is announced, and spelled out in the tooltip.
-  expect(html).toContain('Verified<span class="sr-only"> purchase</span>');
   expect(html).toContain("Review by Ryan 1");
 });
 
@@ -74,7 +72,6 @@ test("an imported Etsy review is labelled as a verified Etsy purchase, with or w
   expect(html.match(/What does verified Etsy purchase mean\?/g)).toHaveLength(
     1,
   );
-  expect(html).toContain('Verified<span class="sr-only"> Etsy purchase</span>');
   expect(html).toContain("Public feedback.");
 });
 

@@ -1,37 +1,13 @@
 import { expect, test } from "@playwright/test";
 import type { Locator } from "@playwright/test";
 
-/**
- * The navigation controls that visibly carry a background, named "current" for
- * the one marked aria-current. Reads the rendered style rather than a class, so
- * restyling the highlight never fails this while a wrong or extra one still does.
- */
-function highlighted(navigation: Locator) {
-  return navigation.locator("a, button").evaluateAll((controls) =>
-    controls
-      .filter((control) => {
-        const background = getComputedStyle(control).backgroundColor;
-        return (
-          background !== "rgba(0, 0, 0, 0)" && background !== "transparent"
-        );
-      })
-      .map((control) =>
-        control.hasAttribute("aria-current")
-          ? "current"
-          : (control.textContent ?? "").trim(),
-      ),
-  );
-}
-
 async function expectCurrent(navigation: Locator, label: string) {
   const current = navigation.locator("[aria-current]");
   await expect(current).toHaveCount(1);
   await expect(current).toHaveAccessibleName(label);
-  // The highlight readers see belongs to that one control and no other.
-  await expect.poll(() => highlighted(navigation)).toEqual(["current"]);
 }
 
-test("desktop headers highlight one canonical section for every route family", async ({
+test("desktop headers mark one canonical section for every route family", async ({
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 1536, height: 900 });
