@@ -71,7 +71,7 @@ test("closed projects start collapsed and keep include/exclude selections", asyn
   ).toBeVisible();
   await expect(
     page.getByRole("button", {
-      name: "Include Projects: No project",
+      name: "Include No project",
       exact: true,
     }),
   ).toBeVisible();

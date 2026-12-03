@@ -449,11 +449,7 @@ export function ActivityPageClient({
               }
               proximityGroup={favoriteProjectsGroupLabel}
               options={[
-                {
-                  group: projectOptionGroup(false),
-                  label: "No project",
-                  value: "none",
-                },
+                { label: "No project", value: "none" },
                 ...sortFavoriteProjectsFirst(
                   data.projects,
                   favoriteProjectIds,

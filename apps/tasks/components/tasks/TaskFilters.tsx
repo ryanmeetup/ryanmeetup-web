@@ -141,11 +141,7 @@ export function TaskFilters({
       emptyLabel: "All projects",
       proximityGroup: favoriteProjectsGroupLabel,
       options: [
-        {
-          group: projectOptionGroup(false),
-          label: "No project",
-          value: "none",
-        },
+        { label: "No project", value: "none" },
         ...sortedProjects
           .filter((project) => !isClosedProjectStatus(project.status))
           .map((item) => ({

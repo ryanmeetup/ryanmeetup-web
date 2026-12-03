@@ -76,7 +76,13 @@ export function InclusionFilterMenu({
   const included = new Set(includedValues);
   const excluded = new Set(excludedValues);
   const active = included.size > 0 || excluded.size > 0;
-  const optionRuns = orderedOptions.reduce<
+  // Options outside every section, such as "No project", lead the list rather
+  // than landing between two sections.
+  const sectionedOptions = [
+    ...orderedOptions.filter((option) => !option.group),
+    ...orderedOptions.filter((option) => option.group),
+  ];
+  const optionRuns = sectionedOptions.reduce<
     {
       group?: InclusionFilterOption["group"];
       options: InclusionFilterOption[];
@@ -135,11 +141,11 @@ export function InclusionFilterMenu({
         anchor={{ to: "bottom start", padding: 16 }}
         className={`z-50 mt-2 max-w-[calc(100vw-2rem)] rounded-xl border border-black/10 bg-white/95 p-2 text-black shadow-xl backdrop-blur dark:border-white/10 dark:bg-[#181818]/95 dark:text-white ${stackLabelOnMobile ? "w-[var(--button-width)] lg:w-80" : "w-80"}`}
       >
-        <div className="mb-3 px-2">
+        <div className="mb-2">
           <SearchInput
             label={`Search ${label.toLowerCase()} options`}
             name={searchId}
-            hideLabel={false}
+            compact
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={
@@ -152,15 +158,19 @@ export function InclusionFilterMenu({
             pendingLabel={`Filtering ${label.toLowerCase()} options`}
           />
         </div>
-        <MetaLabel as="div" size="2xs" className="flex items-center px-2 pb-2">
+        <MetaLabel
+          as="div"
+          size="2xs"
+          className="-mx-2 flex items-center gap-2 border-b border-black/10 px-4 pb-2 dark:border-white/10"
+        >
           <span className="flex-1">{label}</span>
-          <span className="w-16 text-center">Include</span>
-          <span className="w-16 text-center">Exclude</span>
+          <span className="w-14 text-center">Include</span>
+          <span className="w-14 text-center">Exclude</span>
         </MetaLabel>
         <div
           ref={setScrollElement}
           aria-busy={isPending}
-          className="max-h-64 overflow-y-auto"
+          className="-mx-2 -mb-2 max-h-64 overflow-y-auto p-2"
         >
           {isPending && (
             <p
@@ -220,7 +230,7 @@ export function InclusionFilterMenu({
                         aria-label={`${included.has(option.value) ? "Stop including" : "Include"} ${accessibleLabel}`}
                         aria-pressed={included.has(option.value)}
                         onClick={() => include(option.value)}
-                        className="grid h-8 w-16 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:border-emerald-500/30 aria-pressed:bg-emerald-500/15 aria-pressed:text-emerald-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-emerald-300"
+                        className="grid h-8 w-14 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:border-emerald-500/30 aria-pressed:bg-emerald-500/15 aria-pressed:text-emerald-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-emerald-300"
                       >
                         {included.has(option.value) ? <FiCheck /> : <FiPlus />}
                       </button>
@@ -229,7 +239,7 @@ export function InclusionFilterMenu({
                         aria-label={`${excluded.has(option.value) ? "Stop excluding" : "Exclude"} ${accessibleLabel}`}
                         aria-pressed={excluded.has(option.value)}
                         onClick={() => exclude(option.value)}
-                        className="grid h-8 w-16 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:border-red-500/30 aria-pressed:bg-red-500/15 aria-pressed:text-red-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-red-300"
+                        className="grid h-8 w-14 place-items-center rounded-md border border-transparent text-black/70 transition hover:bg-black/10 hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none aria-pressed:border-red-500/30 aria-pressed:bg-red-500/15 aria-pressed:text-red-700 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/30 dark:aria-pressed:text-red-300"
                       >
                         <FiMinus />
                       </button>

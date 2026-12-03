@@ -141,7 +141,7 @@ for (const path of ["/board", "/activity"]) {
     ).toHaveCount(0);
     await expect(
       panel.getByRole("button", {
-        name: "Include Projects: No project",
+        name: "Include No project",
         exact: true,
       }),
     ).toBeVisible();
