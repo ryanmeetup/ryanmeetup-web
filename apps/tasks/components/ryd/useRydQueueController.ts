@@ -12,6 +12,16 @@ import {
 /** Canonical writes invalidate older reloads before reconciling local state. */
 export function useRydQueueController(initialQueue: RydQueue) {
   const [queue, setQueue] = useState(initialQueue);
+  const [currentQueue] = useState(() => {
+    let current = initialQueue;
+    return {
+      get: () => current,
+      publish: (next: RydQueue) => {
+        current = next;
+        setQueue(next);
+      },
+    };
+  });
   const [refreshState, setRefreshState] = useState<RydQueueRefreshState>({
     pending: false,
     error: null,
@@ -35,7 +45,7 @@ export function useRydQueueController(initialQueue: RydQueue) {
           );
           return parseMutationResponse<RydQueue>(response);
         },
-        setQueue,
+        currentQueue.publish,
         setRefreshState,
       ),
     };
@@ -51,9 +61,9 @@ export function useRydQueueController(initialQueue: RydQueue) {
   const reconcile = useCallback(
     (apply: (current: RydQueue) => RydQueue) => {
       reloads.invalidate();
-      setQueue(apply);
+      currentQueue.publish(apply(currentQueue.get()));
     },
-    [reloads],
+    [currentQueue, reloads],
   );
   const showOlderDone = useCallback(async () => {
     reloads.includeOlderDone(true);
@@ -66,6 +76,7 @@ export function useRydQueueController(initialQueue: RydQueue) {
   }, [reloads]);
   return {
     queue,
+    getQueue: currentQueue.get,
     refresh: reloads.refresh,
     refreshState,
     reconcile,

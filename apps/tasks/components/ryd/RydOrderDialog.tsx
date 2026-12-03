@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Button,
   DropdownSelect,
@@ -11,6 +11,7 @@ import {
 import type { IconType } from "react-icons";
 import {
   FiAlertTriangle,
+  FiArrowRight,
   FiCheck,
   FiClock,
   FiInfo,
@@ -86,6 +87,8 @@ export function RydOrderDialog({
   onClose,
   onChanged,
   onApplied,
+  onVerifiedNext,
+  hasNextOrder = false,
 }: {
   order: RydQueueOrder;
   submissions: RydSubmission[];
@@ -96,10 +99,13 @@ export function RydOrderDialog({
   onClose: () => void;
   onChanged: () => Promise<void>;
   onApplied: (change: RydQueueChange) => void;
+  onVerifiedNext?: () => void | Promise<void>;
+  hasNextOrder?: boolean;
 }) {
   const [note, setNote] = useState(order.note ?? "");
   const [card, setCard] = useState<RydCard>(order.card);
   const [pending, setPending] = useState<string | null>(null);
+  const inFlight = useRef(false);
   const [cardUnlocked, setCardUnlocked] = useState(false);
   const [linkChoice, setLinkChoice] = useState("");
   const [emailOpen, setEmailOpen] = useState(false);
@@ -134,19 +140,24 @@ export function RydOrderDialog({
     label: string,
     action: () => Promise<RydQueueChange>,
     success: string,
+    afterWrite?: () => void | Promise<void>,
   ) {
+    if (inFlight.current) return false;
+    inFlight.current = true;
     setPending(label);
     try {
       const change = await action();
       onApplied(change);
       // Reload status belongs to the queue; this write is already confirmed.
-      void onChanged().catch(() => {});
+      if (afterWrite) await afterWrite();
+      else void onChanged().catch(() => {});
       toast.success(success);
       return true;
     } catch (error) {
       toast.error(errorMessage(error, "That didn't save. Try again."));
       return false;
     } finally {
+      inFlight.current = false;
       setPending(null);
     }
   }
@@ -154,17 +165,18 @@ export function RydOrderDialog({
   const link = (submissionKey: string, source: "suggested" | "manual") =>
     changeRydLinks(order.orderId, [submissionKey], true, source);
 
-  async function decide(status: RydOrderStatus) {
+  async function decide(status: RydOrderStatus, advance = false) {
     const saved = await run(
-      status,
+      advance ? "verify-next" : status,
       () => decideRydOrder(order, submissions, status, note, card),
       status === "verified"
         ? `${card.firstName} ${card.lastName} is verified.`
         : status === "rejected"
           ? "Order cancelled."
           : "Decision saved.",
+      advance ? onVerifiedNext : undefined,
     );
-    if (saved) onClose();
+    if (saved && !advance) onClose();
   }
 
   const noteChanged = note.trim() !== (order.note ?? "");
@@ -199,6 +211,8 @@ export function RydOrderDialog({
   // Fulfillment was told, or it's being made: the decision is settled. The
   // routes refuse a change; the buttons just don't offer one.
   const locked = rydDecisionLocked(order);
+  const showVerifyNext =
+    order.status === "pending" && !locked && Boolean(onVerifiedNext);
   // Unlocking frees only the card, and only until the order is done.
   const cardLocked = locked && !cardUnlocked;
   const showSaveCard =
@@ -216,7 +230,7 @@ export function RydOrderDialog({
     showSaveNote && "note",
   ].filter(Boolean);
   const spanning =
-    (topActions.length + decisions.length) % 2 === 1
+    (topActions.length + decisions.length + Number(showVerifyNext)) % 2 === 1
       ? (topActions[0] ?? "decision")
       : null;
   const spanClass = (key: string) => (spanning === key ? "col-span-2" : "");
@@ -299,7 +313,9 @@ export function RydOrderDialog({
                 size="sm"
                 triggerClassName={spanClass("decision")}
                 variant={
-                  status === "verified" && order.status === "pending"
+                  status === "verified" &&
+                  order.status === "pending" &&
+                  !showVerifyNext
                     ? "primary"
                     : "secondary"
                 }
@@ -313,6 +329,28 @@ export function RydOrderDialog({
                 {label}
               </RydReviewAction>
             ))}
+            {showVerifyNext && (
+              <RydReviewAction
+                tooltip={
+                  busy
+                    ? busyExplanation
+                    : !cardComplete
+                      ? cardExplanation
+                      : hasNextOrder
+                        ? "Verify this order and open the next pending order in these results."
+                        : "Verify this order and finish reviewing these results."
+                }
+                type="button"
+                size="sm"
+                variant="primary"
+                leftIcon={<FiArrowRight aria-hidden />}
+                disabled={busy || !cardComplete}
+                loading={pending === "verify-next"}
+                onClick={() => void decide("verified", true)}
+              >
+                {hasNextOrder ? "Verify and next" : "Verify and finish"}
+              </RydReviewAction>
+            )}
             {showSaveCard && (
               <RydReviewAction
                 tooltip={

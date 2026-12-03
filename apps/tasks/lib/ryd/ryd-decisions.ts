@@ -10,10 +10,7 @@ import type { RydQueueOrder } from "./queue-types";
 import { orderSubmissions } from "./queue-view";
 import type { RydQueueChange, RydReviewResult } from "./queue-reconciliation";
 
-/** Fulfillment has it, or it's being made: its decision can't change. */
-export function rydDecisionLocked(order: RydQueueOrder) {
-  return order.sentToFulfillment || Boolean(order.productionSentAt);
-}
+export { rydDecisionLocked } from "./orders";
 
 /**
  * Record a decision on one order, with its note when one is given. Verifying

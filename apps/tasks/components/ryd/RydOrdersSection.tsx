@@ -112,7 +112,7 @@ export function RydOrdersSection({
   onProductionChange: (stage: RydFulfillmentStage | "all" | "") => void;
   onSortChange: (sort: string) => void;
   onCardFilterChange: (filter: RydCardFilter) => void;
-  onReview: (order: RydQueueOrder) => void;
+  onReview: (order: RydQueueOrder, sequence: string[]) => void;
 }) {
   const [loadingOlder, setLoadingOlder] = useState(false);
   const producing = view === "queue" && status === "verified";
@@ -472,7 +472,18 @@ export function RydOrdersSection({
               }}
               followUp={view === "follow-up"}
               onEmail={actions.setEmailOrder}
-              onReview={onReview}
+              onReview={(order) =>
+                onReview(
+                  order,
+                  sorted
+                    .filter(
+                      (candidate) =>
+                        candidate.status === "pending" &&
+                        !rydDecisionLocked(candidate),
+                    )
+                    .map((candidate) => candidate.orderId),
+                )
+              }
               production={producing}
               selection={{
                 selected,

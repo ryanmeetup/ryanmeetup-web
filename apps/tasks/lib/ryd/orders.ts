@@ -30,6 +30,14 @@ export const RYD_STATUS_LABELS: Record<RydOrderStatus, string> = {
 
 export const VERIFIED_MARK = "✅";
 
+/** Fulfillment has the order, so its verification decision is settled. */
+export function rydDecisionLocked(order: {
+  sentToFulfillment: boolean;
+  productionSentAt: string | null;
+}) {
+  return order.sentToFulfillment || Boolean(order.productionSentAt);
+}
+
 const USD = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",

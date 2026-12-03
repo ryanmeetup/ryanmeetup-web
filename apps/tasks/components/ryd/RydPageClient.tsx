@@ -65,6 +65,7 @@ import {
 } from "./RydStatusChip";
 import { RydUnmatchedSection } from "./RydUnmatchedSection";
 import { useRydQueueController } from "./useRydQueueController";
+import { useRydReviewNavigation } from "./useRydReviewNavigation";
 
 const GOOGLE_MESSAGES: Record<string, [ok: boolean, message: string]> = {
   connected: [true, "Google connected. The form's answers are in."],
@@ -135,7 +136,7 @@ export function RydPageClient({
 }) {
   const [data, setData] = useState(initialData);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { queue, refresh, refreshState, reconcile, showOlderDone } =
+  const { queue, getQueue, refresh, refreshState, reconcile, showOlderDone } =
     useRydQueueController(initialQueue);
   const [dialog, setDialog] = useState<
     "upload" | "tracking" | "settings" | null
@@ -147,6 +148,13 @@ export function RydPageClient({
   const [sortParam, setSortParam] = useQueryParamState("sort");
   const [cardParam, setCardParam] = useQueryParamState("card");
   const [openOrderId, setOpenOrderId] = useQueryParamState("order");
+  const reviewNavigation = useRydReviewNavigation(
+    queue.orders,
+    openOrderId,
+    setOpenOrderId,
+    refresh,
+    () => getQueue().orders,
+  );
   const [googleParam, setGoogleParam] = useQueryParamState("google");
   // Kept here so a selection survives switching views.
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
@@ -448,7 +456,7 @@ export function RydPageClient({
                 onCardFilterChange={(value) =>
                   setCardParam(value === "all" ? "" : value)
                 }
-                onReview={(order) => setOpenOrderId(order.orderId)}
+                onReview={reviewNavigation.openReview}
               />
             )}
           </div>
@@ -465,6 +473,8 @@ export function RydPageClient({
           onApplied={applyChange}
           onClose={() => setOpenOrderId("")}
           onChanged={refresh}
+          onVerifiedNext={reviewNavigation.onVerifiedNext}
+          hasNextOrder={reviewNavigation.hasNext}
         />
       )}
       {dialog === "upload" && (

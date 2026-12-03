@@ -23,6 +23,10 @@ Use a task card's actions menu to change its status or priority, assign yourself
 
 Board moves and task-page completion actions offer Undo for eight seconds. Undo restores the previous status and board position, asks for a reason when that status requires one, and refuses to overwrite a task changed since the move.
 
+### Verify and open the next RY-D
+
+Verify and next saves the current review and opens the next pending order in your filtered, sorted results, across pages. Orders already decided or locked are skipped, and Verify and finish closes the final review. A failed save keeps your current review and edits open.
+
 ### Track shipped RY-Ds
 
 Shipped RY-D orders show their carrier and tracking number under Progress and

@@ -62,6 +62,121 @@ const approvedCard = {
   location: "Brooklyn, NY",
   ryanSince: "1999",
 };
+
+async function openReviewBatch(page: Page, request: APIRequestContext) {
+  await reset(request);
+  await signIn(page);
+  await page.goto("/ryd");
+  await page
+    .getByRole("button", { name: "Upload orders", exact: true })
+    .click();
+  const upload = page.getByRole("dialog", {
+    name: "Upload orders",
+    exact: true,
+  });
+  await upload.getByLabel("Order CSV", { exact: false }).setInputFiles({
+    name: "review-batch.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      "OrderId,BillFirstName,BillLastName,BillEmail,OrderTotal\r\n901,Ryan,Batch Alpha,alpha@example.test,36\r\n902,Ryan,Batch Bravo,bravo@example.test,36\r\n903,Ryan,Outside,outside@example.test,36\r\n",
+    ),
+  });
+  await upload.getByRole("button", { name: "Upload", exact: true }).click();
+  await expect(upload).toHaveCount(0);
+  await page.goto("/ryd?search=Batch&sort=name");
+  await expect(
+    page.getByRole("button", { name: "Review Ryan Outside", exact: true }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Review Ryan Batch Alpha", exact: true })
+    .click();
+  const review = page.getByRole("dialog");
+  await review.getByLabel("Location", { exact: false }).fill("Brooklyn, NY");
+  await review.getByLabel("Ryan since", { exact: false }).fill("1999");
+  return review;
+}
+
+test("Verify and next follows filtered results and keeps the same order open after a failed save", async ({
+  page,
+  request,
+}, testInfo) => {
+  const review = await openReviewBatch(page, request);
+  let fail = true;
+  await page.route("**/api/ryd/orders/901", async (route) => {
+    if (route.request().method() === "PATCH" && fail) {
+      fail = false;
+      await route.fulfill({
+        status: 500,
+        json: { error: "Try this verification again." },
+      });
+    } else await route.continue();
+  });
+  await review
+    .getByRole("button", { name: "Verify and next", exact: true })
+    .click();
+  await expect(
+    page.getByText("Try this verification again.", { exact: true }),
+  ).toBeVisible();
+  await expect(review.getByLabel("Location", { exact: false })).toHaveValue(
+    "Brooklyn, NY",
+  );
+  await expect(page).toHaveURL(/order=901/);
+  await page
+    .getByRole("button", { name: "Dismiss notification", exact: true })
+    .click();
+  await expect(
+    page.getByText("Try this verification again.", { exact: true }),
+  ).toHaveCount(0);
+  await review
+    .getByRole("button", { name: "Verify and next", exact: true })
+    .click();
+  await expect(
+    review.getByRole("heading", { name: /Ryan Batch Bravo/ }),
+  ).toBeVisible();
+  await expect(review.getByLabel("Location", { exact: false })).toHaveValue("");
+  await expect(
+    page.getByText("Ryan Batch Alpha is verified.", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Dismiss notification", exact: true })
+    .click();
+  await review.getByLabel("Location", { exact: false }).fill("San Diego, CA");
+  await review.getByLabel("Ryan since", { exact: false }).fill("2001");
+  await expect(
+    review.getByRole("button", { name: "Verify and finish", exact: true }),
+  ).toBeEnabled();
+  await page.screenshot({
+    animations: "disabled",
+    path: testInfo.outputPath("verify-and-finish.png"),
+  });
+  await review
+    .getByRole("button", { name: "Verify and finish", exact: true })
+    .click();
+  await expect(review).toHaveCount(0);
+  const queue = await (await page.request.get("/api/ryd")).json();
+  expect(
+    queue.orders.find((order: { orderId: string }) => order.orderId === "903")
+      .status,
+  ).toBe("pending");
+  expect(
+    queue.orders.filter(
+      (order: { status: string }) => order.status === "verified",
+    ),
+  ).toHaveLength(2);
+});
+
+test("Verify and next rechecks the queue before opening the next order", async ({
+  page,
+  request,
+}) => {
+  const review = await openReviewBatch(page, request);
+  await verifyOrders(page, ["902"]);
+  await review
+    .getByRole("button", { name: "Verify and next", exact: true })
+    .click();
+  await expect(review).toHaveCount(0);
+  await expect(page).not.toHaveURL(/order=/);
+});
 async function verifyOrders(page: Page, orderIds: string[]) {
   for (const orderId of orderIds)
     expect(
@@ -519,6 +634,18 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   request,
 }, testInfo) => {
   test.setTimeout(60_000);
+  async function selectionAction(name: string) {
+    const actions = page.getByRole("region", {
+      name: "Selection actions",
+      exact: true,
+    });
+    const expand = actions.getByRole("button", {
+      name: "Show actions",
+      exact: true,
+    });
+    if (await expand.isVisible()) await expand.click();
+    await actions.getByRole("button", { name, exact: true }).click();
+  }
   await reset(request);
   await signIn(page);
   await page.goto("/ryd");
@@ -587,9 +714,7 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await page
     .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
     .check();
-  await page
-    .getByRole("button", { name: "Generate email & CSV (1)", exact: true })
-    .click();
+  await selectionAction("Generate email & CSV (1)");
   const send = page.getByRole("dialog", {
     name: "Fulfillment email & CSV",
     exact: true,
@@ -619,17 +744,13 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await page
     .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
     .check();
-  await page
-    .getByRole("button", { name: "Generate email & CSV (1)", exact: true })
-    .click();
+  await selectionAction("Generate email & CSV (1)");
   await expect(downloadLink).toHaveAttribute("href", /^blob:/);
   await send.getByRole("button", { name: "Close dialog", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Ready to send 1", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await page
-    .getByRole("button", { name: "Mark sent to fulfillment", exact: true })
-    .click();
+  await selectionAction("Mark sent to fulfillment");
   const handoff = page.getByRole("dialog", {
     name: "Mark sent to fulfillment",
     exact: true,
@@ -693,9 +814,7 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await page
     .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
     .check();
-  await page
-    .getByRole("button", { name: "Mark in production", exact: true })
-    .click();
+  await selectionAction("Mark in production");
   const making = page.getByRole("dialog", {
     name: "Mark in production",
     exact: true,
@@ -715,7 +834,7 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
   await page
     .getByRole("checkbox", { name: "Select Ryan Fixture", exact: true })
     .check();
-  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await selectionAction("Done");
   const done = page.getByRole("dialog", { name: "Mark done", exact: true });
   await done.getByRole("button", { name: "Mark done", exact: true }).click();
   await expect(done).toHaveCount(0);
