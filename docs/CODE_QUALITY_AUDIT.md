@@ -386,7 +386,7 @@ CMS adapter preserves `entry.sys.id` consistently.
 
 ### Hidden global behavior in `useQueryParamState`
 
-`packages/hooks/src/useQueryParamState.ts` patches `window.history.pushState`
+`useQueryParamState` (in `@ryansle/shared-utils`) patches `window.history.pushState`
 and `window.history.replaceState` globally. The implementation is guarded and
 preserves the native behavior, but consumers cannot tell from the hook API that
 mounting it changes global history methods for the rest of the page.

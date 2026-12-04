@@ -31,6 +31,10 @@ business logic into a generic package.
   belong in browser props.
 - `packages/sponsors`: shared sponsor-domain components.
 - `packages/utils`: framework-agnostic shared utilities.
+- `@ryansle/shared-utils`: a private package from its own repo, shared with
+  Ryan's other apps. It holds logic with no styling: dates, pagination, URL and
+  search hooks, and list editing. Fix those there and release a new version,
+  not in a copy here. Installing it needs the `NPM_RC` token; see its README.
 
 The repository uses npm workspaces. Use the workspace scripts in the root
 `package.json` or run scripts from the relevant app directory.
