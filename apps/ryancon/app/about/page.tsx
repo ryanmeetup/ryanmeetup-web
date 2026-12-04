@@ -3,8 +3,17 @@ import { Layout } from "@/components/navigation";
 import { Divider, Heading, sitePaddingX, Text } from "@ryanmeetup/ui";
 import { History, KeepInTouch, MasonryGrid, Mission } from "@/components/about";
 import NextImage from "next/image";
+import { buildPageMetadata, DEFAULT_IMAGE } from "@/utils/metadata";
 
 // Utilities
+
+export const metadata = buildPageMetadata({
+  title: "About",
+  description:
+    "Meet the Ryan Meetup, the non-profit behind RyanCon with one goal: gathering as many Ryans as possible.",
+  canonical: "/about",
+  image: DEFAULT_IMAGE,
+});
 
 const AboutPage = () => {
   const hrefStyles =

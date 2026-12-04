@@ -1,6 +1,15 @@
 // Components
 import { Layout } from "@/components/navigation";
 import { Heading, Text } from "@ryanmeetup/ui";
+import { buildPageMetadata, DEFAULT_IMAGE } from "@/utils/metadata";
+
+export const metadata = buildPageMetadata({
+  title: "Register",
+  description:
+    "Join the RyanCon interest list to be first in line when tickets officially go live.",
+  canonical: "/register",
+  image: DEFAULT_IMAGE,
+});
 
 const RegisterPage = () => {
   return (

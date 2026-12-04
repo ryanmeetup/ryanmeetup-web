@@ -12,6 +12,7 @@ import {
 
 // Utilities
 import { contactTopics, DEFAULT_INBOX } from "@/utils/contact";
+import { buildPageMetadata, DEFAULT_IMAGE } from "@/utils/metadata";
 
 type ContactSearchParams = {
   topic?: string | string[];
@@ -27,6 +28,14 @@ type ContactPageProps = {
 
 const firstValue = (value?: string | string[]) =>
   typeof value === "string" ? value : "";
+
+export const metadata = buildPageMetadata({
+  title: "Contact",
+  description:
+    "Contact the RyanCon team about attending, sponsorships, programming, press, volunteering, or logistics.",
+  canonical: "/contact",
+  image: DEFAULT_IMAGE,
+});
 
 const ContactPage = async ({ searchParams }: ContactPageProps) => {
   const resolvedSearchParams = await searchParams;

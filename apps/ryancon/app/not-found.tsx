@@ -3,7 +3,7 @@ import { NotFoundCard } from "@ryanmeetup/ui";
 import { Layout } from "@/components/navigation";
 
 export const metadata: Metadata = {
-  title: "Page not found | RyanCon",
+  title: "Page not found",
   description: "We couldn’t find this page. Find your way back to RyanCon.",
   robots: { index: false, follow: true },
 };

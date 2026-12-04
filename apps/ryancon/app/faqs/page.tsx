@@ -6,6 +6,15 @@ import { FaRegNewspaper as Newsletter } from "react-icons/fa6";
 
 // Utilities
 import { fetchFAQs } from "@/actions/fetchContent";
+import { buildPageMetadata, DEFAULT_IMAGE } from "@/utils/metadata";
+
+export const metadata = buildPageMetadata({
+  title: "FAQ",
+  description:
+    "Everything you need to know about RyanCon, the Ryan Meetup, and how to get involved.",
+  canonical: "/faqs",
+  image: DEFAULT_IMAGE,
+});
 
 const FAQsPage = async () => {
   const faqs = await fetchFAQs();

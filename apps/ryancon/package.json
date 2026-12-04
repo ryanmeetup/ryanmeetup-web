@@ -13,6 +13,7 @@
     "@emailjs/browser": "^5.0.3",
     "@headlessui/react": "^2.2.10",
     "@ryanmeetup/contact": "*",
+    "@ryanmeetup/metadata": "*",
     "@ryanmeetup/sponsors": "*",
     "@ryanmeetup/brand": "*",
     "@ryanmeetup/ui": "*",

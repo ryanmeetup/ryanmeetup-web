@@ -4,6 +4,7 @@ import { Button, Card, Divider, Heading, Text } from "@ryanmeetup/ui";
 
 // Utilities
 import { contactHrefs } from "@/utils/contact";
+import { buildPageMetadata, DEFAULT_IMAGE } from "@/utils/metadata";
 
 const tiers = [
   {
@@ -87,6 +88,14 @@ const sponsorFaqs = [
     a: "Onsite signage, social content, email campaigns, and stage moments.",
   },
 ];
+
+export const metadata = buildPageMetadata({
+  title: "Become a Sponsor",
+  description:
+    "Compare RyanCon sponsorship tiers and benefits, or build a custom partnership.",
+  canonical: "/sponsorship",
+  image: DEFAULT_IMAGE,
+});
 
 const SponsorshipPage = () => {
   return (

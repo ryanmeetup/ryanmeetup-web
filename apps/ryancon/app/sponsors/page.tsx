@@ -13,6 +13,7 @@ import type { Sponsor } from "@/lib/types";
 // Utilities
 import { fetchSponsors } from "@/actions/fetchContent";
 import { contactHrefs } from "@/utils/contact";
+import { buildPageMetadata, DEFAULT_IMAGE } from "@/utils/metadata";
 
 const partnershipPerks: PartnershipPerk[] = [
   {
@@ -32,6 +33,14 @@ const partnershipPerks: PartnershipPerk[] = [
     text: "Stage recognition and sponsor mentions when the program format fits.",
   },
 ];
+
+export const metadata = buildPageMetadata({
+  title: "Sponsors",
+  description:
+    "Meet the sponsors behind RyanCon and see how your brand can help power the event.",
+  canonical: "/sponsors",
+  image: DEFAULT_IMAGE,
+});
 
 const SponsorsPage = async () => {
   const sponsors = (await fetchSponsors()) as Sponsor[];

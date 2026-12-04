@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@ryanmeetup/brand", "@ryanmeetup/ui"],
+  transpilePackages: [
+    "@ryanmeetup/brand",
+    "@ryanmeetup/metadata",
+    "@ryanmeetup/ui",
+  ],
   images: {
     remotePatterns: [
       {
