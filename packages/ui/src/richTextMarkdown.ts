@@ -1,3 +1,7 @@
+import {
+  getMarkdownPreview as shortenMarkdown,
+  type MarkdownPreviewOptions,
+} from "@ryansle/shared-utils/markdown-preview";
 import type { JSONContent } from "@tiptap/core";
 
 const normalizeRichTextValue = (value: unknown) =>
@@ -281,121 +285,9 @@ const tiptapJsonToMarkdown = (json: JSONContent) =>
 const isThematicBreak = (line: string) =>
   /^\s*(?:-{3,}|_{3,}|\*{3,})\s*$/.test(line);
 
-// Drops a trailing unmatched emphasis marker so a cut line never renders a
-// stray `**` or `*`.
-function balanceInlineMarkers(line: string) {
-  let balanced = line;
-
-  for (const marker of ["**", "__"]) {
-    if (balanced.split(marker).length % 2 === 0) {
-      const index = balanced.lastIndexOf(marker);
-      balanced =
-        balanced.slice(0, index) + balanced.slice(index + marker.length);
-    }
-  }
-
-  if ((balanced.replace(/\*\*/g, "").match(/\*/g)?.length ?? 0) % 2 === 1) {
-    const index = balanced.lastIndexOf("*");
-    balanced = balanced.slice(0, index) + balanced.slice(index + 1);
-  }
-
-  return balanced;
-}
-
-function truncateLine(line: string, maxLength: number) {
-  const cut = line.slice(0, maxLength);
-  const wordBoundary = cut.lastIndexOf(" ");
-  const trimmed = (
-    wordBoundary > maxLength / 2 ? cut.slice(0, wordBoundary) : cut
-  ).trimEnd();
-
-  return `${balanceInlineMarkers(trimmed).replace(/[\s,;:.-]+$/, "")}…`;
-}
-
-type MarkdownPreviewOptions = {
-  /** Characters of visible text the preview may spend across its lines. */
-  maxLength?: number;
-  maxLines?: number;
-};
-
-/**
- * Shortens stored Markdown for a card without breaking its structure: whole
- * lines are kept so list markers and dividers still parse, blank lines
- * collapse, and only the final line is cut. Flattening the text and slicing it
- * by characters instead turns a list into one run-on string.
- */
-const getMarkdownPreview = (
-  value: string,
-  { maxLength = 160, maxLines = 3 }: MarkdownPreviewOptions = {},
-) => {
-  // Blank lines collapse to a single paragraph gap, which costs nothing
-  // against the line budget.
-  const lines: { text: string; gapBefore: boolean }[] = [];
-  let sawBlank = false;
-  for (const raw of normalizeRichTextValue(value).split("\n")) {
-    const text = raw.trimEnd();
-    if (text.trim() === "") {
-      sawBlank = true;
-      continue;
-    }
-    const previous = lines[lines.length - 1]?.text ?? "";
-    if (!(isThematicBreak(text) && isThematicBreak(previous))) {
-      lines.push({ text, gapBefore: sawBlank });
-    }
-    sawBlank = false;
-  }
-
-  while (lines.length && isThematicBreak(lines[0].text)) lines.shift();
-  while (lines.length && isThematicBreak(lines[lines.length - 1].text))
-    lines.pop();
-
-  const kept: { text: string; gapBefore: boolean }[] = [];
-  let budget = maxLength;
-  let wasLineCut = false;
-
-  for (const line of lines) {
-    if (kept.length === maxLines) break;
-
-    const length = line.text.trim().length;
-    if (length <= budget) {
-      kept.push(line);
-      budget -= length;
-      continue;
-    }
-
-    // A sliver of a line reads worse than ending on the previous one.
-    if (budget >= 24 || kept.length === 0) {
-      kept.push({
-        ...line,
-        text: truncateLine(line.text, Math.max(budget, 24)),
-      });
-      wasLineCut = true;
-    }
-    break;
-  }
-
-  while (kept.length && isThematicBreak(kept[kept.length - 1].text)) kept.pop();
-
-  const isTruncated = wasLineCut || kept.length < lines.length;
-  const last = kept[kept.length - 1];
-  if (isTruncated && last && !wasLineCut) {
-    last.text = `${balanceInlineMarkers(last.text)}…`;
-  }
-
-  // A divider already separates what is around it, so it needs no gap.
-  const text = kept
-    .map(({ text, gapBefore }, index) =>
-      index > 0 &&
-      gapBefore &&
-      !isThematicBreak(text) &&
-      !isThematicBreak(kept[index - 1].text)
-        ? `\n${text}`
-        : text,
-    )
-    .join("\n");
-
-  return { text, isTruncated };
-};
+/** Shortens stored text for cards. */
+const getMarkdownPreview = (value: string, options?: MarkdownPreviewOptions) =>
+  shortenMarkdown(normalizeRichTextValue(value), options);
 
 export type { MarkdownPreviewOptions };
 export {
