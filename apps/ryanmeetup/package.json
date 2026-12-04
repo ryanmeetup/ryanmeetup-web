@@ -27,7 +27,6 @@
     "contentful": "^11.12.10",
     "mapbox-gl": "^3.34.2",
     "next": "^16.4.6",
-    "patch-package": "^8.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-fast-marquee": "^1.6.5",

@@ -18,15 +18,11 @@
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint:fix": "npm run lint:fix --workspaces --if-present",
-    "postinstall": "node scripts/apply-patches.cjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "engines": {
     "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
-  },
-  "dependencies": {
-    "patch-package": "^8.0.1"
   },
   "overrides": {
     "tmp": "0.2.7",
