@@ -38,6 +38,46 @@ for (const surface of ["dialog", "page"] as const) {
         .click();
     };
 
+    test("posts a list comment with the shortcut and edits it", async ({
+      page,
+    }) => {
+      const toggle = details(page).getByRole("button", { name: /^Comments/ });
+      if ((await toggle.getAttribute("aria-expanded")) === "false")
+        await toggle.click();
+      const editor = (label: string) =>
+        details(page).locator(
+          `[contenteditable="true"][aria-label="${label}"]`,
+        );
+
+      await editor("Comment").click();
+      await page.keyboard.type("- Book the venue");
+      await page.keyboard.press("Enter");
+      await page.keyboard.type("Invite every Ryan");
+      await page.keyboard.press("ControlOrMeta+Enter");
+
+      const comment = details(page)
+        .getByRole("article")
+        .filter({ hasText: "Invite every Ryan" });
+      await expect(comment).toContainText("Book the venue");
+      await expect(editor("Comment")).toHaveText("");
+
+      await comment.getByRole("button", { name: /^Edit comment/ }).click();
+      await expect(editor("Edit comment").getByRole("listitem")).toHaveText([
+        "Book the venue",
+        "Invite every Ryan",
+      ]);
+      await editor("Edit comment").click();
+      await page.keyboard.press("ControlOrMeta+End");
+      await page.keyboard.press("End");
+      await page.keyboard.type(" by Friday");
+      await details(page)
+        .getByRole("button", { name: "Save", exact: true })
+        .click();
+      await expect(
+        details(page).getByRole("article").filter({ hasText: "by Friday" }),
+      ).toBeVisible();
+    });
+
     test("edits, archives, restores, and confirms deletion from the detail view", async ({
       page,
     }) => {

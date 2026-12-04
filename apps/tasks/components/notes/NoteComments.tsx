@@ -7,7 +7,7 @@ import {
   Button,
   FormattedText,
   IconButton,
-  Textarea,
+  RichTextarea,
   toast,
 } from "@ryanmeetup/ui";
 import {
@@ -176,10 +176,9 @@ export function NoteComments({
                       </div>
                       {editing?.id === comment.id ? (
                         <div className="mt-2 space-y-2">
-                          <Textarea
+                          <RichTextarea
                             id={`edit-note-comment-${comment.id}`}
-                            label="Edit comment"
-                            hideLabel
+                            aria-label="Edit comment"
                             name={`edit-note-comment-${comment.id}`}
                             value={editingBody}
                             maxLength={5000}
@@ -263,29 +262,28 @@ export function NoteComments({
               void addComment();
             }}
           >
-            <Textarea
-              id={`note-comment-${noteId}`}
-              label="Comment"
-              hideLabel
-              name={`note-comment-${noteId}`}
-              value={body}
-              maxLength={5000}
-              rows={3}
-              placeholder="Share an update or ask a question…"
-              disabled={saving}
-              onChange={(event) => setBody(event.target.value)}
-              onKeyDown={(event) => {
-                if (
-                  event.key === "Enter" &&
-                  (event.metaKey || event.ctrlKey) &&
-                  body.trim() &&
-                  !saving
-                ) {
-                  event.preventDefault();
-                  void addComment();
-                }
+            <div
+              // Captured so the editor doesn't turn the shortcut into a line break.
+              onKeyDownCapture={(event) => {
+                if (event.key !== "Enter" || !(event.metaKey || event.ctrlKey))
+                  return;
+                event.preventDefault();
+                event.stopPropagation();
+                if (body.trim() && !saving) void addComment();
               }}
-            />
+            >
+              <RichTextarea
+                id={`note-comment-${noteId}`}
+                aria-label="Comment"
+                name={`note-comment-${noteId}`}
+                value={body}
+                maxLength={5000}
+                rows={3}
+                placeholder="Share an update or ask a question…"
+                disabled={saving}
+                onChange={(event) => setBody(event.target.value)}
+              />
+            </div>
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-black/70 dark:text-white/70">
                 Press Ctrl/⌘ + Enter to post
