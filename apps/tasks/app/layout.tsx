@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
+import { RequestQueryParams } from "@ryanmeetup/hooks";
 import { ThemeProvider, ThemeScript } from "@ryanmeetup/ui";
 import { InstanceProvider } from "@/components/global";
 import { TasksFooter } from "@/components/navigation";
@@ -95,7 +96,7 @@ export default async function RootLayout({
       <body className={inter.className}>
         <InstanceProvider settings={instance}>
           <ThemeProvider>
-            {children}
+            <RequestQueryParams>{children}</RequestQueryParams>
             <TasksFooter />
             <ToastHost />
           </ThemeProvider>

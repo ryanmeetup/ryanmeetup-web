@@ -4,7 +4,7 @@ import type {
   TaskAssignee,
   TaskCategory,
 } from "@/lib/tasks/task-types";
-import { toDateKey } from "@ryansle/shared-utils/dates";
+import { addDays } from "@ryansle/shared-utils/dates";
 import { taskPriorities } from "@/lib/tasks/task-filter-values";
 import type { CategoryTagFilter } from "@/lib/tasks/task-filter-values";
 
@@ -42,15 +42,14 @@ export function taskHasAssignee(
 export function taskMatchesDueFilter(
   task: Pick<Task, "due_date">,
   value: string,
-  clock: number,
+  /** The reader's day, as a date key. */
+  today: string,
 ) {
   if (!task.due_date) return false;
-  const today = toDateKey(new Date(clock));
   if (value === "overdue") return task.due_date < today;
   return (
     task.due_date >= today &&
-    task.due_date <=
-      toDateKey(new Date(clock + Number.parseInt(value, 10) * 86_400_000))
+    task.due_date <= addDays(today, Number.parseInt(value, 10))
   );
 }
 
@@ -88,6 +87,7 @@ export function deriveVisibleTasks({
   filters,
   sort,
   tasks,
+  today,
   view,
   visibility,
 }: {
@@ -97,6 +97,7 @@ export function deriveVisibleTasks({
   filters: TaskViewFilters;
   sort: string;
   tasks: Task[];
+  today: string;
   view: "board" | "list";
   visibility: "active" | "archived";
 }) {
@@ -135,10 +136,10 @@ export function deriveVisibleTasks({
         !filters.excludedPriorities.includes(task.priority) &&
         (filters.dueWithin.length === 0 ||
           filters.dueWithin.some((value) =>
-            taskMatchesDueFilter(task, value, clock),
+            taskMatchesDueFilter(task, value, today),
           )) &&
         !filters.excludedDueWithin.some((value) =>
-          taskMatchesDueFilter(task, value, clock),
+          taskMatchesDueFilter(task, value, today),
         ) &&
         (filters.tags.length === 0 ||
           filters.tags.some(({ categoryId, tag }) =>

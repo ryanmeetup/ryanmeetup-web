@@ -2,6 +2,7 @@
 import { Layout } from "@/components/navigation";
 import { Blurb, Divider, Text } from "@ryanmeetup/ui";
 import { FAQ } from "@/components/home";
+import { RequestQueryParams } from "@ryanmeetup/hooks";
 import { ChapterDirectory } from "@/components/chapters";
 
 // Types
@@ -126,10 +127,12 @@ const ChaptersPage = async ({
           </Text>
         </Blurb>
 
-        <ChapterDirectory
-          chapters={activeChapters as RyanChapter[]}
-          upcomingCities={Array.from(upcomingEvents)}
-        />
+        <RequestQueryParams>
+          <ChapterDirectory
+            chapters={activeChapters as RyanChapter[]}
+            upcomingCities={Array.from(upcomingEvents)}
+          />
+        </RequestQueryParams>
       </div>
 
       <Divider margins="lg" />

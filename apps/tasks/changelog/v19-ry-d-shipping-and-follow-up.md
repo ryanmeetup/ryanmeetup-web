@@ -107,3 +107,7 @@ On US evenings, the calendar treated tomorrow as today, which hid that day's rem
 ### Searches survive a refresh
 
 Refreshing a page's data, such as with Refresh usage, no longer clears your search, filters, or page number.
+
+### Filtered links open filtered
+
+Opening a link with a search or filters no longer shows the full list first and then jumps.

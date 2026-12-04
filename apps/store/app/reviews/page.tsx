@@ -6,6 +6,7 @@ import {
   RatingStars,
   Text,
 } from "@ryanmeetup/ui";
+import { RequestQueryParams } from "@ryanmeetup/hooks";
 import type { ReviewSummary } from "@ryanmeetup/reviews";
 import { FiMessageSquare, FiStar } from "react-icons/fi";
 import { ReviewFeed } from "@/components/ReviewFeed";
@@ -140,13 +141,15 @@ export default async function ReviewsPage({
           The first official Ryan review is still out there. Check back soon.
         </Notice>
       ) : (
-        <ReviewFeed
-          initial={page}
-          initialView={{
-            ...view,
-            page: reviewPageNumber(page.offset, view.pageSize),
-          }}
-        />
+        <RequestQueryParams>
+          <ReviewFeed
+            initial={page}
+            initialView={{
+              ...view,
+              page: reviewPageNumber(page.offset, view.pageSize),
+            }}
+          />
+        </RequestQueryParams>
       )}
     </main>
   );

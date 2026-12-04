@@ -3,6 +3,7 @@ import { Layout } from "@/components/navigation";
 import { Breadcrumbs } from "@ryanmeetup/ui";
 import { PageNotFound } from "@/components/global";
 import { ChapterInfo } from "@/components/chapters";
+import { RequestQueryParams } from "@ryanmeetup/hooks";
 import { EventsContainer } from "@/components/events";
 import { FaCity as City } from "react-icons/fa";
 import { MdGroup as Group } from "react-icons/md";
@@ -139,13 +140,15 @@ const ChapterPage = async ({
             <Breadcrumbs className="mb-1 hidden sm:flex" crumbs={breadcrumbs} />
 
             <div className="space-y-4">
-              <EventsContainer
-                events={events as unknown as RyanEvent[]}
-                eventType={convertSlug(resolvedParams.slug)}
-                showUpcomingSection
-                showChapters={false}
-                showSearch={false}
-              />
+              <RequestQueryParams>
+                <EventsContainer
+                  events={events as unknown as RyanEvent[]}
+                  eventType={convertSlug(resolvedParams.slug)}
+                  showUpcomingSection
+                  showChapters={false}
+                  showSearch={false}
+                />
+              </RequestQueryParams>
             </div>
           </div>
         </div>

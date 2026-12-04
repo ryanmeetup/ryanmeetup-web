@@ -1,6 +1,7 @@
 // Components
 import { Layout } from "@/components/navigation";
 import { Blurb, Breadcrumbs, Divider, Text } from "@ryanmeetup/ui";
+import { RequestQueryParams } from "@ryanmeetup/hooks";
 import { EventsListPager } from "@/components/events/EventsListPager";
 import { FaListUl as List } from "react-icons/fa";
 
@@ -59,18 +60,20 @@ const UpcomingPage = async ({
 
       <Divider />
 
-      <EventsListPager
-        events={events as RyanEvent[]}
-        view="upcoming"
-        perPageOptions={[5, 10, 25]}
-        defaultPerPage={10}
-        breadcrumbNode={<Breadcrumbs className="flex" crumbs={breadcrumbs} />}
-        listTitle="Upcoming Events"
-        ctaLabel="RSVP"
-        sortOrder="asc"
-        emptyStateVariant="table"
-        showDisplayModeSwitch
-      />
+      <RequestQueryParams>
+        <EventsListPager
+          events={events as RyanEvent[]}
+          view="upcoming"
+          perPageOptions={[5, 10, 25]}
+          defaultPerPage={10}
+          breadcrumbNode={<Breadcrumbs className="flex" crumbs={breadcrumbs} />}
+          listTitle="Upcoming Events"
+          ctaLabel="RSVP"
+          sortOrder="asc"
+          emptyStateVariant="table"
+          showDisplayModeSwitch
+        />
+      </RequestQueryParams>
     </Layout>
   );
 };

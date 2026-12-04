@@ -8,6 +8,7 @@ import {
   useQueryParamState,
   useSearchFilter,
 } from "@ryanmeetup/hooks";
+import { useToday } from "@ryansle/shared-utils/hooks";
 import type { Task } from "@/lib/tasks/task-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import { WorkspacePageShell } from "@/components/global";
@@ -152,6 +153,7 @@ export function TaskApp({
   );
   const { queryFilters, selectedProject, selectedStatus, statuses } = resolved;
   const { clock } = filters;
+  const today = useToday();
   const visibleTasks = useMemo(
     () =>
       deriveVisibleTasks({
@@ -161,6 +163,7 @@ export function TaskApp({
         filters: queryFilters,
         sort,
         tasks: searchedTasks,
+        today,
         view,
         visibility,
       }),
@@ -171,6 +174,7 @@ export function TaskApp({
       queryFilters,
       searchedTasks,
       sort,
+      today,
       view,
       visibility,
     ],

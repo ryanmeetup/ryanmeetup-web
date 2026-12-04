@@ -40,14 +40,14 @@ describe("task board relation selectors", () => {
   });
 
   it("distinguishes overdue dates from upcoming date windows", () => {
-    const clock = new Date("2026-09-05T12:00:00Z").getTime();
+    const today = "2026-09-05";
     expect(
-      taskMatchesDueFilter({ due_date: "2026-09-04" }, "overdue", clock),
+      taskMatchesDueFilter({ due_date: "2026-09-04" }, "overdue", today),
     ).toBe(true);
     expect(
-      taskMatchesDueFilter({ due_date: "2026-09-05" }, "overdue", clock),
+      taskMatchesDueFilter({ due_date: "2026-09-05" }, "overdue", today),
     ).toBe(false);
-    expect(taskMatchesDueFilter({ due_date: "2026-09-10" }, "14", clock)).toBe(
+    expect(taskMatchesDueFilter({ due_date: "2026-09-10" }, "14", today)).toBe(
       true,
     );
   });

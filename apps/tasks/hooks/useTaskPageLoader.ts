@@ -65,10 +65,14 @@ export function useTaskPageLoader({
     visibility,
   });
   const queryKey = `${taskQuerySignature}|${page}`;
-  // The server-rendered page already matches its initial query. A changed
-  // query must hide those rows on the very first render, before the effect
-  // starts the replacement request.
-  const [settledQueryKey, setSettledQueryKey] = useState(queryKey);
+  // The page arrives with every active task, which covers the board and the
+  // first list page. Any other query, at load or later, must hide those rows
+  // on its very first render, before the effect starts the request.
+  const [settledQueryKey, setSettledQueryKey] = useState(
+    visibility === "active" && (view === "board" || page === 1)
+      ? queryKey
+      : null,
+  );
   const loadedTaskQuery = useRef("");
   const requests = useRef(new LatestRequestTracker());
 

@@ -1,6 +1,7 @@
 // Components
 import { Layout } from "@/components/navigation";
 import { AnchorNav, Blurb, Divider, Text } from "@ryanmeetup/ui";
+import { RequestQueryParams } from "@ryanmeetup/hooks";
 import { EventsContainer } from "@/components/events";
 import {
   FaRegNewspaper as News,
@@ -163,21 +164,23 @@ const EventsPage = async ({
 
       <AnchorNav items={anchors} />
 
-      <EventsContainer
-        events={events as unknown as RyanEvent[]}
-        showUpcomingSection
-        upcomingSectionId="upcoming-events"
-        pastSectionId="past-events"
-        upcomingHeaderAction={
-          <NextLink
-            href="/events/upcoming"
-            className="inline-flex items-center gap-2 rounded-full border border-black/70 bg-black px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:border-black/90 hover:bg-black/90 dark:border-white/60 dark:bg-white dark:text-black dark:hover:border-white/80 dark:hover:bg-white/90"
-          >
-            <List className="h-3 w-3" />
-            See all upcoming
-          </NextLink>
-        }
-      />
+      <RequestQueryParams>
+        <EventsContainer
+          events={events as unknown as RyanEvent[]}
+          showUpcomingSection
+          upcomingSectionId="upcoming-events"
+          pastSectionId="past-events"
+          upcomingHeaderAction={
+            <NextLink
+              href="/events/upcoming"
+              className="inline-flex items-center gap-2 rounded-full border border-black/70 bg-black px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:border-black/90 hover:bg-black/90 dark:border-white/60 dark:bg-white dark:text-black dark:hover:border-white/80 dark:hover:bg-white/90"
+            >
+              <List className="h-3 w-3" />
+              See all upcoming
+            </NextLink>
+          }
+        />
+      </RequestQueryParams>
     </Layout>
   );
 };
