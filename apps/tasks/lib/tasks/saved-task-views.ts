@@ -74,13 +74,17 @@ export function savedViewSettingsEqual(
   );
 }
 
-/** The plain "All tasks" board, which leaves nothing worth saving. */
+/** Basic boards already reachable through Tasks, Projects, or Categories. */
 export function isDefaultTaskView(settings: SavedTaskViewSettings) {
+  const { projects, categories, ...otherFilters } =
+    normalizeSavedViewSettings(settings).filters;
   return (
     settings.view === "board" &&
     settings.sort === "updated" &&
     settings.visibility === "active" &&
-    Object.values(settings.filters).every((values) => values.length === 0)
+    projects.length + categories.length <= 1 &&
+    !projects.includes("none") &&
+    Object.values(otherFilters).every((values) => values.length === 0)
   );
 }
 

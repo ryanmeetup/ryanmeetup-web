@@ -39,6 +39,82 @@ async function chooseView(page: Page, name: string) {
   await page.getByRole("option", { name, exact: true }).click();
 }
 
+test("sidebar destinations only become savable after configuring the view", async ({
+  page,
+  baseURL,
+}, testInfo) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await enterDemo(page, baseURL, "?priority=high");
+  const save = page.getByRole("button", { name: "Save view", exact: true });
+  const sidebar = page.locator("[data-workspace-sidebar]");
+  const layout = page.getByRole("group", { name: "Task layout" });
+  for (const [section, name] of [
+    ["Favorites", "Website Refresh"],
+    ["Projects", "Fall Launch"],
+    ["Categories", "Creative"],
+  ]) {
+    const toggle = sidebar.getByRole("button", { name: section, exact: true });
+    if ((await toggle.getAttribute("aria-expanded")) !== "true")
+      await toggle.click();
+    await sidebar.getByRole("link", { name: new RegExp(`${name}$`) }).click();
+    await expect(save).toBeDisabled();
+    await expect(
+      page.getByRole("button", { name: new RegExp(`^View .*${name}`) }),
+    ).toBeVisible();
+    await layout.getByRole("button", { name: "List", exact: true }).click();
+    await expect(save).toBeEnabled();
+    await layout.getByRole("button", { name: "Board", exact: true }).click();
+    await expect(save).toBeDisabled();
+  }
+
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 900 });
+    const controls = page.getByRole("region", { name: "Saved task views" });
+    await expect(save).toBeDisabled();
+    await expect
+      .poll(() =>
+        controls.evaluate(
+          (element) => element.scrollWidth <= element.clientWidth,
+        ),
+      )
+      .toBe(true);
+    await controls.screenshot({
+      path: testInfo.outputPath(`basic-view-${width}.png`),
+    });
+  }
+
+  // Readable and legacy links follow the same rule as clicks in the sidebar.
+  for (const query of [
+    "project=website-refresh",
+    "categories=Creative",
+    "category=creative",
+  ]) {
+    await page.goto(`/board?${query}`);
+    await expect(save).toBeDisabled();
+  }
+  await page.goto("/board?category=Creative&priority=high");
+  await expect(save).toBeEnabled();
+  await saveView(page, "Creative priorities");
+  // Returning a saved configuration to a basic scope cannot save or copy it.
+  await page.goto("/board?savedView=Creative+priorities&category=Creative");
+  await expect(
+    page.getByRole("button", { name: "Save changes", exact: true }),
+  ).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: "Reset", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Saved view actions" }).click();
+  await expect(
+    page.getByRole("menuitem", { name: "Save as new", exact: true }),
+  ).toBeDisabled();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await expect(page).toHaveURL(/priority=High/);
+  await expect(
+    page.getByRole("button", { name: "Save changes", exact: true }),
+  ).toBeDisabled();
+});
+
 test("only a resolved access preview disables personal saved views", async ({
   page,
 }) => {

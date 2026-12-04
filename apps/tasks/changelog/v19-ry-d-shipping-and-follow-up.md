@@ -81,6 +81,8 @@ On the task board and activity feed, active filters share a label such as “Exc
 
 Saved views now open as a table showing each view's people, projects, and other filters, with included and excluded choices marked. Rename or delete a view without leaving the list. Save changes turns blue when a view has something to save, and Reset takes it back to how you saved it.
 
+Opening a project, favorite, or category from the sidebar no longer enables Save view. Add filters, change the layout, or change the sort order to save a custom configuration.
+
 ### Task lists fit the space available
 
 The task list keeps its card layout on tablets and smaller desktop panels. The full table appears when there is room for all seven columns, with sorting and pagination available in either layout.

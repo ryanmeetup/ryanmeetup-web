@@ -80,6 +80,8 @@ export function SavedTaskViews({
     selected,
     modified,
     hasChanges,
+    canSave,
+    defaultViewName,
     pending,
     available,
     unavailableReason,
@@ -133,11 +135,20 @@ export function SavedTaskViews({
           label="View"
           variant="compact"
           className="h-8 w-full min-w-0 disabled:!opacity-60 sm:w-auto sm:max-w-xs"
-          value={selected?.id ?? (hasChanges ? "__current" : "")}
+          value={
+            selected?.id ?? (hasChanges || defaultViewName ? "__current" : "")
+          }
           options={[
             // Only a state to show, never one to pick.
-            ...(!selected && hasChanges
-              ? [{ value: "__current", label: "Unsaved view" }]
+            ...(!selected && (hasChanges || defaultViewName)
+              ? [
+                  {
+                    value: "__current",
+                    label: hasChanges
+                      ? "Unsaved view"
+                      : (defaultViewName ?? "All tasks"),
+                  },
+                ]
               : []),
             { value: "", label: "All tasks" },
             ...views.map((view) => ({ value: view.id, label: view.name })),
@@ -169,13 +180,15 @@ export function SavedTaskViews({
           )}
           <Tooltip
             content={
-              selected
-                ? hasChanges
-                  ? `Replace “${selected.name}” with your current filters, layout, and sort order.`
-                  : "No changes to save yet."
-                : hasChanges
-                  ? "Save your current filters, layout, and sort order to reuse later."
-                  : "Change a filter, the layout, or the sort order to save a view."
+              !canSave
+                ? "Add filters, change the layout, or change the sort order to save a view."
+                : selected
+                  ? hasChanges
+                    ? `Replace “${selected.name}” with your current filters, layout, and sort order.`
+                    : "No changes to save yet."
+                  : hasChanges
+                    ? "Save your current filters, layout, and sort order to reuse later."
+                    : "Change a filter, the layout, or the sort order to save a view."
             }
             disabled={!available}
             triggerClassName="flex-1 sm:flex-none"
@@ -220,6 +233,7 @@ export function SavedTaskViews({
             <DropdownMenuItems>
               {selected && (
                 <DropdownMenuItem
+                  disabled={!canSave}
                   onClick={() =>
                     open({ kind: "save", settings: controller.snapshot() })
                   }

@@ -37,6 +37,14 @@ export function useSavedTaskViews({
   const busy = useRef(false);
   const [selectedName, setSelectedName] = useQueryParamState("savedView");
   const selected = views.find((view) => view.name === selectedName) ?? null;
+  const canSave = !isDefaultTaskView(current);
+  const defaultViewName = canSave
+    ? null
+    : (data.projects.find((item) => item.id === current.filters.projects[0])
+        ?.name ??
+      data.categories.find((item) => item.id === current.filters.categories[0])
+        ?.name ??
+      null);
   const storageKey = `ryanmeetup.tasks.demo.saved-views.${data.currentProfile.id}`;
 
   useEffect(() => {
@@ -96,6 +104,10 @@ export function useSavedTaskViews({
     setPending(true);
     setError(null);
     try {
+      if (!renameOnly && isDefaultTaskView(settings))
+        throw new Error(
+          "Add filters, change the layout, or change the sort order to save a view.",
+        );
       const parsed = savedTaskViewCreateSchema({ name, settings });
       if (!parsed)
         throw new Error("Enter a view name of 80 characters or fewer.");
@@ -201,10 +213,12 @@ export function useSavedTaskViews({
     modified: Boolean(
       selected && !savedViewSettingsEqual(selected.settings, current),
     ),
-    /** Whether saving would keep anything the selected or default view lacks. */
-    hasChanges: selected
-      ? !savedViewSettingsEqual(selected.settings, current)
-      : !isDefaultTaskView(current),
+    canSave,
+    defaultViewName,
+    /** Basic sidebar destinations never count as a configuration to save. */
+    hasChanges:
+      canSave &&
+      (!selected || !savedViewSettingsEqual(selected.settings, current)),
     snapshot: () => normalizeSavedViewSettings(current),
   };
 }

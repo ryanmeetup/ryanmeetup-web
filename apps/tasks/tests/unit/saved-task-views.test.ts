@@ -68,13 +68,50 @@ describe("saved task views", () => {
     expect(saved.filters.excludedProjects).toEqual([demoData.projects[0].id]);
   });
 
-  it("treats any filter, layout, or sort change as worth saving", () => {
+  it("treats the all-tasks board as basic but allows layout and sort changes", () => {
     expect(isDefaultTaskView(settings())).toBe(true);
     expect(isDefaultTaskView({ ...settings(), view: "list" })).toBe(false);
     expect(isDefaultTaskView({ ...settings(), sort: "due" })).toBe(false);
     const filtered = settings();
     filtered.filters.excludedProjects = [demoData.projects[0].id];
     expect(isDefaultTaskView(filtered)).toBe(false);
+  });
+
+  it.each(["projects", "categories"] as const)(
+    "treats a single %s selection as basic, including repeated values",
+    (key) => {
+      const scoped = settings();
+      scoped.filters[key] = [demoData[key][0].id];
+      expect(isDefaultTaskView(scoped)).toBe(true);
+      scoped.filters[key].push(demoData[key][0].id);
+      expect(isDefaultTaskView(scoped)).toBe(true);
+      expect(isDefaultTaskView({ ...scoped, view: "list" })).toBe(false);
+      expect(isDefaultTaskView({ ...scoped, sort: "priority" })).toBe(false);
+      expect(isDefaultTaskView({ ...scoped, visibility: "archived" })).toBe(
+        false,
+      );
+      scoped.filters[key].push("another-selection");
+      expect(isDefaultTaskView(scoped)).toBe(false);
+    },
+  );
+
+  it("allows combined scopes and every additional filter on a basic project board", () => {
+    const scoped = settings();
+    scoped.filters.projects = [demoData.projects[0].id];
+    for (const key of Object.keys(
+      scoped.filters,
+    ) as (keyof typeof scoped.filters)[]) {
+      if (key === "projects") continue;
+      const filtered = structuredClone(scoped);
+      if (key === "tags" || key === "excludedTags")
+        filtered.filters[key] = [{ categoryId: "creative", tag: "Design" }];
+      else if (key === "priorities" || key === "excludedPriorities")
+        filtered.filters[key] = ["high"];
+      else filtered.filters[key] = ["selection"];
+      expect(isDefaultTaskView(filtered), key).toBe(false);
+    }
+    scoped.filters.projects = ["none"];
+    expect(isDefaultTaskView(scoped)).toBe(false);
   });
 
   it("uses current names after a project rename", () => {
