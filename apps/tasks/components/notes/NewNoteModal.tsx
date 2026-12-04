@@ -4,10 +4,11 @@ import { useId, useState } from "react";
 import { FiPlus } from "react-icons/fi";
 import {
   DropdownSelect,
+  getFieldLabelClasses,
   Input,
   Modal,
   ModalActions,
-  Textarea,
+  RichTextarea,
 } from "@ryanmeetup/ui";
 import type { Category } from "@/lib/resources/resource-types";
 
@@ -85,18 +86,27 @@ export function NewNoteModal({
           autoFocus
           onChange={(event) => setTitle(event.target.value)}
         />
-        <Textarea
-          id="quick-note"
-          label="Details"
-          required
-          name="quick-note"
-          value={body}
-          rows={6}
-          maxLength={10000}
-          placeholder="Add the context, idea, or decision…"
-          disabled={saving}
-          onChange={(event) => setBody(event.target.value)}
-        />
+        <div className="flex flex-col gap-2">
+          <label htmlFor="quick-note" className={getFieldLabelClasses()}>
+            Details{" "}
+            <span className="text-red-500" aria-hidden="true">
+              *
+            </span>
+          </label>
+          <RichTextarea
+            id="quick-note"
+            aria-label="Details"
+            aria-required="true"
+            required
+            name="quick-note"
+            value={body}
+            rows={6}
+            maxLength={10000}
+            placeholder="Add the context, idea, or decision…"
+            disabled={saving}
+            onChange={(event) => setBody(event.target.value)}
+          />
+        </div>
         <DropdownSelect
           variant="field"
           label="Category"

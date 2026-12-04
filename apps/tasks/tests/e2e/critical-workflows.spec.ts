@@ -38,9 +38,16 @@ test("keeps a quick note title separate from its details", async ({
   await page
     .getByPlaceholder("Give this note a clear title")
     .fill("Launch-day follow-up");
-  await page
-    .getByPlaceholder("Add the context, idea, or decision…")
-    .fill("Observe Dry January by giving your drinks to your friend, Ryan.");
+  const details = page.locator(
+    '[contenteditable="true"][aria-label="Details"]',
+  );
+  await details.click();
+  await page.keyboard.type(
+    "- Observe Dry January by giving your drinks to your friend, Ryan.",
+  );
+  await expect(details.getByRole("listitem")).toHaveText(
+    "Observe Dry January by giving your drinks to your friend, Ryan.",
+  );
   await page.getByRole("button", { name: "Save note" }).click();
   await expect(page.getByRole("dialog", { name: "New note" })).toHaveCount(0);
 
