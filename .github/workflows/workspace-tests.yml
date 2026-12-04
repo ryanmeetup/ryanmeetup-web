@@ -30,6 +30,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Allow installing @ryansle/shared-utils
+        run: printenv NPM_RC >> ~/.npmrc
+        working-directory: .
+        env:
+          NPM_RC: ${{ secrets.NPM_RC }}
       - run: npm ci
       - name: Lint every workspace
         run: npm run lint
@@ -51,6 +56,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Allow installing @ryansle/shared-utils
+        run: printenv NPM_RC >> ~/.npmrc
+        working-directory: .
+        env:
+          NPM_RC: ${{ secrets.NPM_RC }}
       - run: npm ci
         working-directory: .
       - run: npx playwright install --with-deps chromium
