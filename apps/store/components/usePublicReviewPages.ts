@@ -39,7 +39,7 @@ type ReadPage<T> = (
 function replaceView(params: ReviewViewParams, view: ReviewView) {
   const url = new URL(window.location.href);
   writeReviewView(url.searchParams, view, params);
-  window.history.replaceState(window.history.state, "", url);
+  window.history.replaceState(null, "", url);
 }
 
 /**

@@ -78,7 +78,7 @@ export function useSavedTaskViews({
         data,
       ).toString();
       clearSearch();
-      window.history.pushState(window.history.state, "", url);
+      window.history.pushState(null, "", url);
       setError(null);
     } catch (failure) {
       setError(errorMessage(failure, "This view could not be opened."));

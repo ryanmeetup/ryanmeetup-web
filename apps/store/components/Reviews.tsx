@@ -68,7 +68,9 @@ export function Reviews({
   // Null outside the App Router, such as when rendered directly in unit tests.
   const searchParams = useSearchParams();
   const linkedToReviews = Object.values(PRODUCT_REVIEW_PARAMS).some(
-    (name) => searchParams?.has(name) ?? false,
+    // A remembered page size is put in the URL on its own and links to nothing.
+    (name) =>
+      name !== PRODUCT_REVIEW_PARAMS.pageSize && searchParams?.has(name),
   );
   const [showAll, setShowAll] = useState(linkedToReviews);
   // Explicit review links and filters keep their existing full, paginated view.

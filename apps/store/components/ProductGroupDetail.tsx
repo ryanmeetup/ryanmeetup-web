@@ -14,6 +14,7 @@ import {
   getListingColors,
 } from "@/lib/product-colors";
 import { getProductGallery } from "@/lib/product-gallery";
+import { PRODUCT_REVIEW_PARAMS } from "@/lib/public-review-view";
 import type { ListingHighlight } from "@/lib/listing-highlights";
 import type { ProductDesign, ReviewsData, StoreImage } from "@/lib/types";
 import type { CustomReviewAccess } from "@/lib/custom-review-access";
@@ -106,6 +107,8 @@ export function ProductGroupDetail({
       document.activeElement?.getAttribute("data-photo-navigation") ?? null;
     setSelectedImage(image ? { design: value, image } : null);
     const query = new URLSearchParams(searchParams.toString());
+    // Each design has its own reviews, so the last one's filters and page do not carry over.
+    for (const name of Object.values(PRODUCT_REVIEW_PARAMS)) query.delete(name);
     const product = designs.find((design) => design.value === value)?.product;
     const color = product
       ? image

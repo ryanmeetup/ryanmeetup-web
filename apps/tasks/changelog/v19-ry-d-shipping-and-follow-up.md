@@ -95,3 +95,7 @@ The upload-day callout has been removed from the RY-D page. The scheduled weekly
 ### The calendar follows your day
 
 On US evenings, the calendar treated tomorrow as today, which hid that day's remaining events from the upcoming list. Today now matches your time zone.
+
+### Searches survive a refresh
+
+Refreshing a page's data, such as with Refresh usage, no longer clears your search, filters, or page number.
