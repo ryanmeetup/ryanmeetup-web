@@ -11,7 +11,7 @@ and its history is in Git. Item numbers stay stable for existing links.
 | 14  | [Store reviews](#14-store-reviews)                                          | Edge-case orders, recovery drills, monitoring and retention.                                        |
 | 15  | [Search and shopping discovery](#15-search-and-shopping-discovery)          | Submit to Search Console; decide on free Shopping listings.                                         |
 | 16  | [Checkout marketing consent](#16-checkout-marketing-consent)                | Decide on Shopify's "email me with news" checkbox.                                                  |
-| 17  | [Black RYDay wind-down](#17-black-ryday-wind-down)                          | After the sale ends November 30, 2026 (ET).                                                         |
+| 17  | [Black RYDay wind-down](#17-black-ryday-wind-down)                          | Remove its discounts in Shopify Admin.                                                              |
 | 18  | [Listing highlight sales](#18-listing-highlight-sales)                      | Confirm a real order is recorded.                                                                   |
 
 ### 4. Shopify and Printful operating setup
@@ -86,13 +86,7 @@ Only if needed:
 
 ### 17. Black RYDay wind-down
 
-After the sale ends at 11:59 p.m. ET on Monday, November 30, 2026:
-
 - [ ] Remove the three Black RYDay automatic discounts in Shopify Admin.
-- [ ] Set `currentPromotion` to `null` in `lib/promotion.ts`.
-- [ ] Decide on the launch bug banner (`<BugReportBanner />` in the root
-      layout), which reappears December 1 promising a discount code for reports:
-      keep, rewrite or retire it. The footer's Report a bug link stays.
 
 ### 18. Listing highlight sales
 

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { RyanMeetupFooter, ToastHost } from "@ryanmeetup/ui";
-import { BugReportBanner } from "@/components/BugReportBanner";
 import { CartDrawer } from "@/components/CartDrawer";
 import { CartProvider } from "@/components/CartProvider";
 import { StoreAnalytics } from "@/components/StoreAnalytics";
@@ -141,7 +140,6 @@ export default async function RootLayout({
             <CurrencyProvider>
               <NavSectionProvider>
                 <PromotionBanner />
-                <BugReportBanner />
                 <Header
                   collections={collections}
                   garments={garments}
