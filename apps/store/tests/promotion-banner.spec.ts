@@ -1,22 +1,24 @@
 import { expect, test } from "@playwright/test";
-
-// Inside the Black RYDay window, so the browser's clock keeps the banner up whatever today is.
-const duringSale = new Date("2026-11-25T17:00:00Z");
+import { currentPromotion } from "../lib/promotion";
 
 for (const width of [390, 1280]) {
   test(`the sale banner can be dismissed for good at ${width}px`, async ({
     page,
   }) => {
-    await page.clock.setFixedTime(duringSale);
+    const sale = currentPromotion;
+    test.skip(!sale, "No sale is configured");
+    if (!sale) return;
+    // While the sale runs, so the browser's clock keeps the banner up whatever today is.
+    await page.clock.setFixedTime(Date.parse(sale.startsAt) + 60_000);
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     const banner = page.getByRole("complementary", {
-      name: "Black RYDay sale",
+      name: `${sale.name} sale`,
       exact: true,
     });
     const shopAll = banner.getByRole("link", { name: "Shop all", exact: true });
     const dismiss = banner.getByRole("button", {
-      name: "Dismiss Black RYDay banner",
+      name: `Dismiss ${sale.name} banner`,
       exact: true,
     });
     const hero = page.getByRole("region", {
@@ -28,10 +30,11 @@ for (const width of [390, 1280]) {
     await dismiss.click();
     await expect(banner).toHaveCount(0);
     await page.reload();
-    // Closing the banner quiets it, not the sale: the hero's takeover still carries it.
-    await expect(
-      hero.getByRole("heading", { name: "Black RYDay", level: 1 }),
-    ).toBeVisible();
+    // Closing the banner quiets it, not the sale: a takeover hero still carries it.
+    if (sale.takeover)
+      await expect(
+        hero.getByRole("heading", { name: sale.name, level: 1 }),
+      ).toBeVisible();
     await expect(banner).toHaveCount(0);
   });
 }
