@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  focusNextField,
+  indentListItem,
+  ListEditing,
+  outdentListItem,
+} from "@ryansle/shared-utils/list-editing";
 import TaskItem from "@tiptap/extension-task-item";
 import TaskList from "@tiptap/extension-task-list";
 import { EditorContent, useEditor } from "@tiptap/react";
@@ -55,34 +61,6 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
 
     useImperativeHandle(forwardedRef, () => hiddenTextarea.current!, []);
 
-    const focusNextField = () => {
-      const textarea = hiddenTextarea.current;
-      const editor = editorReference.current;
-      const form = textarea?.form;
-      if (!textarea || !editor || !form) {
-        editor?.commands.blur();
-        return;
-      }
-      const fields = Array.from(
-        form.querySelectorAll<HTMLElement>(
-          'textarea, input:not([type="hidden"]), select, [contenteditable="true"]',
-        ),
-      ).filter(
-        (field) =>
-          field !== editor.view.dom &&
-          (!(
-            field instanceof HTMLInputElement ||
-            field instanceof HTMLTextAreaElement ||
-            field instanceof HTMLSelectElement
-          ) ||
-            !field.disabled),
-      );
-      const index = fields.indexOf(textarea);
-      const next = fields[index + 1];
-      if (next) next.focus();
-      else editor.commands.blur();
-    };
-
     const editor = useEditor({
       content: markdownToHtml(initialValue.current),
       immediatelyRender: false,
@@ -103,6 +81,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
         }),
         TaskList,
         TaskItem.configure({ nested: true }),
+        ListEditing.configure({ textToHtml: markdownToHtml }),
       ],
       editorProps: {
         attributes: {
@@ -118,7 +97,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
           if (event.key === "Escape" && currentEditor?.isActive("bulletList")) {
             event.preventDefault();
             event.stopPropagation();
-            focusNextField();
+            focusNextField(currentEditor, hiddenTextarea.current);
             return true;
           }
           return false;
@@ -185,7 +164,6 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
     const inTaskList = editor?.isActive("taskList") ?? false;
     const inBulletList = editor?.isActive("bulletList") ?? false;
     const showListToolbar = focused && (inTaskList || inBulletList);
-    const listItemType = inTaskList ? "taskItem" : "listItem";
     const retainSelection = (event: React.PointerEvent | React.MouseEvent) => {
       event.preventDefault();
       event.stopPropagation();
@@ -229,9 +207,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
               label="Outdent list item"
               variant="plain"
               className="hover:bg-white/10 disabled:opacity-40"
-              onClick={() =>
-                editor?.chain().focus().liftListItem(listItemType).run()
-              }
+              onClick={() => editor && outdentListItem(editor)}
             >
               <LuIndentDecrease />
             </IconButton>
@@ -239,9 +215,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
               label="Indent list item"
               variant="plain"
               className="hover:bg-white/10"
-              onClick={() =>
-                editor?.chain().focus().sinkListItem(listItemType).run()
-              }
+              onClick={() => editor && indentListItem(editor)}
             >
               <LuIndentIncrease />
             </IconButton>
@@ -249,7 +223,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
               label="Move to next field"
               variant="plain"
               className="hover:bg-white/10"
-              onClick={focusNextField}
+              onClick={() => focusNextField(editor, hiddenTextarea.current)}
             >
               <FiCornerDownRight />
             </IconButton>
