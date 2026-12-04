@@ -8,6 +8,7 @@ import {
   ConfirmationDialog,
   EmptyState,
   IconButton,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import {
   FiArrowRight,
@@ -42,7 +43,6 @@ import {
   taskStatusChange,
   taskStatusChangesForTasks,
 } from "@/lib/activity/task-activity";
-import { formatShortTimestamp } from "@/lib/date-format";
 import { projectPath } from "@/lib/resources/project-route";
 import { isClosedProjectStatus } from "@/lib/resources/project-status";
 import {
@@ -402,7 +402,7 @@ export function DashboardPageClient({
                               {item.draft.title.trim() || "Untitled task"}
                             </span>
                             <span className="mt-1 block text-xs text-black/70 dark:text-white/70">
-                              Saved {new Date(item.updatedAt).toLocaleString()}
+                              <Timestamp label="Saved" value={item.updatedAt} />
                             </span>
                           </span>
                           <span className="flex items-center gap-2">
@@ -558,9 +558,10 @@ export function DashboardPageClient({
                               </span>
                               <span className="mt-2 block text-xs text-black/70 dark:text-white/70">
                                 {profileDisplayName(actor)} ·{" "}
-                                {formatShortTimestamp(
-                                  new Date(item.created_at),
-                                )}
+                                <Timestamp
+                                  format="short"
+                                  value={item.created_at}
+                                />
                               </span>
                             </Link>
                           </li>

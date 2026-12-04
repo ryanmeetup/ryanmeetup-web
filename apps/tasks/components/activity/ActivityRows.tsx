@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EmptyState, MetaLabel } from "@ryanmeetup/ui";
+import { EmptyState, MetaLabel, Timestamp } from "@ryanmeetup/ui";
 import { FiActivity, FiFolder } from "react-icons/fi";
 import { CategoryLabel } from "@/components/categories";
 import { TaskKeyBadge } from "@/components/tasks";
@@ -8,7 +8,6 @@ import type {
   ActivityPresentationRow,
   ActivityDescription,
 } from "@/lib/activity/activity-presentation";
-import { formatTimestamp } from "@/lib/date-format";
 import { taskPath } from "@/lib/tasks/task-key";
 import type { AccessPreview } from "@/lib/workspace/workspace-types";
 import { ActivityActorAvatar } from "./ActivityActorAvatar";
@@ -124,12 +123,10 @@ export function ActivityRows({
                     <ActivityActorAvatar profile={actor} />
                     <span className="truncate">{row.actorName}</span>
                   </span>
-                  <time
-                    dateTime={item.created_at}
+                  <Timestamp
+                    value={item.created_at}
                     className="shrink-0 text-right text-xs text-black/70 dark:text-white/70"
-                  >
-                    {formatTimestamp(item.created_at)}
-                  </time>
+                  />
                 </div>
                 <div className="text-sm">
                   {activityDescription(row.description)}
@@ -237,9 +234,7 @@ export function ActivityRows({
                         className="absolute inset-0 z-10 group-focus-within:ring-2 group-focus-within:ring-black/30 group-focus-within:ring-inset focus-visible:outline-none dark:group-focus-within:ring-white/40"
                       />
                     )}
-                    <time dateTime={item.created_at}>
-                      {formatTimestamp(item.created_at)}
-                    </time>
+                    <Timestamp value={item.created_at} />
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap">
                     <span className="flex items-center gap-2 font-semibold">

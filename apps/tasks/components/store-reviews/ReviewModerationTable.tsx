@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   MetaLabel,
   RatingStars,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import { ReviewVerificationBadge } from "@ryanmeetup/reviews/ui";
 import {
@@ -25,7 +26,6 @@ import type {
   SortChoice,
   TableSort,
 } from "@/components/global";
-import { formatTimestamp } from "@/lib/date-format";
 import {
   moderationActionLabel,
   moderationDisplayRevision,
@@ -139,10 +139,7 @@ function ReviewCell({ review }: { review: ModerationReview }) {
           <p className="font-semibold">
             Reply from Ryan Meetup{" "}
             <span className="font-normal text-black/70 dark:text-white/70">
-              ·{" "}
-              <time dateTime={review.reply.updatedAt}>
-                {formatTimestamp(review.reply.updatedAt)}
-              </time>
+              · <Timestamp value={review.reply.updatedAt} />
             </span>
           </p>
           <p className="wrap-anywhere whitespace-pre-wrap text-black/70 dark:text-white/70">
@@ -300,9 +297,7 @@ function ReviewRow({
           {photoRevision.displayName}
         </p>
         <p className="text-xs text-black/70 @min-[54rem]:whitespace-nowrap dark:text-white/70">
-          <time dateTime={photoRevision.submittedAt}>
-            {formatTimestamp(photoRevision.submittedAt)}
-          </time>
+          <Timestamp value={photoRevision.submittedAt} />
         </p>
       </ResponsiveTableCell>
       <ResponsiveTableCell>

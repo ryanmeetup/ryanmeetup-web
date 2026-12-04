@@ -4,7 +4,8 @@
  * Every screen that shows a moment in time was building its own
  * `Intl.DateTimeFormat`, which is both expensive to construct and easy to let
  * drift. These formats are the whole vocabulary; reach for one of them
- * rather than spelling out options at a call site.
+ * rather than spelling out options at a call site. To render a moment, use
+ * `Timestamp` from `@ryanmeetup/ui`; these are for where a string is required.
  *
  * Calendar, digest, and Google Calendar code deliberately keeps its own
  * formatters. Those derive timezone-specific sort keys and schedule
@@ -28,9 +29,6 @@ const formatter = (options: Intl.DateTimeFormatOptions) => {
   const instance = new Intl.DateTimeFormat("en-US", options);
   return (value: Timestamp) => instance.format(new Date(value));
 };
-
-/** A timestamp with the clock time dropped: `Aug 27, 2026`. */
-export const formatTimestampDate = formatter({ dateStyle: "medium" });
 
 /** The month a group of rows belongs to: `August 2026`. */
 export const formatMonth = formatter({ month: "long", year: "numeric" });

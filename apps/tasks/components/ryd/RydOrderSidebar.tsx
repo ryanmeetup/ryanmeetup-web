@@ -7,6 +7,7 @@ import {
   IconButton,
   Textarea,
   Tooltip,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import type { IconType } from "react-icons";
 import {
@@ -207,7 +208,7 @@ export function RydOrderSidebar({
           )}
           {order.lastEmailedAt && (
             <Detail icon={FiSend} label="Last emailed">
-              Emailed {new Date(order.lastEmailedAt).toLocaleString()}
+              <Timestamp label="Emailed" value={order.lastEmailedAt} />
             </Detail>
           )}
         </dl>

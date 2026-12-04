@@ -18,6 +18,7 @@ import {
   MetaLabel,
   SkeletonBar,
   toast,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import {
   FiActivity,
@@ -50,7 +51,6 @@ import {
 } from "@/lib/tasks/task-mutations";
 import { taskEditPath, taskKey, taskPath } from "@/lib/tasks/task-key";
 import { errorMessage } from "@/lib/presentation";
-import { formatTimestampDate } from "@/lib/date-format";
 import { taskDraftFromTask } from "@/lib/tasks/task-draft-factory";
 import { taskDraftValidationMessage } from "@/lib/tasks/task-draft-validation";
 import type { Status, Task } from "@/lib/tasks/task-types";
@@ -474,7 +474,7 @@ export function TaskPageClient({
                     <FiCalendar aria-hidden /> Created
                   </dt>
                   <dd className="mt-1 font-semibold">
-                    {formatTimestampDate(task.created_at)}
+                    <Timestamp format="date" value={task.created_at} />
                   </dd>
                 </div>
                 <div>

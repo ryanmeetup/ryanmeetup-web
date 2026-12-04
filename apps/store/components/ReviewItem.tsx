@@ -124,10 +124,3 @@ export function variantRows(
     value: <OptionValue {...option} />,
   }));
 }
-
-export const reviewItemDate = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: "UTC",
-});

@@ -9,6 +9,7 @@ import {
   Heading,
   surfaceTriggerClassNames,
   Text,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import type {
   ReviewSuggestion,
@@ -18,7 +19,6 @@ import {
   ReviewItemDetails,
   ReviewItemThumbnail,
   ReviewItemTitle,
-  reviewItemDate,
   variantRows,
   type ReviewItemRow,
 } from "./ReviewItem";
@@ -79,7 +79,9 @@ function suggestionRows(item: ReviewSuggestion): ReviewItemRow[] {
       ? [
           {
             label: "Shipped",
-            value: reviewItemDate.format(new Date(item.shippedAt)),
+            value: (
+              <Timestamp format="date" timeZone="UTC" value={item.shippedAt} />
+            ),
           },
         ]
       : []),

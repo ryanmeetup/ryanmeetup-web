@@ -13,13 +13,12 @@ import {
   FiTrash2,
   FiXCircle,
 } from "react-icons/fi";
-import { Kicker, Modal, RatingStars, Text } from "@ryanmeetup/ui";
+import { Kicker, Modal, RatingStars, Text, Timestamp } from "@ryanmeetup/ui";
 import {
   ReviewAuthor,
   ReviewContent,
   ReviewVerificationBadge,
 } from "@ryanmeetup/reviews/ui";
-import { formatTimestamp } from "@/lib/date-format";
 import {
   moderationActionLabel,
   moderationReasonIsPublic,
@@ -69,14 +68,7 @@ export function ModerationVersion({
       )}
       <ReviewAuthor
         name={revision.displayName}
-        detail={
-          <>
-            Submitted{" "}
-            <time dateTime={revision.submittedAt}>
-              {formatTimestamp(revision.submittedAt)}
-            </time>
-          </>
-        }
+        detail={<Timestamp label="Submitted" value={revision.submittedAt} />}
       />
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -250,9 +242,7 @@ export function ReviewHistoryDialog({
                     : staffNames[event.actor ?? ""] || "Staff member"}
                 </Text>
                 <Text className="text-xs">
-                  <time dateTime={event.createdAt}>
-                    {formatTimestamp(event.createdAt)}
-                  </time>
+                  <Timestamp value={event.createdAt} />
                 </Text>
                 {event.note && (
                   <Text className="text-sm wrap-anywhere whitespace-pre-wrap">

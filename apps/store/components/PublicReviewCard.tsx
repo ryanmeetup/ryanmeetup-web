@@ -8,13 +8,14 @@ import {
   RatingStars,
   Text,
   getIconButtonClasses,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import {
   ReviewAuthor,
   ReviewContent,
   ReviewVerificationBadge,
 } from "@ryanmeetup/reviews/ui";
-import { FiArrowUpRight, FiCalendar, FiHelpCircle } from "react-icons/fi";
+import { FiArrowUpRight, FiHelpCircle } from "react-icons/fi";
 import type { Review } from "@/lib/types";
 import { reviewAnchorId } from "@/lib/review-links";
 import type { ReviewFeedItem } from "@/lib/review-feed";
@@ -47,18 +48,13 @@ export function PublicReviewCard({
               <ReviewVerificationBadge kind={review.verification} />
             )}
           </div>
-          <time
-            className="inline-flex items-center gap-1.5 text-xs whitespace-nowrap text-black/70 dark:text-white/70"
-            dateTime={review.createdAt}
-          >
-            <FiCalendar className="size-3.5 shrink-0" aria-hidden />
-            {new Date(review.createdAt).toLocaleDateString("en-US", {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
-              timeZone: "UTC",
-            })}
-          </time>
+          <Timestamp
+            icon
+            format="date"
+            timeZone="UTC"
+            value={review.createdAt}
+            className="text-xs whitespace-nowrap text-black/70 dark:text-white/70"
+          />
         </div>
         <ReviewContent
           title={review.title}

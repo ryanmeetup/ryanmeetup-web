@@ -230,6 +230,11 @@ new styling conventions.
   table labels. Pass `as` for the right element. A label inside a control,
   such as a filter button's stacked label, is part of the control and stays
   sentence case.
+- Show when something happened with `Timestamp` rather than a hand-written
+  `<time>` or `toLocaleString()`. Pass `label` for words such as "Updated" and
+  `icon` in a metadata row. Use the formatters directly only where a string is
+  required, such as a `title`, a toast, or search text. Due dates and event
+  dates keep their own components.
 - The type scale runs through Tailwind's steps plus the brand `text-2xs`
   (10px) for dense chips, badges, table labels, and calendar cells. Do not
   use arbitrary `text-[…px]` or `text-[…rem]` sizes for UI text, and never go

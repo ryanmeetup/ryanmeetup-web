@@ -13,6 +13,7 @@ import {
   MetaLabel,
   Modal,
   toast,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import { FiLoader } from "react-icons/fi";
 import { mutate } from "@/lib/mutation-client";
@@ -22,7 +23,6 @@ import type {
 } from "@/lib/usage/resend-usage-types";
 import { EmailStatusBadge } from "./EmailStatusBadge";
 import { errorMessage } from "@/lib/presentation";
-import { formatTimestamp } from "@/lib/date-format";
 
 const isolateEmailHtml = (html: string) => {
   const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: cid:; font-src data:">`;
@@ -203,9 +203,7 @@ export function EmailDetailModal({
                     : "Sent"}
               </MetaLabel>
               <dd className="mt-1">
-                <time dateTime={detail.scheduledAt ?? detail.createdAt}>
-                  {formatTimestamp(detail.scheduledAt ?? detail.createdAt)}
-                </time>
+                <Timestamp value={detail.scheduledAt ?? detail.createdAt} />
               </dd>
             </div>
             <div>

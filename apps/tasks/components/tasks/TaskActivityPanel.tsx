@@ -1,5 +1,4 @@
-import { Button, DisclosureCard, SkeletonBar } from "@ryanmeetup/ui";
-import { FiClock } from "react-icons/fi";
+import { Button, DisclosureCard, SkeletonBar, Timestamp } from "@ryanmeetup/ui";
 import {
   ActivityActorAvatar,
   ActivityChangeList,
@@ -14,7 +13,6 @@ import {
 import { TASK_MOVE_ACTION } from "@/lib/activity/activity-events";
 import { taskStatusChange } from "@/lib/activity/task-activity";
 import type { TaskActivity } from "@/lib/activity/activity-types";
-import { formatTimestamp } from "@/lib/date-format";
 
 /** Mirrors an entry's rail, avatar, action line and timestamp. */
 function TaskActivitySkeletons() {
@@ -131,14 +129,8 @@ export function TaskActivityPanel({
                   </div>
                 )}
                 <ActivityChangeList changes={changes} className="mt-1" />
-                <p className="mt-1 flex items-center gap-2 text-xs text-black/70 dark:text-white/70">
-                  <FiClock
-                    aria-hidden
-                    className="h-3.5 w-3.5 shrink-0 text-black/50 dark:text-white/50"
-                  />
-                  <time dateTime={item.created_at}>
-                    {formatTimestamp(item.created_at)}
-                  </time>
+                <p className="mt-1 text-xs text-black/70 dark:text-white/70">
+                  <Timestamp icon value={item.created_at} />
                 </p>
               </div>
             </div>

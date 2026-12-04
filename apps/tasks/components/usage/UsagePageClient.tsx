@@ -10,6 +10,7 @@ import {
   Pill,
   Text,
   toast,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import {
   FiActivity,
@@ -27,7 +28,6 @@ import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import { DigestRunLedger } from "./DigestRunLedger";
 import { DigestSettingsCard } from "./DigestSettingsCard";
 import { RecentEmailTable } from "./RecentEmailTable";
-import { formatTimestamp } from "@/lib/date-format";
 
 function QuotaCard({
   label,
@@ -230,8 +230,8 @@ export function UsagePageClient({
 
         <RecentEmailTable emails={usage.recentEmails} triggers={triggers} />
         <p className="text-xs text-black/70 dark:text-white/70">
-          Last checked {formatTimestamp(usage.checkedAt)}. Resend counts every
-          To, CC, and BCC recipient toward email quota.
+          <Timestamp label="Last checked" value={usage.checkedAt} />. Resend
+          counts every To, CC, and BCC recipient toward email quota.
         </p>
       </section>
     </AdminPageShell>

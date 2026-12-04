@@ -16,6 +16,7 @@ import {
   surfaceTriggerClassNames,
   Text,
   Tooltip,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import {
   ReviewAuthor,
@@ -47,7 +48,6 @@ import {
   ReviewItemDetails,
   ReviewItemThumbnail,
   ReviewItemTitle,
-  reviewItemDate,
   variantRows,
 } from "./ReviewItem";
 import {
@@ -422,8 +422,12 @@ export function MyReviews({
                                 ),
                                 {
                                   label: "Reviewed",
-                                  value: reviewItemDate.format(
-                                    new Date(review.createdAt),
+                                  value: (
+                                    <Timestamp
+                                      format="date"
+                                      timeZone="UTC"
+                                      value={review.createdAt}
+                                    />
                                   ),
                                 },
                               ]}

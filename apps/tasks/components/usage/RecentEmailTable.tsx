@@ -11,6 +11,7 @@ import {
   MetaLabel,
   Pagination,
   PendingResults,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import { FiLoader, FiMail, FiSearch } from "react-icons/fi";
 import type { ResendEmailSummary } from "@/lib/usage/resend-usage-types";
@@ -34,20 +35,17 @@ const emailSearchText = (email: ResendEmailSummary) =>
 const emailTiming = (email: ResendEmailSummary) => {
   if (email.lastEvent === "scheduled" && email.scheduledAt) {
     return {
-      dateTime: email.scheduledAt,
-      label: `Scheduled ${formatTimestamp(email.scheduledAt)}`,
+      value: email.scheduledAt,
+      label: "Scheduled",
     };
   }
   if (email.lastEvent === "canceled" && email.scheduledAt) {
     return {
-      dateTime: email.scheduledAt,
-      label: `Canceled before ${formatTimestamp(email.scheduledAt)}`,
+      value: email.scheduledAt,
+      label: "Canceled before",
     };
   }
-  return {
-    dateTime: email.createdAt,
-    label: formatTimestamp(email.createdAt),
-  };
+  return { value: email.createdAt };
 };
 
 export const emailDetailPath = (id: string) =>
@@ -148,9 +146,7 @@ export function RecentEmailTable({
                   </span>
                 </div>
                 <div className="flex flex-wrap justify-between gap-2 text-xs text-black/70 dark:text-white/70">
-                  <time dateTime={emailTiming(email).dateTime}>
-                    {emailTiming(email).label}
-                  </time>
+                  <Timestamp {...emailTiming(email)} />
                   <span className="text-right break-all">
                     {email.recipients.join(", ") || "Recipient unavailable"}
                   </span>
@@ -223,9 +219,7 @@ export function RecentEmailTable({
                       </span>
                     </td>
                     <td className="px-4 py-3 text-black/70 dark:text-white/70">
-                      <time dateTime={emailTiming(email).dateTime}>
-                        {emailTiming(email).label}
-                      </time>
+                      <Timestamp {...emailTiming(email)} />
                     </td>
                   </tr>
                 ))}

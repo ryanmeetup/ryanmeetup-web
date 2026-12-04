@@ -1,10 +1,16 @@
 import { Fragment } from "react";
-import { AnimatedCollapse, Avatar, EmptyState, Tooltip } from "@ryanmeetup/ui";
+import {
+  AnimatedCollapse,
+  Avatar,
+  EmptyState,
+  Tooltip,
+  Timestamp,
+} from "@ryanmeetup/ui";
 import { FiArchive, FiCheckSquare, FiChevronDown } from "react-icons/fi";
 import type { Category, Project } from "@/lib/resources/resource-types";
 import type { Profile } from "@/lib/workspace/workspace-types";
 import type { Status, Task } from "@/lib/tasks/task-types";
-import { formatMonth, formatTimestampDate } from "@/lib/date-format";
+import { formatMonth } from "@/lib/date-format";
 import { profileDisplayName } from "@/lib/presentation";
 import { TaskCategoryBadge } from "./TaskCategoryBadge";
 import { TaskDueDate } from "./TaskDueDate";
@@ -207,7 +213,7 @@ export function TaskListCards({
         <Assignees people={people} compact />
         {archived ? (
           task.completed_at && (
-            <span>Closed {formatTimestampDate(task.completed_at)}</span>
+            <Timestamp label="Closed" format="date" value={task.completed_at} />
           )
         ) : task.due_date ? (
           <TaskDueDate
@@ -370,7 +376,11 @@ export function TaskListRows({
       <td className="px-3 py-4">
         {archived ? (
           <span className="text-sm whitespace-nowrap text-black/80 dark:text-white/80">
-            {task.completed_at ? formatTimestampDate(task.completed_at) : "—"}
+            {task.completed_at ? (
+              <Timestamp format="date" value={task.completed_at} />
+            ) : (
+              "—"
+            )}
           </span>
         ) : (
           <TaskDueDate

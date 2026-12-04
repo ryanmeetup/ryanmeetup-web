@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import {
   Button,
@@ -9,6 +9,7 @@ import {
   Kicker,
   MetaLabel,
   toast,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import { FiCalendar, FiClock, FiInfo, FiLayers, FiSend } from "react-icons/fi";
 import type { IconType } from "react-icons";
@@ -35,7 +36,7 @@ function Detail({
   icon: IconType;
   label: string;
   className?: string;
-  children: string;
+  children: ReactNode;
 }) {
   return (
     <div
@@ -141,7 +142,7 @@ export function DigestSettingsCard({
 
           <dl className="mt-6 grid gap-3 md:grid-cols-2 2xl:grid-cols-[1fr_1fr_1.35fr]">
             <Detail icon={FiCalendar} label="Next send">
-              {next ? formatTimestamp(next) : "Not scheduled"}
+              {next ? <Timestamp value={next} /> : "Not scheduled"}
             </Detail>
             <Detail icon={FiClock} label="Review window">
               {`${settings.reviewMinutes} minutes before delivery`}

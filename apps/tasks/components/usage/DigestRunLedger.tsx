@@ -1,8 +1,7 @@
 "use client";
 
 import { FiClock } from "react-icons/fi";
-import { Card, EmptyState, MetaLabel } from "@ryanmeetup/ui";
-import { formatTimestamp } from "@/lib/date-format";
+import { Card, EmptyState, MetaLabel, Timestamp } from "@ryanmeetup/ui";
 import {
   DIGEST_OUTCOME_LABEL,
   type DigestRun,
@@ -67,12 +66,10 @@ export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
               {runs.map((run) => (
                 <article key={run.id} className="space-y-2 p-4">
                   <div className="flex items-start justify-between gap-3">
-                    <time
-                      dateTime={run.ranAt}
+                    <Timestamp
+                      value={run.ranAt}
                       className="text-sm font-semibold"
-                    >
-                      {formatTimestamp(run.ranAt)}
-                    </time>
+                    />
                     <OutcomeBadge outcome={run.outcome} />
                   </div>
                   <p className="text-xs text-black/70 dark:text-white/70">
@@ -106,9 +103,7 @@ export function DigestRunLedger({ runs }: { runs: DigestRun[] }) {
                       className="transition hover:bg-black/[0.025] dark:hover:bg-white/[0.025]"
                     >
                       <td className="px-4 py-3 font-semibold whitespace-nowrap">
-                        <time dateTime={run.ranAt}>
-                          {formatTimestamp(run.ranAt)}
-                        </time>
+                        <Timestamp value={run.ranAt} />
                       </td>
                       <td className="px-4 py-3">
                         <OutcomeBadge outcome={run.outcome} />
