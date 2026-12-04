@@ -91,3 +91,7 @@ Select all sits at the top-left of each RY-D table, or above stacked rows and su
 ### A quieter upload reminder
 
 The upload-day callout has been removed from the RY-D page. The scheduled weekly upload email remains available.
+
+### The calendar follows your day
+
+On US evenings, the calendar treated tomorrow as today, which hid that day's remaining events from the upcoming list. Today now matches your time zone.

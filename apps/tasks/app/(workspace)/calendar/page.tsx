@@ -23,6 +23,7 @@ import {
 } from "@/lib/server/google-calendar";
 import type { GoogleCalendarEvent } from "@/lib/calendar/google-calendar-types";
 import type { AccessPreview } from "@/lib/workspace/workspace-types";
+import { viewerToday } from "@/lib/server/viewer-today";
 import { pageTitle } from "@/lib/server/instance-settings";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,7 +35,7 @@ export default async function CalendarPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const initialMonth = new Date().toISOString().slice(0, 7);
+  const initialMonth = (await viewerToday()).slice(0, 7);
   const query = await searchParams;
   const googleStatus =
     typeof query.google === "string" ? query.google : undefined;

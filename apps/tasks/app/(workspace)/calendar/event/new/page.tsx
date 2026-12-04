@@ -15,6 +15,7 @@ import {
   isWorkspaceDemo,
   loadWorkspacePage,
 } from "@/lib/server/workspace-page-loader";
+import { viewerToday } from "@/lib/server/viewer-today";
 import { pageTitle } from "@/lib/server/instance-settings";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,7 +45,7 @@ export default async function NewCalendarEventPage({
   const date =
     typeof query.date === "string" && isoDate.test(query.date)
       ? query.date
-      : new Date().toISOString().slice(0, 10);
+      : await viewerToday();
 
   if (await isWorkspaceDemo()) {
     return (

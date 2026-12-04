@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useToday } from "@ryansle/shared-utils/hooks";
 import { Avatar, Button, ManagementSurface, Modal, Pill } from "@ryanmeetup/ui";
 import {
   FiClock,
@@ -273,7 +274,7 @@ export function CalendarPageClient({
     googleCanManage || (googleCanView && googleConnection.connected);
   const googleSyncing = googleLoading && source.includes("google");
   const { days, monthNumber } = monthBounds(month);
-  const currentDate = new Date().toISOString().slice(0, 10);
+  const currentDate = useToday();
   const today = currentDate.slice(0, 7) === month ? currentDate : "";
   const allItems = useMemo(() => {
     // The grid is the widest thing drawn from these items, so it also bounds
