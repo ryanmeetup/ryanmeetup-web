@@ -13,7 +13,7 @@
     "react": "^19.3.1"
   },
   "dependencies": {
-    "@ryansle/shared-utils": "^0.6.0"
+    "@ryansle/shared-utils": "^0.6.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

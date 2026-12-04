@@ -51,6 +51,10 @@ Existing-task editors offer Save changes, Discard changes, or Keep editing when 
 
 Editing a description or note no longer adds extra blank lines each time you reopen it.
 
+### Return to an empty bullet
+
+Clicking back into a description, note, or comment that ends in an empty bullet puts your cursor in that bullet instead of on the line below.
+
 ### Format new notes and comments
 
 The New note dialog, note comments, and task comments now support lists, headings, and links while you type, just like editing an existing note.

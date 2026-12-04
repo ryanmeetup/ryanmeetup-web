@@ -22,7 +22,7 @@
     "@ryanmeetup/reviews": "*",
     "@ryanmeetup/ui": "*",
     "@ryanmeetup/utils": "*",
-    "@ryansle/shared-utils": "^0.6.0",
+    "@ryansle/shared-utils": "^0.6.1",
     "@supabase/supabase-js": "^2.119.1",
     "@vercel/analytics": "^2.0.1",
     "heic-decode": "^2.1.0",
