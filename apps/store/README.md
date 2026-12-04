@@ -23,7 +23,7 @@ Playwright starts its own dev server on `localhost:3102` (override with `PLAYWRI
 
 `npm run quote:shipping` (from `apps/store`) is a live check, not a test: it quotes shipping for each category's heaviest variant against the real Shopify store and fails if any enabled zone has no rate. See [shipping setup](docs/how-to/shipping-setup.md#live-quote-check).
 
-`npm run audit:purchase-options` is another read-only live check: it compares every active Shopify variant with what the product pages let a shopper pick, and fails on any product missing from the Headless channel or any variant no dropdown reaches.
+`npm run audit:purchase-options` is another read-only live check: it compares every active Shopify variant with what the product pages let a shopper pick, and fails on any product missing from the Headless channel or any variant no dropdown reaches. It also needs `SHOPIFY_ADMIN_CLIENT_ID` and `SHOPIFY_ADMIN_CLIENT_SECRET` in `.env.local`.
 
 ## Store support
 
@@ -121,14 +121,15 @@ tile at a time; add a photo to `WALL` in `components/HomeHero.tsx`, in the tile 
 shape suits it (the tall second tile takes portraits). The wall pauses while a mouse points
 at it or focus is inside it (a tap never pauses it), and stays on each tile's first photo under reduced motion.
 “Shop all merch” opens Shop All, and “Browse collections” jumps to the collection
-tiles. One red marquee band runs under it: during a sale, just the sale's name, its
-best discount, and its last day; otherwise the name on a loop.
+tiles. On phones, a red marquee band under the hero stands in for the support card and
+shipping strip: how orders help, the shop rating, production time, and where the store
+ships. A regular sale's name, best discount, and last day lead it while the sale runs.
 
 A sale with `takeover: true` in [lib/promotion.ts](lib/promotion.ts) replaces that
 hero while it runs: its name set huge (with any `accent`, like the “RY” in Black
 RYDay, in name-tag red), each tier as a price tag, a countdown to `endsAt`, and
-“Shop the sale”, beside three cycling photo tiles on wider screens. The marquee goes
-back to the name on a loop, since the takeover already says everything. It appears
+“Shop the sale”, beside three cycling photo tiles on wider screens. The phone marquee
+leaves the sale out, since the takeover already says everything. The takeover appears
 and leaves on the sale's own start and end times; smaller sales leave `takeover` off
 and keep the regular hero. Below the hero:
 
@@ -141,8 +142,7 @@ and keep the regular hero. Below the hero:
    first, leaving out any the Best Sellers row already shows. It is hidden when
    nothing is left, and **See all new** opens Shop All sorted by Newest.
 3. The support card follows the product shelves: merch is how the meetup is funded.
-   Phones show its headline and **Where your money goes** link; its fuller
-   explanation remains on larger screens and the About page.
+   Phones leave it out; the marquee band says it in one phrase.
 4. The spotlight shows the first listing in the `spotlight` collection, or the
    newest in-stock listing when no spotlight has been curated.
 5. A shipping strip between the spotlight and the collection tiles says what happens after checkout: made to order,
@@ -150,9 +150,11 @@ and keep the regular hero. Below the hero:
    section (and a holiday note while that section mentions holidays), the
    number of countries and regions checkout offers, and tracking by email when
    the policy has a **Tracking** section. Missing facts are left out, never
-   guessed; it always links to the full shipping policy.
+   guessed; it always links to the full shipping policy. Phones leave the strip out.
 6. Collection tiles lead to every published theme collection. Each uses the
    collection image or its leading listing's photo.
+7. **Recent reviews** closes the page with the latest customer reviews and a link to
+   all of them. It is hidden when there are none.
 
 The support card and the shipping strip are the page's two info blocks; each sits
 between product sections, never stacked together, so the page alternates shopping
@@ -196,8 +198,8 @@ Collections are ordered by their best-selling product everywhere they are listed
 the Collections dropdown, the home page tiles, and the Shop All sections.
 
 Shop All retains its theme collection sections, with up to four **Popular
-Picks** above them in the default order. Those picks are removed from the sections
-below. **More Ryan Goods** holds products in no theme collection. Type and size
+Picks** above them in the default order. Each pick still appears in its own section
+too. **More Ryan Goods** holds products in no theme collection. Type and size
 filters also update the popular picks. Other sort choices apply within sections.
 
 The **Apparel** and **Accessories** dropdowns list their page's garment groupings
@@ -260,7 +262,7 @@ The listing's URL is the listing name in lowercase with hyphens:
 `listing:I Heart RY Hoodie` becomes `/products/i-heart-ry-hoodie`. Members may
 vary the tag's capitalization or spacing and still share one listing; the first
 member's spelling becomes the title. Members are ordered alphabetically by label,
-and the first one is selected when the page opens. The listing card and page
+after any default set in [lib/product-groups.ts](lib/product-groups.ts), and the first one is selected when the page opens. The listing card and page
 description come from that first member. Renaming a listing changes its URL, so
 existing links to the old name stop working.
 
@@ -321,12 +323,12 @@ individually, use a collection and keep their standalone pages.
   until the shopper chooses one. Photos never supply or replace that choice.
   A **Size guide** button beside the size control opens the selected product's
   Shopify-authored size tables, when supplied. One-size products need no choice.
-- The final-sale notice appears before Add to cart. Production guidance comes
+- Production time, shipping destinations, and the final-sale notice appear, in that
+  order, below Add to cart. Production guidance comes
   from the **Production time** section of Shopify's shipping policy, with a link
   to the full policy; missing guidance never creates a numeric delivery promise.
-  A line above it counts the countries and regions checkout ships to (from
-  Shopify Markets) and notes that shipping costs appear at checkout; it is left
-  out when Markets can't be read.
+  The next line counts the countries and regions checkout ships to (from
+  Shopify Markets); it is left out when Markets can't be read.
 - Product reviews initially show four cards and the full rating total. **See all
   reviews** opens the existing paginated list; filters and direct review links
   also open that full view.
@@ -347,8 +349,8 @@ individually, use a collection and keep their standalone pages.
   member; product detail requests also load every image and variant.
 - Existing compatibility mappings keep `?design=ryan` and the listing's former
   `/products/nametag-shirt` URL working; `?design=ryans-mom` names the Mom
-  shirt. These mappings, and Ryan as the default name tag design, are the only
-  listing details kept in
+  shirt. These mappings, Ryan as the default name tag design, and royal as the
+  Super Ryan Shirt's default color are the only listing details kept in
   [lib/product-groups.ts](lib/product-groups.ts).
 
 ### Troubleshooting

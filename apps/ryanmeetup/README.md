@@ -33,43 +33,53 @@ What started as flyers on city streets turned into a global Ryan community. The 
 - Contentful (content/data)
 - Mapbox (map rendering)
 - EmailJS (contact form)
-- React Query
 - Vercel (deployment)
 - Playwright (e2e tests)
 
 ## Getting Started
 
-1. Install dependencies
-   - `npm install`
+From the repository root:
 
-2. Add environment variables
-   - Create `.env.local` in the project root (see “Environment Variables” below).
+```sh
+npm install
+npm run dev:ryanmeetup
+```
 
-3. Run the dev server
-   - `npm run dev`
-
-4. Open http://localhost:3001
+Open http://localhost:3001.
 
 ## Environment Variables
 
-Create a `.env.local` file with:
+Create `apps/ryanmeetup/.env.local` with:
 
-- `NEXT_PUBLIC_MAPBOX_TOKEN`
-- `NEXT_PUBLIC_EMAIL_USER_ID`
-- `NEXT_PUBLIC_EMAIL_TEMPLATE_ID`
-- `NEXT_PUBLIC_EMAIL_SERVICE_ID`
-- `CONTENTFUL_SPACE_ID`
-- `CONTENTFUL_ACCESS_TOKEN`
-- `NEXT_PUBLIC_E2E_TESTS` (optional, set to `true` for test mode)
+| Variable                        | Used for                  |
+| ------------------------------- | ------------------------- |
+| `CONTENTFUL_SPACE_ID`           | Site content              |
+| `CONTENTFUL_ACCESS_TOKEN`       | Site content              |
+| `NEXT_PUBLIC_MAPBOX_TOKEN`      | Maps                      |
+| `NEXT_PUBLIC_EMAIL_SERVICE_ID`  | Contact form              |
+| `NEXT_PUBLIC_EMAIL_TEMPLATE_ID` | Contact form              |
+| `NEXT_PUBLIC_EMAIL_USER_ID`     | Contact form (public key) |
 
-## Useful Scripts
+These are only needed for specific features:
 
-- `npm run dev` — Start local dev server
-- `npm run build` — Production build
-- `npm run start` — Serve production build
-- `npm run lint` — Lint
-- `npm run format` — Prettier
-- `npm run test:e2e` — Playwright e2e tests
+| Variable                                               | Used for                                                                         |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------- |
+| `MAPBOX_GEOCODING_TOKEN`                               | Baseball page location search, when the public Mapbox token is restricted by URL |
+| `SHOPIFY_STORE_DOMAIN`, `SHOPIFY_STOREFRONT_API_TOKEN` | Baseball page merch                                                              |
+| `CONTENTFUL_MANAGEMENT_TOKEN`, `CRON_SECRET`           | [Partiful event sync](docs/partiful-sync.md)                                     |
+
+## Checks
+
+From the repository root:
+
+```sh
+npm run lint --workspace=@ryanmeetup/ryanmeetup
+npm run test:e2e --workspace=@ryanmeetup/ryanmeetup
+npm run build:ryanmeetup
+```
+
+The Playwright tests start their own server and use fixture content, so they need
+no credentials.
 
 ## Credits
 
