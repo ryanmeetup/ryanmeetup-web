@@ -1,3 +1,4 @@
+import { toDateKey } from "@ryansle/shared-utils/dates";
 import type { Task } from "./task-types";
 
 export type TaskSchedule = Pick<
@@ -8,19 +9,12 @@ export type TaskSchedule = Pick<
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const timePattern = /^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/;
 
-export function localDateValue(date: Date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 export function isTaskLate(
   dueDate: string | null,
   isCompleted: boolean,
   today = new Date(),
 ) {
-  return Boolean(dueDate && !isCompleted && dueDate < localDateValue(today));
+  return Boolean(dueDate && !isCompleted && dueDate < toDateKey(today));
 }
 
 function optionalValue(value: unknown) {

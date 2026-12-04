@@ -1,4 +1,4 @@
-import { localDateValue } from "@/lib/tasks/task-scheduling";
+import { toDateKey } from "@ryansle/shared-utils/dates";
 import {
   closedStatusIds,
   deliveredStatusIds,
@@ -10,7 +10,7 @@ import type { Profile } from "@/lib/workspace/workspace-types";
 const dayMs = 24 * 60 * 60 * 1000;
 
 function dateAfter(date: Date, days: number) {
-  return localDateValue(new Date(date.getTime() + days * dayMs));
+  return toDateKey(new Date(date.getTime() + days * dayMs));
 }
 
 export type ProjectOverviewMetrics = {
@@ -97,7 +97,7 @@ export function projectOverviewMetrics(
 ): ProjectOverviewMetrics {
   const delivered = deliveredStatusIds(statuses);
   const closed = closedStatusIds(statuses);
-  const todayValue = localDateValue(today);
+  const todayValue = toDateKey(today);
   const soonValue = dateAfter(today, 14);
   const completed = tasks.filter((task) =>
     delivered.has(task.status_id),
@@ -147,7 +147,7 @@ export function projectNeedsAttention(
 ): ProjectAttention[] {
   const closed = closedStatusIds(statuses);
   const assignedTaskIds = new Set(assignees.map((row) => row.task_id));
-  const todayValue = localDateValue(today);
+  const todayValue = toDateKey(today);
   return tasks
     .filter((task) => !closed.has(task.status_id) && !task.archived_at)
     .flatMap((task): Array<ProjectAttention & { rank: number }> => {
@@ -212,5 +212,5 @@ export function projectProgress(tasks: Task[], statuses: Status[]) {
 }
 
 export function projectUpcomingRange(today = new Date()) {
-  return { start: localDateValue(today), end: dateAfter(today, 90) };
+  return { start: toDateKey(today), end: dateAfter(today, 90) };
 }

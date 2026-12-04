@@ -4,7 +4,7 @@ import type {
   TaskAssignee,
   TaskCategory,
 } from "@/lib/tasks/task-types";
-import { localDateValue } from "@/lib/tasks/task-scheduling";
+import { toDateKey } from "@ryansle/shared-utils/dates";
 import { taskPriorities } from "@/lib/tasks/task-filter-values";
 import type { CategoryTagFilter } from "@/lib/tasks/task-filter-values";
 
@@ -45,12 +45,12 @@ export function taskMatchesDueFilter(
   clock: number,
 ) {
   if (!task.due_date) return false;
-  const today = localDateValue(new Date(clock));
+  const today = toDateKey(new Date(clock));
   if (value === "overdue") return task.due_date < today;
   return (
     task.due_date >= today &&
     task.due_date <=
-      localDateValue(new Date(clock + Number.parseInt(value, 10) * 86_400_000))
+      toDateKey(new Date(clock + Number.parseInt(value, 10) * 86_400_000))
   );
 }
 

@@ -1,4 +1,4 @@
-import { localDateValue } from "@/lib/tasks/task-scheduling";
+import { toDateKey } from "@ryansle/shared-utils/dates";
 import { isClosedProjectStatus } from "./project-status";
 import type { Project } from "./resource-types";
 
@@ -6,7 +6,7 @@ const dayMs = 24 * 60 * 60 * 1000;
 
 /** The start date shown when somebody opens a fresh project editor. */
 export function defaultProjectStartDate(today = new Date()) {
-  return localDateValue(today);
+  return toDateKey(today);
 }
 
 /**
@@ -15,7 +15,7 @@ export function defaultProjectStartDate(today = new Date()) {
  * reader's own calendar day the same way every other date is.
  */
 export function inferredProjectStartDate(createdAt: string) {
-  return localDateValue(new Date(createdAt));
+  return toDateKey(new Date(createdAt));
 }
 
 /**
@@ -116,14 +116,14 @@ export function projectTimeline(
   >,
   today = new Date(),
 ): ProjectTimeline {
-  const todayValue = localDateValue(today);
+  const todayValue = toDateKey(today);
   // `created_at` and `closed_at` are instants; the reader thinks in their
   // own calendar days, so both are collapsed the same way `today` is.
   const start = project.start_date
     ? { date: project.start_date, inferred: false }
     : { date: inferredProjectStartDate(project.created_at), inferred: true };
   const endValue = project.closed_at
-    ? localDateValue(new Date(project.closed_at))
+    ? toDateKey(new Date(project.closed_at))
     : todayValue;
   const days = Math.max(0, calendarDayGap(start.date, endValue));
   return {
