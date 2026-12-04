@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode, TdHTMLAttributes } from "react";
 import { DropdownMenuButton } from "@ryanmeetup/ui";
-import { FiMoreHorizontal } from "react-icons/fi";
+import { FiMoreHorizontal, FiMoreVertical } from "react-icons/fi";
 import { SortHeader } from "./SortHeader";
 import { tableHeadTone } from "./table-styles";
 import type { SortChoice, TableSort } from "./SortHeader";
@@ -137,10 +137,14 @@ export function ResponsiveTableCell({
 export function ResponsiveTableMenuButton({
   label,
   disabled,
+  vertical = false,
 }: {
   label: string;
   disabled?: boolean;
+  /** Stack the dots. */
+  vertical?: boolean;
 }) {
+  const Icon = vertical ? FiMoreVertical : FiMoreHorizontal;
   return (
     <DropdownMenuButton
       unstyled
@@ -148,7 +152,7 @@ export function ResponsiveTableMenuButton({
       aria-label={label}
       className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-black/10 text-black transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 data-open:bg-black/5 dark:border-white/10 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30 dark:data-open:bg-white/10"
     >
-      <FiMoreHorizontal aria-hidden />
+      <Icon aria-hidden />
     </DropdownMenuButton>
   );
 }

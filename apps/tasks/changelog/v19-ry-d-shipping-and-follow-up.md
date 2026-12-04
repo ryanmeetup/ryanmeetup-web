@@ -59,6 +59,18 @@ Clicking back into a description, note, or comment that ends in an empty bullet 
 
 The New note dialog, note comments, and task comments now support lists, headings, and links while you type, just like editing an existing note.
 
+### Notes open on their own page
+
+Selecting a note opens its page on every screen size instead of a dialog, so each note you read has a link you can share.
+
+### Reply to note comments
+
+Reply to a comment on a note the way you can on a task. Replies on both open right under the comment, ready to type, and ⌘ or Ctrl + Enter posts them.
+
+### React to comments
+
+Add a 👍, ❤️, 😂, 🎉, 👀, or ✅ to any comment on a task or note. Hover over a reaction to see who left it, and select yours again to take it back.
+
 ### Find and inspect filters faster
 
 Search inside filter menus by option or section name, including collapsed sections. Active selections stay visible as removable chips when the filters are tucked away, and collapsed sections show their included and excluded counts.

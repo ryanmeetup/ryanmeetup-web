@@ -14,7 +14,6 @@ import {
 import { FiArchive, FiFileText, FiPlus, FiSearch, FiX } from "react-icons/fi";
 import {
   CountBadge,
-  editorTriggers,
   ResponsiveTable,
   WorkspacePageShell,
 } from "@/components/global";
@@ -29,27 +28,24 @@ import { mutate } from "@/lib/mutation-client";
 import { archiveFilter } from "@/lib/resources/resource-management";
 import { NoteRow, noteColumns } from "./NoteRow";
 import { NoteCard } from "./NoteCard";
-import { NoteModal } from "./NoteModal";
 import { NoteActionDialogs } from "./NoteActionDialogs";
 import { useNoteActions } from "./useNoteActions";
 import { useNotesView } from "./useNotesView";
-import { saveNoteDraft } from "./note-requests";
 import { NewNoteModal, type NewNoteDraft } from "./NewNoteModal";
 import { errorMessage } from "@/lib/presentation";
 export function NotesPageClient({
   initialData,
   initialNotes,
-  initialComments,
+  comments,
   demoMode,
 }: {
   initialData: WorkspaceData;
   initialNotes: Note[];
-  initialComments: NoteComment[];
+  comments: NoteComment[];
   demoMode: boolean;
 }) {
   const [data, setData] = useState(initialData);
   const [notes, setNotes] = useState(initialNotes);
-  const [comments, setComments] = useState(initialComments);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [creatingNote, setCreatingNote] = useState(false);
   const [noteStatusParam, setNoteStatus] = useQueryParamState(
@@ -64,9 +60,6 @@ export function NotesPageClient({
   const cardsView = noteView === "cards";
   const NoteItem = cardsView ? NoteCard : NoteRow;
   const showArchived = archiveFilter(noteStatusParam) === "archived";
-  const [openNoteId, setOpenNoteId] = useState<string | null>(null);
-  const [editingNote, setEditingNote] = useState(false);
-  const triggers = editorTriggers(data.currentProfile.editor_surface);
   const noteActions = useNoteActions({
     demoMode,
     canConvertToProject: demoMode || data.currentProfile.app_role === "owner",
@@ -74,12 +67,8 @@ export function NotesPageClient({
       setNotes((current) =>
         current.map((note) => (note.id === updated.id ? updated : note)),
       ),
-    onRemove: (removed) => {
-      setNotes((current) => current.filter((note) => note.id !== removed.id));
-      setComments((current) =>
-        current.filter((comment) => comment.note_id !== removed.id),
-      );
-    },
+    onRemove: (removed) =>
+      setNotes((current) => current.filter((note) => note.id !== removed.id)),
   });
 
   async function createNote({ title, body, categoryId }: NewNoteDraft) {
@@ -113,21 +102,6 @@ export function NotesPageClient({
     }
   }
 
-  async function saveNote(note: Note, title: string, body: string) {
-    try {
-      const updated = await saveNoteDraft(note, title, body, demoMode);
-      setNotes((current) =>
-        current.map((item) => (item.id === updated.id ? updated : item)),
-      );
-      toast.success("Note saved.");
-      return true;
-    } catch (error) {
-      toast.error(errorMessage(error, "The note could not be saved."));
-      return false;
-    }
-  }
-
-  const openNote = notes.find((note) => note.id === openNoteId) ?? null;
   const activeNotes = filterNotes(notes, showArchived);
   const noteGroups = groupNotesByCategory(activeNotes, data.categories);
   const selectedGroup = noteGroups.find((group) => {
@@ -177,15 +151,6 @@ export function NotesPageClient({
         convertedProject={data.projects.find(
           (project) => project.id === note.converted_project_id,
         )}
-        onOpen={(next) => {
-          setEditingNote(false);
-          setOpenNoteId(next.id);
-        }}
-        onEdit={(next) => {
-          setEditingNote(true);
-          setOpenNoteId(next.id);
-        }}
-        triggers={triggers}
       />
     );
     return cardsView ? (
@@ -377,44 +342,6 @@ export function NotesPageClient({
           </section>
         </ManagementSurface>
       </WorkspacePageShell>
-
-      {openNote && (
-        <NoteModal
-          key={openNote.id}
-          note={openNote}
-          actions={noteActions.menuActions}
-          category={
-            data.categories.find(
-              (category) => category.id === openNote.category_id,
-            ) ?? null
-          }
-          profiles={data.profiles}
-          demoMode={demoMode}
-          editing={editingNote && !openNote.archived_at}
-          setEditing={setEditingNote}
-          convertedTask={data.tasks.find(
-            (task) => task.id === openNote.converted_task_id,
-          )}
-          convertedProject={data.projects.find(
-            (project) => project.id === openNote.converted_project_id,
-          )}
-          comments={comments.filter(
-            (comment) => comment.note_id === openNote.id,
-          )}
-          currentProfileId={data.currentProfile.id}
-          onCommentsChange={(next) =>
-            setComments((current) => [
-              ...current.filter((comment) => comment.note_id !== openNote.id),
-              ...next,
-            ])
-          }
-          onSave={(title, body) => saveNote(openNote, title, body)}
-          onClose={() => {
-            setEditingNote(false);
-            setOpenNoteId(null);
-          }}
-        />
-      )}
 
       <NewNoteModal
         open={creatingNote}

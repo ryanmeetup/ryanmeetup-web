@@ -68,12 +68,11 @@ for (const route of editorRoutes) {
   });
 }
 
-test("a note opens as its own page on a phone and edits in place", async ({
+test("a note opens as its own page and edits in place", async ({
   page,
   baseURL,
 }) => {
   await enterDemoWorkspace(page, baseURL);
-  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/notes");
   await page.waitForLoadState("networkidle");
 
@@ -94,25 +93,48 @@ test("a note opens as its own page on a phone and edits in place", async ({
   await expect(page).toHaveURL(/\/notes\/note-launch-retro$/);
 });
 
-test("a note opens in its dialog from sm up", async ({ page, baseURL }) => {
-  await enterDemoWorkspace(page, baseURL);
-  await page.setViewportSize({ width: 1280, height: 800 });
+test("Back from a saved note shows the saved title in the list", async ({
+  page,
+}) => {
+  await page.goto("/login");
+  await page.getByLabel("Username").fill("member@example.com");
+  await page.getByLabel(/^Password/).fill("correct-horse-battery");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.locator("[data-workspace-shell]")).toBeVisible();
   await page.goto("/notes");
-  await page.waitForLoadState("networkidle");
-
+  await page.getByRole("link", { name: /^Stored note/ }).click();
+  await page.getByRole("button", { name: "Edit note", exact: true }).click();
+  const title = `Stored note ${Date.now()}`;
+  await page.getByLabel("Note title").fill(title);
+  await page.getByRole("button", { name: "Save note" }).click();
   await expect(
-    page.getByRole("link", { name: "Launch retro takeaways", exact: true }),
-  ).toBeHidden();
-  await page
-    .getByRole("button", { name: "Launch retro takeaways", exact: true })
-    .click();
-  // The dialog element itself has no box; its heading shows it opened.
-  await expect(
-    page
-      .getByRole("dialog", { name: "Launch retro takeaways" })
-      .getByRole("heading", { name: "Launch retro takeaways" }),
+    page.getByRole("heading", { level: 1, name: title, exact: true }),
   ).toBeVisible();
-  await expect(page).toHaveURL(/\/notes$/);
+  await page.goBack();
+  await expect(page.getByRole("link", { name: title })).toBeVisible();
+
+  // The list's own Edit opens the edit page, which saves back to the note.
+  await page.getByRole("button", { name: /^More actions for “Stored/ }).click();
+  await page.getByRole("menuitem", { name: "Edit note" }).click();
+  await expect(page).toHaveURL(/\/edit$/);
+  await page.getByLabel("Note title").fill(`${title} again`);
+  await page.getByRole("button", { name: "Save note" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: `${title} again` }),
+  ).toBeVisible();
+  await page.goBack();
+  await expect(
+    page.getByRole("link", { name: `${title} again` }),
+  ).toBeVisible();
+
+  // An access preview follows the reader into the note.
+  await page.goto("/notes?viewAsUser=Test+Member");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("link", { name: /^Stored note/ }).click();
+  await expect(page).toHaveURL(/\/notes\/[^/?]+\?viewAsUser=/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: /^Stored note/ }),
+  ).toBeVisible();
 });
 
 test("an unknown note has no page", async ({ page, baseURL }) => {

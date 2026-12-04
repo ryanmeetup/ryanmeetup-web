@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "@ryanmeetup/ui";
 import {
@@ -11,14 +11,13 @@ import { errorMessage } from "@/lib/presentation";
 import { noteEditPath, notePath } from "@/lib/resources/notes";
 import type { Note, NoteComment } from "@/lib/resources/resource-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
-import { NoteModal } from "./NoteModal";
+import { NoteDetail } from "./NoteDetail";
 import { NoteActionDialogs } from "./NoteActionDialogs";
 import { useNoteActions } from "./useNoteActions";
 import { saveNoteDraft } from "./note-requests";
 
 /**
- * `/notes/[id]` and `/notes/[id]/edit` — the note dialog as the note's own
- * page. Switching between reading and editing keeps the address in step
+ * `/notes/[id]` and `/notes/[id]/edit` — the note's own page. Switching between reading and editing keeps the address in step
  * without a round trip, so a reload or a shared link lands in the same mode.
  */
 export function NotePageClient({
@@ -42,10 +41,24 @@ export function NotePageClient({
     initialEditing && !initialNote.archived_at,
   );
   const router = useRouter();
+  const unrefreshedSave = useRef(false);
+
+  /**
+   * Back restores the notes list as it was before this page changed anything,
+   * unless a refresh drops that copy. Demo changes live only in this state,
+   * which a refresh could reset.
+   */
+  function refreshList() {
+    if (!demoMode) router.refresh();
+  }
+
   const noteActions = useNoteActions({
     demoMode,
     canConvertToProject: demoMode || data.currentProfile.app_role === "owner",
-    onUpdate: setNote,
+    onUpdate: (updated) => {
+      setNote(updated);
+      refreshList();
+    },
     onRemove: (_removed, reason) => {
       if (reason === "deleted") router.push("/notes");
     },
@@ -58,6 +71,11 @@ export function NotePageClient({
       "",
       next ? noteEditPath(note.id) : notePath(note.id),
     );
+    // After the address changes: a refresh renders whichever mode it names.
+    if (!next && unrefreshedSave.current) {
+      unrefreshedSave.current = false;
+      refreshList();
+    }
   }
 
   return (
@@ -69,8 +87,7 @@ export function NotePageClient({
       setData={setData}
       contentClassName={editorPageContentClassName}
     >
-      <NoteModal
-        presentation="page"
+      <NoteDetail
         note={note}
         actions={noteActions.menuActions}
         category={
@@ -90,10 +107,14 @@ export function NotePageClient({
         )}
         comments={comments}
         currentProfileId={data.currentProfile.id}
-        onCommentsChange={setComments}
+        onCommentsChange={(update) => {
+          setComments(update);
+          refreshList();
+        }}
         onSave={async (title, body) => {
           try {
             setNote(await saveNoteDraft(note, title, body, demoMode));
+            unrefreshedSave.current = true;
             toast.success("Note saved.");
             return true;
           } catch (error) {
@@ -101,7 +122,6 @@ export function NotePageClient({
             return false;
           }
         }}
-        onClose={() => router.push("/notes")}
       />
       <NoteActionDialogs
         actions={noteActions}

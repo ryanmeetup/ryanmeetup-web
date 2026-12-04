@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTaskCommentThreads } from "@/lib/tasks/task-comment-threads";
+import { buildCommentThreads } from "@/lib/comment-threads";
 import type { TaskComment } from "@/lib/tasks/task-types";
 
 function comment(
@@ -18,7 +18,7 @@ function comment(
   };
 }
 
-describe("task comment threads", () => {
+describe("comment threads", () => {
   it("nests replies beneath their direct parent", () => {
     const parent = comment("parent", "2026-08-20T12:00:00Z");
     const reply = comment("reply", "2026-08-20T12:01:00Z", parent.id);
@@ -28,7 +28,7 @@ describe("task comment threads", () => {
       reply.id,
     );
 
-    expect(buildTaskCommentThreads([nestedReply, parent, reply])).toEqual([
+    expect(buildCommentThreads([nestedReply, parent, reply])).toEqual([
       {
         comment: parent,
         replies: [
@@ -43,7 +43,7 @@ describe("task comment threads", () => {
 
   it("shows orphaned replies as top-level comments", () => {
     const orphan = comment("orphan", "2026-08-20T12:00:00Z", "deleted-parent");
-    expect(buildTaskCommentThreads([orphan])).toEqual([
+    expect(buildCommentThreads([orphan])).toEqual([
       { comment: orphan, replies: [] },
     ]);
   });
@@ -54,7 +54,7 @@ describe("task comment threads", () => {
     const laterReply = comment("later", "2026-08-20T12:20:00Z", older.id);
     const earlierReply = comment("earlier", "2026-08-20T12:10:00Z", older.id);
 
-    const threads = buildTaskCommentThreads([
+    const threads = buildCommentThreads([
       older,
       laterReply,
       newer,

@@ -20,11 +20,6 @@ export function useTaskComments({
   setData,
 }: TaskDetailContext) {
   const write = useWorkspaceWrite(setData);
-  const [draft, setDraft] = useState("");
-  const [reply, setReply] = useState("");
-  const [replyingTo, setReplyingTo] = useState<TaskComment | null>(null);
-  const [editing, setEditing] = useState<TaskComment | null>(null);
-  const [editingBody, setEditingBody] = useState("");
   const [pendingDelete, setPendingDelete] = useState<TaskComment | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -36,9 +31,7 @@ export function useTaskComments({
     [data.comments, task.id],
   );
 
-  async function add(parent: TaskComment | null = null) {
-    const body = (parent ? reply : draft).trim();
-    if (!body) return;
+  async function add(body: string, parent?: TaskComment) {
     const item: TaskComment = {
       id: crypto.randomUUID(),
       task_id: task.id,
@@ -49,13 +42,7 @@ export function useTaskComments({
       edited_at: null,
     };
 
-    setSaving(true);
-    if (parent) {
-      setReply("");
-      setReplyingTo(null);
-    } else setDraft("");
-
-    await write({
+    return write({
       apply: (current) => ({
         ...current,
         comments: [...current.comments, item],
@@ -85,23 +72,10 @@ export function useTaskComments({
             },
           ),
       whenFailed: "The comment could not be added.",
-      onFailed: () => {
-        if (parent) {
-          setReply(body);
-          setReplyingTo(parent);
-        } else setDraft(body);
-      },
     });
-    setSaving(false);
   }
 
-  async function saveEdit() {
-    if (!editing) return;
-    const body = editingBody.trim();
-    if (!body) return;
-    const original = editing;
-
-    setSaving(true);
+  async function edit(original: TaskComment, body: string) {
     const saved = await write({
       apply: (current) => ({
         ...current,
@@ -132,11 +106,8 @@ export function useTaskComments({
           ),
       whenFailed: "The comment could not be updated.",
     });
-    if (saved) {
-      setEditing(null);
-      toast.success("Comment updated.");
-    }
-    setSaving(false);
+    if (saved) toast.success("Comment updated.");
+    return saved;
   }
 
   async function confirmDelete() {
@@ -162,10 +133,6 @@ export function useTaskComments({
     });
     if (deleted) {
       setPendingDelete(null);
-      if (replyingTo?.id === original.id) {
-        setReply("");
-        setReplyingTo(null);
-      }
       toast.success("Comment deleted.");
     }
     setSaving(false);
@@ -173,21 +140,11 @@ export function useTaskComments({
 
   return {
     comments,
-    draft,
-    setDraft,
-    reply,
-    setReply,
-    replyingTo,
-    setReplyingTo,
-    editing,
-    setEditing,
-    editingBody,
-    setEditingBody,
     pendingDelete,
     setPendingDelete,
     saving,
     add,
-    saveEdit,
+    edit,
     confirmDelete,
   };
 }

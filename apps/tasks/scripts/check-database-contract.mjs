@@ -144,6 +144,40 @@ if (!projectDatesResponse.ok) {
   process.exit(1);
 }
 
+const noteRepliesResponse = await fetch(
+  `${url}/rest/v1/note_comments?select=parent_id&limit=0`,
+  {
+    headers: {
+      apikey: secret,
+      authorization: `Bearer ${secret}`,
+    },
+    signal: AbortSignal.timeout(15_000),
+  },
+);
+if (!noteRepliesResponse.ok) {
+  console.error(
+    "Database contract preflight failed: note comment replies are missing.",
+  );
+  process.exit(1);
+}
+
+const reactionsResponse = await fetch(
+  `${url}/rest/v1/comment_reactions?select=emoji&limit=0`,
+  {
+    headers: {
+      apikey: secret,
+      authorization: `Bearer ${secret}`,
+    },
+    signal: AbortSignal.timeout(15_000),
+  },
+);
+if (!reactionsResponse.ok) {
+  console.error(
+    "Database contract preflight failed: comment reactions are missing.",
+  );
+  process.exit(1);
+}
+
 try {
   await checkRydContract((path, init = {}) =>
     fetch(`${url}/rest/v1/${path}`, {

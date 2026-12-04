@@ -7,29 +7,24 @@ import {
   DropdownMenuItem,
   DropdownMenuItems,
   DropdownMenuSeparator,
+  Timestamp,
 } from "@ryanmeetup/ui";
 import {
   FiArchive,
   FiBriefcase,
   FiCheck,
-  FiClock,
   FiEdit2,
   FiMessageSquare,
   FiRotateCcw,
   FiTrash2,
 } from "react-icons/fi";
-import {
-  ResponsiveTableMenuButton,
-  type EditorTriggers,
-} from "@/components/global";
-import { formatShortTimestamp } from "@/lib/date-format";
+import { ResponsiveTableMenuButton } from "@/components/global";
 import { noteEditPath, notePath, noteTitle } from "@/lib/resources/notes";
 import type { Category, Note, Project } from "@/lib/resources/resource-types";
 import type { Task } from "@/lib/tasks/task-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 
 export type NoteItemProps = {
-  triggers: EditorTriggers;
   note: Note;
   category: Category | null;
   profiles: WorkspaceData["profiles"];
@@ -37,8 +32,6 @@ export type NoteItemProps = {
   commentCount: number;
   convertedTask?: Task;
   convertedProject?: Project;
-  onOpen: (note: Note) => void;
-  onEdit: (note: Note) => void;
   onArchive: (note: Note) => void;
   onConvert: (note: Note) => void;
   onConvertToProject: (note: Note) => void;
@@ -50,42 +43,25 @@ export type NoteActionsProps = Pick<
   NoteItemProps,
   | "note"
   | "canConvertToProject"
-  | "onEdit"
   | "onArchive"
   | "onConvert"
   | "onConvertToProject"
   | "onDelete"
-  | "triggers"
   | "disabled"
->;
+> & {
+  /** The note's own page, which has its Edit button beside this menu. */
+  onPage?: boolean;
+};
 
-export function NoteTitle({
-  note,
-  triggers,
-  onOpen,
-}: Pick<NoteItemProps, "note" | "triggers" | "onOpen">) {
-  const title = noteTitle(note);
+export function NoteTitle({ note }: Pick<NoteItemProps, "note">) {
   return (
     <h3 className="text-card-title font-semibold wrap-anywhere">
-      {triggers.route && (
-        <Link
-          href={notePath(note.id)}
-          className={`rounded underline decoration-black/25 decoration-1 underline-offset-4 transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:decoration-white/30 dark:focus-visible:ring-white/30 ${triggers.routeClassName}`}
-        >
-          {title}
-        </Link>
-      )}
-      {triggers.dialog && (
-        <button
-          type="button"
-          // The title is inline text, so its dialog half only hides on a
-          // phone; the shared class would turn it into an inline-flex box.
-          className={`cursor-pointer rounded text-left underline decoration-black/25 decoration-1 underline-offset-4 transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:decoration-white/30 dark:focus-visible:ring-white/30 ${triggers.dialogClassName ? "max-sm:hidden" : ""}`}
-          onClick={() => onOpen(note)}
-        >
-          {title}
-        </button>
-      )}
+      <Link
+        href={notePath(note.id)}
+        className="rounded underline decoration-black/25 decoration-1 underline-offset-4 transition-colors hover:decoration-current focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:decoration-white/30 dark:focus-visible:ring-white/30"
+      >
+        {noteTitle(note)}
+      </Link>
     </h3>
   );
 }
@@ -93,12 +69,11 @@ export function NoteTitle({
 export function NoteActions({
   note,
   canConvertToProject,
-  onEdit,
+  onPage = false,
   onArchive,
   onConvert,
   onConvertToProject,
   onDelete,
-  triggers,
   disabled,
 }: NoteActionsProps) {
   const title = noteTitle(note);
@@ -108,6 +83,7 @@ export function NoteActions({
   return (
     <DropdownMenu>
       <ResponsiveTableMenuButton
+        vertical
         label={`More actions for “${title}”`}
         disabled={disabled}
       />
@@ -125,21 +101,10 @@ export function NoteActions({
             <DropdownMenuSeparator />
           </>
         )}
-        {!archived && triggers.route && (
-          <DropdownMenuItem.Link
-            href={noteEditPath(note.id)}
-            className={triggers.routeClassName}
-          >
+        {!archived && !onPage && (
+          <DropdownMenuItem.Link href={noteEditPath(note.id)}>
             <FiEdit2 aria-hidden /> Edit note
           </DropdownMenuItem.Link>
-        )}
-        {!archived && triggers.dialog && (
-          <DropdownMenuItem
-            className={triggers.dialogClassName}
-            onClick={() => onEdit(note)}
-          >
-            <FiEdit2 aria-hidden /> Edit note
-          </DropdownMenuItem>
         )}
         <DropdownMenuItem onClick={() => onArchive(note)}>
           {archived ? <FiRotateCcw aria-hidden /> : <FiArchive aria-hidden />}
@@ -151,6 +116,26 @@ export function NoteActions({
         </DropdownMenuItem>
       </DropdownMenuItems>
     </DropdownMenu>
+  );
+}
+
+/** The category as a chip as tall as the card's menu button beside it. */
+export function NoteCategoryBadge({
+  category,
+}: Pick<NoteItemProps, "category">) {
+  const color = category?.color ?? "#8a8a8a";
+  return (
+    <span
+      className="inline-flex h-8 min-w-0 items-center gap-2 rounded-full border px-3 text-sm font-semibold text-black/80 dark:text-white/80"
+      style={{ borderColor: `${color}99`, backgroundColor: `${color}12` }}
+    >
+      <i
+        aria-hidden
+        className="h-2 w-2 shrink-0 rounded-full ring-1 ring-black/10 dark:ring-white/15"
+        style={{ backgroundColor: color }}
+      />
+      <span className="truncate">{category?.name ?? "Uncategorized"}</span>
+    </span>
   );
 }
 
@@ -183,13 +168,14 @@ export function NoteAuthor({
         <p className="text-xs font-semibold wrap-anywhere">
           {author?.full_name ?? "Unknown teammate"}
         </p>
-        <time
-          dateTime={note.updated_at}
-          className="mt-0.5 flex items-center gap-1 text-xs text-black/70 dark:text-white/70"
-        >
-          <FiClock className="shrink-0" aria-hidden />
-          Updated {formatShortTimestamp(note.updated_at)}
-        </time>
+        <p className="mt-0.5 text-xs text-black/70 dark:text-white/70">
+          <Timestamp
+            icon
+            label="Updated"
+            format="short"
+            value={note.updated_at}
+          />
+        </p>
       </div>
     </div>
   );

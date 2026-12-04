@@ -83,12 +83,26 @@ const profile = {
   app_role: "owner",
 };
 
+const note = {
+  id: "22222222-2222-4222-8222-222222222222",
+  title: "Stored note",
+  body: "Kept by the test double.",
+  category_id: null,
+  created_by: MEMBER_ID,
+  converted_task_id: null,
+  converted_project_id: null,
+  created_at: new Date(0).toISOString(),
+  updated_at: new Date(0).toISOString(),
+  archived_at: null,
+};
+
 /**
  * Every collection the workspace loads, empty apart from the member itself.
  * The specs that assert on content enter through demo mode and its fixtures;
  * what a signed-in spec needs from here is a workspace that renders at all.
  */
 const tables = {
+  notes: [note],
   profiles: [profile],
   statuses: [],
   work_groups: [],
@@ -202,6 +216,10 @@ const server = createServer(async (request, response) => {
     json(response, 200, user());
     return;
   }
+
+  /** Kept, so a spec can check what another page shows after a save. */
+  if (url.pathname === "/rest/v1/notes" && request.method === "PATCH")
+    Object.assign(note, await readBody(request));
 
   if (url.pathname.startsWith("/rest/v1/")) {
     const rows = signedIn

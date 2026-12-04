@@ -1,4 +1,5 @@
 export { AccessPreviewBanner } from "./AccessPreviewBanner";
+export { BackLink } from "./BackLink";
 export { DemoBanner } from "./DemoBanner";
 export { CopyButton } from "./CopyButton";
 export { CountBadge } from "./CountBadge";

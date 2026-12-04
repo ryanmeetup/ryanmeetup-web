@@ -8,6 +8,7 @@ import {
   footerActionGroup,
   type ModalSize,
 } from "@ryanmeetup/ui";
+import { BackLink } from "./BackLink";
 import { PageHeader } from "./PageHeader";
 
 /**
@@ -48,7 +49,10 @@ export type EditorPageSurfaceProps = {
    * from. Cancel is the control that retraces the author's own steps.
    */
   parents: readonly EditorCrumb[];
-  /** The current crumb: the record being created or edited. */
+  /**
+   * The current crumb: the record being created or edited. When the page title
+   * already names it, a lone parent becomes a back link instead of a trail.
+   */
   crumb: { title: string; icon?: ReactNode };
   title: ReactNode;
   description?: ReactNode;
@@ -70,6 +74,14 @@ export type EditorPageSurfaceProps = {
   onSubmit?: FormEventHandler<HTMLFormElement>;
   className?: string;
 };
+
+/** Whether the title is the crumb's own text, or that text being edited. */
+function titleRepeatsCrumb(title: ReactNode, crumb: string) {
+  if (typeof title !== "string") return false;
+  const heading = title.toLowerCase();
+  const label = crumb.toLowerCase();
+  return heading === label || heading === `edit ${label}`;
+}
 
 /**
  * A create/edit route laid out as a workspace page: the breadcrumb trail back
@@ -134,13 +146,17 @@ export function EditorPageSurface({
       className={`mx-auto w-full min-w-0 space-y-6 ${pageWidths[size]} transition-[max-width] duration-300 ease-out motion-reduce:transition-none ${className ?? ""}`}
     >
       <div className="min-w-0 space-y-2">
-        <Breadcrumbs
-          variant="compact"
-          crumbs={[
-            ...parents.map((parent) => ({ ...parent, current: false })),
-            { current: true, href: pathname, ...crumb },
-          ]}
-        />
+        {parents.length === 1 && titleRepeatsCrumb(title, crumb.title) ? (
+          <BackLink href={parents[0].href} title={parents[0].title} />
+        ) : (
+          <Breadcrumbs
+            variant="compact"
+            crumbs={[
+              ...parents.map((parent) => ({ ...parent, current: false })),
+              { current: true, href: pathname, ...crumb },
+            ]}
+          />
+        )}
         <PageHeader title={title} description={description} />
       </div>
       {formId ? (

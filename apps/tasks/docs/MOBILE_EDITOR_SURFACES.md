@@ -6,6 +6,7 @@ and which surface you get is now a profile preference rather than the viewport
 alone.
 Revised: 2026-11-23 — Tier 2 shipped: access group creation, both digest
 editors, the note dialog, and the two read-only detail dialogs now have routes.
+Revised: 2026-12-04 — notes have no dialog; every width opens the note's page.
 Status: Tier 1 and Tier 2 shipped. The open questions below are not started.
 
 Every create/edit flow in the Tasks app was a `Modal`. On a phone the shared
@@ -77,7 +78,8 @@ what it covered. A route covers nothing. So `EditorPageSurface` builds a page:
 
 - a **compact breadcrumb trail** back to the editor's list, in place of the
   dialog's close button — the trail says where you are, which a close button
-  cannot;
+  cannot. When the title below already names the record and there is one parent, it is
+  a back link to that parent instead;
 - the same **`PageHeader`** every other workspace screen uses, with the title as
   a real `h1` and a one-line description under it;
 - the form in **`Card` sections** that scroll with the document, so the browser's
@@ -141,7 +143,7 @@ tier of dialogs that were too big for a phone.
 | New tier or team      | `/admin/access/new?kind=tier\|team` | `CreateAccessGroupModal` |
 | Digest cadence        | `/admin/usage/digest/cadence`       | `DigestCadenceModal`     |
 | Digest structure      | `/admin/usage/digest/structure`     | `DigestStructureModal`   |
-| Note                  | `/notes/[id]`, `/notes/[id]/edit`   | `NoteModal`              |
+| Note                  | `/notes/[id]`, `/notes/[id]/edit`   | None                     |
 | Email detail          | `/admin/usage/emails/[id]`          | `EmailDetailModal`       |
 | Google Calendar event | `/calendar/google/[id]`             | `GoogleEventModal`       |
 
@@ -156,8 +158,8 @@ Notes on the less obvious ones:
 - **Notes** had no route at all. Notes have no readable identifier (titles are
   optional and repeat), so the route names one by ID, like
   `/categories/[id]/edit`. Reading and editing are one page; switching modes
-  replaces the address so a reload keeps the mode. Archive, convert, and
-  delete stay in the list's row menu.
+  replaces the address so a reload keeps the mode. The page is the only way to
+  read or edit a note, whatever the form layout preference.
 - **The read-only pages** (email detail, Google event) render through
   `EditorPageSurface` without a form: the trail, the header, the content in a
   card, and the actions after it. They drop the dialog's Close button, since
@@ -193,8 +195,8 @@ recombining them onto a page.
   half-filled dialog to the route. No other editor has an equivalent. If a
   future change lets a viewport change swap surfaces mid-edit, every Tier 1
   editor needs that autosave, not just tasks.
-- **One breakpoint, three definitions.** `TaskWorkspaceHeader` and
-  `NoteComments` use 768px, `LatestChangelogCard` uses 1024px, and
+- **One breakpoint, three definitions.** `TaskWorkspaceHeader`
+  uses 768px, `LatestChangelogCard` uses 1024px, and
   `ContactsPageClient` uses both 768px and 1536px — all through separate
   `matchMedia` calls. The mobile editor routes deliberately avoid JavaScript
   entirely, so they did not force this cleanup, but a shared hook is still owed

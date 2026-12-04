@@ -45,13 +45,13 @@ test("switches layouts without losing search or category filters and reloads the
   const cards = page.getByRole("list", { name: "Note cards" });
   await expect(cards.getByRole("listitem")).toHaveCount(1);
   await expect(
-    cards.getByRole("heading", { level: 3 }).getByRole("button"),
+    cards.getByRole("heading", { level: 3 }).getByRole("link"),
   ).toHaveText(["Vendor shortlist"]);
   await expect(page.getByRole("table")).toHaveCount(0);
 
   await page.reload();
   await expect(
-    cards.getByRole("heading", { level: 3 }).getByRole("button"),
+    cards.getByRole("heading", { level: 3 }).getByRole("link"),
   ).toHaveText(["Vendor shortlist"]);
   await expect(page.getByLabel("Search notes")).toHaveValue("lantern");
   await expect(page.getByRole("button", { name: /^Category/ })).toContainText(
@@ -63,7 +63,7 @@ test("switches layouts without losing search or category filters and reloads the
     page
       .getByRole("table")
       .getByRole("heading", { level: 3 })
-      .getByRole("button"),
+      .getByRole("link"),
   ).toHaveText(["Vendor shortlist"]);
   await expect(page).toHaveURL(/note-view=table/);
   await expect(page).toHaveURL(/note-category=Events/);
@@ -146,7 +146,7 @@ test("keeps the view picker working when browser storage is blocked", async ({
   await expect(page.getByRole("list", { name: "Note cards" })).toBeVisible();
 });
 
-test("card actions edit, archive, and restore the same note across views", async ({
+test("card actions archive and restore the same note across views", async ({
   page,
 }) => {
   await page.goto("/notes?note-view=cards");
@@ -155,40 +155,23 @@ test("card actions edit, archive, and restore the same note across views", async
     name: "More actions for “Launch retro takeaways”",
   });
   await actions.click();
-  await page.getByRole("menuitem", { name: "Edit note" }).click();
-  const editor = page.getByRole("dialog");
-  await expect(editor.getByLabel("Note title")).toHaveValue(
-    "Launch retro takeaways",
-  );
-  await editor.getByLabel("Note title").fill("Updated retro takeaways");
-  await page.getByRole("button", { name: "Save note", exact: true }).click();
-  await expect(
-    editor.getByRole("heading", { name: "Updated retro takeaways" }),
-  ).toBeVisible();
-  await editor.getByRole("button", { name: "Close", exact: true }).click();
-
-  const updatedActions = page.getByRole("button", {
-    name: "More actions for “Updated retro takeaways”",
-  });
-  await updatedActions.click();
   await page.getByRole("menuitem", { name: "Archive note" }).click();
-  await expect(updatedActions).toHaveCount(0);
+  await expect(actions).toHaveCount(0);
   await page.getByRole("button", { name: "View archive", exact: true }).click();
-  await updatedActions.click();
+  await actions.click();
   await page.getByRole("menuitem", { name: "Restore note" }).click();
   await page.getByRole("button", { name: "View active", exact: true }).click();
   await chooseView(page, "Table");
   await expect(
     page
       .getByRole("table")
-      .getByRole("heading", { level: 3, name: "Updated retro takeaways" }),
+      .getByRole("heading", { level: 3, name: "Launch retro takeaways" }),
   ).toBeVisible();
 });
 
-test("cards open a note's page on phones and keep the layout on return", async ({
+test("cards open a note's page and keep the layout on return", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/notes?note-view=cards");
   await page.waitForLoadState("networkidle");
   await page
@@ -200,7 +183,7 @@ test("cards open a note's page on phones and keep the layout on return", async (
     page.getByRole("heading", { level: 1, name: "Launch retro takeaways" }),
   ).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.goBack();
+  await page.getByRole("link", { name: "Back to Notes" }).click();
   await expect(page.getByRole("list", { name: "Note cards" })).toBeVisible();
   await expect(page).toHaveURL(/note-view=cards/);
 });

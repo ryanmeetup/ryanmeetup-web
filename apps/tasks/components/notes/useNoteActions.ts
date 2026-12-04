@@ -11,12 +11,9 @@ import { taskPath } from "@/lib/tasks/task-key";
 import type { Task } from "@/lib/tasks/task-types";
 import type { NoteActionsProps } from "./NoteItemParts";
 
-export type NoteActionHandlers = Omit<
-  NoteActionsProps,
-  "note" | "triggers" | "onEdit"
->;
+export type NoteActionHandlers = Omit<NoteActionsProps, "note" | "onPage">;
 
-/** The list and note detail surfaces share these mutations and conversion outcomes. */
+/** The notes list and a note's page share these mutations and conversion outcomes. */
 export function useNoteActions({
   demoMode,
   canConvertToProject,

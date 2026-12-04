@@ -63,6 +63,8 @@ export default defineConfig({
           env: {
             ...process.env,
             SKIP_DATABASE_CONTRACT_CHECK: "1",
+            // Lets signed-in specs save through the real API routes.
+            TASKS_ALLOWED_ORIGINS: origin,
             // These are inlined at build time, so they must be set for the build
             // step above, not just for the server it starts.
             NEXT_PUBLIC_SUPABASE_URL: supabaseOrigin,

@@ -148,44 +148,15 @@ export function TaskDetails({
       {(section === "all" || section === "comment") && (
         <DetailGroup card={pageLayout} className="!pt-5">
           <TaskCommentsPanel
-            comment={comments.draft}
+            taskId={task.id}
+            demoMode={demoMode}
             comments={comments.comments}
             loading={details.loadingFirstPage}
             currentProfileId={data.currentProfile.id}
-            editingBody={comments.editingBody}
-            editingComment={comments.editing}
-            onCancelEdit={() => comments.setEditing(null)}
-            onClear={() => comments.setDraft("")}
-            onCommentChange={comments.setDraft}
+            onAdd={comments.add}
             onDelete={comments.setPendingDelete}
-            onEdit={(item) => {
-              comments.setReply("");
-              comments.setReplyingTo(null);
-              comments.setEditing(item);
-              comments.setEditingBody(item.body);
-            }}
-            onEditingBodyChange={comments.setEditingBody}
-            onSave={() => void comments.saveEdit()}
-            onSubmit={() => void comments.add()}
-            onCancelReply={() => {
-              comments.setReply("");
-              comments.setReplyingTo(null);
-            }}
-            onReplyChange={comments.setReply}
-            onReplySubmit={() =>
-              comments.replyingTo
-                ? void comments.add(comments.replyingTo)
-                : undefined
-            }
-            onStartReply={(item) => {
-              comments.setEditing(null);
-              comments.setReply("");
-              comments.setReplyingTo(item);
-            }}
+            onEdit={comments.edit}
             profiles={data.profiles}
-            reply={comments.reply}
-            replyingTo={comments.replyingTo}
-            saving={comments.saving}
             tasks={data.taskReferences ?? data.tasks}
             accessPreview={data.accessPreview}
           />

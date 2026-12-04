@@ -702,6 +702,7 @@ export const demoNoteComments: NoteComment[] = [
   {
     id: "note-comment-1",
     note_id: "note-launch-retro",
+    parent_id: null,
     body: "Agreed on the paperwork. I turned that into a task so it does not slip again.",
     created_by: "alex",
     created_at: at(-3, 9, 30),
@@ -710,6 +711,7 @@ export const demoNoteComments: NoteComment[] = [
   {
     id: "note-comment-2",
     note_id: "note-launch-retro",
+    parent_id: null,
     body: "Can we make the same-day recap part of the standard checklist?",
     created_by: "jordan",
     created_at: at(-2, 10, 10),
@@ -718,6 +720,7 @@ export const demoNoteComments: NoteComment[] = [
   {
     id: "note-comment-3",
     note_id: "note-homepage-ideas",
+    parent_id: null,
     body: "Six items works. I would cut the integrations row entirely.",
     created_by: "taylor",
     created_at: at(-2, 11, 45),
@@ -726,6 +729,7 @@ export const demoNoteComments: NoteComment[] = [
   {
     id: "note-comment-4",
     note_id: "note-vendor-shortlist",
+    parent_id: null,
     body: "Lantern Room confirmed they can hold the date through the end of the month.",
     created_by: "alex",
     created_at: at(-5, 12, 15),

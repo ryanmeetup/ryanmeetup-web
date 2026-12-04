@@ -282,9 +282,12 @@ test("task comments, replies, and edits keep their lists", async ({ page }) => {
   await comment("Book the venue")
     .getByRole("button", { name: "Reply", exact: true })
     .click();
-  await editor(/^Reply to/).click();
+  // The reply is ready to type into.
+  await expect(editor(/^Reply to/)).toBeFocused();
   await page.keyboard.type("- Deposit is paid");
-  await page.getByRole("button", { name: "Reply", exact: true }).last().click();
+  await comment("Book the venue")
+    .getByRole("button", { name: "Reply", exact: true })
+    .click();
   await expect(comment("Deposit is paid")).toBeVisible();
 
   await comment("Book the venue")

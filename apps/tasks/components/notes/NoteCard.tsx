@@ -4,7 +4,7 @@ import { Card, FormattedTextPreview } from "@ryanmeetup/ui";
 import {
   NoteActions,
   NoteAuthor,
-  NoteCategory,
+  NoteCategoryBadge,
   NoteCommentCount,
   NoteTitle,
   type NoteItemProps,
@@ -15,8 +15,8 @@ export function NoteCard(props: NoteItemProps) {
   const { note, convertedTask, convertedProject } = props;
   return (
     <Card className="flex h-full min-w-0 flex-col">
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <NoteCategory {...props} />
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <NoteCategoryBadge {...props} />
         <NoteActions {...props} />
       </div>
       <NoteTitle {...props} />

@@ -75,6 +75,7 @@ export type Note = {
 export type NoteComment = {
   id: string;
   note_id: string;
+  parent_id: string | null;
   body: string;
   created_by: string;
   created_at: string;

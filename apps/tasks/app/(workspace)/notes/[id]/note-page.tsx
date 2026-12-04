@@ -13,11 +13,9 @@ import {
   demoNotes,
 } from "@/lib/workspace/demo-data";
 import { noteColumns, noteCommentColumns } from "@/lib/resources/notes";
+import { previewNotes } from "../notes-preview";
 
-/**
- * The note's own page, shared by `/notes/[id]` and `/notes/[id]/edit`. The
- * notes list keeps its dialog from `sm` up; a phone opens this instead.
- */
+/** The note's own page, shared by `/notes/[id]` and `/notes/[id]/edit`. */
 export async function NotePage({
   id,
   query,
@@ -27,7 +25,7 @@ export async function NotePage({
   query: Record<string, string | string[] | undefined>;
   editing: boolean;
 }) {
-  redirectAccessPreviewAway(query, "/notes");
+  if (editing) redirectAccessPreviewAway(query, "/notes");
 
   if (await isWorkspaceDemo()) {
     const note = demoNotes.find((item) => item.id === id);
@@ -46,7 +44,7 @@ export async function NotePage({
   }
 
   if (!isUuid(id)) notFound();
-  const { data, supabase } = await loadWorkspacePage(
+  const { data: workspace, supabase } = await loadWorkspacePage(
     [
       "profiles",
       "statuses",
@@ -65,7 +63,12 @@ export async function NotePage({
       .eq("note_id", id)
       .order("created_at", { ascending: true }),
   ]);
-  const note = requireQueryData("note", noteResult);
+  const found = requireQueryData("note", noteResult);
+  if (!found) notFound();
+  const {
+    data,
+    notes: [note],
+  } = await previewNotes(supabase, query, workspace, [found]);
   if (!note) notFound();
   return (
     <NotePageClient
