@@ -82,7 +82,11 @@ export function BoardColumn({
           inside the scroller, so it travels with the task and the rule is
           where the clipping happens. */}
       <div data-board-column-header="" className="shrink-0">
-        <div className="border-b border-black/10 px-3 pt-3 pb-2 sm:px-4 sm:pt-4 sm:pb-3 dark:border-white/10">
+        {/* A collapsed column has no list to divide, so its rule would only
+            double up with the column's own bottom border. */}
+        <div
+          className={`border-b px-3 pt-3 pb-2 transition-colors duration-300 motion-reduce:transition-none sm:px-4 sm:pt-4 sm:pb-3 ${collapsed && !dragActive ? "border-transparent" : "border-black/10 dark:border-white/10"}`}
+        >
           <div className="flex items-center gap-1.5 sm:gap-2">
             <i
               className="h-2.5 w-2.5 shrink-0 rounded-full"
