@@ -1,3 +1,4 @@
+import { isCronRequest } from "@ryansle/shared-utils/cron";
 import { NextResponse } from "next/server";
 import { runTaskDigest } from "@/lib/server/task-digest-run";
 
@@ -10,10 +11,7 @@ export const runtime = "nodejs";
  * they read one settings row and return.
  */
 export async function GET(request: Request) {
-  if (
-    !process.env.CRON_SECRET ||
-    request.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`
-  )
+  if (!isCronRequest(request))
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
 
   const result = await runTaskDigest({ source: "cron" });

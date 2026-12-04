@@ -1,3 +1,4 @@
+import { isCronRequest } from "@ryansle/shared-utils/cron";
 import { NextResponse } from "next/server";
 import { getAdminClient } from "@/lib/server/admin-client";
 import { apiError, databaseFailure } from "@/lib/server/api-response";
@@ -5,11 +6,7 @@ import { apiError, databaseFailure } from "@/lib/server/api-response";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  const authorization = request.headers.get("authorization");
-  if (
-    !process.env.CRON_SECRET ||
-    authorization !== `Bearer ${process.env.CRON_SECRET}`
-  )
+  if (!isCronRequest(request))
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
 
   const admin = getAdminClient();

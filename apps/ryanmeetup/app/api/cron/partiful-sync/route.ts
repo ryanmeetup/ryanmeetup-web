@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from "node:crypto";
+import { isCronRequest } from "@ryansle/shared-utils/cron";
 import type { NextRequest } from "next/server";
 import { ryanMeetupSocialProfileUrls } from "@ryanmeetup/brand/socials";
 import { syncPartifulEvents } from "@/lib/partiful-sync";
@@ -9,23 +9,12 @@ export const maxDuration = 60;
 
 const noStore = { "Cache-Control": "no-store" } as const;
 
-/** Vercel Cron sends `Authorization: Bearer $CRON_SECRET`. Compare digests so length leaks nothing. */
-const authorized = (request: NextRequest) => {
-  const secret = process.env.CRON_SECRET?.trim();
-  if (!secret) return false;
-  const digest = (value: string) => createHash("sha256").update(value).digest();
-  return timingSafeEqual(
-    digest(request.headers.get("authorization") ?? ""),
-    digest(`Bearer ${secret}`),
-  );
-};
-
 /**
  * Daily: copy new upcoming events from the Ryan Meetup Partiful profile into
  * Contentful as drafts. Add `?dryRun=1` to see what it would create.
  */
 export async function GET(request: NextRequest) {
-  if (!authorized(request)) {
+  if (!isCronRequest(request)) {
     return Response.json(
       { error: "Unauthorized." },
       { status: 401, headers: noStore },

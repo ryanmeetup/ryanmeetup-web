@@ -1,3 +1,4 @@
+import { isCronRequest } from "@ryansle/shared-utils/cron";
 import { NextResponse } from "next/server";
 import { runRydUploadReminder } from "@/lib/server/ryd-upload-reminder";
 
@@ -9,10 +10,7 @@ export const runtime = "nodejs";
  * the app rather than by `vercel.mjs`.
  */
 export async function GET(request: Request) {
-  if (
-    !process.env.CRON_SECRET ||
-    request.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`
-  )
+  if (!isCronRequest(request))
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
 
   return NextResponse.json(await runRydUploadReminder());
