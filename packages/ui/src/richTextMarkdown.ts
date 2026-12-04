@@ -145,7 +145,7 @@ function renderList(
       kind === "task"
         ? `<li data-type="taskItem" data-checked="${item.checked}"><p>`
         : "<li><p>";
-    html += `${itemOpen}${item.text ? inlineMarkdownToHtml(item.text) : "<br>"}</p>`;
+    html += `${itemOpen}${inlineMarkdownToHtml(item.text)}</p>`;
     index += 1;
     while (index < items.length && items[index].depth > depth) {
       const child = items[index];
@@ -168,7 +168,8 @@ const markdownToHtml = (markdown: unknown) => {
   let index = 0;
   while (index < lines.length) {
     if (!lines[index].trim()) {
-      blocks.push("<p><br></p>");
+      // A <br> here would load as a line break and save as a second blank line.
+      blocks.push("<p></p>");
       index += 1;
       continue;
     }

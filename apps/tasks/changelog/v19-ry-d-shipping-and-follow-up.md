@@ -47,6 +47,10 @@ Task board columns are wider on phones, with part of the next column still visib
 
 Existing-task editors offer Save changes, Discard changes, or Keep editing when you try to leave with unsaved edits. Refreshing or closing the browser also warns before losing changes.
 
+### Blank lines stay as you wrote them
+
+Editing a description or note no longer adds extra blank lines each time you reopen it.
+
 ### Find and inspect filters faster
 
 Search inside filter menus by option or section name, including collapsed sections. Active selections stay visible as removable chips when the filters are tucked away, and collapsed sections show their included and excluded counts.

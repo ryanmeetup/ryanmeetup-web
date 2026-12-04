@@ -41,7 +41,7 @@ describe("rich text Markdown", () => {
   it("keeps intentional blank lines as empty editor paragraphs", () => {
     const markdown = "First paragraph\n\n# Other notes";
     expect(markdownToHtml(markdown)).toBe(
-      "<p>First paragraph</p><p><br></p><h1>Other notes</h1>",
+      "<p>First paragraph</p><p></p><h1>Other notes</h1>",
     );
     expect(
       tiptapJsonToMarkdown({
@@ -64,7 +64,7 @@ describe("rich text Markdown", () => {
 
   it("does not collapse blank lines between list blocks", () => {
     expect(markdownToHtml("- First item\n\n- Second item")).toBe(
-      "<ul><li><p>First item</p></li></ul><p><br></p><ul><li><p>Second item</p></li></ul>",
+      "<ul><li><p>First item</p></li></ul><p></p><ul><li><p>Second item</p></li></ul>",
     );
   });
 });
