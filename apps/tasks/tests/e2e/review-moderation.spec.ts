@@ -1,9 +1,5 @@
-import {
-  expect,
-  test,
-  type APIRequestContext,
-  type Page,
-} from "@playwright/test";
+import { expect, type APIRequestContext, type Page } from "@playwright/test";
+import { test } from "./test";
 import {
   DEMO_PREVIEW_COOKIE,
   DEMO_PREVIEW_VALUE,

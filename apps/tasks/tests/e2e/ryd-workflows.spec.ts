@@ -1,11 +1,11 @@
 import { readFile } from "node:fs/promises";
 import {
   expect,
-  test,
   type APIRequestContext,
   type Page,
   type Locator,
 } from "@playwright/test";
+import { test } from "./test";
 import { expectNoSelection, showSelectionActions } from "./selection-actions";
 
 async function downloadedCsv(page: Page, link: Locator) {
@@ -96,6 +96,19 @@ async function openReviewBatch(page: Page, request: APIRequestContext) {
   await review.getByLabel("Ryan since", { exact: false }).fill("1999");
   return review;
 }
+
+test("a filtered link arrives already filtered", async ({ page, request }) => {
+  await openReviewBatch(page, request);
+  // Without scripts, only the server's own HTML is on screen.
+  await page.route("**/_next/static/**/*.js*", (route) => route.abort());
+  await page.goto("/ryd?search=Batch", { waitUntil: "commit" });
+  await expect(
+    page.getByRole("button", { name: "Review Ryan Batch Alpha", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Review Ryan Outside", exact: true }),
+  ).toHaveCount(0);
+});
 
 test("Verify and next follows filtered results and keeps the same order open after a failed save", async ({
   page,

@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "./test";
 
 /** Holds every activity request until the returned release is called. */
 async function holdActivityRequests(page: Page) {

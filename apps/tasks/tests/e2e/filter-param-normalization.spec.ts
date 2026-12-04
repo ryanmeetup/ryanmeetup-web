@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./test";
 import {
   DEMO_PREVIEW_COOKIE,
   DEMO_PREVIEW_VALUE,
