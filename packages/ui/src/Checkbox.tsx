@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import { useHydrated } from "@ryanmeetup/hooks";
 import {
   forwardRef,
   useEffect,
@@ -33,9 +34,12 @@ const toneStyles = {
  */
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   function Checkbox(
-    { className, indeterminate = false, tone = "auto", ...props },
+    { className, disabled, indeterminate = false, tone = "auto", ...props },
     ref,
   ) {
+    // A controlled box ticked before hydration would show but record nothing.
+    const hydrated = useHydrated();
+    const waiting = props.checked !== undefined && !hydrated;
     const input = useRef<HTMLInputElement>(null);
     useImperativeHandle(ref, () => input.current as HTMLInputElement, []);
     // `indeterminate` is a DOM property with no HTML attribute.
@@ -48,6 +52,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         {...props}
         ref={input}
         type="checkbox"
+        disabled={disabled || waiting}
         className={clsx(
           "size-4 shrink-0 cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
           toneStyles[tone],

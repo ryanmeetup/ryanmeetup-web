@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   transpilePackages: [
     "@ryanmeetup/brand",
+    "@ryanmeetup/hooks",
     "@ryanmeetup/metadata",
     "@ryanmeetup/ui",
   ],

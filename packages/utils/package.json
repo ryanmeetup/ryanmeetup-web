@@ -10,6 +10,6 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@ryansle/shared-utils": "^0.6.1"
+    "@ryansle/shared-utils": "^0.7.0"
   }
 }
