@@ -21,7 +21,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@headlessui/react": "^2.2.10",
     "@ryanmeetup/brand": "*",
-    "@ryansle/shared-utils": "^0.4.0",
+    "@ryansle/shared-utils": "^0.5.0",
     "@tiptap/core": "^3.33.1",
     "@tiptap/extension-bubble-menu": "^3.33.1",
     "@tiptap/extension-floating-menu": "^3.33.1",
