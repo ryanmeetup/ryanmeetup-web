@@ -2,8 +2,9 @@ import {
   Avatar,
   Button,
   FormattedText,
+  getFieldLabelClasses,
   IconButton,
-  Textarea,
+  RichTextarea,
   SkeletonBar,
 } from "@ryanmeetup/ui";
 import Link from "next/link";
@@ -126,10 +127,9 @@ export function TaskCommentsPanel({
           <div className="min-w-0 flex-1">
             {editingComment?.id === item.id ? (
               <div className="space-y-2">
-                <Textarea
+                <RichTextarea
                   id={`edit-comment-${item.id}`}
-                  label="Edit comment"
-                  hideLabel
+                  aria-label="Edit comment"
                   name={`edit-comment-${item.id}`}
                   value={editingBody}
                   onChange={(event) => onEditingBodyChange(event.target.value)}
@@ -232,9 +232,15 @@ export function TaskCommentsPanel({
 
         {isReplying && (
           <div className="mt-2 ml-9 space-y-2 rounded-xl border border-black/10 bg-black/[0.025] p-3 dark:border-white/10 dark:bg-white/[0.035]">
-            <Textarea
+            <label
+              htmlFor={`reply-comment-${item.id}`}
+              className={getFieldLabelClasses()}
+            >
+              Reply to {author}
+            </label>
+            <RichTextarea
               id={`reply-comment-${item.id}`}
-              label={`Reply to ${author}`}
+              aria-label={`Reply to ${author}`}
               name={`reply-comment-${item.id}`}
               value={reply}
               onChange={(event) => onReplyChange(event.target.value)}
@@ -293,10 +299,9 @@ export function TaskCommentsPanel({
           {threads.map((thread) => renderThread(thread))}
         </div>
       )}
-      <Textarea
+      <RichTextarea
         id="task-comment"
-        label="Comment"
-        hideLabel
+        aria-label="Comment"
         name="task-comment"
         value={comment}
         onChange={(event) => onCommentChange(event.target.value)}

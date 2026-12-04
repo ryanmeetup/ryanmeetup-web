@@ -51,6 +51,10 @@ Existing-task editors offer Save changes, Discard changes, or Keep editing when 
 
 Editing a description or note no longer adds extra blank lines each time you reopen it.
 
+### Format new notes and comments
+
+The New note dialog, note comments, and task comments now support lists, headings, and links while you type, just like editing an existing note.
+
 ### Find and inspect filters faster
 
 Search inside filter menus by option or section name, including collapsed sections. Active selections stay visible as removable chips when the filters are tucked away, and collapsed sections show their included and excluded counts.

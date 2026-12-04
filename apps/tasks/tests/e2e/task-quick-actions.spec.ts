@@ -258,3 +258,44 @@ test("Undo restores a task completed from its page on mobile", async ({
     page.getByRole("button", { name: "Mark complete", exact: true }),
   ).toBeVisible();
 });
+
+test("task comments, replies, and edits keep their lists", async ({ page }) => {
+  await page.goto(taskPath({ task_number: 5 }));
+  await page.waitForLoadState("networkidle");
+  const editor = (label: string | RegExp) =>
+    page.locator('[contenteditable="true"]').and(page.getByLabel(label));
+  const comment = (text: string) =>
+    page.getByRole("article").filter({ hasText: text });
+  const key = taskPath({ task_number: 1 }).split("/").pop()!;
+
+  await editor("Comment").click();
+  await page.keyboard.type("- Book the venue");
+  await page.keyboard.press("Enter");
+  await page.keyboard.type(`Blocked by ${key}`);
+  await page.getByRole("button", { name: "Comment", exact: true }).click();
+  await expect(
+    comment("Book the venue").getByRole("link", { name: key }),
+  ).toBeVisible();
+  await expect(editor("Comment")).toHaveText("");
+
+  await comment("Book the venue")
+    .getByRole("button", { name: "Reply", exact: true })
+    .click();
+  await editor(/^Reply to/).click();
+  await page.keyboard.type("- Deposit is paid");
+  await page.getByRole("button", { name: "Reply", exact: true }).last().click();
+  await expect(comment("Deposit is paid")).toBeVisible();
+
+  await comment("Book the venue")
+    .getByRole("button", { name: /^Edit comment/ })
+    .click();
+  await expect(editor("Edit comment").getByRole("listitem")).toHaveText([
+    "Book the venue",
+    `Blocked by ${key}`,
+  ]);
+  await editor("Edit comment").getByText(`Blocked by ${key}`).click();
+  await page.keyboard.press("End");
+  await page.keyboard.type(" until Friday");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(comment("until Friday")).toBeVisible();
+});
