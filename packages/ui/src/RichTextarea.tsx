@@ -32,7 +32,10 @@ import {
 export type RichTextareaProps = Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
   "children"
->;
+> & {
+  /** Start one line tall and grow with the text, for comments and replies. */
+  compact?: boolean;
+};
 
 const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
   (
@@ -44,6 +47,8 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
       placeholder,
       className,
       disabled,
+      compact = false,
+      autoFocus = false,
       ...textareaProps
     },
     forwardedRef,
@@ -64,6 +69,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
     const editor = useEditor({
       content: markdownToHtml(initialValue.current),
       immediatelyRender: false,
+      autofocus: autoFocus ? "end" : false,
       extensions: [
         StarterKit.configure({
           heading: {
@@ -85,8 +91,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
       ],
       editorProps: {
         attributes: {
-          class:
-            "ProseMirror min-h-[120px] px-4 py-2.5 text-sm leading-[var(--field-control-line-height,1.5rem)] text-black outline-none [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-semibold [&_h4]:text-base [&_h4]:font-semibold [&_h5]:text-sm [&_h5]:font-semibold [&_h6]:text-xs [&_h6]:font-semibold [&_h6]:uppercase [&_h6]:tracking-caps-tight [&_p]:min-h-[var(--field-control-line-height,1.5rem)] dark:text-white",
+          class: `${compact ? "min-h-11" : "min-h-[120px]"} ProseMirror px-4 py-2.5 text-sm leading-[var(--field-control-line-height,1.5rem)] text-black outline-none [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-semibold [&_h4]:text-base [&_h4]:font-semibold [&_h5]:text-sm [&_h5]:font-semibold [&_h6]:text-xs [&_h6]:font-semibold [&_h6]:uppercase [&_h6]:tracking-caps-tight [&_p]:min-h-[var(--field-control-line-height,1.5rem)] dark:text-white`,
           "aria-label":
             typeof textareaProps["aria-label"] === "string"
               ? textareaProps["aria-label"]
@@ -171,7 +176,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
 
     return (
       <div
-        className={`rich-textarea relative block min-h-[120px] w-full max-w-full min-w-0 cursor-text overflow-hidden rounded-lg border border-black/20 bg-white text-sm text-black shadow-sm transition focus-within:border-black/40 focus-within:ring-2 focus-within:ring-black/20 dark:border-white/20 dark:bg-white/10 dark:text-white dark:focus-within:border-white/50 dark:focus-within:ring-white/20 ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className ?? ""}`}
+        className={`rich-textarea relative block ${compact ? "min-h-11" : "min-h-[120px]"} w-full max-w-full min-w-0 cursor-text overflow-hidden rounded-lg border border-black/20 bg-white text-sm text-black shadow-sm transition focus-within:border-black/40 focus-within:ring-2 focus-within:ring-black/20 dark:border-white/20 dark:bg-white/10 dark:text-white dark:focus-within:border-white/50 dark:focus-within:ring-white/20 ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className ?? ""}`}
         onClick={() => {
           if (!disabled) editor?.commands.focus();
         }}
@@ -195,7 +200,9 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
         )}
         <EditorContent
           editor={editor}
-          className={showListToolbar ? "pb-0 sm:pb-3" : "pb-3"}
+          className={
+            compact ? undefined : showListToolbar ? "pb-0 sm:pb-3" : "pb-3"
+          }
         />
         {showListToolbar && (
           <div
