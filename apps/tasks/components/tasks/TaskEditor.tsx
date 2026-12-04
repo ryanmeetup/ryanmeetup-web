@@ -7,6 +7,8 @@ import {
   type ReactNode,
   type SetStateAction,
 } from "react";
+import { useRouter } from "next/navigation";
+import { useUnsavedChanges } from "@ryansle/shared-utils/hooks";
 import {
   AnimatedCollapse,
   Button,
@@ -45,7 +47,6 @@ import type { TaskEditorController } from "@/hooks/useTaskEditorController";
 import { EditorSurface, type EditorCrumb } from "@/components/global";
 import { isClosedProjectStatus } from "@/lib/resources/project-status";
 import { taskDraftFingerprint } from "@/lib/tasks/task-draft-changes";
-import { useUnsavedChanges } from "@/hooks/useUnsavedChanges";
 
 const priorities: Priority[] = ["low", "medium", "high", "urgent"];
 
@@ -166,12 +167,14 @@ export function TaskEditor(props: TaskEditorProps) {
   });
   const [baseline, setBaseline] = useState({ session, fingerprint });
   if (baseline.session !== session) setBaseline({ session, fingerprint });
+  const router = useRouter();
   const unsaved = useUnsavedChanges(
     Boolean(
       session &&
       baseline.session === session &&
       baseline.fingerprint !== fingerprint,
     ),
+    router.push,
   );
   const setOpen = (next: boolean) => {
     if (saving) return;
