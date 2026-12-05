@@ -3,7 +3,6 @@ import {
   calendarItems,
   workspaceTimeZoneLabel,
   itemsOnDate,
-  monthBounds,
   type CalendarEvent,
 } from "@/lib/calendar/calendar-types";
 import type { Task } from "@/lib/tasks/task-types";
@@ -386,12 +385,5 @@ describe("calendar view models", () => {
     expect(itemsOnDate(items, "2026-08-24").map((item) => item.source)).toEqual(
       ["away", "task", "google"],
     );
-  });
-
-  it("builds a six-week Sunday-first month grid", () => {
-    const bounds = monthBounds("2026-08");
-    expect(bounds.days).toHaveLength(42);
-    expect(bounds.days[0]).toBe("2026-07-26");
-    expect(bounds.days[41]).toBe("2026-09-05");
   });
 });

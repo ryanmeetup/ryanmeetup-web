@@ -51,6 +51,10 @@ Existing-task editors offer Save changes, Discard changes, or Keep editing when 
 
 Editing a description or note no longer adds extra blank lines each time you reopen it.
 
+### Move around the calendar from the keyboard
+
+Arrow keys move between days in the month view, and Page Up and Page Down change the month. Press Enter to add something on that day.
+
 ### Return to an empty bullet
 
 Clicking back into a description, note, or comment that ends in an empty bullet puts your cursor in that bullet instead of on the line below.

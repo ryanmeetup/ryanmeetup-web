@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { addMonths, monthWeeks } from "@ryansle/shared-utils/dates";
 import { useToday } from "@ryansle/shared-utils/hooks";
 import { Avatar, Button, ManagementSurface, Modal, Pill } from "@ryanmeetup/ui";
 import {
@@ -29,7 +30,6 @@ import {
   calendarItems,
   displayTime,
   itemsOnDate,
-  monthBounds,
   workspaceTimeZoneLabel,
   type CalendarEvent,
   type CalendarEventKind,
@@ -38,7 +38,6 @@ import {
 import {
   calendarDayLayout,
   compareTaskItems,
-  moveCalendarMonth,
 } from "@/lib/calendar/calendar-view";
 import {
   GoogleCalendarSettingsModal,
@@ -273,13 +272,13 @@ export function CalendarPageClient({
   const showGoogleStatus =
     googleCanManage || (googleCanView && googleConnection.connected);
   const googleSyncing = googleLoading && source.includes("google");
-  const { days, monthNumber } = monthBounds(month);
+  const days = monthWeeks(month, true).flat();
   const currentDate = useToday();
   const today = currentDate.slice(0, 7) === month ? currentDate : "";
   const allItems = useMemo(() => {
     // The grid is the widest thing drawn from these items, so it also bounds
     // how far a repeating date is expanded.
-    const grid = monthBounds(month).days;
+    const grid = monthWeeks(month, true).flat();
     return calendarItems(
       data.tasks,
       events,
@@ -300,7 +299,7 @@ export function CalendarPageClient({
   ]);
   const items = allItems.filter((item) => source.includes(item.source));
   const monthStart = `${month}-01`;
-  const monthEnd = `${moveCalendarMonth(month, 1)}-01`;
+  const monthEnd = `${addMonths(month, 1)}-01`;
   const monthItems = items.filter(
     (item) => item.start < monthEnd && item.end >= monthStart,
   );
@@ -463,22 +462,18 @@ export function CalendarPageClient({
           <CalendarGridAgenda
             agendaDates={agendaDates}
             calendarSidebarOpen={calendarSidebarOpen}
-            days={days}
             googleCanView={googleCanView}
             googleConnection={googleConnection}
             googleSyncing={googleSyncing}
-            initialMonth={initialMonth}
             items={items}
             month={month}
             monthItems={monthItems}
-            monthNumber={monthNumber}
             onOpenNew={(date) => openNew("important", date)}
             onToggleSidebar={toggleCalendarSidebar}
             renderDayItems={renderDayItems}
             setMonth={setMonth}
             setSource={setSource}
             source={source}
-            today={today}
             upcomingDates={upcomingDates}
           />
         </ManagementSurface>

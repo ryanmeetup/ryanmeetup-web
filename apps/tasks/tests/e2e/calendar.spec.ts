@@ -4,7 +4,7 @@ import {
   DEMO_PREVIEW_COOKIE,
   DEMO_PREVIEW_VALUE,
 } from "../../lib/demo-preview";
-import { moveCalendarMonth } from "../../lib/calendar/calendar-view";
+import { addMonths } from "@ryansle/shared-utils/dates";
 import { demoData } from "../../lib/workspace/demo-data";
 
 async function openDemoCalendar(page: Page, baseURL: string | undefined) {
@@ -78,7 +78,7 @@ test("shows explicit project milestones in the month grid", async ({
   });
   while (visibleMonth !== dueMonth) {
     await monthButton.click();
-    visibleMonth = moveCalendarMonth(visibleMonth, direction);
+    visibleMonth = addMonths(visibleMonth, direction);
   }
 
   const milestone = page

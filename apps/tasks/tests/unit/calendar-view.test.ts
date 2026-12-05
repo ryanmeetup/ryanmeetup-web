@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   calendarDayLayout,
   calendarEventDraft,
-  moveCalendarMonth,
   rememberPublishedEvent,
 } from "@/lib/calendar/calendar-view";
 import type {
@@ -44,11 +43,6 @@ function item(
 }
 
 describe("calendar view transformations", () => {
-  it("moves across year boundaries", () => {
-    expect(moveCalendarMonth("2026-01", -1)).toBe("2025-12");
-    expect(moveCalendarMonth("2026-12", 1)).toBe("2027-01");
-  });
-
   it("creates an editor draft from a stored event", () => {
     expect(calendarEventDraft(event, true)).toMatchObject({
       id: "event-1",

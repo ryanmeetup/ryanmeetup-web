@@ -288,19 +288,6 @@ export function calendarItems(
   );
 }
 
-export function monthBounds(month: string) {
-  const [year, monthNumber] = month.split("-").map(Number);
-  const first = new Date(Date.UTC(year, monthNumber - 1, 1));
-  const gridStart = new Date(first);
-  gridStart.setUTCDate(first.getUTCDate() - first.getUTCDay());
-  const days = Array.from({ length: 42 }, (_, index) => {
-    const day = new Date(gridStart);
-    day.setUTCDate(gridStart.getUTCDate() + index);
-    return day.toISOString().slice(0, 10);
-  });
-  return { days, year, monthNumber };
-}
-
 export function itemsOnDate(items: CalendarItem[], date: string) {
   return items
     .filter((item) => item.start <= date && item.end >= date)

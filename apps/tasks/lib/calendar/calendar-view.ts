@@ -22,12 +22,6 @@ export function compareTaskItems(left: CalendarItem, right: CalendarItem) {
   );
 }
 
-export function moveCalendarMonth(month: string, amount: number) {
-  const [year, monthNumber] = month.split("-").map(Number);
-  const next = new Date(Date.UTC(year, monthNumber - 1 + amount, 1));
-  return next.toISOString().slice(0, 7);
-}
-
 export function calendarEventDraft(
   event: CalendarEvent,
   syncedToGoogle: boolean,

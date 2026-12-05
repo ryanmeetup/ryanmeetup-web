@@ -1,6 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { formatLongDate } from "@ryansle/shared-utils/dates";
+import { useCalendar } from "@ryansle/shared-utils/hooks";
 import {
   AnimatedCollapse,
   Button,
@@ -20,7 +22,6 @@ import {
 } from "react-icons/fi";
 import type { CalendarItem } from "@/lib/calendar/calendar-types";
 import { itemsOnDate } from "@/lib/calendar/calendar-types";
-import { moveCalendarMonth } from "@/lib/calendar/calendar-view";
 import type { GoogleCalendarConnection } from "@/lib/calendar/google-calendar-types";
 import {
   calendarSourceOptions,
@@ -28,11 +29,6 @@ import {
   type CalendarDefaultView,
 } from "@/lib/calendar/calendar-view-preference";
 
-const monthFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
 const dayFormatter = new Intl.DateTimeFormat("en-US", {
   weekday: "short",
   month: "short",
@@ -82,35 +78,28 @@ function SyncingBanner() {
 export function CalendarGridAgenda({
   agendaDates,
   calendarSidebarOpen,
-  days,
   googleCanView,
   googleConnection,
   googleSyncing,
-  initialMonth,
   items,
   month,
   monthItems,
-  monthNumber,
   onOpenNew,
   onToggleSidebar,
   renderDayItems,
   setMonth,
   setSource,
   source,
-  today,
   upcomingDates,
 }: {
   agendaDates: string[];
   calendarSidebarOpen: boolean;
-  days: string[];
   googleCanView: boolean;
   googleConnection: GoogleCalendarConnection;
   googleSyncing: boolean;
-  initialMonth: string;
   items: CalendarItem[];
   month: string;
   monthItems: CalendarItem[];
-  monthNumber: number;
   onOpenNew: (date: string) => void;
   onToggleSidebar: () => void;
   renderDayItems: (
@@ -121,9 +110,15 @@ export function CalendarGridAgenda({
   setMonth: (month: string) => void;
   setSource: (source: CalendarDefaultView) => void;
   source: CalendarDefaultView;
-  today: string;
   upcomingDates: string[];
 }) {
+  const calendar = useCalendar({
+    month,
+    onMonthChange: setMonth,
+    onChange: onOpenNew,
+    sixWeeks: true,
+  });
+
   return (
     <div
       className={`grid transition-[grid-template-columns,gap] duration-300 ease-out motion-reduce:transition-none ${
@@ -137,23 +132,13 @@ export function CalendarGridAgenda({
           {/* On a phone this row owns the full width, so the arrows sit at
               the edges with the month centered between them. */}
           <div className="flex items-center justify-between gap-2 sm:justify-start">
-            <Button
-              size="xs"
-              variant="secondary"
-              aria-label="Previous month"
-              onClick={() => setMonth(moveCalendarMonth(month, -1))}
-            >
+            <Button size="xs" variant="secondary" {...calendar.previousProps}>
               <FiArrowLeft />
             </Button>
             <h2 className="min-w-44 flex-1 text-center text-lg font-semibold sm:flex-none">
-              {monthFormatter.format(new Date(`${month}-01T00:00:00Z`))}
+              {calendar.label}
             </h2>
-            <Button
-              size="xs"
-              variant="secondary"
-              aria-label="Next month"
-              onClick={() => setMonth(moveCalendarMonth(month, 1))}
-            >
+            <Button size="xs" variant="secondary" {...calendar.nextProps}>
               <FiArrowRight />
             </Button>
           </div>
@@ -184,7 +169,7 @@ export function CalendarGridAgenda({
               size="field"
               variant="secondary"
               leftIcon={<FiCalendar />}
-              onClick={() => setMonth(initialMonth)}
+              onClick={calendar.goToToday}
             >
               Today
             </Button>
@@ -226,23 +211,23 @@ export function CalendarGridAgenda({
             ))}
           </div>
           <div
+            {...calendar.gridProps}
             className={`grid grid-cols-7 transition-opacity ${googleSyncing ? "opacity-60" : ""}`}
           >
-            {days.map((date) => {
+            {calendar.weeks.flat().map((day) => {
+              const { date, inMonth } = day;
               const dateItems = itemsOnDate(items, date);
-              const inMonth = Number(date.slice(5, 7)) === monthNumber;
               return (
                 <div
                   key={date}
                   className={`min-h-28 border-r border-b border-black/10 p-1.5 last:border-r-0 dark:border-white/10 ${inMonth ? "bg-white/60 dark:bg-white/[0.015]" : "bg-black/[0.025] text-black/70 dark:bg-black/10 dark:text-white/70"}`}
                 >
                   <button
-                    type="button"
-                    onClick={() => onOpenNew(date)}
-                    aria-label={`Add an item on ${date}`}
-                    className={`mb-1 inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:hover:bg-white/10 dark:focus-visible:ring-white/40 ${date === today ? "bg-black text-white dark:bg-white dark:text-black" : ""}`}
+                    {...calendar.getDayProps(day)}
+                    aria-label={`Add an item on ${formatLongDate(date)}`}
+                    className={`mb-1 inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold hover:bg-black/10 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:hover:bg-white/10 dark:focus-visible:ring-white/40 ${day.isToday && inMonth ? "bg-black text-white dark:bg-white dark:text-black" : ""}`}
                   >
-                    {Number(date.slice(8))}
+                    {day.number}
                   </button>
                   <div className="space-y-1">
                     {renderDayItems(date, dateItems)}
