@@ -4,6 +4,7 @@ import {
   Avatar,
   Button,
   Checkbox,
+  DateInput,
   DropdownSelect,
   getFieldLabelClasses,
   Input,
@@ -212,24 +213,22 @@ export function CalendarEventEditorModal(props: CalendarEventEditorProps) {
             onChange={(event) => updateDraft("description", event.target.value)}
           />
           <div className="grid gap-4 sm:grid-cols-2">
-            <Input
-              type="date"
+            <DateInput
               label="Start date"
               name="calendar-start-date"
               required
               value={draft.startDate}
               disabled={!canEdit || saving}
-              onChange={(event) => updateDraft("startDate", event.target.value)}
+              onChange={(date) => updateDraft("startDate", date)}
             />
-            <Input
-              type="date"
+            <DateInput
               label="End date"
               name="calendar-end-date"
               required
               min={draft.startDate}
               value={draft.endDate}
               disabled={!canEdit || saving}
-              onChange={(event) => updateDraft("endDate", event.target.value)}
+              onChange={(date) => updateDraft("endDate", date)}
             />
           </div>
           <label className="flex items-center gap-3 text-sm font-medium">

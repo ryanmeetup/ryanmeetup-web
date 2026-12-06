@@ -3,6 +3,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import { FiLock } from "react-icons/fi";
 import {
+  DateInput,
   DropdownSelect,
   getFieldLabelClasses,
   Input,
@@ -269,19 +270,16 @@ export function TaskFields({
             }))}
           />
         )}
-        <label className="date-field">
-          <span>Due date</span>
-          <input
-            type="date"
-            value={draft.due_date ?? ""}
-            onChange={(event) =>
-              patch({
-                due_date: event.target.value || null,
-                due_time: event.target.value ? draft.due_time : null,
-              })
-            }
-          />
-        </label>
+        <DateInput
+          label="Due date"
+          value={draft.due_date ?? ""}
+          onChange={(date) =>
+            patch({
+              due_date: date || null,
+              due_time: date ? draft.due_time : null,
+            })
+          }
+        />
         {density === "full" && (
           <MultiSelect
             label="Tags"

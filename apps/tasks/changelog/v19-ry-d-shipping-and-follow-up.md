@@ -51,6 +51,10 @@ Existing-task editors offer Save changes, Discard changes, or Keep editing when 
 
 Editing a description or note no longer adds extra blank lines each time you reopen it.
 
+### Pick dates from a calendar
+
+Date fields for new tasks, projects, and calendar events open a calendar where you can jump to any month or year. You can still type the date.
+
 ### Move around the calendar from the keyboard
 
 Arrow keys move between days in the month view, and Page Up and Page Down change the month. Press Enter to add something on that day.

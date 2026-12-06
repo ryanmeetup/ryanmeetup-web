@@ -9,6 +9,7 @@ export * from "./CardAction";
 export * from "./Checkbox";
 export * from "./ClearFiltersButton";
 export * from "./CopyText";
+export * from "./DateInput";
 export * from "./DisclosureCard";
 export * from "./Divider";
 export * from "./Drawer";

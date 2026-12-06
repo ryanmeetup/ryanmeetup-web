@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   AnimatedCollapse,
+  DateInput,
   DropdownSelect,
   getFieldLabelClasses,
   Input,
@@ -261,17 +262,17 @@ export function CalendarRecurrenceFields({
                   On
                 </label>
                 <div className="w-44">
-                  <Input
-                    type="date"
+                  <DateInput
                     label="Last date"
                     hideLabel
                     name="calendar-recurrence-end-date"
                     min={startDate}
                     value={value?.ends.type === "on" ? value.ends.date : ""}
                     disabled={disabled || value?.ends.type !== "on"}
-                    onChange={(event) =>
-                      event.target.value >= startDate &&
-                      update({ ends: { type: "on", date: event.target.value } })
+                    required
+                    onChange={(date) =>
+                      date >= startDate &&
+                      update({ ends: { type: "on", date } })
                     }
                   />
                 </div>

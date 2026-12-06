@@ -1,3 +1,4 @@
+import { DateInput } from "@ryanmeetup/ui";
 import { FiCalendar } from "react-icons/fi";
 import { FormSection } from "@/components/resources";
 import { formatCalendarDate } from "@/lib/date-format";
@@ -42,32 +43,26 @@ export function ProjectTimelineFields({
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label className="date-field">
-            <span>Start date</span>
-            <input
-              type="date"
-              value={startDate}
-              max={dueDate || undefined}
-              disabled={disabled}
-              onChange={(event) => onStartDateChange(event.target.value)}
-            />
-          </label>
+          <DateInput
+            label="Start date"
+            value={startDate}
+            max={dueDate || undefined}
+            disabled={disabled}
+            onChange={onStartDateChange}
+          />
           {inheriting && (
             <p className="text-xs leading-relaxed text-black/70 dark:text-white/70">
               Using {formatCalendarDate(inheriting)}, the day it was added here.
             </p>
           )}
         </div>
-        <label className="date-field">
-          <span>Due date</span>
-          <input
-            type="date"
-            value={dueDate}
-            min={startDate || undefined}
-            disabled={disabled}
-            onChange={(event) => onDueDateChange(event.target.value)}
-          />
-        </label>
+        <DateInput
+          label="Due date"
+          value={dueDate}
+          min={startDate || undefined}
+          disabled={disabled}
+          onChange={onDueDateChange}
+        />
       </div>
       {outOfOrder && (
         <p className="text-xs font-medium text-red-700 dark:text-red-300">

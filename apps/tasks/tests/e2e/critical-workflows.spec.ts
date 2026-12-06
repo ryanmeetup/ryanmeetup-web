@@ -459,14 +459,12 @@ test("keeps the task due date inside the create form on mobile", async ({
   await page.goto("/task/new");
   await page.waitForLoadState("networkidle");
 
-  const dueDateField = page
-    .locator("form .date-field")
-    .filter({ hasText: "Due date" });
-  const dueDateInput = dueDateField.locator('input[type="date"]');
+  const form = page.locator("#task-editor-form");
+  const dueDateInput = form.getByLabel("Due date", { exact: true });
   await expect(dueDateInput).toBeVisible();
 
   const bounds = await Promise.all([
-    dueDateField.boundingBox(),
+    form.boundingBox(),
     dueDateInput.boundingBox(),
   ]);
   expect(bounds[0]).not.toBeNull();

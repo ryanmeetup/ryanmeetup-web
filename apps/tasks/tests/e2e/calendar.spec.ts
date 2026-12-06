@@ -90,6 +90,36 @@ test("shows explicit project milestones in the month grid", async ({
   await expect(milestone).toContainText("Website Refresh");
 });
 
+test("picks an event date from the calendar, without closing the editor", async ({
+  page,
+  baseURL,
+}) => {
+  await openDemoCalendar(page, baseURL);
+  await page
+    .getByRole("button", { name: "Add to calendar", exact: true })
+    .click();
+  const editor = page.getByRole("dialog", { name: "Add to calendar" });
+  const startDate = editor.getByLabel(/^Start date\*?$/);
+  await startDate.fill("2026-08-31");
+
+  await editor
+    .getByRole("button", { name: "Start date: open calendar" })
+    .click();
+  await expect(
+    editor.getByRole("button", { name: "Monday, August 31, 2026" }),
+  ).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await expect(startDate).toHaveValue("2026-09-01");
+
+  await editor
+    .getByRole("button", { name: "Start date: open calendar" })
+    .click();
+  await page.keyboard.press("Escape");
+  await expect(startDate).toHaveValue("2026-09-01");
+  await expect(startDate).toBeVisible();
+});
+
 test.describe("mobile calendar", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
