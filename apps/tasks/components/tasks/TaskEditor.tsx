@@ -13,6 +13,7 @@ import {
   AnimatedCollapse,
   Button,
   Checkbox,
+  DateInput,
   DropdownSelect,
   ErrorCallout,
   getFieldLabelClasses,
@@ -511,19 +512,13 @@ export function TaskEditor(props: TaskEditorProps) {
                     value: item.id,
                   }))}
                 />
-                <label className="date-field">
-                  <span>Due date</span>
-                  <input
-                    type="date"
-                    value={draft.due_date ?? ""}
-                    onChange={(event) =>
-                      setDraft({
-                        ...draft,
-                        due_date: event.target.value || null,
-                      })
-                    }
-                  />
-                </label>
+                <DateInput
+                  label="Due date"
+                  value={draft.due_date ?? ""}
+                  onChange={(date) =>
+                    setDraft({ ...draft, due_date: date || null })
+                  }
+                />
                 <MultiSelect
                   label="Tags"
                   options={tagOptions}
