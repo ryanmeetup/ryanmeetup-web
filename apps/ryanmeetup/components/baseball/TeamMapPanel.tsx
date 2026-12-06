@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useMediaQuery } from "@ryanmeetup/hooks";
 import { Button } from "@ryanmeetup/ui";
 import { FiChevronDown, FiMap } from "react-icons/fi";
 
@@ -10,12 +11,10 @@ import { TeamMap } from "./TeamMap";
 /** Keep mobile results first, with the map shown below them until someone hides it. */
 const TeamMapPanel = ({ teams }: { teams: BaseballTeam[] }) => {
   const [expanded, setExpanded] = useState(true);
-  const [desktop, setDesktop] = useState(false);
+  const desktop = useMediaQuery("(min-width: 1280px)");
   const showMap = desktop || expanded;
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia("(min-width: 1280px)");
-    const syncDesktop = () => setDesktop(desktopQuery.matches);
     const openFromHash = () => {
       if (window.location.hash === "#map") setExpanded(true);
     };
@@ -35,13 +34,10 @@ const TeamMapPanel = ({ teams }: { teams: BaseballTeam[] }) => {
         setExpanded(true);
     };
 
-    syncDesktop();
     openFromHash();
-    desktopQuery.addEventListener("change", syncDesktop);
     window.addEventListener("hashchange", openFromHash);
     document.addEventListener("click", openFromLink);
     return () => {
-      desktopQuery.removeEventListener("change", syncDesktop);
       window.removeEventListener("hashchange", openFromHash);
       document.removeEventListener("click", openFromLink);
     };

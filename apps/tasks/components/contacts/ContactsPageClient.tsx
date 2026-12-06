@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useSearchFilter } from "@ryanmeetup/hooks";
+import { useMemo, useState } from "react";
+import { useMediaQuery, useSearchFilter } from "@ryanmeetup/hooks";
 import { formatInstagramHandle, formatPhoneNumber } from "@ryanmeetup/utils";
 import {
   AnimatedCollapse,
@@ -75,22 +75,9 @@ export function ContactsPageClient({
   const [collapsedGroupIds, setCollapsedGroupIds] = useState<Set<string>>(
     () => new Set(),
   );
-  const [columnCount, setColumnCount] = useState(1);
-
-  useEffect(() => {
-    const medium = window.matchMedia("(min-width: 768px)");
-    const extraLarge = window.matchMedia("(min-width: 1536px)");
-    const updateColumnCount = () =>
-      setColumnCount(extraLarge.matches ? 3 : medium.matches ? 2 : 1);
-
-    updateColumnCount();
-    medium.addEventListener("change", updateColumnCount);
-    extraLarge.addEventListener("change", updateColumnCount);
-    return () => {
-      medium.removeEventListener("change", updateColumnCount);
-      extraLarge.removeEventListener("change", updateColumnCount);
-    };
-  }, []);
+  const medium = useMediaQuery("(min-width: 768px)");
+  const extraLarge = useMediaQuery("(min-width: 1536px)");
+  const columnCount = extraLarge ? 3 : medium ? 2 : 1;
 
   function togglePeople(contactId: string) {
     setExpandedPeopleIds((current) => {

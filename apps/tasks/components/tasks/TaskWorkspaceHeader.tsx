@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
+import { useMediaQuery } from "@ryanmeetup/hooks";
 import {
   DropdownMenu,
   DropdownMenuButton,
@@ -203,18 +204,10 @@ export function TaskWorkspaceHeader({
   scope: TaskWorkspaceHeaderScope;
   controls: TaskWorkspaceHeaderControls;
 }) {
-  const [desktopDetails, setDesktopDetails] = useState(false);
+  const desktopDetails = useMediaQuery("(min-width: 768px)");
   const [projectDetailsOpen, setProjectDetailsOpen] = useState(false);
   const [projectContextOpen, setProjectContextOpen] = useState(false);
   const [categoryDetailsOpen, setCategoryDetailsOpen] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px)");
-    const sync = () => setDesktopDetails(query.matches);
-    sync();
-    query.addEventListener("change", sync);
-    return () => query.removeEventListener("change", sync);
-  }, []);
 
   const {
     assignee,

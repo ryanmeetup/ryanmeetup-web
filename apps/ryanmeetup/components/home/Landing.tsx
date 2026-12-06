@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMediaQuery } from "@ryanmeetup/hooks";
 import { STORE_URL } from "@/lib/store";
 
 // Components
@@ -161,30 +161,7 @@ type HighlightsProps = {
 
 const Highlights = (props: HighlightsProps) => {
   const { highlights } = props;
-  const [isLarge, setIsLarge] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 1024px)");
-    const handleChange = (event: MediaQueryListEvent | MediaQueryList) => {
-      setIsLarge(event.matches);
-    };
-
-    handleChange(mediaQuery);
-
-    if (typeof mediaQuery.addEventListener === "function") {
-      mediaQuery.addEventListener("change", handleChange);
-    } else {
-      mediaQuery.addListener(handleChange);
-    }
-
-    return () => {
-      if (typeof mediaQuery.removeEventListener === "function") {
-        mediaQuery.removeEventListener("change", handleChange);
-      } else {
-        mediaQuery.removeListener(handleChange);
-      }
-    };
-  }, []);
+  const isLarge = useMediaQuery("(min-width: 1024px)");
 
   if (!isLarge) {
     return null;

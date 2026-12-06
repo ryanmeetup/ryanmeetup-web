@@ -8,6 +8,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
+import { useMediaQuery } from "@ryanmeetup/hooks";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FiLoader, FiSearch, FiX } from "react-icons/fi";
 import type { Category, Project } from "@/lib/resources/resource-types";
@@ -56,7 +57,9 @@ export function TaskSearch({
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
-  const [showDetailedPlaceholder, setShowDetailedPlaceholder] = useState(false);
+  const showDetailedPlaceholder = useMediaQuery(
+    DESKTOP_SEARCH_PLACEHOLDER_QUERY,
+  );
   const [deferredQuery, setDeferredQuery] = useState("");
   const [remoteTasks, setRemoteTasks] = useState<Task[] | null>(null);
   const [remoteArchivedTasks, setRemoteArchivedTasks] = useState<Task[] | null>(
@@ -88,15 +91,6 @@ export function TaskSearch({
     }),
     [searchParams],
   );
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(DESKTOP_SEARCH_PLACEHOLDER_QUERY);
-    const updatePlaceholder = () =>
-      setShowDetailedPlaceholder(mediaQuery.matches);
-    updatePlaceholder();
-    mediaQuery.addEventListener("change", updatePlaceholder);
-    return () => mediaQuery.removeEventListener("change", updatePlaceholder);
-  }, []);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => {
