@@ -11,6 +11,7 @@ import {
   usePagination,
   useQueryParamState,
   useSearchFilter,
+  useSelection,
 } from "@ryanmeetup/hooks";
 import {
   Button,
@@ -119,6 +120,14 @@ export function RydUnmatchedSection({
     () => contactableSubmitters(sorted, queue.contacts),
     [sorted, queue.contacts],
   );
+  const selectableKeys = useMemo(
+    () => selectable.map((submitter) => submitter.key),
+    [selectable],
+  );
+  const { toggle, toggleAll, deselect } = useSelection(selectableKeys, [
+    selected,
+    setSelected,
+  ]);
   const selectedSubmitters = useMemo(
     () => selectable.filter((submitter) => selected.has(submitter.key)),
     [selectable, selected],
@@ -181,15 +190,6 @@ export function RydUnmatchedSection({
     reconcile((current) => reconcileRydQueue(current, change));
   }
 
-  function toggle(key: string) {
-    setSelected((current) => {
-      const next = new Set(current);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
-  }
-
   async function link(submitter: RydSubmitter, orderId: string) {
     if (searchPending || linking !== null) return;
     const submissionKeys = [
@@ -234,12 +234,7 @@ export function RydUnmatchedSection({
       ...current,
       contacts: { ...current.contacts, ...result.contacts },
     }));
-    const saved = new Set(
-      Object.keys(result.contacts).map((email) => `email:${email}`),
-    );
-    setSelected(
-      (current) => new Set([...current].filter((key) => !saved.has(key))),
-    );
+    deselect(Object.keys(result.contacts).map((email) => `email:${email}`));
   }
 
   /** Remove a response from the queue, or with `restore`, put it back. */
@@ -459,13 +454,7 @@ export function RydUnmatchedSection({
                   selectedCount={selectedSubmitters.length}
                   title="All contactable people matching this search, across pages"
                   disabled={busy}
-                  onToggleAll={() =>
-                    setSelected(
-                      selectedSubmitters.length === selectable.length
-                        ? new Set()
-                        : new Set(selectable.map((s) => s.key)),
-                    )
-                  }
+                  onToggleAll={toggleAll}
                   className="align-middle"
                 />
               ),

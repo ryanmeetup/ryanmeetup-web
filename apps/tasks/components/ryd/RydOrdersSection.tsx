@@ -7,7 +7,11 @@ import {
   type Dispatch,
   type SetStateAction,
 } from "react";
-import { usePagination, useSearchFilter } from "@ryanmeetup/hooks";
+import {
+  usePagination,
+  useSearchFilter,
+  useSelection,
+} from "@ryanmeetup/hooks";
 import {
   Button,
   ClearFiltersButton,
@@ -162,6 +166,11 @@ export function RydOrdersSection({
   );
   // Only what's listed counts as selected, so a filter change never acts on
   // rows the reviewer can't see.
+  const orderIds = useMemo(
+    () => sorted.map((order) => order.orderId),
+    [sorted],
+  );
+  const { toggle, toggleAll } = useSelection(orderIds, [selected, setSelected]);
   const selectedOrders = useMemo(
     () => sorted.filter((order) => selected.has(order.orderId)),
     [sorted, selected],
@@ -197,22 +206,6 @@ export function RydOrdersSection({
   useEffect(() => {
     if (page !== currentPage) syncPage(currentPage);
   }, [currentPage, page, syncPage]);
-
-  function toggleAll() {
-    setSelected(
-      selectedOrders.length === sorted.length
-        ? new Set()
-        : new Set(sorted.map((order) => order.orderId)),
-    );
-  }
-  function toggle(orderId: string) {
-    setSelected((current) => {
-      const next = new Set(current);
-      if (next.has(orderId)) next.delete(orderId);
-      else next.add(orderId);
-      return next;
-    });
-  }
 
   const emailSelectedButtons = (
     <>
