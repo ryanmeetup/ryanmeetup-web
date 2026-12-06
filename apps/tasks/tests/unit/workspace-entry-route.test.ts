@@ -21,8 +21,24 @@ describe("workspace entry routes", () => {
     "/profile?reason=onboarding",
     "/auth/callback",
     "/account-error?reason=profile",
-  ])("rejects an unsafe return destination: %s", (value) => {
+    "/\\example.com",
+    "/\\/example.com",
+    "/\t/example.com",
+    "/\n/example.com",
+    "/./login",
+    "/projects/../profile",
+  ])("rejects an unsafe return destination: %j", (value) => {
     expect(safeWorkspaceReturnPath(value)).toBe("/");
+  });
+
+  it("keeps a local destination with its query and hash", () => {
+    expect(safeWorkspaceReturnPath("/projects?archived=true#top")).toBe(
+      "/projects?archived=true#top",
+    );
+  });
+
+  it("sends an auth callback with an off-site next to the workspace", () => {
+    expect(authCallbackDestination("/\\example.com")).toBe("/");
   });
 
   it("keeps password recovery separate from workspace onboarding", () => {

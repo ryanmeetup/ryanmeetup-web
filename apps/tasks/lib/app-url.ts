@@ -146,8 +146,11 @@ export function tasksAppOrigin(request?: Request | string) {
 }
 
 export function tasksAppUrl(path: string, request?: Request | string) {
-  if (!path.startsWith("/") || path.startsWith("//")) {
-    throw new Error("Tasks app paths must be root-relative.");
-  }
-  return new URL(path, tasksAppOrigin(request)).toString();
+  const error = new Error("Tasks app paths must be root-relative.");
+  if (!path.startsWith("/")) throw error;
+  const origin = tasksAppOrigin(request);
+  const url = new URL(path, origin);
+  // `//host`, `/\host` and `/<tab>/host` all resolve to another site.
+  if (url.origin !== new URL(origin).origin) throw error;
+  return url.toString();
 }

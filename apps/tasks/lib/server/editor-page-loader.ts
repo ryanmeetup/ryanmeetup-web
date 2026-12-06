@@ -3,6 +3,7 @@ import {
   ACCESS_PREVIEW_PARAM,
   USER_ACCESS_PREVIEW_PARAM,
 } from "@/lib/access/access-preview";
+import { resolveLocalPath } from "@/lib/workspace/entry-route";
 
 /**
  * Access preview is a read-only diagnostic view, so a dedicated editor route
@@ -36,10 +37,7 @@ export function editorBackHref(
   from: string | string[] | undefined,
   fallback: string,
 ) {
-  if (typeof from !== "string") return fallback;
-  if (!from.startsWith("/")) return fallback;
-  if (from.startsWith("//") || from.startsWith("/\\")) return fallback;
-  return from;
+  return resolveLocalPath(from) ?? fallback;
 }
 
 /** The reference collections every resource editor form reads. */

@@ -18,6 +18,16 @@ afterEach(() => {
 });
 
 describe("Tasks app canonical URLs", () => {
+  it.each([
+    "//example.com",
+    "/\\example.com",
+    "/\t/example.com",
+    "example.com",
+  ])("refuses a path that leaves the app: %j", (path) => {
+    vi.stubEnv("TASKS_APP_URL", productionTasksAppOrigin);
+    expect(() => tasksAppUrl(path)).toThrow("root-relative");
+  });
+
   it("uses an explicit environment-specific canonical origin", () => {
     vi.stubEnv("TASKS_APP_URL", "https://tasks-staging.example.com/path");
 
