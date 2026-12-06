@@ -169,7 +169,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
     const inTaskList = editor?.isActive("taskList") ?? false;
     const inBulletList = editor?.isActive("bulletList") ?? false;
     const showListToolbar = focused && (inTaskList || inBulletList);
-    const retainSelection = (event: React.PointerEvent | React.MouseEvent) => {
+    const retainSelection = (event: React.MouseEvent) => {
       event.preventDefault();
       event.stopPropagation();
     };
@@ -207,7 +207,7 @@ const RichTextarea = forwardRef<HTMLTextAreaElement, RichTextareaProps>(
         {showListToolbar && (
           <div
             className="relative z-20 mr-2 mb-2 ml-auto flex w-max items-center gap-0.5 rounded-full border border-zinc-700/80 bg-zinc-950/85 p-0.5 text-white shadow-lg backdrop-blur sm:hidden"
-            onPointerDown={retainSelection}
+            onMouseDown={retainSelection}
             onClick={retainSelection}
           >
             <IconButton
