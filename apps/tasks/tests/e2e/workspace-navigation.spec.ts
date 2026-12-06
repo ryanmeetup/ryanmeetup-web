@@ -605,3 +605,35 @@ test("switches layout, assignee and status from the mobile project menu", async 
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+test("remembers collapsed board columns and sidebar sections after a reload", async ({
+  page,
+  baseURL,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await enterDemoWorkspace(page, baseURL);
+  await page.goto("/board");
+  await page.waitForLoadState("networkidle");
+
+  await page.getByRole("button", { name: "Collapse “In Progress”" }).click();
+  const expandColumn = page.getByRole("button", {
+    name: "Expand “In Progress”",
+  });
+  await expect(expandColumn).toBeVisible();
+  const categories = page
+    .locator("[data-workspace-sidebar]")
+    .getByRole("button", { name: "Categories", exact: true });
+  await expect(categories).toHaveAttribute("aria-expanded", "false");
+  await categories.click();
+  await expect(categories).toHaveAttribute("aria-expanded", "true");
+
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await expect(expandColumn).toBeVisible();
+  await expect(categories).toHaveAttribute("aria-expanded", "true");
+
+  await expandColumn.click();
+  await expect(
+    page.getByRole("button", { name: "Collapse “In Progress”" }),
+  ).toBeVisible();
+});

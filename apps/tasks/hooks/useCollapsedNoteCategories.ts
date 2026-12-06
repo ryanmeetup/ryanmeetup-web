@@ -1,39 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
+import { useStoredState } from "@ryanmeetup/hooks";
+import { parseStringList } from "@/lib/stored-lists";
 
 const storageKey = "ryanmeetup.tasks.collapsed-note-categories";
+const noneCollapsed: string[] = [];
 
 export function useCollapsedNoteCategories() {
-  const [collapsedCategoryIds, setCollapsedCategoryIds] =
-    useState<Set<string> | null>(null);
-
-  useEffect(() => {
-    const saved = localStorage.getItem(storageKey);
-    queueMicrotask(() => {
-      try {
-        setCollapsedCategoryIds(
-          new Set(saved ? (JSON.parse(saved) as string[]) : []),
-        );
-      } catch {
-        localStorage.removeItem(storageKey);
-        setCollapsedCategoryIds(new Set());
-      }
-    });
-  }, []);
-
-  useEffect(() => {
-    if (!collapsedCategoryIds) return;
-    localStorage.setItem(storageKey, JSON.stringify([...collapsedCategoryIds]));
-  }, [collapsedCategoryIds]);
+  const [stored, setStored] = useStoredState(storageKey, noneCollapsed, {
+    parse: parseStringList,
+  });
+  const collapsedCategoryIds = useMemo(() => new Set(stored), [stored]);
 
   const toggleCategorySection = (categoryId: string) => {
-    setCollapsedCategoryIds((current) => {
-      const next = new Set(current ?? []);
-      if (next.has(categoryId)) next.delete(categoryId);
-      else next.add(categoryId);
-      return next;
-    });
+    setStored((current) =>
+      current.includes(categoryId)
+        ? current.filter((id) => id !== categoryId)
+        : [...current, categoryId],
+    );
   };
 
   return { collapsedCategoryIds, toggleCategorySection };
