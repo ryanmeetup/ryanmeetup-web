@@ -23,6 +23,7 @@ import {
   MultiSelect,
   Pill,
   RichTextarea,
+  ScrollRegion,
   toast,
   Tooltip,
   UnsavedChangesDialog,
@@ -127,6 +128,22 @@ type TaskEditorProps = TaskEditorSurface &
         showTaskPageLink?: boolean;
       }
   );
+
+/** In the dialog each column scrolls on its own; a page scrolls as a whole. */
+function EditorColumn({
+  scrolls,
+  children,
+}: {
+  scrolls: boolean;
+  children: ReactNode;
+}) {
+  if (!scrolls) return <>{children}</>;
+  return (
+    <ScrollRegion scrolls="from-lg" hasFooter>
+      {children}
+    </ScrollRegion>
+  );
+}
 
 export function TaskEditor(props: TaskEditorProps) {
   const { modal, form, mode, view } =
@@ -315,323 +332,348 @@ export function TaskEditor(props: TaskEditorProps) {
     </>
   );
 
+  const scrollColumns = props.presentation !== "page";
+  const columnGap = scrollColumns ? "lg:gap-x-0" : "lg:gap-x-8";
   const body = (
     <form
       id="task-editor-form"
-      className="min-w-0 space-y-5"
+      className={`min-w-0 space-y-5 ${scrollColumns ? "lg:flex lg:min-h-0 lg:flex-1 lg:flex-col" : ""}`}
       onSubmit={onSubmit}
     >
       <div
-        className={
+        className={`grid items-start transition-[grid-template-columns,gap] duration-300 ease-out motion-reduce:transition-none ${
+          scrollColumns
+            ? "lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:items-stretch"
+            : ""
+        } ${
           supplementalDetailsOpen
-            ? "grid items-start gap-y-5 transition-[grid-template-columns,gap] duration-300 ease-out motion-reduce:transition-none lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-x-8 lg:gap-y-0"
-            : "grid items-start transition-[grid-template-columns,gap] duration-300 ease-out motion-reduce:transition-none lg:grid-cols-[minmax(0,1fr)_0fr] lg:gap-0"
-        }
+            ? `gap-y-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-y-0 ${columnGap}`
+            : "lg:grid-cols-[minmax(0,1fr)_0fr] lg:gap-0"
+        }`}
       >
-        <div className="min-w-0 space-y-5">
-          <TaskFields
-            draft={draft}
-            setDraft={setDraft}
-            options={{
-              statuses,
-              categories,
-              projects,
-              favoriteProjectIds,
-              profiles,
-              currentProfileId,
-              accessibleCategoryIds,
-              currentStatusId: editing?.status_id ?? null,
-            }}
-          />
-          {false && (
-            <>
-              <Input
-                label="Task title"
-                name="task-title"
-                required
-                value={draft.title}
-                onChange={(event) =>
-                  setDraft({ ...draft, title: event.target.value })
-                }
-                placeholder="What needs doing?"
+        <div
+          className={`min-w-0 ${scrollColumns ? "flex min-h-0 flex-col" : ""}`}
+        >
+          <EditorColumn scrolls={scrollColumns}>
+            <div className="space-y-5">
+              <TaskFields
+                draft={draft}
+                setDraft={setDraft}
+                options={{
+                  statuses,
+                  categories,
+                  projects,
+                  favoriteProjectIds,
+                  profiles,
+                  currentProfileId,
+                  accessibleCategoryIds,
+                  currentStatusId: editing?.status_id ?? null,
+                }}
               />
-              <div className="flex flex-col gap-2">
-                <label
-                  htmlFor="task-description"
-                  className={getFieldLabelClasses()}
-                >
-                  Description
-                </label>
-                <RichTextarea
-                  id="task-description"
-                  name="description"
-                  aria-label="Description"
-                  value={draft.description ?? ""}
-                  onChange={(event) =>
-                    setDraft({ ...draft, description: event.target.value })
-                  }
-                  placeholder="Add useful context, links, or a tiny pep talk…"
-                />
-              </div>
-              <div className="grid min-w-0 gap-4 sm:grid-cols-2">
-                <DropdownSelect
-                  variant="field"
-                  label="Status"
-                  required
-                  value={draft.status_id}
-                  onChange={(value) => setDraft({ ...draft, status_id: value })}
-                  options={statuses.map((item) => ({
-                    label: item.name,
-                    value: item.id,
-                  }))}
-                />
-                <DropdownSelect
-                  variant="field"
-                  label="Priority"
-                  required
-                  value={draft.priority}
-                  onChange={(value) =>
-                    setDraft({ ...draft, priority: value as Priority })
-                  }
-                  options={priorities.map((item) => ({
-                    label: item[0].toUpperCase() + item.slice(1),
-                    value: item,
-                  }))}
-                />
-                <fieldset className="sm:col-span-2" aria-required="true">
-                  <legend className="mb-2 flex gap-1 text-sm font-semibold">
-                    <span>Categories</span>
-                    <span className="text-red-500">*</span>
-                  </legend>
-                  <div className="flex flex-wrap gap-2">
-                    {categories
-                      .filter(
-                        (item) =>
-                          !item.archived_at ||
-                          draft.category_ids.includes(item.id),
-                      )
-                      .map((item) => {
-                        const selected = draft.category_ids.includes(item.id);
-                        return (
-                          <label
-                            key={item.id}
-                            className={`flex cursor-pointer items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold transition focus-within:ring-2 focus-within:ring-black/20 dark:focus-within:ring-white/30 ${
-                              selected
-                                ? "border-black/25 bg-black text-white dark:border-white/30 dark:bg-white dark:text-black"
-                                : "border-black/10 bg-white dark:border-white/10 dark:bg-white/5"
-                            }`}
-                          >
-                            <input
-                              type="checkbox"
-                              className="sr-only"
-                              checked={selected}
-                              onChange={() =>
-                                setDraft({
-                                  ...draft,
-                                  category_ids: selected
-                                    ? draft.category_ids.filter(
-                                        (id) => id !== item.id,
-                                      )
-                                    : [...draft.category_ids, item.id],
-                                  category_tags: selected
-                                    ? Object.fromEntries(
-                                        Object.entries(
-                                          draft.category_tags,
-                                        ).filter(
-                                          ([categoryId]) =>
-                                            categoryId !== item.id,
-                                        ),
-                                      )
-                                    : draft.category_tags,
-                                })
-                              }
-                            />
-                            <i
-                              className="h-2.5 w-2.5 rounded-full"
-                              style={{ backgroundColor: item.color }}
-                            />
-                            {item.name}
-                          </label>
-                        );
-                      })}
+              {false && (
+                <>
+                  <Input
+                    label="Task title"
+                    name="task-title"
+                    required
+                    value={draft.title}
+                    onChange={(event) =>
+                      setDraft({ ...draft, title: event.target.value })
+                    }
+                    placeholder="What needs doing?"
+                  />
+                  <div className="flex flex-col gap-2">
+                    <label
+                      htmlFor="task-description"
+                      className={getFieldLabelClasses()}
+                    >
+                      Description
+                    </label>
+                    <RichTextarea
+                      id="task-description"
+                      name="description"
+                      aria-label="Description"
+                      value={draft.description ?? ""}
+                      onChange={(event) =>
+                        setDraft({ ...draft, description: event.target.value })
+                      }
+                      placeholder="Add useful context, links, or a tiny pep talk…"
+                    />
                   </div>
-                </fieldset>
-                <DropdownSelect
-                  variant="field"
-                  label="Project"
-                  value={draft.project_id ?? ""}
-                  onChange={(value) =>
-                    setDraft({ ...draft, project_id: value || null })
-                  }
-                  options={[
-                    { label: "No project", value: "" },
-                    ...projects
-                      .filter(
-                        (item) =>
-                          !isClosedProjectStatus(item.status) ||
-                          item.id === draft.project_id,
-                      )
-                      .map((item) => ({
-                        label: `${item.name}${isClosedProjectStatus(item.status) ? " (closed)" : ""}`,
+                  <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+                    <DropdownSelect
+                      variant="field"
+                      label="Status"
+                      required
+                      value={draft.status_id}
+                      onChange={(value) =>
+                        setDraft({ ...draft, status_id: value })
+                      }
+                      options={statuses.map((item) => ({
+                        label: item.name,
                         value: item.id,
-                      })),
-                  ]}
-                />
-                <MultiSelect
-                  label="Assignees"
-                  placeholder="Unassigned"
-                  proximityValue={currentProfileId}
-                  value={draft.assignee_ids}
-                  onChange={(assignee_ids) =>
-                    setDraft({ ...draft, assignee_ids })
-                  }
-                  options={profiles.map((item) => ({
-                    avatar: {
-                      name: profileDisplayName(item),
-                      src: item.avatar_url,
-                    },
-                    label: profileDisplayName(item),
-                    value: item.id,
-                  }))}
-                />
-                <DropdownSelect
-                  variant="field"
-                  label="Reported by"
-                  proximityValue={currentProfileId}
-                  required
-                  value={draft.reported_by}
-                  onChange={(value) =>
-                    setDraft({ ...draft, reported_by: value })
-                  }
-                  options={profiles.map((item) => ({
-                    avatar: {
-                      name: profileDisplayName(item),
-                      src: item.avatar_url,
-                    },
-                    label: profileDisplayName(item),
-                    value: item.id,
-                  }))}
-                />
-                <DateInput
-                  label="Due date"
-                  value={draft.due_date ?? ""}
-                  onChange={(date) =>
-                    setDraft({ ...draft, due_date: date || null })
-                  }
-                />
-                <MultiSelect
-                  label="Tags"
-                  options={tagOptions}
-                  value={selectedTagValues}
-                  onChange={updateTags}
-                  searchable
-                  searchPlaceholder="Search by tag name..."
-                  disabled={tagOptions.length === 0}
-                  placeholder={
-                    draft.category_ids.length === 0
-                      ? "Select a category first"
-                      : "No tags for selected categories"
-                  }
-                />
-                <label className="date-field opacity-60">
-                  <span className="items-center">
-                    Reminder
-                    <Pill
-                      size="sm"
-                      className="!px-2 !py-0 text-2xs leading-3 !tracking-caps"
-                    >
-                      Coming soon
-                    </Pill>
-                  </span>
-                  <Tooltip
-                    content="Reminders are coming soon."
-                    triggerClassName="w-full !block !text-sm !font-normal !normal-case !tracking-normal"
-                  >
-                    <span
-                      className="block w-full cursor-help"
-                      tabIndex={0}
-                      aria-label="Reminder is coming soon"
-                    >
-                      <input
-                        type="datetime-local"
-                        value=""
-                        disabled
-                        aria-label="Reminder (coming soon)"
-                        className="cursor-not-allowed"
-                      />
+                      }))}
+                    />
+                    <DropdownSelect
+                      variant="field"
+                      label="Priority"
+                      required
+                      value={draft.priority}
+                      onChange={(value) =>
+                        setDraft({ ...draft, priority: value as Priority })
+                      }
+                      options={priorities.map((item) => ({
+                        label: item[0].toUpperCase() + item.slice(1),
+                        value: item,
+                      }))}
+                    />
+                    <fieldset className="sm:col-span-2" aria-required="true">
+                      <legend className="mb-2 flex gap-1 text-sm font-semibold">
+                        <span>Categories</span>
+                        <span className="text-red-500">*</span>
+                      </legend>
+                      <div className="flex flex-wrap gap-2">
+                        {categories
+                          .filter(
+                            (item) =>
+                              !item.archived_at ||
+                              draft.category_ids.includes(item.id),
+                          )
+                          .map((item) => {
+                            const selected = draft.category_ids.includes(
+                              item.id,
+                            );
+                            return (
+                              <label
+                                key={item.id}
+                                className={`flex cursor-pointer items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold transition focus-within:ring-2 focus-within:ring-black/20 dark:focus-within:ring-white/30 ${
+                                  selected
+                                    ? "border-black/25 bg-black text-white dark:border-white/30 dark:bg-white dark:text-black"
+                                    : "border-black/10 bg-white dark:border-white/10 dark:bg-white/5"
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  className="sr-only"
+                                  checked={selected}
+                                  onChange={() =>
+                                    setDraft({
+                                      ...draft,
+                                      category_ids: selected
+                                        ? draft.category_ids.filter(
+                                            (id) => id !== item.id,
+                                          )
+                                        : [...draft.category_ids, item.id],
+                                      category_tags: selected
+                                        ? Object.fromEntries(
+                                            Object.entries(
+                                              draft.category_tags,
+                                            ).filter(
+                                              ([categoryId]) =>
+                                                categoryId !== item.id,
+                                            ),
+                                          )
+                                        : draft.category_tags,
+                                    })
+                                  }
+                                />
+                                <i
+                                  className="h-2.5 w-2.5 rounded-full"
+                                  style={{ backgroundColor: item.color }}
+                                />
+                                {item.name}
+                              </label>
+                            );
+                          })}
+                      </div>
+                    </fieldset>
+                    <DropdownSelect
+                      variant="field"
+                      label="Project"
+                      value={draft.project_id ?? ""}
+                      onChange={(value) =>
+                        setDraft({ ...draft, project_id: value || null })
+                      }
+                      options={[
+                        { label: "No project", value: "" },
+                        ...projects
+                          .filter(
+                            (item) =>
+                              !isClosedProjectStatus(item.status) ||
+                              item.id === draft.project_id,
+                          )
+                          .map((item) => ({
+                            label: `${item.name}${isClosedProjectStatus(item.status) ? " (closed)" : ""}`,
+                            value: item.id,
+                          })),
+                      ]}
+                    />
+                    <MultiSelect
+                      label="Assignees"
+                      placeholder="Unassigned"
+                      proximityValue={currentProfileId}
+                      value={draft.assignee_ids}
+                      onChange={(assignee_ids) =>
+                        setDraft({ ...draft, assignee_ids })
+                      }
+                      options={profiles.map((item) => ({
+                        avatar: {
+                          name: profileDisplayName(item),
+                          src: item.avatar_url,
+                        },
+                        label: profileDisplayName(item),
+                        value: item.id,
+                      }))}
+                    />
+                    <DropdownSelect
+                      variant="field"
+                      label="Reported by"
+                      proximityValue={currentProfileId}
+                      required
+                      value={draft.reported_by}
+                      onChange={(value) =>
+                        setDraft({ ...draft, reported_by: value })
+                      }
+                      options={profiles.map((item) => ({
+                        avatar: {
+                          name: profileDisplayName(item),
+                          src: item.avatar_url,
+                        },
+                        label: profileDisplayName(item),
+                        value: item.id,
+                      }))}
+                    />
+                    <DateInput
+                      label="Due date"
+                      value={draft.due_date ?? ""}
+                      onChange={(date) =>
+                        setDraft({ ...draft, due_date: date || null })
+                      }
+                    />
+                    <MultiSelect
+                      label="Tags"
+                      options={tagOptions}
+                      value={selectedTagValues}
+                      onChange={updateTags}
+                      searchable
+                      searchPlaceholder="Search by tag name..."
+                      disabled={tagOptions.length === 0}
+                      placeholder={
+                        draft.category_ids.length === 0
+                          ? "Select a category first"
+                          : "No tags for selected categories"
+                      }
+                    />
+                    <label className="date-field opacity-60">
+                      <span className="items-center">
+                        Reminder
+                        <Pill
+                          size="sm"
+                          className="!px-2 !py-0 text-2xs leading-3 !tracking-caps"
+                        >
+                          Coming soon
+                        </Pill>
+                      </span>
+                      <Tooltip
+                        content="Reminders are coming soon."
+                        triggerClassName="w-full !block !text-sm !font-normal !normal-case !tracking-normal"
+                      >
+                        <span
+                          className="block w-full cursor-help"
+                          tabIndex={0}
+                          aria-label="Reminder is coming soon"
+                        >
+                          <input
+                            type="datetime-local"
+                            value=""
+                            disabled
+                            aria-label="Reminder (coming soon)"
+                            className="cursor-not-allowed"
+                          />
+                        </span>
+                      </Tooltip>
+                    </label>
+                  </div>
+                </>
+              )}
+              {showSupplementalDetails && !detailsOpen && (
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="task-secondary-details"
+                  className="group flex w-full items-center gap-4 rounded-xl border border-black/15 bg-black/[0.025] p-4 text-left transition hover:border-black/30 hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/15 dark:bg-white/[0.035] dark:hover:border-white/30 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/30"
+                  onClick={() => setDetailsOpen(true)}
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">
+                      Task details
                     </span>
-                  </Tooltip>
-                </label>
-              </div>
-            </>
-          )}
-          {showSupplementalDetails && !detailsOpen && (
-            <button
-              type="button"
-              aria-expanded="false"
-              aria-controls="task-secondary-details"
-              className="group flex w-full items-center gap-4 rounded-xl border border-black/15 bg-black/[0.025] p-4 text-left transition hover:border-black/30 hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/15 dark:bg-white/[0.035] dark:hover:border-white/30 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/30"
-              onClick={() => setDetailsOpen(true)}
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold">
-                  Task details
-                </span>
-                <span className="mt-1 block text-xs text-black/70 dark:text-white/70">
-                  {editing
-                    ? "Checklist, attachments, comments, and activity"
-                    : "Checklist and attachments"}
-                </span>
-              </span>
-              <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-black/70 dark:text-white/70">
-                Show
-                <FiChevronDown className="transition-transform group-hover:translate-y-0.5 motion-reduce:transform-none" />
-              </span>
-            </button>
-          )}
+                    <span className="mt-1 block text-xs text-black/70 dark:text-white/70">
+                      {editing
+                        ? "Checklist, attachments, comments, and activity"
+                        : "Checklist and attachments"}
+                    </span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-black/70 dark:text-white/70">
+                    Show
+                    <FiChevronDown className="transition-transform group-hover:translate-y-0.5 motion-reduce:transform-none" />
+                  </span>
+                </button>
+              )}
+            </div>
+          </EditorColumn>
         </div>
         {showSupplementalDetails && (
           <AnimatedCollapse
             id="task-secondary-details"
             open={detailsOpen}
-            className="min-w-0"
-            contentClassName="min-w-0 lg:border-l lg:border-black/10 lg:pl-8 lg:dark:border-white/10"
+            className={`min-w-0 ${scrollColumns ? "lg:min-h-0" : ""}`}
+            contentClassName={`min-w-0 lg:border-l lg:border-black/10 lg:dark:border-white/10 ${
+              // Visible overflow lets the column's scroll cue straddle the footer.
+              scrollColumns
+                ? "lg:flex lg:flex-col lg:overflow-visible"
+                : "lg:pl-8"
+            }`}
           >
-            <div className="mb-5 flex flex-col items-stretch gap-3 border-b border-black/10 pb-3 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
-              <div className="w-full min-w-0">
-                <p className="text-sm font-semibold">Task details</p>
-                <p className="text-xs text-black/70 dark:text-white/70">
-                  {editing
-                    ? "Checklist, files, conversation, and history"
-                    : "Checklist and files"}
-                </p>
+            <EditorColumn scrolls={scrollColumns}>
+              <div className="mb-5 flex flex-col items-stretch gap-3 border-b border-black/10 pb-3 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
+                <div className="w-full min-w-0">
+                  <p className="text-sm font-semibold">Task details</p>
+                  <p className="text-xs text-black/70 dark:text-white/70">
+                    {editing
+                      ? "Checklist, files, conversation, and history"
+                      : "Checklist and files"}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="w-full whitespace-nowrap sm:w-auto sm:shrink-0"
+                  rightIcon={<FiChevronDown className="rotate-180" />}
+                  aria-expanded="true"
+                  aria-controls="task-secondary-details"
+                  onClick={() => setDetailsOpen(false)}
+                >
+                  Hide details
+                </Button>
               </div>
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                className="w-full whitespace-nowrap sm:w-auto sm:shrink-0"
-                rightIcon={<FiChevronDown className="rotate-180" />}
-                aria-expanded="true"
-                aria-controls="task-secondary-details"
-                onClick={() => setDetailsOpen(false)}
-              >
-                Hide details
-              </Button>
-            </div>
-            {mode.kind === "edit" ? (
-              props.taskDetails
-            ) : (
-              <NewTaskDetails
-                value={mode.details}
-                onChange={mode.setDetails}
-                disabled={saving}
-              />
-            )}
+              {mode.kind === "edit" ? (
+                props.taskDetails
+              ) : (
+                <NewTaskDetails
+                  value={mode.details}
+                  onChange={mode.setDetails}
+                  disabled={saving}
+                />
+              )}
+            </EditorColumn>
           </AnimatedCollapse>
         )}
       </div>
-      <ErrorCallout>{message}</ErrorCallout>
+      <ErrorCallout className={scrollColumns ? "lg:mx-6 lg:mb-6" : ""}>
+        {message}
+      </ErrorCallout>
     </form>
   );
 
@@ -660,6 +702,7 @@ export function TaskEditor(props: TaskEditorProps) {
         setOpen={setOpen}
         closable={!saving}
         title={title}
+        scrollColumns={scrollColumns}
         size={supplementalDetailsOpen ? "2xl" : "lg"}
         panelClassName="transition-[max-width] duration-300 ease-out motion-reduce:transition-none"
         supportingActions={supportingActions}

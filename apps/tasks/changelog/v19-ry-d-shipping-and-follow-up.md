@@ -59,6 +59,10 @@ Date fields for tasks, projects, and calendar events open a calendar where you c
 
 Arrow keys move between days in the month view, and Page Up and Page Down change the month. Press Enter to add something on that day.
 
+### Scroll the task editor's columns separately
+
+On wider screens, a task's fields and its Task details column each scroll on their own, so you can read the checklist, comments, and activity without losing your place in the fields. Phones still scroll the editor as one page.
+
 ### Return to an empty bullet
 
 Clicking back into a description, note, or comment that ends in an empty bullet puts your cursor in that bullet instead of on the line below.

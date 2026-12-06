@@ -49,6 +49,8 @@ type EditorDialogProps = {
   maxWidth?: string;
   panelClassName?: string;
   closable?: boolean;
+  /** See `Modal`: the body's columns scroll on their own from `lg`. */
+  scrollColumns?: boolean;
 };
 
 export type EditorSurfaceProps = EditorSurfaceCommonProps &
@@ -126,6 +128,7 @@ export function EditorSurface(props: EditorSurfaceProps) {
       maxWidth={props.maxWidth}
       panelClassName={props.panelClassName}
       closable={props.closable}
+      scrollColumns={props.scrollColumns}
       actions={actions}
       supportingActions={supportingActions}
       footerContent={footerContent}

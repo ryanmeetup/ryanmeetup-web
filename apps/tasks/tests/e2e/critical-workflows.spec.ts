@@ -606,6 +606,33 @@ test("requires a reason before a task can be declined", async ({
   await expect(reason).toHaveCount(0);
 });
 
+test("scrolls the task editor's columns independently", async ({
+  page,
+  baseURL,
+}) => {
+  await enterDemoWorkspace(page, baseURL);
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto("/board");
+  await page.waitForLoadState("networkidle");
+
+  await page.getByRole("button", { name: "Open Confirm launch venue" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: /^Task details/ }).click();
+  const title = dialog.getByLabel(/Task title/);
+  const comment = dialog.getByRole("button", { name: "Comment", exact: true });
+  await expect(title).not.toBeInViewport();
+
+  // Each column reaches its own end without moving the other.
+  await dialog.getByText("Task details", { exact: true }).last().hover();
+  await page.mouse.wheel(0, 2000);
+  await expect(comment).toBeInViewport();
+  await expect(title).not.toBeInViewport();
+  await dialog.getByLabel(/^Priority/).hover();
+  await page.mouse.wheel(0, -2000);
+  await expect(title).toBeInViewport();
+  await expect(comment).toBeInViewport();
+});
+
 /**
  * Archived work used to be missing from search entirely, even when the query
  * was the exact task key, though the task's own URL still opened it. It is
