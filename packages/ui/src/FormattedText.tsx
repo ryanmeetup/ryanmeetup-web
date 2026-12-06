@@ -1,13 +1,14 @@
+import type { InlineNode } from "@ryansle/shared-utils/rich-text";
 import { Fragment, type ReactNode } from "react";
 import {
   getMarkdownPreview,
   isThematicBreak,
   linkClassName,
-  linkTokenPattern,
   normalizeRichTextValue,
   parseHeadingLine,
+  parseInlineMarkdown,
   parseListLine,
-  tokenizeLinks,
+  toggleTaskLine,
   type MarkdownPreviewOptions,
 } from "./richTextMarkdown";
 import { Checkbox } from "./Checkbox";
@@ -40,83 +41,36 @@ const headingClasses = [
 ];
 const headingTags = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
 
-const emphasisPattern =
-  /(\*\*\*[^*\n]+\*\*\*|___[^_\n]+___|\*\*[^*\n]+\*\*|__[^_\n]+__|\*[^*\n]+\*|_[^_\n]+_)/g;
-
 const plainText = (text: string) => text;
 
-function renderInlineMarkdown(
-  value: string,
-  {
-    linkify,
-    renderText,
-  }: { linkify: boolean; renderText: (text: string) => ReactNode },
-) {
-  const { links, tokenized } = linkify
-    ? tokenizeLinks(value)
-    : { links: [] as string[], tokenized: value };
-
-  // Splitting on the placeholder's captured index leaves text at even
-  // positions and link indexes at odd ones.
-  const renderLeaf = (text: string, key: string): ReactNode[] =>
-    text.split(linkTokenPattern).map((part, index) => {
-      if (index % 2 === 1) {
-        const href = links[Number(part)];
-        return (
-          <a
-            key={`${key}-${index}`}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClassName}
-          >
-            {href}
-          </a>
-        );
-      }
-      if (part === "") return null;
-      return <Fragment key={`${key}-${index}`}>{renderText(part)}</Fragment>;
-    });
-
-  const renderEmphasis = (text: string, key: string): ReactNode[] => {
-    const nodes: ReactNode[] = [];
-    let lastIndex = 0;
-
-    for (const match of text.matchAll(emphasisPattern)) {
-      const token = match[0];
-      const tokenKey = `${key}-${match.index}`;
-      if (match.index > lastIndex) {
-        nodes.push(
-          ...renderLeaf(text.slice(lastIndex, match.index), `${tokenKey}t`),
-        );
-      }
-      const width = /^(\*\*\*|___)/.test(token)
-        ? 3
-        : /^(\*\*|__)/.test(token)
-          ? 2
-          : 1;
-      const inner = renderEmphasis(token.slice(width, -width), tokenKey);
-      nodes.push(
-        width === 3 ? (
-          <em key={tokenKey}>
-            <strong>{inner}</strong>
-          </em>
-        ) : width === 2 ? (
-          <strong key={tokenKey}>{inner}</strong>
-        ) : (
-          <em key={tokenKey}>{inner}</em>
-        ),
+function renderInline(
+  nodes: InlineNode[],
+  renderText: (text: string) => ReactNode,
+  keyPrefix = "i",
+): ReactNode[] {
+  return nodes.map((node, index) => {
+    const key = `${keyPrefix}-${index}`;
+    if (node.type === "text")
+      return <Fragment key={key}>{renderText(node.text)}</Fragment>;
+    if (node.type === "link")
+      return (
+        <a
+          key={key}
+          href={node.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClassName}
+        >
+          {node.href}
+        </a>
       );
-      lastIndex = match.index + token.length;
-    }
-
-    if (lastIndex < text.length) {
-      nodes.push(...renderLeaf(text.slice(lastIndex), `${key}-end`));
-    }
-    return nodes;
-  };
-
-  return renderEmphasis(tokenized, "i");
+    const children = renderInline(node.children, renderText, key);
+    return node.type === "strong" ? (
+      <strong key={key}>{children}</strong>
+    ) : (
+      <em key={key}>{children}</em>
+    );
+  });
 }
 
 const FormattedText = ({
@@ -130,7 +84,7 @@ const FormattedText = ({
   const normalized = normalizeRichTextValue(text);
   const lines = normalized.split("\n");
   const inline = (value: string) =>
-    renderInlineMarkdown(value, { linkify, renderText });
+    renderInline(parseInlineMarkdown(value, { linkify }), renderText);
 
   return (
     <div className={className}>
@@ -161,13 +115,12 @@ const FormattedText = ({
           );
         const listItem = parseListLine(line);
         if (listItem) {
-          const taskMatch = line.match(/\[([ xX])\]/);
-          const task = Boolean(taskMatch);
-          const checked = taskMatch?.[1].toLowerCase() === "x";
+          const task = listItem.kind === "task";
+          const { checked } = listItem;
           const marker = task
             ? null
-            : /^\s*\d+\./.test(line)
-              ? line.match(/^\s*(\d+\.)/)?.[1]
+            : /^\d/.test(listItem.marker)
+              ? listItem.marker
               : bullets[listItem.depth % bullets.length];
           return (
             <div
@@ -179,14 +132,9 @@ const FormattedText = ({
                 onChange ? (
                   <Checkbox
                     checked={checked}
-                    onChange={() => {
-                      const next = [...lines];
-                      next[index] = line.replace(
-                        /\[[ xX]\]/,
-                        checked ? "[ ]" : "[x]",
-                      );
-                      onChange(next.join("\n"));
-                    }}
+                    onChange={() =>
+                      onChange(toggleTaskLine(normalized, index, !checked))
+                    }
                     className="mt-1"
                   />
                 ) : (

@@ -34,7 +34,7 @@
     "@ryanmeetup/reviews": "*",
     "@ryanmeetup/ui": "^0.1.0",
     "@ryanmeetup/utils": "^0.1.0",
-    "@ryansle/shared-utils": "^0.10.0",
+    "@ryansle/shared-utils": "^0.11.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.0",
     "gray-matter": "^4.0.3",
