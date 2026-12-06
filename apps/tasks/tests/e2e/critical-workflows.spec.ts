@@ -703,3 +703,27 @@ test("edits, copies, and expands checklist items on a task", async ({
     page.getByRole("checkbox", { name: "Item 1", exact: true }),
   ).toHaveCount(0);
 });
+
+test("sets an existing task's due date from the calendar", async ({
+  page,
+  baseURL,
+}) => {
+  await enterDemoWorkspace(page, baseURL);
+  await page.goto(`${editedTask}/edit?from=${encodeURIComponent(editedTask)}`);
+  await page.waitForLoadState("networkidle");
+
+  const form = page.locator("#task-editor-form");
+  const dueDate = form.getByLabel("Due date", { exact: true });
+  await dueDate.fill("2030-08-30");
+  await form.getByRole("button", { name: "Due date: open calendar" }).click();
+  await expect(
+    page.getByRole("button", { name: "Friday, August 30, 2030" }),
+  ).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  await expect(dueDate).toHaveValue("2030-08-31");
+
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page).toHaveURL(new RegExp(`${editedTask}$`));
+  await expect(page.getByText(/Aug(ust)? 31, 2030/).first()).toBeVisible();
+});

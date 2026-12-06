@@ -53,7 +53,7 @@ Editing a description or note no longer adds extra blank lines each time you reo
 
 ### Pick dates from a calendar
 
-Date fields for new tasks, projects, and calendar events open a calendar where you can jump to any month or year. You can still type the date.
+Date fields for tasks, projects, and calendar events open a calendar where you can jump to any month or year. You can still type the date.
 
 ### Move around the calendar from the keyboard
 
