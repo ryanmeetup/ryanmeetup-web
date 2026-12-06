@@ -40,6 +40,11 @@ export type ModalProps = {
   panelClassName?: string;
   /** Classes for the padded body, including full-height column layouts. */
   bodyClassName?: string;
+  /**
+   * From `lg` the body stops scrolling and loses its padding, so each column
+   * inside it can be a `ScrollRegion` with `scrolls="from-lg"`.
+   */
+  scrollColumns?: boolean;
   maxHeight?: string;
   /** An exact width, for the rare panel the `size` scale has no rung for. */
   maxWidth?: string;
@@ -74,6 +79,7 @@ const Modal = ({
   footerContent,
   panelClassName,
   bodyClassName,
+  scrollColumns = false,
   maxHeight,
   maxWidth,
   size = "md",
@@ -106,6 +112,7 @@ const Modal = ({
       />
       <ScrollRegion
         contentClassName={bodyClassName}
+        scrolls={scrollColumns ? "below-lg" : "always"}
         hasFooter={Boolean(actions || supportingActions || footerContent)}
       >
         {children}

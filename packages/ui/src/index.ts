@@ -48,6 +48,7 @@ export * from "./LogoMarquee";
 export * from "./ManagementSurface";
 export * from "./Modal";
 export * from "./ModalActions";
+export { ScrollRegion } from "./scrollRegion";
 export * from "./MultiSelect";
 export * from "./NavControls";
 export * from "./NameTag";
