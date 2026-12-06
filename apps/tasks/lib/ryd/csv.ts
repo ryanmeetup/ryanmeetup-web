@@ -6,6 +6,10 @@
  * an order number from turning into a number: the cell is its inner text.
  */
 
+import { spreadsheetText, toCsv } from "@ryansle/shared-utils/csv";
+
+export { downloadCsv, spreadsheetText } from "@ryansle/shared-utils/csv";
+
 export type CsvTable = { headers: string[]; rows: string[][] };
 
 export class CsvParseError extends Error {}
@@ -102,15 +106,8 @@ export function parseCsv(text: string): CsvTable {
   return { headers, rows };
 }
 
-function csvCell(value: string) {
-  return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
-}
-
 export function serializeCsv({ headers, rows }: CsvTable) {
-  return [headers, ...rows]
-    .map((row) => row.map(csvCell).join(","))
-    .join("\r\n")
-    .concat("\r\n");
+  return toCsv([headers, ...rows]);
 }
 
 /** Column index by header, ignoring case and surrounding space. */
@@ -129,36 +126,11 @@ export function csvRecordCell(row: Record<string, string>, name: string) {
 }
 
 /**
- * Names, locations, and form answers are free text, and a spreadsheet runs a
- * cell that starts with one of these as a formula. A leading apostrophe keeps
- * it text.
- */
-export function spreadsheetText(value: string) {
-  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
-}
-
-/**
  * A CSV a spreadsheet opens cleanly: the byte-order mark tells Excel the file
  * is UTF-8, so `Pérez` opens as `Pérez`, and every cell is formula-safe.
  */
 export function spreadsheetCsv({ headers, rows }: CsvTable) {
-  return `﻿${serializeCsv({
-    headers,
-    rows: rows.map((row) => row.map(spreadsheetText)),
-  })}`;
-}
-
-/** Save a CSV in the browser. Nothing is sent to the server. */
-export function downloadCsv(csv: string, filename: string) {
-  const url = URL.createObjectURL(
-    new Blob([csv], { type: "text/csv;charset=utf-8" }),
-  );
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  // Safari reads the blob after click() returns.
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return toCsv([headers, ...rows.map((row) => row.map(spreadsheetText))], {
+    bom: true,
+  });
 }
