@@ -121,7 +121,7 @@ function setupGuides(origin: string): Record<string, IntegrationSetup> {
           text: "Run Repair workspace foundation below. It creates the rows existing members are missing, and seeds the starter statuses.",
         },
         {
-          text: "If Schema contract reads Incomplete, the database is behind the repo. Push the migrations from the repo root, then repair again.",
+          text: "If Schema contract reads Incomplete, the database is behind the repo. Push the migrations from the repo's backend folder, then repair again.",
           command: "supabase db push",
         },
         {
@@ -129,7 +129,7 @@ function setupGuides(origin: string): Record<string, IntegrationSetup> {
         },
       ],
       variables: [],
-      doc: "apps/tasks/docs/DATABASE.md",
+      doc: "backend/docs/DATABASE.md",
     },
     supabase: {
       summary:
