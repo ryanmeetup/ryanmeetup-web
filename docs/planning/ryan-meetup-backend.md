@@ -152,8 +152,9 @@ run log at the end of this section.
   `main`, so an uncommitted plan isn't in it.
 - **Docker Desktop is running.** The isolated migration profiles need it, and
   without it every verification step stops.
-- **For Phase 2:** `brew install gh git-filter-repo`, then `gh auth login`.
-  Ryan has to run the login interactively.
+- **For Phase 2:** `brew install git-filter-repo`. `gh` is already installed
+  and signed in as an admin of the `ryanmeetup` org (checked 2026-12-07), so
+  it can create the repository.
 - **The run decisions below are answered.**
 - **Permissions:** auto mode, or an allowlist covering `git`, `node`,
   `npm run`, `npx eslint`, and the read-only Supabase commands
