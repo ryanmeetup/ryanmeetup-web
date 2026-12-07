@@ -4,8 +4,11 @@
   "private": true,
   "description": "The shared Ryan Meetup database (RMT): migrations, scope manifest, database tests, and PRD catch-up tooling.",
   "type": "module",
+  "exports": {
+    "./contract/functions.json": "./contract/functions.json"
+  },
   "scripts": {
-    "test": "node --test scripts/migration-plan.test.mjs scripts/build-catchup-sql.test.mjs",
+    "test": "node --test scripts/migration-plan.test.mjs scripts/build-catchup-sql.test.mjs scripts/function-catalog.test.mjs",
     "test:database:profiles": "node scripts/test-store-customer-auth.mjs && node scripts/test-store-customer-auth.mjs --target prd",
     "test:database:rmt": "node scripts/test-store-customer-auth.mjs",
     "test:database:prd": "node scripts/test-store-customer-auth.mjs --target prd",
@@ -13,6 +16,7 @@
     "test:database:ryd": "node scripts/test-ryd-access.mjs",
     "test:database:ryd-contract": "node scripts/test-ryd-contract.mjs",
     "test:database:ryd-transactions": "node scripts/test-ryd-transactions.mjs",
-    "catchup-sql": "node scripts/build-catchup-sql.mjs"
+    "catchup-sql": "node scripts/build-catchup-sql.mjs",
+    "catalog": "node scripts/function-catalog.mjs"
   }
 }

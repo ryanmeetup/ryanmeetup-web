@@ -498,7 +498,12 @@ For a database change:
    the default and must not depend on excluded extension objects on PRD.
    A new `public` table needs explicit `grant` statements in
    that same file; Supabase no longer grants new tables to the Data API roles.
-   See "New tables grant nothing" in `backend/docs/DATABASE.md`.
+   See "New tables grant nothing" in `backend/docs/DATABASE.md`. When it adds,
+   removes, or changes the parameters of a public function, run
+   `npm run catalog` from `backend` and commit the regenerated
+   `backend/contract/functions.json` with it. That catalog is the contract
+   Tasks checks its `.rpc()` calls against, and backend CI fails when it is
+   stale.
 2. Test both migration profiles from empty in isolated local stacks with
    `node scripts/test-store-customer-auth.mjs` and its `--target prd` variant
    from `backend`. The runner selects files before `supabase db reset`;

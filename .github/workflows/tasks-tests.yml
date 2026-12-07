@@ -4,8 +4,8 @@ on:
   pull_request:
     paths:
       - "apps/tasks/**"
-      # The RPC contract test reads the migrations.
-      - "backend/**"
+      # The RPC contract test reads the backend's function catalog.
+      - "backend/contract/**"
       - "packages/**"
       - "package-lock.json"
       - ".github/workflows/tasks-tests.yml"

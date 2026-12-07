@@ -330,6 +330,10 @@ like.
    `public` also grants it:
    nothing is granted by default (see "New tables grant nothing" below), so a
    table without grants answers the Data API with `permission denied`.
+   If it adds, removes, or changes the parameters of a public function, run
+   `npm run catalog` and commit `contract/functions.json` with it. Apps check
+   their `.rpc()` calls against that catalog rather than the SQL, and
+   `npm test` fails while it is stale.
 2. Reset and test both profiles in isolated local stacks using the runner above,
    then `supabase db diff --linked` to compare against RMT. Do not use the app's
    existing local database as a disposable test database.
