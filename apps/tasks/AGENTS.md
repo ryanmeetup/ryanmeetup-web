@@ -50,16 +50,17 @@ Code is organized by responsibility:
   page padding, and content width so tabs never shift between screens; admin
   clients must not set those themselves. New owner-only tools belong here and
   in `lib/admin/admin-routes.ts`, not as another control in the header.
-- Schema changes are migrations in `supabase/migrations`, applied with
-  `supabase db push` on RMT. `supabase/migration-scopes.json` lists RMT-only
+- The database lives in the repository's `backend` workspace, not in this app.
+  Schema changes are migrations in `backend/supabase/migrations`, applied with
+  `supabase db push` on RMT. `backend/supabase/migration-scopes.json` lists RMT-only
   extensions; all other migrations are shared Tasks schema. PRD receives the
   scoped planner's shared-only dashboard SQL. Applied SQL files stay immutable.
   `20260731000000_baseline_schema.sql` reproduces the whole
-  database, and `supabase/seed.sql` seeds the rows a workspace needs; verify a
+  database, and `backend/supabase/seed.sql` seeds the rows a workspace needs; verify a
   change with the isolated profile runner then `supabase db diff --linked`. Never change
   the schema only in the dashboard, and never delete an applied migration file —
   doing that is what left 67 orphaned history rows and no baseline until now.
-  See `docs/DATABASE.md`.
+  See `backend/docs/DATABASE.md`.
 - Code that reads a table added by an unapplied migration may tolerate a
   missing relation through `isMissingRelation` in `lib/server/supabase-errors.ts`
   and fall back to defaults, so deploy order does not matter. That tolerance is
@@ -217,19 +218,19 @@ do not introduce a second competing name casually.
 
 Schema changes follow the repository policy in the root `AGENTS.md` under
 "Supabase database changes": every change is a committed migration file in
-`supabase/migrations`. Declare RMT-only versions in
-`supabase/migration-scopes.json`; `store_`/`rmt_` files require an explicit entry.
+`backend/supabase/migrations`. Declare RMT-only versions in
+`backend/supabase/migration-scopes.json`; `store_`/`rmt_` files require an explicit entry.
 Verify both profiles through the isolated test runner before applying a change,
 then use `supabase db diff --linked` for RMT. Never apply an RMT schema change
 only in the dashboard, and never delete an applied migration file. Keep changes
 idempotent where practical and
 document security-sensitive behavior in the access-control specification.
-`docs/DATABASE.md` has the full workflow and the history behind it.
+`backend/docs/DATABASE.md` has the full workflow and the history behind it.
 
 ### Who applies database fixes, per instance
 
 The two instances are reached differently, so a database fix is handed over
-differently depending on which one it is. See `docs/DATABASE.md` for the full
+differently depending on which one it is. See `backend/docs/DATABASE.md` for the full
 split.
 
 - **RMT (`tasks.ryanmeetup.com`, ref `lvfaartgcpphuokoswcm`).** This machine is
@@ -238,7 +239,7 @@ split.
 - **PRD (`projects.ryanle.dev`, ref `vjsnobmfsfrsnwukfaoq`).** This machine's
   Supabase login has no access to that project, so `supabase link` and
   `supabase db push` cannot reach it. Never hand over CLI commands for PRD.
-  Only shared Tasks migrations apply here. Use `scripts/build-catchup-sql.mjs`
+  Only shared Tasks migrations apply here. Use `backend/scripts/build-catchup-sql.mjs`
   (PRD is its default target) to exclude RMT-only SQL and prerequisites. Never
   fabricate applied versions for excluded extensions or remove already-applied
   extension objects/history. Give Ryan the exact SQL to paste into the PRD

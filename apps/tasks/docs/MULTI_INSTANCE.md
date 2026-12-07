@@ -11,10 +11,10 @@ and its own environment. Both deploy from `main`, so a feature shipped once
 lands everywhere.
 
 RMT now also hosts Ryan Meetup-only backend extensions such as store auth.
-`supabase/migration-scopes.json` keeps those out of PRD's shared Tasks profile.
+`backend/supabase/migration-scopes.json` keeps those out of PRD's shared Tasks profile.
 The original SQL files remain in one canonical history. Use the scoped
 dashboard SQL planner for PRD; no skipped extension history rows are needed.
-See [the migration profiles](DATABASE.md#migration-profiles).
+See [the migration profiles](../../../backend/docs/DATABASE.md#migration-profiles).
 
 Two approaches were considered and rejected:
 
@@ -40,8 +40,8 @@ outstanding. Verified by an anonymous read against the live project returning
 200, which also confirms its public-select policy is in place.
 
 **Done — the schema is in version control.**
-`supabase/migrations/20260731000000_baseline_schema.sql` reproduces the whole
-production database, and `supabase/seed.sql` seeds the six default statuses a
+`backend/supabase/migrations/20260731000000_baseline_schema.sql` reproduces the whole
+production database, and `backend/supabase/seed.sql` seeds the six default statuses a
 workspace needs to be usable. Verified by applying both to an empty database and
 diffing the result against production with `supabase db diff --linked`: the only
 remaining differences are the digest tables, which production has not received
@@ -71,17 +71,17 @@ begin without it.
 Everything below is the work outside the database. The database itself — 34
 tables, 54 functions, 74 policies, RLS on every table, six storage buckets, and
 the trigger that turns an invited user into a profile — is reproduced by the
-committed baseline. `docs/DATABASE.md` is the reference for that half.
+committed baseline. `backend/docs/DATABASE.md` is the reference for that half.
 
 ### 1. The schema baseline (done)
 
-`supabase/migrations/20260731000000_baseline_schema.sql` reproduces the whole
+`backend/supabase/migrations/20260731000000_baseline_schema.sql` reproduces the whole
 database, and the first signup seeds the six default statuses. The idempotent
-`supabase/seed.sql` remains available for local resets and pre-signup
+`backend/supabase/seed.sql` remains available for local resets and pre-signup
 verification, so a new project is built from committed sources rather than by
 hand.
 
-**`docs/DATABASE.md` is the reference for all of it** — what the baseline
+**`backend/docs/DATABASE.md` is the reference for all of it** — what the baseline
 contains, why it was captured with `db dump` rather than `db pull`, the three
 things a schema dump silently omits, and how to verify a change. Read it before
 touching the schema.
@@ -94,7 +94,7 @@ second project, because both are about the first one:
 - Apply the digest migration: `supabase db push`. `digest_settings` and
   `digest_runs` return 404 on the live project today.
 
-### 2. Parameterize `supabase/config.toml`
+### 2. Parameterize `backend/supabase/config.toml`
 
 It hardcodes the Ryan Meetup project:
 
@@ -120,7 +120,7 @@ project fights the checked-in config on every command.
    ```
 
 3. Optionally apply the idempotent seed before signup with
-   `psql "$DB_URL" -f supabase/seed.sql`, or paste it into the SQL editor.
+   `psql "$DB_URL" -f backend/supabase/seed.sql`, or paste it into the SQL editor.
    Otherwise the first signup creates the same six statuses automatically.
    `supabase db reset` runs the seed automatically, but that is a local command
    and must never be pointed at a hosted project.

@@ -14,8 +14,8 @@ Run from the repository root:
 
 ```sh
 npm run check:database-contract --workspace=@ryanmeetup/tasks
-npm run test:database:ryd --workspace=@ryanmeetup/tasks
-npm run test:database:ryd-contract --workspace=@ryanmeetup/tasks
+npm run test:database:ryd --workspace=@ryanmeetup/backend
+npm run test:database:ryd-contract --workspace=@ryanmeetup/backend
 npm run test:e2e:ryd --workspace=@ryanmeetup/tasks
 ```
 
@@ -68,11 +68,11 @@ cover database invariants separately. All browser data and email drafts are
 synthetic; the suite never sends an email.
 
 Schema-parity maintenance targets both instances. RMT uses the linked CLI;
-PRD uses the [complete dashboard SQL and verification](PRD_RYD_CONTRACT_SQL.md).
-Apply the later [RY-D read-access update](PRD_RYD_READ_ACCESS_SQL.md) as well;
+PRD uses the [complete dashboard SQL and verification](../../../backend/docs/PRD_RYD_CONTRACT_SQL.md).
+Apply the later [RY-D read-access update](../../../backend/docs/PRD_RYD_READ_ACCESS_SQL.md) as well;
 it makes reads, writes, and recipient resolution share the fail-closed rule and
 extends the contract to cover its private functions.
-The [upload-reminder handoff](PRD_RYD_UPLOAD_REMINDER_SQL.md) adds its schedule
+The [upload-reminder handoff](../../../backend/docs/PRD_RYD_UPLOAD_REMINDER_SQL.md) adds its schedule
 columns while preserving that shared recipient rule, including when the older
 reminder migration is backfilled after the read-access update. The access SQL
 suite exercises that order and replay inside its rollback transaction.
@@ -85,7 +85,7 @@ for scheduled schema maintenance; they do not enable the feature.
 
 `20261115000000_ryd_bulk_reviews.sql` adds `ryd_review_orders` and requires it
 in the production contract. `npm run test:database:ryd-transactions` includes
-`tests/database/ryd-bulk-reviews.sql` and a race with reversed, overlapping
+`backend/tests/database/ryd-bulk-reviews.sql` and a race with reversed, overlapping
 review groups. The tests cover private execution, per-order rollback, stale
 status and revision checks, locked orders, response conflicts, missing form
 responses, and full rollback when an unexpected failure interrupts audit.
@@ -97,7 +97,7 @@ another order saves.
 
 ## Card-contract recovery
 
-`node scripts/test-ryd-card-contract-repair.mjs` clones the local Docker schema
+`node scripts/test-ryd-card-contract-repair.mjs` (from `backend`) clones the local Docker schema
 into a disposable database, reproduces the 27 contract failures PRD reported on
 2026-11-02, and applies `20261116000000_ryd_card_contract_repair.sql`. It also
 checks repeat application with existing card data, repairs unsafe function grants,

@@ -1,95 +1,36 @@
-# PRD: fail-closed RY-D reads and reminder recipients
+# PRD: RY-D contract diagnostics
 
 This is a schema-maintenance handoff. PRD does not need a healthy RY-D schema
 for its enabled features or deployment while `ryd_enabled` is false or null.
-Keep RY-D off there. See [feature availability versus schema alignment](MULTI_INSTANCE.md#the-two-tiers).
+Keep RY-D off there. See [feature availability versus schema alignment](../../apps/tasks/docs/MULTI_INSTANCE.md#the-two-tiers).
 
-Run both SQL blocks below in the **PRD** Supabase dashboard SQL Editor for
-`projects.ryanle.dev` (project `vjsnobmfsfrsnwukfaoq`). RMT is applied and
-verified separately by the agent.
+After this initial diagnostic is installed, apply
+[the later read-access update](PRD_RYD_READ_ACCESS_SQL.md), which also extends
+the diagnostic to cover its private access functions. After applying that
+update, use its complete SQL for reruns; the original definition below does
+not include those later contract requirements.
 
-If the earlier health check still reports a missing `ryd_submitter_contacts`
-table, first apply [its complete repair](PRD_RYD_SUBMITTER_CONTACTS_SQL.md).
-The transaction updates in [the cumulative handoff](PRD_RYD_FULFILLMENT_SQL.md)
-and the earlier contract diagnostic must already be installed.
+Run the complete SQL block below in the **PRD** Supabase dashboard SQL Editor
+for `projects.ryanle.dev` (project `vjsnobmfsfrsnwukfaoq`), rather than RMT.
+RMT is applied and verified separately by the agent. This block only creates
+read-only diagnostics and records the migration; it changes no customer rows.
+It is safe to run again.
 
-This block copies migration `20261102000000_ryd_read_access.sql` in full and
-records its version. It is safe to run again. It changes authorization functions
-and deployment diagnostics, without changing customer rows or selected grants.
-Missing RY-D metadata leaves access with onboarded app owners; an explicit
-open setting or selected group is required for everyone else. Other pages
-retain their unconfigured/open default. Reads, writes, and worker recipients
-share a private per-member predicate; members can ask only about themselves.
+First apply any missing transaction updates from
+[the cumulative RY-D handoff](PRD_RYD_FULFILLMENT_SQL.md). The diagnostic can be
+installed while RY-D is off, but its verification requires that earlier schema.
+A disabled instance does not call it during a build. An enabled instance fails
+its build when the check is missing, unhealthy, or unreadable.
+
+If verification reports `Missing table: ryd_submitter_contacts` with its missing
+columns and primary key, apply [the complete earlier-table repair](PRD_RYD_SUBMITTER_CONTACTS_SQL.md)
+on PRD, then verify again. Installing this diagnostic does not install earlier
+schema; `migration_recorded = true` alone does not mean the contract is healthy.
 
 ```sql
--- RY-D contains service-role-only customer data. Missing page metadata must
--- not open reads or add reminder recipients. Other pages retain their legacy
--- unconfigured/open default. One predicate owns reads, writes, and recipients.
-begin;
-
-create or replace function public.member_can_view_workspace_area(requested_member uuid, requested_area text)
-returns boolean language sql stable security definer set search_path = '' as $function$
-  select exists (
-    select 1 from public.profiles profile
-    where profile.id = requested_member and profile.onboarding_completed
-      and (
-        profile.app_role = 'owner'
-        or exists (
-          select 1 from public.workspace_area_access area_row
-          where area_row.area = requested_area
-            and (area_row.access_mode = 'open' or (
-              area_row.access_mode = 'restricted' and exists (
-                select 1 from public.workspace_area_group_grants grant_row
-                where grant_row.area = area_row.area
-                  and public.member_has_group_access(profile.id, grant_row.group_id)
-              )
-            ))
-        )
-        or (requested_area is distinct from 'ryd' and not exists (
-          select 1 from public.workspace_area_access area_row
-          where area_row.area = requested_area
-        ))
-      )
-  );
-$function$;
-alter function public.member_can_view_workspace_area(uuid,text) owner to postgres;
-revoke all on function public.member_can_view_workspace_area(uuid,text) from public, anon, authenticated;
-grant execute on function public.member_can_view_workspace_area(uuid,text) to service_role;
-
--- Signed-in callers may ask only about themselves. The per-member predicate
--- and recipient list remain private to the server.
-create or replace function public.can_view_workspace_area(requested_area text)
-returns boolean language sql stable security definer set search_path = '' as $function$
-  select public.member_can_view_workspace_area(auth.uid(), requested_area);
-$function$;
-alter function public.can_view_workspace_area(text) owner to postgres;
-revoke all on function public.can_view_workspace_area(text) from public, anon;
-grant execute on function public.can_view_workspace_area(text) to authenticated, service_role;
-
-create or replace function public.workspace_area_members(requested_area text)
-returns setof uuid language sql stable security definer set search_path = '' as $function$
-  select profile.id from public.profiles profile
-  where public.member_can_view_workspace_area(profile.id, requested_area);
-$function$;
-alter function public.workspace_area_members(text) owner to postgres;
-revoke all on function public.workspace_area_members(text) from public, anon, authenticated;
-grant execute on function public.workspace_area_members(text) to service_role;
-
-create or replace function public.ryd_require_operator(requested_actor uuid)
-returns void language plpgsql security invoker set search_path = '' as $function$
-begin
-  if not exists (select 1 from public.instance_settings where ryd_enabled is true)
-    or not public.member_can_view_workspace_area(requested_actor, 'ryd') then
-    raise exception using errcode = '42501', message = 'RY-D access is required.';
-  end if;
-end;
-$function$;
-revoke all on function public.ryd_require_operator(uuid) from public, anon, authenticated;
-grant execute on function public.ryd_require_operator(uuid) to service_role;
-
--- Keep deployment diagnostics current without reading customer rows.
 -- Read-only deployment diagnostics. No customer rows, OAuth credentials, or
 -- mutation RPCs are read/executed. Disabled instances need not call this RPC.
+begin;
 create or replace function public.ryd_contract_health()
 returns jsonb language sql stable security invoker set search_path = '' as $function$
 with required_tables(name, columns, primary_key) as (values
@@ -107,8 +48,6 @@ with required_tables(name, columns, primary_key) as (values
 ), tables as (
   select r.*, pg_catalog.to_regclass('public.' || r.name) as oid from required_tables r
 ), required_rpcs(signature, service_callable) as (values
-  ('member_can_view_workspace_area(uuid,text)',true),
-  ('workspace_area_members(text)',true),
   ('ryd_require_operator(uuid)',true),
   ('ryd_change_submission(uuid,text,text,text,text,text)',true),
   ('ryd_review_order(uuid,text,jsonb,text,text[])',true),
@@ -191,9 +130,8 @@ select pg_catalog.jsonb_build_object('contractOk',count(*)=0,'failures',coalesce
 $function$;
 revoke all on function public.ryd_contract_health() from public, anon, authenticated;
 grant execute on function public.ryd_contract_health() to service_role;
-
 insert into supabase_migrations.schema_migrations(version,name,statements)
-values ('20261102000000','ryd_read_access',array['-- Applied from the committed dashboard handoff.'])
+values ('20261101000000','ryd_contract_health',array['-- Applied from the committed dashboard handoff.'])
 on conflict (version) do nothing;
 notify pgrst, 'reload schema';
 commit;
@@ -203,11 +141,9 @@ Then run this on **PRD**:
 
 ```sql
 select public.ryd_contract_health() as health,
-  exists(select 1 from supabase_migrations.schema_migrations where version='20261102000000') as migration_recorded;
+  exists(select 1 from supabase_migrations.schema_migrations where version='20261101000000') as migration_recorded;
 ```
 
 Expected: one row with `health = {"contractOk": true, "failures": []}` and
-`migration_recorded = true`. The health check now requires the private access
-predicate and recipient resolver as well as the earlier schema. Keep the
-normal build preflight enabled. This result verifies schema health; it does
-not verify real Google consent, Drive files, or Sheets writes.
+`migration_recorded = true`. A nonempty `failures` array names the required
+repair; keep the normal build preflight enabled.

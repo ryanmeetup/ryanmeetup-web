@@ -29,9 +29,9 @@ key, tokens, private records or database client in browser props.
 
 ## One immutable migration history
 
-SQL lives in `apps/tasks/supabase/migrations`. Every Store filename uses the
+SQL lives in `backend/supabase/migrations`. Every Store filename uses the
 `store_` prefix and its version is explicitly `rmtOnly` in
-`apps/tasks/supabase/migration-scopes.json`. Do not create a second migration
+`backend/supabase/migration-scopes.json`. Do not create a second migration
 history under the Store or rewrite applied SQL.
 
 | Version          | Capability                                                                                                                                            | RMT history, November 20                       |
@@ -66,7 +66,7 @@ Photo publication was applied to RMT and verified for private-bucket and
 backend-only invoker grants. PRD receives only
 shared Tasks migrations through the scoped catch-up planner. Never add fake
 Store history on PRD. Leave any previously applied extension objects/history
-there untouched; see [migration profiles](../../../tasks/docs/DATABASE.md#migration-profiles).
+there untouched; see [migration profiles](../../../../backend/docs/DATABASE.md#migration-profiles).
 
 ## Imported Etsy reviews
 
@@ -128,17 +128,17 @@ not be used to retain the deleted review text or buyer details.
 ## Validation and rollout
 
 For future schema changes, follow the repository workflow and
-[Tasks database guide](../../../tasks/docs/DATABASE.md): new immutable migration,
+[database guide](../../../../backend/docs/DATABASE.md): new immutable migration,
 explicit RMT scope/grants, both isolated profiles, linked comparison, relevant
 contract tests, then committed rollout to RMT and remote verification.
 No PRD dashboard SQL is needed for Store-only extensions.
 
-Run these **sequentially** from `apps/tasks`; they share disposable test ports:
+Run these **sequentially** from `backend`; they share disposable test ports:
 
 ```sh
 node scripts/test-store-customer-auth.mjs
 node scripts/test-store-customer-auth.mjs --target prd
-node --test scripts/migration-plan.test.mjs scripts/build-catchup-sql.test.mjs
+npm test
 supabase migration list --linked
 ```
 

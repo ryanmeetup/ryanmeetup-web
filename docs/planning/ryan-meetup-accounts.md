@@ -18,14 +18,14 @@ working with us.
 
 The shared backend already exists: RMT (`lvfaartgcpphuokoswcm`) holds Tasks and
 the store's review tables, under one migration history in
-`apps/tasks/supabase/migrations`, with store versions declared `rmtOnly` in
+`backend/supabase/migrations`, with store versions declared `rmtOnly` in
 `migration-scopes.json`. See the
 [store review database guide](../../apps/store/docs/reference/review-database.md).
 
 What stands in the way of public accounts:
 
 - **An RMT account is a Tasks membership.** `handle_new_user`
-  ([baseline](../../apps/tasks/supabase/migrations/20260731000000_baseline_schema.sql))
+  ([baseline](../../backend/supabase/migrations/20260731000000_baseline_schema.sql))
   runs for every new Supabase Auth user, creates a `profiles` row and adds the
   user to the lowest tier. `is_team_member()` only checks for an onboarded
   profile. The only thing keeping the public out of RMT is that signup is

@@ -58,8 +58,8 @@ database for each instance; read
 [the multi-instance guide](apps/tasks/docs/MULTI_INSTANCE.md) before changing its
 configuration.
 
-Database migrations live in `apps/tasks/supabase/migrations`, including the
-store's. See [the database guide](apps/tasks/docs/DATABASE.md).
+Database migrations live in the `backend` workspace
+(`backend/supabase/migrations`), including the store's. See [the database guide](backend/docs/DATABASE.md).
 
 ## TypeScript versions
 

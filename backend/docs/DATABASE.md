@@ -2,9 +2,11 @@
 
 How the Tasks database is described in this repository, how to change it safely,
 and how to prove a change is correct before it reaches production.
+It lives in the `backend` workspace: paths here are relative to `backend/`
+unless they start with `apps/`.
 
 If you are standing up a second instance, read this first and then
-`docs/MULTI_INSTANCE.md`, which covers everything outside the database.
+[`MULTI_INSTANCE.md`](../../apps/tasks/docs/MULTI_INSTANCE.md), which covers everything outside the database.
 
 ## Shared Ryan Meetup backend direction
 
@@ -15,7 +17,7 @@ do not start a competing store migration directory for this same project.
 Shared Tasks migrations reach both instances; RMT-only extensions are selected
 through `supabase/migration-scopes.json`. Store runtime
 connections and customer data target RMT only; PRD remains a separate personal
-instance. The [review database plan](../../store/docs/reference/review-database.md)
+instance. The [review database plan](../../apps/store/docs/reference/review-database.md)
 records the boundary, including keeping Shopify buyers out of Tasks signup
 and membership provisioning. Private customer authorization/session storage is
 implemented in `20261120130000_store_customer_auth_storage.sql` and applied to
@@ -207,7 +209,7 @@ members group without duplicating every person into a second team.
 `beginner_flow_health()` checks that contract, the signup trigger, profiles,
 memberships, and starter statuses. The Admin integrations page exposes those
 checks and calls `repair_beginner_flow()` when an owner requests a repair. A
-production build also runs `scripts/check-database-contract.mjs`, preventing a
+production build also runs `apps/tasks/scripts/check-database-contract.mjs`, preventing a
 deployment when the configured database is reachable but missing the required
 contract.
 
@@ -440,7 +442,7 @@ treating it as a defect.
 Nothing was visibly wrong, because the only database that existed already had
 them. The cost only appeared when a second instance was built from this
 repository: `projects.ryanle.dev` came up on its own project without the
-contract, and `scripts/check-database-contract.mjs` refused the deploy with a
+contract, and `apps/tasks/scripts/check-database-contract.mjs` refused the deploy with a
 404 on `beginner_flow_health`. The last deployment that had succeeded was built
 against the _first_ instance's credentials, so the second instance served the
 first instance's data while looking healthy.

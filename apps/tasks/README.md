@@ -30,7 +30,7 @@ Run these from `apps/tasks`:
 
 ## Documentation
 
-- [Database and migrations](docs/DATABASE.md)
+- [Database and migrations](../../backend/docs/DATABASE.md)
 - [Running multiple instances](docs/MULTI_INSTANCE.md)
 - [Task emails](docs/TASK_EMAILS.md)
 - [Google Calendar](docs/GOOGLE_CALENDAR.md)

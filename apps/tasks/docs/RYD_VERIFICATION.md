@@ -23,7 +23,7 @@ Google Forms is disconnected or unavailable.
 
 ## Setting it up on an instance
 
-1. Apply every `supabase/migrations/2026102*_ryd_*.sql` migration, starting
+1. Apply every `backend/supabase/migrations/2026102*_ryd_*.sql` migration, starting
    with `20261021000000_ryd_verification.sql`.
 2. In Google Cloud, on the same OAuth client the Calendar uses:
    - enable the **Google Forms** and **Google Drive** APIs;
@@ -414,7 +414,7 @@ uses, set in /admin/usage).
    The first labels (Nov 30, 2026) were backfilled with the same matching
    before the upload existed.
    PRD's dashboard SQL is in
-   [PRD_RYD_ORDER_TRACKING_SQL.md](PRD_RYD_ORDER_TRACKING_SQL.md).
+   [PRD_RYD_ORDER_TRACKING_SQL.md](../../../backend/docs/PRD_RYD_ORDER_TRACKING_SQL.md).
 
 ## Data
 
