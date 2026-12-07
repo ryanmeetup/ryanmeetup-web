@@ -332,6 +332,27 @@ Decided by Ryan on November 28, 2026:
   Like the profile runner's store spec, both cross the repository boundary
   in Phase 2.
 - **No stop conditions were hit.**
+- **2026-12-07, Phase 2 prep (Ryan chose "prep in place").** Removed two of
+  the three couplings, still inside this repository:
+  - `0b878da0` replaces Tasks' SQL parsing with a generated catalog of public
+    functions, `backend/contract/functions.json` (171 functions), exported
+    as `@ryanmeetup/backend/contract/functions.json` and declared as a Tasks
+    dev dependency. Backend `npm test` fails while it is stale (`npm run
+catalog` regenerates it). Tasks CI now triggers on `backend/contract/**`
+    only. A mutation check (dropping `is_app_owner` from the catalog) fails the
+    Tasks test as it should. In Phase 2 the backend publishes this package,
+    as `@ryansle/shared-utils` is published, and the Tasks test is unchanged.
+  - `8e59f025` gives the profile runner `--store-dir`. It defaults to
+    `apps/store`; a backend-only checkout skips the store spec with a notice;
+    a missing explicit path is an error. Verified for all four cases (713 and
+    65 tests pass). Backend CI passes the path explicitly. In Phase 2 the
+    store's CI checks out the backend and passes its own path.
+  - Left as is: the admin setup doc path and two migration hints in Tasks.
+    They are text, and become a repository URL once Phase 2 names the repo.
+  - Checkouts made before this need `npm install` once, to link the backend
+    workspace. The shared worktree has been linked.
+  - Landed on local `main`, **not pushed**: this push was not covered by the
+    Phase 1 authorization, so it waits for Ryan.
 
 ## Risks
 
