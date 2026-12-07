@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <body style="margin: 0; background: #e7e9e8; color: #111827">
+    <div style="display: none; max-height: 0; overflow: hidden">
+      Your Ryan Meetup Tasks confirmation code is {{ .Token }}.
+    </div>
+    <table
+      role="presentation"
+      width="100%"
+      cellspacing="0"
+      cellpadding="0"
+      style="background: #e7e9e8; font-family: Inter, Arial, sans-serif"
+    >
+      <tr>
+        <td align="center" style="padding: 32px 12px">
+          <table
+            role="presentation"
+            width="100%"
+            cellspacing="0"
+            cellpadding="0"
+            style="
+              max-width: 560px;
+              background: #f1f2ef;
+              border: 1px solid #cfd3d1;
+              border-radius: 20px;
+              overflow: hidden;
+              box-shadow: 0 8px 24px rgba(17, 24, 39, 0.12);
+            "
+          >
+            <tr>
+              <td
+                style="
+                  background: #ffffff;
+                  color: #111827;
+                  padding: 28px;
+                  border-top: 6px solid #ee1a25;
+                  border-bottom: 1px solid #d9dcda;
+                "
+              >
+                <div
+                  style="
+                    font-family:
+                      Cooper Black,
+                      Georgia,
+                      serif;
+                    font-size: 23px;
+                    font-weight: 900;
+                    line-height: 1;
+                    letter-spacing: 0.02em;
+                    color: #111827;
+                    white-space: nowrap;
+                  "
+                >
+                  RYAN MEETUP
+                </div>
+                <h1
+                  style="
+                    margin: 24px 0 0;
+                    font-family:
+                      Cooper Black,
+                      Georgia,
+                      serif;
+                    font-size: 30px;
+                    line-height: 1.15;
+                  "
+                >
+                  Confirm it's you
+                </h1>
+                <p
+                  style="
+                    margin: 12px 0 0;
+                    color: #555b63;
+                    font-size: 14px;
+                    line-height: 1.6;
+                  "
+                >
+                  Enter this code in Ryan Meetup Tasks to confirm a change to
+                  your account.
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding: 24px 28px 8px">
+                <div
+                  style="
+                    display: inline-block;
+                    background: #ffffff;
+                    border: 1px solid #d7dadc;
+                    border-radius: 16px;
+                    padding: 18px 28px;
+                    box-shadow: 0 2px 5px rgba(17, 24, 39, 0.08);
+                    font-family:
+                      ui-monospace, SFMono-Regular, Consolas, monospace;
+                    font-size: 30px;
+                    font-weight: 800;
+                    letter-spacing: 0.3em;
+                    color: #111827;
+                  "
+                >
+                  {{ .Token }}
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td
+                style="
+                  padding: 16px 28px 28px;
+                  color: #62676d;
+                  font-size: 12px;
+                  line-height: 1.6;
+                "
+              >
+                Didn't ask for a code? Ignore this email. Nothing changes
+                without it.
+              </td>
+            </tr>
+          </table>
+          <p
+            style="
+              margin: 16px 0 0;
+              color: #62676d;
+              font-size: 12px;
+              line-height: 1.6;
+            "
+          >
+            Sent by
+            <a href="{{ .SiteURL }}" style="color: #374151">Ryan Meetup Tasks</a
+            >, the core team's workspace.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

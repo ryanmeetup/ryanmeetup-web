@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <body style="margin: 0; background: #e7e9e8; color: #111827">
+    <div style="display: none; max-height: 0; overflow: hidden">
+      Your sign-in link for Ryan Meetup Tasks.
+    </div>
+    <table
+      role="presentation"
+      width="100%"
+      cellspacing="0"
+      cellpadding="0"
+      style="background: #e7e9e8; font-family: Inter, Arial, sans-serif"
+    >
+      <tr>
+        <td align="center" style="padding: 32px 12px">
+          <table
+            role="presentation"
+            width="100%"
+            cellspacing="0"
+            cellpadding="0"
+            style="
+              max-width: 560px;
+              background: #f1f2ef;
+              border: 1px solid #cfd3d1;
+              border-radius: 20px;
+              overflow: hidden;
+              box-shadow: 0 8px 24px rgba(17, 24, 39, 0.12);
+            "
+          >
+            <tr>
+              <td
+                style="
+                  background: #ffffff;
+                  color: #111827;
+                  padding: 28px;
+                  border-top: 6px solid #ee1a25;
+                  border-bottom: 1px solid #d9dcda;
+                "
+              >
+                <div
+                  style="
+                    font-family:
+                      Cooper Black,
+                      Georgia,
+                      serif;
+                    font-size: 23px;
+                    font-weight: 900;
+                    line-height: 1;
+                    letter-spacing: 0.02em;
+                    color: #111827;
+                    white-space: nowrap;
+                  "
+                >
+                  RYAN MEETUP
+                </div>
+                <h1
+                  style="
+                    margin: 24px 0 0;
+                    font-family:
+                      Cooper Black,
+                      Georgia,
+                      serif;
+                    font-size: 30px;
+                    line-height: 1.15;
+                  "
+                >
+                  Here's your way in
+                </h1>
+                <p
+                  style="
+                    margin: 12px 0 0;
+                    color: #555b63;
+                    font-size: 14px;
+                    line-height: 1.6;
+                  "
+                >
+                  Use this link to sign in to Ryan Meetup Tasks as
+                  <strong>{{ .Email }}</strong>. It works once and expires soon.
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding: 24px 28px 8px">
+                <a
+                  href="{{ .ConfirmationURL }}"
+                  style="
+                    display: inline-block;
+                    background: #111827;
+                    color: #ffffff;
+                    text-decoration: none;
+                    font-size: 14px;
+                    font-weight: 750;
+                    border-radius: 12px;
+                    padding: 14px 24px;
+                    box-shadow: 0 2px 4px rgba(17, 24, 39, 0.18);
+                  "
+                  >Sign in&nbsp; →</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td
+                style="
+                  padding: 16px 28px 0;
+                  color: #62676d;
+                  font-size: 12px;
+                  line-height: 1.6;
+                "
+              >
+                Button not working? Paste this link into your browser:<br /><a
+                  href="{{ .ConfirmationURL }}"
+                  style="color: #374151; word-break: break-all"
+                  >{{ .ConfirmationURL }}</a
+                >
+              </td>
+            </tr>
+            <tr>
+              <td
+                style="
+                  padding: 16px 28px 28px;
+                  color: #62676d;
+                  font-size: 12px;
+                  line-height: 1.6;
+                "
+              >
+                Didn't try to sign in? Ignore this email. Nobody gets in without
+                the link.
+              </td>
+            </tr>
+          </table>
+          <p
+            style="
+              margin: 16px 0 0;
+              color: #62676d;
+              font-size: 12px;
+              line-height: 1.6;
+            "
+          >
+            Sent by
+            <a href="{{ .SiteURL }}" style="color: #374151">Ryan Meetup Tasks</a
+            >, the core team's workspace.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
