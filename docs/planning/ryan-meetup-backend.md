@@ -290,7 +290,11 @@ Decided by Ryan on November 28, 2026:
 
 ### Run log
 
-_Empty._
+- **2026-12-07, run started.** Scratch worktree
+  `/private/tmp/claude-501/s/896203617188/scratchpad/backend-split`, detached
+  at base `9f6d367f`. Baseline in
+  `/private/tmp/claude-501/s/896203617188/scratchpad/backend-baseline`.
+  Docker Desktop was off and was started by the run.
 
 ## Risks
 
