@@ -36,6 +36,24 @@ const fetchEvents = unstable_cache(
   { revalidate: CMS_REVALIDATE_SECONDS },
 );
 
+/**
+ * Published events marked "Ready to announce" that haven't happened yet, for
+ * the weekly chapter email. Uncached: the job must see what is live now.
+ */
+const fetchAnnounceableEvents = async (today: string) => {
+  const data = await client.getEntries({
+    content_type: "event",
+    "fields.announce": true,
+    "fields.date[gte]": today,
+    limit: 1000,
+  });
+
+  return data.items.map((entry) => ({
+    id: entry.sys.id,
+    fields: entry.fields,
+  }));
+};
+
 const fetchFAQs = unstable_cache(
   async () => {
     const data = await client.getEntries({ content_type: "faq" });
@@ -268,6 +286,7 @@ const fetchBaseballTeams = unstable_cache(
 );
 
 export {
+  fetchAnnounceableEvents,
   fetchBaseballTeams,
   fetchEvents,
   fetchFAQs,

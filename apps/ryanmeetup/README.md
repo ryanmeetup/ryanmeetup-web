@@ -67,6 +67,7 @@ These are only needed for specific features:
 | `MAPBOX_GEOCODING_TOKEN`                               | Baseball page location search, when the public Mapbox token is restricted by URL |
 | `SHOPIFY_STORE_DOMAIN`, `SHOPIFY_STOREFRONT_API_TOKEN` | Baseball page merch                                                              |
 | `CONTENTFUL_MANAGEMENT_TOKEN`, `CRON_SECRET`           | [Partiful event sync](docs/partiful-sync.md)                                     |
+| `KIT_API_KEY`, `KIT_FORM_ID`, plus the two above       | [Weekly chapter email](docs/chapter-digest.md)                                   |
 
 ## Checks
 

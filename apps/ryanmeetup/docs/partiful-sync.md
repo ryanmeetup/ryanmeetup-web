@@ -28,6 +28,10 @@ New drafts appear in Contentful's entry list as Draft. Before publishing:
   local guests a different start time. Fix the event's timezone on Partiful
   so the two match.
 
+- **Ready to announce.** Turn this on once the details are final and the
+  event goes into the next weekly chapter email. See
+  [chapter-digest.md](chapter-digest.md).
+
 The cover image is uploaded from Partiful and published as an asset, so it's
 ready when the entry is.
 
