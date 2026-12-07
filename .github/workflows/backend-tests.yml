@@ -1,7 +1,8 @@
 name: Backend tests
 
 # The shared RMT database lives in backend/. These jobs check the migration
-# planner and build both migration profiles from empty in isolated stacks.
+# planner and the function catalog in contract/, and build both migration
+# profiles from empty in isolated stacks.
 # The RMT profile also runs the store's encrypted-storage spec, so store
 # changes trigger it too.
 on:
@@ -57,5 +58,5 @@ jobs:
         with:
           version: 2.115.0
       - name: Test isolated migration profile
-        run: node scripts/test-store-customer-auth.mjs --target ${{ matrix.target }}
+        run: node scripts/test-store-customer-auth.mjs --target ${{ matrix.target }} --store-dir ../apps/store
         working-directory: backend

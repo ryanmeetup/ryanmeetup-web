@@ -1,9 +1,15 @@
 import { spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import {
@@ -16,9 +22,20 @@ import {
 // database name, so a second database in the app container is NOT isolation.
 const appRoot = fileURLToPath(new URL("../", import.meta.url));
 const { values } = parseArgs({
-  options: { target: { type: "string", default: "rmt" } },
+  options: {
+    target: { type: "string", default: "rmt" },
+    // The store checkout whose encrypted-storage spec runs against the RMT
+    // profile. Defaults to the monorepo's apps/store; a checkout without one
+    // skips that step, and an explicit path that does not exist is an error.
+    "store-dir": { type: "string" },
+  },
 });
 const target = migrationTarget(values.target);
+const storeDirectory = values["store-dir"]
+  ? resolve(values["store-dir"])
+  : fileURLToPath(new URL("../../apps/store/", import.meta.url));
+if (values["store-dir"] && !existsSync(storeDirectory))
+  throw new Error(`--store-dir ${storeDirectory} does not exist`);
 const projectId = `store-auth-test-${randomBytes(6).toString("hex")}`;
 const testRoot = mkdtempSync(join(tmpdir(), "store-customer-auth-"));
 const container = `supabase_db_${projectId}`;
@@ -421,27 +438,33 @@ try {
       undefined,
       true,
     );
-    const integration = spawnSync(
-      "npx",
-      [
-        "playwright",
-        "test",
-        "tests/customer-account-storage.spec.ts",
-        "--workers=1",
-      ],
-      {
-        cwd: fileURLToPath(new URL("../../apps/store/", import.meta.url)),
-        env: {
-          ...process.env,
-          STORE_AUTH_TEST_CONTAINER: container,
-          STORE_BASE_URL: "http://127.0.0.1:39999",
+    if (!existsSync(storeDirectory)) {
+      console.log(
+        `SKIP: no store checkout at ${storeDirectory}; pass --store-dir to run its encrypted-storage spec`,
+      );
+    } else {
+      const integration = spawnSync(
+        "npx",
+        [
+          "playwright",
+          "test",
+          "tests/customer-account-storage.spec.ts",
+          "--workers=1",
+        ],
+        {
+          cwd: storeDirectory,
+          env: {
+            ...process.env,
+            STORE_AUTH_TEST_CONTAINER: container,
+            STORE_BASE_URL: "http://127.0.0.1:39999",
+          },
+          stdio: "inherit",
         },
-        stdio: "inherit",
-      },
-    );
-    if (integration.error) throw integration.error;
-    if (integration.status !== 0)
-      throw new Error("Encrypted storage integration checks failed");
+      );
+      if (integration.error) throw integration.error;
+      if (integration.status !== 0)
+        throw new Error("Encrypted storage integration checks failed");
+    }
 
     const scope =
       "'123','client','https://shopify.com/authentication/123','https://store.test/api/reviews/auth/callback'";
