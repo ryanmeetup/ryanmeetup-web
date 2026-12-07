@@ -2,18 +2,22 @@
 import { Layout } from "@/components/navigation";
 import { Breadcrumbs } from "@ryanmeetup/ui";
 import { PageNotFound } from "@/components/global";
-import { ChapterInfo } from "@/components/chapters";
+import { ChapterInfo, ChapterUpdatesForm } from "@/components/chapters";
 import { RequestQueryParams } from "@ryanmeetup/hooks";
 import { EventsContainer } from "@/components/events";
 import { FaCity as City } from "react-icons/fa";
 import { MdGroup as Group } from "react-icons/md";
 
 // Types
-import type { RyanEvent, ContentfulImage } from "@/lib/types";
+import type { RyanChapter, RyanEvent, ContentfulImage } from "@/lib/types";
 import { buildPageMetadata } from "@/utils/metadata";
 
 // Utilities
-import { fetchEvents, fetchSingleChapter } from "@/actions/fetchContent";
+import {
+  fetchChapters,
+  fetchEvents,
+  fetchSingleChapter,
+} from "@/actions/fetchContent";
 import { convertImageUrl, convertSlug } from "@ryanmeetup/utils";
 import { getChapterSlugFixture } from "@/lib/test-fixtures/chapters";
 
@@ -91,6 +95,18 @@ const ChapterPage = async ({
   const content =
     fixture?.chapter ?? (await fetchSingleChapter(resolvedParams.slug));
   const events = fixture?.events ?? (await fetchEvents());
+  // The page's own chapter always heads the list, even if the chapter list
+  // is cached from before it went active.
+  const followableChapters = content?.active
+    ? [
+        { city: content.city as string, slug: resolvedParams.slug },
+        ...((await fetchChapters()) as RyanChapter[])
+          .filter(
+            (chapter) => chapter.active && chapter.slug !== resolvedParams.slug,
+          )
+          .map(({ city, slug }) => ({ city, slug })),
+      ].sort((a, b) => a.city.localeCompare(b.city))
+    : [];
 
   const {
     chapterLeads: leaders,
@@ -140,6 +156,15 @@ const ChapterPage = async ({
             <Breadcrumbs className="mb-1 hidden sm:flex" crumbs={breadcrumbs} />
 
             <div className="space-y-4">
+              {isActive && (
+                <ChapterUpdatesForm
+                  chapters={followableChapters}
+                  chapter={{
+                    city: city as string,
+                    slug: resolvedParams.slug,
+                  }}
+                />
+              )}
               <RequestQueryParams>
                 <EventsContainer
                   events={events as unknown as RyanEvent[]}
