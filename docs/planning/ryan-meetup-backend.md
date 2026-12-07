@@ -351,8 +351,7 @@ catalog` regenerates it). Tasks CI now triggers on `backend/contract/**`
     They are text, and become a repository URL once Phase 2 names the repo.
   - Checkouts made before this need `npm install` once, to link the backend
     workspace. The shared worktree has been linked.
-  - Landed on local `main`, **not pushed**: this push was not covered by the
-    Phase 1 authorization, so it waits for Ryan.
+  - Pushed with Ryan's go-ahead as `192ac3cc..3a198fe6`.
 
 ## Risks
 
