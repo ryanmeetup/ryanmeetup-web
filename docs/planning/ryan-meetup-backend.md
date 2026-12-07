@@ -1,6 +1,9 @@
 # Ryan Meetup backend repository
 
-Planning draft, November 28, 2026. Nothing here is scheduled or implemented.
+Planning draft, November 28, 2026. **Phase 1 shipped on December 7, 2026**
+(see the run log): the database now lives in `backend/`. Phase 2 is not
+scheduled. Sections below that describe `apps/tasks` paths record the
+starting point.
 It scopes splitting the backend shared by Ryan Meetup properties out of this
 monorepo into its own repository. The long-term reason is mobile: future apps
 should reach the same data as the websites without depending on Next.js server
@@ -295,6 +298,40 @@ Decided by Ryan on November 28, 2026:
   at base `9f6d367f`. Baseline in
   `/private/tmp/claude-501/s/896203617188/scratchpad/backend-baseline`.
   Docker Desktop was off and was started by the run.
+- **2026-12-07, baseline.** RMT migration list: 100 versions, none pending.
+  Linked `db diff`: no schema changes. Both isolated profiles pass (RMT 713
+  pgTAP tests in 17 files plus the store storage spec; PRD 65). Planner tests
+  16/16. Catch-up SQL saved for both targets from RMT's history and from
+  `20260731000000`.
+- **2026-12-07, moved and verified.** The move was done in a second worktree
+  (`backend-move`) at the same base. After the move, every check matched the
+  baseline: identical migration list, empty diff, both profiles passing,
+  planner 16/16, and catch-up SQL byte-identical apart from the one comment
+  naming the source directory. Tasks: lint, typecheck, 1,257 tests and
+  `build:tasks` pass. `npm ci` succeeds against the updated lockfile.
+- **2026-12-07, peer carry-over.** `bc203473` (branded auth emails) landed on
+  `main` mid-run, adding `apps/tasks/supabase/templates/` and `config.toml`
+  entries. Rebased onto it, moved the templates to
+  `backend/supabase/templates/` (their `content_path`s are workdir-relative
+  and still resolve), and re-ran every check. All still matched.
+- **2026-12-07, landed and pushed.** `971b2383` refactor(backend): move the RMT
+  database into a backend workspace; `6b0d38a1` docs(backend): move database
+  docs and update references; `8bf5cf5d` refactor(tasks): point the database
+  setup steps at backend. Fast-forwarded and pushed `9f6d367f..8bf5cf5d`. The
+  local CLI link state moved to `backend/supabase/`, where it lists all 100
+  RMT versions.
+- **Departures from the plan.** The database suites live in
+  `backend/tests/database/`, not `backend/tests/`, so every runner path stayed
+  valid unchanged. `MULTI_INSTANCE.md` was not split, because it already
+  delegated all database detail to `DATABASE.md`; its links now point there.
+  The reappearance guard went into the new `backend-tests.yml` with the move,
+  not a third CI commit.
+- **Couplings found for Phase 2.** Tasks' `tests/unit/rpc-contract.test.ts`
+  reads `backend/supabase/migrations` to check every RPC the app and store
+  call, and the admin integrations guide names `backend/docs/DATABASE.md`.
+  Like the profile runner's store spec, both cross the repository boundary
+  in Phase 2.
+- **No stop conditions were hit.**
 
 ## Risks
 
