@@ -21,7 +21,7 @@ export const isMissingColumn = (code?: string) =>
 
 /** Told to whoever reads the log: how to make the missing table appear. */
 export const APPLY_MIGRATIONS_HINT =
-  "Apply the pending migrations in apps/tasks/supabase/migrations with `supabase db push`.";
+  "Apply the pending migrations in backend/supabase/migrations with `supabase db push` from `backend`.";
 
 /**
  * Whether a Supabase error means a `.single()` query matched no row.

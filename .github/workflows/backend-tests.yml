@@ -1,0 +1,61 @@
+name: Backend tests
+
+# The shared RMT database lives in backend/. These jobs check the migration
+# planner and build both migration profiles from empty in isolated stacks.
+# The RMT profile also runs the store's encrypted-storage spec, so store
+# changes trigger it too.
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - "apps/store/**"
+      - "package-lock.json"
+      - ".github/workflows/backend-tests.yml"
+  push:
+    branches: [main]
+
+concurrency:
+  group: backend-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  planner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Keep the migration history in backend/ only
+        run: |
+          if [ -e apps/tasks/supabase ]; then
+            echo "::error::apps/tasks/supabase exists again. RMT migrations live in backend/supabase only."
+            exit 1
+          fi
+      - name: Validate shared and Ryan Meetup migration plans
+        run: npm test
+        working-directory: backend
+
+  database-profiles:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [rmt, prd]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Allow installing @ryansle/shared-utils
+        run: printenv NPM_RC >> ~/.npmrc
+        env:
+          NPM_RC: ${{ secrets.NPM_RC }}
+      - run: npm ci
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.115.0
+      - name: Test isolated migration profile
+        run: node scripts/test-store-customer-auth.mjs --target ${{ matrix.target }}
+        working-directory: backend

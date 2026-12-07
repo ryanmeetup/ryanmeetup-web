@@ -4,7 +4,7 @@ package-lock.json
 **/coverage/
 **/playwright-report/
 **/test-results/
-apps/tasks/supabase/.temp/
+backend/supabase/.temp/
 **/test-results*/
 apps/tasks-mcp/dist/
 .claude/

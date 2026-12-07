@@ -3,7 +3,8 @@
   "private": true,
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "backend"
   ],
   "scripts": {
     "dev:ryanmeetup": "npm run dev --workspace=@ryanmeetup/ryanmeetup",

@@ -430,7 +430,7 @@ try {
         "--workers=1",
       ],
       {
-        cwd: fileURLToPath(new URL("../../store/", import.meta.url)),
+        cwd: fileURLToPath(new URL("../../apps/store/", import.meta.url)),
         env: {
           ...process.env,
           STORE_AUTH_TEST_CONTAINER: container,

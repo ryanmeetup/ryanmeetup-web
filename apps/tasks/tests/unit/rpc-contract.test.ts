@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 // instead of at runtime on one instance.
 
 const repo = path.resolve(__dirname, "../../../..");
-const migrationsDir = path.join(repo, "apps/tasks/supabase/migrations");
+const migrationsDir = path.join(repo, "backend/supabase/migrations");
 const sourceRoots = [
   "apps/tasks/app",
   "apps/tasks/lib",

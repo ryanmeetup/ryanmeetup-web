@@ -10,6 +10,7 @@ on:
       - "apps/ryancon/**"
       - "apps/tasks-mcp/**"
       - "packages/**"
+      - "backend/**"
       - "scripts/**"
       - "package.json"
       - "package-lock.json"

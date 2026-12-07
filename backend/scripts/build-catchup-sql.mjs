@@ -96,7 +96,7 @@ export function buildCatchupSql(
   }
   --
   -- Scope: ${target === "prd" ? "shared Tasks migrations only; RMT extensions excluded" : "shared Tasks migrations and Ryan Meetup extensions"}.
-  -- Copied verbatim from apps/tasks/supabase/migrations, in order, and ending
+  -- Copied verbatim from backend/supabase/migrations, in order, and ending
   -- with the rows that record them in supabase_migrations.schema_migrations so
   -- the next reading of that table is right.
 
