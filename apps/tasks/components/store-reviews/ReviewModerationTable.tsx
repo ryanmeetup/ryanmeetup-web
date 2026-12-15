@@ -13,6 +13,7 @@ import {
   RatingStars,
   Timestamp,
 } from "@ryanmeetup/ui";
+import { useHydrated } from "@ryanmeetup/hooks";
 import { ReviewVerificationBadge } from "@ryanmeetup/reviews/ui";
 import {
   ResponsiveTable,
@@ -251,6 +252,10 @@ function ReviewRow({
   onHistory,
 }: RowProps) {
   const photoRevision = moderationDisplayRevision(review);
+  // A decision clicked before hydration would do nothing, so hold the row's
+  // actions until it can act. The selection checkbox holds itself.
+  const hydrated = useHydrated();
+  const actionsDisabled = disabled || !hydrated;
   return (
     <ResponsiveTableRow data-testid={`review-${review.id}`}>
       {/* Selection stays at the start of the row, whichever column comes first. */}
@@ -288,7 +293,7 @@ function ReviewRow({
         <ReviewModerationPhotos
           review={review}
           revision={photoRevision}
-          disabled={disabled}
+          disabled={actionsDisabled}
           onSelect={onPhotoSelect}
         />
       </ResponsiveTableCell>
@@ -306,7 +311,7 @@ function ReviewRow({
       <ResponsiveTableCell>
         <RowActions
           review={review}
-          disabled={disabled}
+          disabled={actionsDisabled}
           onSelect={onSelect}
           onHistory={onHistory}
         />

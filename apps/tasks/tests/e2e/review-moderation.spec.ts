@@ -356,7 +356,7 @@ test("bulk selection covers the displayed page and clears on page and filter cha
   await expectNoSelection(page);
 });
 
-test("reviews cannot be ticked until the page can record the selection", async ({
+test("reviews cannot be ticked or decided until the page can act", async ({
   page,
 }) => {
   await signIn(page);
@@ -371,7 +371,9 @@ test("reviews cannot be ticked until the page can record the selection", async (
   await page.goto("/store-reviews", { waitUntil: "commit" });
   await expect(selectLoaded(page)).toBeDisabled();
   await expect(card(page, 1).getByRole("checkbox")).toBeDisabled();
+  await expect(decision(page, 1, "Publish review")).toBeDisabled();
   release();
+  await expect(decision(page, 1, "Publish review")).toBeEnabled();
   await selectLoaded(page).check();
   await expect(
     page.getByText("3 of 3 selected", { exact: true }),
