@@ -176,7 +176,6 @@ export function NewTaskModal(props: NewTaskModalProps) {
     });
     if (validationMessage) {
       setMessage(validationMessage);
-      toast.error(validationMessage);
       queueMicrotask(() => setOpen(true));
       return;
     }
@@ -232,7 +231,6 @@ export function NewTaskModal(props: NewTaskModalProps) {
     } catch (error) {
       const nextMessage = errorMessage(error, "The task could not be saved.");
       setMessage(nextMessage);
-      toast.error(nextMessage);
     } finally {
       saveInFlight.current = false;
       setSaving(false);

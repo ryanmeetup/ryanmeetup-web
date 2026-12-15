@@ -592,7 +592,7 @@ test("requires a reason before a task can be declined", async ({
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(
     page
-      .getByRole("status")
+      .getByRole("alert")
       .getByText("Add a reason before moving this task to Will Not Do."),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Edit Task" })).toBeVisible();

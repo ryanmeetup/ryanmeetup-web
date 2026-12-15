@@ -223,7 +223,6 @@ export function useTaskEditorController({
     });
     if (validationMessage) {
       setMessage(validationMessage);
-      toast.error(validationMessage);
       queueMicrotask(() => setOpen(true));
       return false;
     }
@@ -295,7 +294,6 @@ export function useTaskEditorController({
     } catch (error) {
       const nextMessage = errorMessage(error, "The task could not be saved.");
       setMessage(nextMessage);
-      toast.error(nextMessage);
       return false;
     } finally {
       saveInFlight.current = false;

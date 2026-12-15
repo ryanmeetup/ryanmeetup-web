@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  useEffect,
+  useRef,
   useState,
   type Dispatch,
   type FormEvent,
@@ -221,6 +223,22 @@ export function TaskEditor(props: TaskEditorProps) {
       unsaved.keepEditing();
   }
   const supplementalDetailsOpen = showSupplementalDetails && detailsOpen;
+  /**
+   * A failed save is reported here rather than in a toast, which would sit over
+   * the Save button while the author fixes the field. In a dialog that scrolls
+   * as one, the message can land below the fold, so bring it into view.
+   */
+  const messageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!message) return;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    messageRef.current?.scrollIntoView({
+      block: "nearest",
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [message]);
   async function copyTaskLink() {
     if (!editing) return;
     try {
@@ -727,9 +745,13 @@ export function TaskEditor(props: TaskEditorProps) {
           </AnimatedCollapse>
         )}
       </div>
-      <ErrorCallout className={scrollColumns ? "lg:mx-6 lg:mb-6" : ""}>
-        {message}
-      </ErrorCallout>
+      {message && (
+        <div ref={messageRef}>
+          <ErrorCallout className={scrollColumns ? "lg:mx-6 lg:mb-6" : ""}>
+            {message}
+          </ErrorCallout>
+        </div>
+      )}
     </form>
   );
 
