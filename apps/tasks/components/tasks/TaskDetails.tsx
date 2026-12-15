@@ -26,7 +26,6 @@ type TaskDetailsProps = {
     className?: string;
     pageLayout?: boolean;
     section?: "all" | "work" | "comment" | "activity";
-    conversationHeight?: number;
   };
   /**
    * The page's own detail loader, shared by its separate section panels so
@@ -64,13 +63,7 @@ export function TaskDetails({
   details: sharedDetails,
 }: TaskDetailsProps) {
   const { data, demoMode, setData } = workspace;
-  const {
-    active,
-    className,
-    pageLayout = false,
-    section = "all",
-    conversationHeight,
-  } = display;
+  const { active, className, pageLayout = false, section = "all" } = display;
 
   /**
    * Demo mode has no save transaction to write an audit row, so it records its
@@ -170,7 +163,6 @@ export function TaskDetails({
         <DetailGroup card={pageLayout} className="overflow-hidden">
           <TaskActivityPanel
             activity={details.activity}
-            conversationHeight={conversationHeight}
             hasMore={details.hasMore}
             loading={details.loading}
             loadingFirstPage={details.loadingFirstPage}

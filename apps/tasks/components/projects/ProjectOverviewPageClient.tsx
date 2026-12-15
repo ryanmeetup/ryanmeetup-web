@@ -674,7 +674,7 @@ export function ProjectOverviewPageClient({
 
             <aside
               data-testid="project-overview-sidebar"
-              className="min-w-0 space-y-6 xl:sticky xl:top-24"
+              className="min-w-0 space-y-6"
             >
               <ProjectDetailsCard
                 project={project}

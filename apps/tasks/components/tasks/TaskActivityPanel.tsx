@@ -36,7 +36,6 @@ function TaskActivitySkeletons() {
 
 export function TaskActivityPanel({
   activity,
-  conversationHeight,
   hasMore,
   loading,
   loadingFirstPage,
@@ -45,7 +44,6 @@ export function TaskActivityPanel({
   pageLayout,
 }: {
   activity: TaskActivity[];
-  conversationHeight?: number;
   hasMore: boolean;
   loading: boolean;
   /** The history is being replaced, not extended by "Load older activity". */
@@ -80,17 +78,9 @@ export function TaskActivityPanel({
       )}
       <div
         aria-busy={loading}
-        className={`${pageLayout ? "min-h-48 px-5" : "max-h-32 pr-2"} ${bleedToBorder ? "border-t" : "border-y"} space-y-3 overflow-y-auto overscroll-contain border-black/10 py-3 dark:border-white/10`}
-        style={
-          pageLayout && conversationHeight
-            ? {
-                maxHeight: Math.max(
-                  192,
-                  conversationHeight - (hasMore ? 170 : 92),
-                ),
-              }
-            : undefined
-        }
+        // A fixed cap rather than one measured against the viewport: the
+        // history scrolls inside it however tall the cards above it grow.
+        className={`${pageLayout ? "max-h-[min(32rem,60dvh)] px-5" : "max-h-32 pr-2"} ${bleedToBorder ? "border-t" : "border-y"} space-y-3 overflow-y-auto overscroll-contain border-black/10 py-3 dark:border-white/10`}
       >
         {loadingFirstPage && <TaskActivitySkeletons />}
         {settledActivity.map((item) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -93,8 +93,6 @@ export function TaskPageClient({
     draft: TaskDraft;
   } | null>(null);
   const [taskDeleting, setTaskDeleting] = useState(false);
-  const conversationTopRef = useRef<HTMLDivElement>(null);
-  const [conversationHeight, setConversationHeight] = useState<number>();
   const pageTitle = useInstancePageTitle();
   const task =
     data.tasks.find((item) => item.id === taskId) ??
@@ -143,18 +141,6 @@ export function TaskPageClient({
   const categories = data.categories.filter((item) => categoryIds.has(item.id));
   const makeDraft = () => taskDraftFromTask(task, categoryIds, assigneeIds);
   const [draft, setDraft] = useState<TaskDraft>(makeDraft);
-
-  useEffect(() => {
-    function measureConversation() {
-      const top = conversationTopRef.current?.getBoundingClientRect().top;
-      if (top !== undefined) {
-        setConversationHeight(Math.max(320, window.innerHeight - top - 32));
-      }
-    }
-    measureConversation();
-    window.addEventListener("resize", measureConversation);
-    return () => window.removeEventListener("resize", measureConversation);
-  }, []);
 
   function openEditor() {
     setDraft(makeDraft());
@@ -453,7 +439,9 @@ export function TaskPageClient({
             />
           </div>
 
-          <div className="contents min-w-0 xl:sticky xl:top-24 xl:block xl:space-y-6">
+          {/* Not sticky: the details card grows with its assignees, and a
+              pinned column taller than the viewport hides its own end. */}
+          <div className="contents min-w-0 xl:block xl:space-y-6">
             <Card className="order-2 min-w-0 space-y-5">
               <MetaLabel as="h2">Task details</MetaLabel>
               <dl className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-4 text-sm sm:gap-x-6">
@@ -605,27 +593,17 @@ export function TaskPageClient({
               </dl>
             </Card>
 
-            <div
-              ref={conversationTopRef}
-              className="order-5 overflow-hidden rounded-2xl"
-              style={
-                conversationHeight
-                  ? { maxHeight: conversationHeight }
-                  : undefined
-              }
-            >
-              <TaskDetails
-                task={task}
-                details={details}
-                workspace={{ data, demoMode, setData }}
-                display={{
-                  active: true,
-                  pageLayout: true,
-                  section: "activity",
-                  conversationHeight,
-                }}
-              />
-            </div>
+            <TaskDetails
+              task={task}
+              details={details}
+              workspace={{ data, demoMode, setData }}
+              display={{
+                active: true,
+                pageLayout: true,
+                section: "activity",
+                className: "order-5",
+              }}
+            />
           </div>
         </div>
       </WorkspacePageShell>

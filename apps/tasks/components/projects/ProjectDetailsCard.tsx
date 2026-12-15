@@ -42,11 +42,10 @@ export type ProjectTeamGroup = {
 /**
  * How many entries a group shows before it folds.
  *
- * The card sits in a sticky column, so its natural height is the whole
- * viewport's budget. These caps are what keep a project with twenty links from
- * pushing the column past the fold; the rest is one click away rather than
- * gone, which matters because a reader without edit rights has no dialog to
- * open instead.
+ * These caps keep a project with twenty links from burying the rest of the
+ * card; the rest is one click away rather than gone, which matters because a
+ * reader without edit rights has no dialog to open instead. The column is not
+ * sticky, so an unfolded group simply lengthens the page.
  */
 const groupCaps = { members: 6, links: 6, notes: 3, files: 3 } as const;
 
@@ -104,7 +103,7 @@ function DetailGroup<Item>({
  * Everything the overview says about a project besides its work: who is on it,
  * and the links, notes, and files that carry its context.
  *
- * These were three cards — dates, team, context — stacked in a sticky column
+ * These were three cards — dates, team, context — stacked in one column
  * whose combined chrome cost about a third of its height and pushed the last
  * card below the fold. The dates moved into the page header, where the due
  * date already was, and what remains shares one card and one heading.
