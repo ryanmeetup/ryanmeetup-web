@@ -52,6 +52,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     const iconPadding = leadingIcon ? "pl-10" : "";
     const actionPadding = trailingAction ? "pr-12" : "";
+    // iOS Safari gives native date and time inputs an intrinsic minimum width
+    // that overflows the field, and centres the value; reset both.
+    const dateTimeClasses =
+      type === "date" || type === "time" || type === "datetime-local"
+        ? "block min-w-0 appearance-none text-left [&::-webkit-date-and-time-value]:text-left"
+        : "";
 
     return (
       <div className="flex flex-col gap-2">
@@ -69,7 +75,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             </span>
           )}
           <input
-            className={`${fieldControlBaseClasses} ${fieldControlHeightClasses} ${error ? "border-red-500 ring-2 ring-red-500/20 focus:border-red-500 focus:ring-red-500/25 dark:border-red-400 dark:focus:border-red-400 dark:focus:ring-red-400/25" : ""} ${iconPadding} ${actionPadding} ${inputClassName ?? ""}`}
+            className={`${fieldControlBaseClasses} ${fieldControlHeightClasses} ${error ? "border-red-500 ring-2 ring-red-500/20 focus:border-red-500 focus:ring-red-500/25 dark:border-red-400 dark:focus:border-red-400 dark:focus:ring-red-400/25" : ""} ${iconPadding} ${actionPadding} ${dateTimeClasses} ${inputClassName ?? ""}`}
             id={name}
             name={name}
             placeholder={placeholder}
