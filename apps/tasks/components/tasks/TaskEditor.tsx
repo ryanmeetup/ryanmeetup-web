@@ -36,9 +36,11 @@ import {
 import {
   FiChevronDown,
   FiCopy,
+  FiEdit3,
   FiExternalLink,
   FiLink,
   FiMoreVertical,
+  FiPlus,
   FiTrash2,
 } from "react-icons/fi";
 import type { Priority, Status, Task } from "@/lib/tasks/task-types";
@@ -725,7 +727,14 @@ export function TaskEditor(props: TaskEditorProps) {
            * what is being done to it. A duplicate started from that route
            * keeps the trail and becomes a new task under it.
            */
-          crumb: { title: editing ? "Edit" : "New task" },
+          crumb: {
+            title: editing ? "Edit" : "New task",
+            icon: editing ? (
+              <FiEdit3 aria-hidden className="size-4 shrink-0" />
+            ) : (
+              <FiPlus aria-hidden className="size-4 shrink-0" />
+            ),
+          },
           description: editing
             ? "Change the task's fields. Its checklist, files, and conversation stay on the task page."
             : "Fill in what needs doing and who is on it. Everything else can be added later.",

@@ -49,7 +49,7 @@ Tap a task card on your phone to open its detail page. To edit straight away, ch
 
 ### Clearer mobile task actions
 
-The task editor groups copying a link, opening the task page, duplicating, and deleting under the three-dot menu beside Save changes, keeping Save changes and Cancel directly visible.
+The task editor groups copying a link, opening the task page, duplicating, and deleting under the three-dot menu beside Save changes, keeping Save changes and Cancel directly visible. Task detail and edit pages use matching breadcrumb sizes and icons.
 
 ### Protect task edits before leaving
 

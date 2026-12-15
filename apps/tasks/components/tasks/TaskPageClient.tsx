@@ -24,9 +24,7 @@ import {
   FiActivity,
   FiCalendar,
   FiCheck,
-  FiCheckSquare,
   FiClock,
-  FiColumns,
   FiEdit3,
   FiFlag,
   FiFolder,
@@ -61,6 +59,7 @@ import { TaskDetails } from "./TaskDetails";
 import { useTaskDetailData } from "./useTaskDetailData";
 import { TaskDueDate } from "./TaskDueDate";
 import { TaskEditor } from "./TaskEditor";
+import { BOARD_CRUMB, taskCrumb } from "./task-crumbs";
 import { NewTaskModal } from "./NewTaskModal";
 import { TaskPriorityBadge } from "./TaskPriorityBadge";
 import { closesWork, deliversWork } from "@/lib/tasks/status-outcome";
@@ -266,20 +265,11 @@ export function TaskPageClient({
       >
         <div className="min-w-0 space-y-2">
           <Breadcrumbs
-            crumbs={[
-              {
-                current: false,
-                href: withAccessPreview("/board", data.accessPreview),
-                icon: <FiColumns aria-hidden className="mr-2 shrink-0" />,
-                title: "Board",
-              },
-              {
-                current: true,
-                href: withAccessPreview(taskPath(task), data.accessPreview),
-                icon: <FiCheckSquare aria-hidden className="mr-2 shrink-0" />,
-                title: taskKey(task),
-              },
-            ]}
+            variant="compact"
+            crumbs={[BOARD_CRUMB, taskCrumb(task)].map((crumb) => ({
+              ...crumb,
+              href: withAccessPreview(crumb.href, data.accessPreview),
+            }))}
           />
           <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(320px,480px)] xl:gap-6">
             <h1 className="min-w-0 text-2xl leading-tight font-bold break-words sm:text-4xl">
