@@ -537,7 +537,8 @@ export function TaskPageClient({
                       <Button
                         variant="link"
                         size="xs"
-                        className="whitespace-nowrap"
+                        // Keep the row level with "Reported by" beside it.
+                        className="-my-2 whitespace-nowrap"
                         disabled={assigningToMe}
                         onClick={() => void assignToMe()}
                       >
