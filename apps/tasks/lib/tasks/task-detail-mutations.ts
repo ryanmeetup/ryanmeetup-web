@@ -127,6 +127,21 @@ export function renameSubtask(id: string, title: string) {
   );
 }
 
+/**
+ * Saves a checklist's whole order in one transaction. The server refuses an
+ * order that no longer matches the task's items, rather than guessing.
+ */
+export function reorderSubtasks(taskId: string, ids: string[]) {
+  return expectRow(
+    mutate<{ subtasks?: Subtask[]; activity?: TaskActivity | null }>(
+      DETAILS,
+      json("PATCH", { kind: "subtask-order", taskId, ids }),
+    ),
+    ["subtasks"],
+    "The checklist could not be reordered.",
+  );
+}
+
 export function deleteSubtask(id: string) {
   return mutate<{ id: string; activity?: TaskActivity }>(
     `${DETAILS}?id=${encodeURIComponent(id)}`,

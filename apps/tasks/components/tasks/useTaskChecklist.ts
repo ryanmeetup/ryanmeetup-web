@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { createElement, useState } from "react";
+import { FiRotateCcw } from "react-icons/fi";
 import { toast } from "@ryanmeetup/ui";
 import {
   createSubtask,
   createSubtasks,
   deleteSubtask,
   renameSubtask,
+  reorderSubtasks,
   setSubtaskCompleted,
 } from "@/lib/tasks/task-detail-mutations";
 import {
@@ -15,6 +17,11 @@ import {
 } from "@/lib/tasks/checklist-paste";
 import { useWorkspaceWrite } from "@/hooks/useWorkspaceWrite";
 import { withRecordedRows } from "@/lib/activity/activity-state";
+import {
+  moveChecklistItem,
+  nextChecklistSortOrder,
+  sortChecklist,
+} from "@/lib/tasks/checklist-order";
 import type { Subtask } from "@/lib/tasks/task-types";
 import type { TaskDetailContext } from "./task-detail-context";
 
@@ -29,21 +36,34 @@ export function useTaskChecklist({
   const write = useWorkspaceWrite(setData);
   const [newItemTitle, setNewItemTitle] = useState("");
   const [saving, setSaving] = useState(false);
-  const items = data.subtasks.filter((item) => item.task_id === task.id);
+  const items = sortChecklist(
+    data.subtasks.filter((item) => item.task_id === task.id),
+  );
 
   async function add() {
     const title = newItemTitle.trim();
     if (!title) return;
+    setNewItemTitle("");
+    await insert(title, nextChecklistSortOrder(items), () =>
+      setNewItemTitle(title),
+    );
+  }
+
+  /** Writes one item at a position; shared by Add and by undoing a delete. */
+  async function insert(
+    title: string,
+    sortOrder: number,
+    onFailed?: () => void,
+  ) {
     const item: Subtask = {
       id: crypto.randomUUID(),
       task_id: task.id,
       title,
       is_completed: false,
-      sort_order: items.length,
+      sort_order: sortOrder,
       created_by: data.currentProfile.id,
       created_at: new Date().toISOString(),
     };
-    setNewItemTitle("");
 
     if (demoMode) {
       setData((current) => ({
@@ -83,7 +103,7 @@ export function useTaskChecklist({
             },
           ),
       whenFailed: "The checklist item could not be added.",
-      onFailed: () => setNewItemTitle(title),
+      onFailed,
     });
     setSaving(false);
   }
@@ -97,7 +117,7 @@ export function useTaskChecklist({
       );
       return;
     }
-    const sortOrder = items.length;
+    const sortOrder = nextChecklistSortOrder(items);
     const created: Subtask[] = pasted.map((entry, index) => ({
       id: crypto.randomUUID(),
       task_id: task.id,
@@ -232,7 +252,7 @@ export function useTaskChecklist({
   }
 
   async function remove(item: Subtask) {
-    await write({
+    const removed = await write({
       apply: (current) => ({
         ...current,
         subtasks: current.subtasks.filter((entry) => entry.id !== item.id),
@@ -249,6 +269,64 @@ export function useTaskChecklist({
       whenFailed: "The checklist item could not be removed.",
     });
     if (demoMode) await recordActivity("deleted a checklist item");
+    if (removed)
+      toast.successWithAction("Checklist item deleted.", {
+        id: `checklist-delete-${item.id}`,
+        actionLabel: "Undo",
+        actionIcon: createElement(FiRotateCcw, { "aria-hidden": true }),
+        duration: 8000,
+        // Brought back as a new item in the same place. A done item comes
+        // back open, which is the state anyone undoing a slip expects to act on.
+        onAction: () => void insert(item.title, item.sort_order),
+      });
+  }
+
+  /** Moves `activeId` into `overId`'s place and saves the whole order. */
+  async function reorder(activeId: string, overId: string) {
+    const moved = moveChecklistItem(items, activeId, overId);
+    if (!moved) return;
+    const positions = new Map(moved.map((item) => [item.id, item.sort_order]));
+    const previous = new Map(items.map((item) => [item.id, item]));
+    await write({
+      apply: (current) => ({
+        ...current,
+        subtasks: current.subtasks.map((entry) =>
+          positions.has(entry.id)
+            ? { ...entry, sort_order: positions.get(entry.id)! }
+            : entry,
+        ),
+      }),
+      revert: (current) => ({
+        ...current,
+        subtasks: current.subtasks.map(
+          (entry) => previous.get(entry.id) ?? entry,
+        ),
+      }),
+      persist: demoMode
+        ? undefined
+        : () =>
+            reorderSubtasks(
+              task.id,
+              moved.map((item) => item.id),
+            ),
+      reconcile:
+        ({ subtasks, activity }) =>
+        (current) =>
+          withRecordedRows(
+            { activity },
+            {
+              ...current,
+              subtasks: [
+                ...current.subtasks.filter(
+                  (entry) => entry.task_id !== task.id,
+                ),
+                ...subtasks,
+              ],
+            },
+          ),
+      whenFailed: "The checklist could not be reordered.",
+    });
+    if (demoMode) await recordActivity("reordered the checklist");
   }
 
   return {
@@ -261,5 +339,6 @@ export function useTaskChecklist({
     toggle,
     rename,
     remove,
+    reorder,
   };
 }

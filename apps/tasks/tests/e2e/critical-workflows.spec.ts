@@ -647,7 +647,7 @@ test("finds archived tasks beneath the live search results", async ({
   await expect(page).toHaveURL(/\/task\/RMT-15/);
 });
 
-test("edits, copies, and expands checklist items on a task", async ({
+test("edits, copies, folds, reorders, and restores checklist items on a task", async ({
   page,
   baseURL,
   context,
@@ -659,45 +659,78 @@ test("edits, copies, and expands checklist items on a task", async ({
   await page.waitForLoadState("networkidle");
 
   const newItem = page.getByRole("textbox", { name: "New checklist item" });
-  for (let index = 1; index <= 10; index += 1) {
+  for (let index = 1; index <= 12; index += 1) {
     await newItem.fill(`Item ${index}`);
     await newItem.press("Enter");
   }
+  const item = (name: string) =>
+    page.getByRole("checkbox", { name, exact: true });
 
-  // Smaller screens cap a long list behind "Show all".
-  await page.setViewportSize({ width: 768, height: 900 });
-  const showAll = page.getByRole("button", { name: "Show all 10 items" });
+  // A long list of open items folds behind "Show all".
+  await expect(item("Item 12")).toHaveCount(0);
+  const showAll = page.getByRole("button", { name: "Show all 12 open items" });
   await expect(showAll).toHaveAttribute("aria-expanded", "false");
   await showAll.click();
-  const showFewer = page.getByRole("button", { name: "Show fewer" });
-  await expect(showFewer).toHaveAttribute("aria-expanded", "true");
-  await showFewer.click();
-  await expect(showAll).toHaveAttribute("aria-expanded", "false");
+  await expect(item("Item 12")).toBeVisible();
+  await page.getByRole("button", { name: "Show fewer" }).click();
+  await expect(item("Item 12")).toHaveCount(0);
+
+  // A ticked item stays where it is until the list is next loaded, then
+  // folds into the done group.
+  await item("Item 2").click();
+  await expect(item("Item 2")).toBeChecked();
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await expect(item("Item 2")).toHaveCount(0);
+  await page.getByRole("button", { name: "Show 1 done item" }).click();
+  await expect(item("Item 2")).toBeChecked();
 
   // Copying must not toggle the item, which is what clicking its title does.
-  await page.getByRole("button", { name: "Copy “Item 1”" }).click();
+  const actions = (name: string) =>
+    page.getByRole("button", { name: `Actions for “${name}”` });
+  await actions("Item 1").click();
+  await page.getByRole("menuitem", { name: "Copy text" }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     "Item 1",
   );
-  await expect(
-    page.getByRole("checkbox", { name: "Item 1", exact: true }),
-  ).not.toBeChecked();
+  await expect(item("Item 1")).not.toBeChecked();
 
-  await page.getByRole("button", { name: "Edit “Item 1”" }).click();
+  await actions("Item 1").click();
+  await page.getByRole("menuitem", { name: "Edit" }).click();
   const rename = page.getByRole("textbox", { name: "Rename “Item 1”" });
   await expect(rename).toBeFocused();
-  await rename.press("Escape");
-  await expect(rename).toHaveCount(0);
-
-  await page.getByRole("button", { name: "Edit “Item 1”" }).click();
   await rename.fill("Book the venue");
   await rename.press("Enter");
-  await expect(
-    page.getByRole("checkbox", { name: "Book the venue" }),
-  ).not.toBeChecked();
-  await expect(
-    page.getByRole("checkbox", { name: "Item 1", exact: true }),
-  ).toHaveCount(0);
+  await expect(item("Book the venue")).not.toBeChecked();
+  await expect(item("Item 1")).toHaveCount(0);
+
+  // Moving an item with the keyboard puts it in its new place.
+  const checklist = page.getByRole("list", { name: "Checklist items" });
+  const handle = page.getByRole("button", {
+    name: "Drag to reorder “Book the venue”",
+  });
+  const overItem3 = page
+    .locator('[id^="DndLiveRegion"]')
+    .filter({ hasText: "“Book the venue” was moved over “Item 3”" });
+  await handle.press("Space");
+  await expect(async () => {
+    if ((await overItem3.count()) === 0) await handle.press("ArrowDown");
+    await expect(overItem3).toHaveCount(1, { timeout: 1000 });
+  }).toPass();
+  await handle.press("Space");
+  await expect(checklist.getByRole("checkbox").first()).toHaveAccessibleName(
+    "Item 3",
+  );
+  await expect(checklist.getByRole("checkbox").nth(1)).toHaveAccessibleName(
+    "Book the venue",
+  );
+
+  // A deleted item can be brought back from the notice.
+  await actions("Item 3").click();
+  await page.getByRole("menuitem", { name: "Delete" }).click();
+  await expect(item("Item 3")).toHaveCount(0);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(item("Item 3")).toBeVisible();
 });
 
 test("sets an existing task's due date from the calendar", async ({

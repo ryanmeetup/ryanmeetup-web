@@ -15,6 +15,9 @@ const failure = (message: string) => operationFailed(message);
 /** Long enough for a wrapped line of prose, short enough to stay an item. */
 const MAX_CHECKLIST_ITEM_LENGTH = 1000;
 
+/** A ceiling on one reorder request, far past any checklist a person keeps. */
+const MAX_CHECKLIST_ITEMS = 1000;
+
 /**
  * Validates one pasted checklist batch into the shape the RPC expects.
  *
@@ -226,7 +229,33 @@ export async function PATCH(request: Request) {
     completed?: boolean;
     title?: unknown;
     value?: string;
+    taskId?: unknown;
+    ids?: unknown;
   };
+  if (body.kind === "subtask-order") {
+    const ids = body.ids;
+    if (
+      !isUuid(body.taskId) ||
+      !Array.isArray(ids) ||
+      !ids.length ||
+      ids.length > MAX_CHECKLIST_ITEMS ||
+      !ids.every(isUuid)
+    )
+      return failure("Invalid checklist order.");
+    const { data, error } = await supabase.rpc(
+      "reorder_subtasks_with_activity",
+      { parent_task_id: body.taskId, ordered_ids: ids },
+    );
+    if (error)
+      return databaseFailure(request, "subtasks.reorder", error, {
+        error: "The checklist could not be reordered. Try again.",
+        conflictError:
+          "The checklist changed while you were moving it. Reload and try again.",
+      });
+    return NextResponse.json(
+      data as { subtasks: Subtask[]; activity: TaskActivity | null },
+    );
+  }
   if (body.kind === "comment") {
     if (!body.id || typeof body.value !== "string" || !body.value.trim())
       return failure("Invalid comment update.");

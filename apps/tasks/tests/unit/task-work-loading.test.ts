@@ -54,6 +54,7 @@ describe("checklist loading", () => {
         onDelete: () => {},
         onNewItemTitleChange: () => {},
         onRename: async () => true,
+        onReorder: () => {},
         onToggle: () => {},
         saving: false,
       }),

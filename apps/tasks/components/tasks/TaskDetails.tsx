@@ -122,6 +122,9 @@ export function TaskDetails({
             onDelete={(item) => void checklist.remove(item)}
             onNewItemTitleChange={checklist.setNewItemTitle}
             onRename={checklist.rename}
+            onReorder={(activeId, overId) =>
+              void checklist.reorder(activeId, overId)
+            }
             onToggle={(item) => void checklist.toggle(item)}
             saving={checklist.saving}
           />
