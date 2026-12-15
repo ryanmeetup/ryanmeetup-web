@@ -1428,6 +1428,48 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
   ).toBeVisible();
 });
 
+test("order actions wait until the page can act on them", async ({
+  page,
+  request,
+}) => {
+  await reset(request);
+  await signIn(page);
+  expect(
+    (
+      await page.request.post("/api/ryd/imports", {
+        multipart: {
+          operationId: "00000000-0000-4000-8000-000000000832",
+          file: {
+            name: "orders.csv",
+            mimeType: "text/csv",
+            buffer: Buffer.from(csv),
+          },
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
+  let release = () => {};
+  const scriptsAllowed = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/_next/static/**/*.js*", async (route) => {
+    await scriptsAllowed;
+    await route.continue();
+  });
+  await page.goto("/ryd", { waitUntil: "commit" });
+  const review = page
+    .getByRole("button", { name: "Review Ryan Fixture", exact: true })
+    .filter({ visible: true });
+  await expect(review).toBeDisabled();
+  release();
+  await review.click();
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("textbox", { name: "First name", exact: false }),
+  ).toBeVisible();
+});
+
 test("keeps unmatched submission actions visible and enables them for selection in both layouts", async ({
   page,
   request,

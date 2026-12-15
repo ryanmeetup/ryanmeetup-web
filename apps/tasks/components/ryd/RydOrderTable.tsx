@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { sortBoth, SortHeader, tableHeadClassName } from "@/components/global";
 import type { SortChoice } from "@/components/global";
 import { FiAlertTriangle, FiCalendar, FiMail } from "react-icons/fi";
+import { useHydrated } from "@ryanmeetup/hooks";
 import {
   Button,
   Checkbox,
@@ -129,6 +130,8 @@ export function RydOrderTable({
   /** Sits under the table, inside its border, without scrolling sideways. */
   footer?: ReactNode;
 }) {
+  // A click before hydration would open nothing, so row actions wait for it.
+  const hydrated = useHydrated();
   // Both layouts share the same content and handlers; only their arrangement changes.
   const rows = orders.map((order) => {
     const name = `${order.firstName} ${order.lastName}`.trim();
@@ -244,6 +247,7 @@ export function RydOrderTable({
                   ? `Emailed ${new Date(order.lastEmailedAt).toLocaleString()}`
                   : undefined
               }
+              disabled={!hydrated}
               onClick={() => onEmail(order)}
             >
               {order.lastEmailedAt ? "Again" : "Email"}
@@ -254,6 +258,7 @@ export function RydOrderTable({
             size="xs"
             variant="secondary"
             aria-label={`Review ${name || order.displayEmail}`}
+            disabled={!hydrated}
             onClick={() => onReview(order)}
           >
             Review
