@@ -29,9 +29,10 @@ for (const viewport of [
       const details = page
         .getByRole("heading", { name: "Task details", exact: true })
         .locator("..");
-      const assignees = details
-        .getByText("Assignees", { exact: true })
-        .locator("..");
+      // The whole Assignees field: its term (label and action) and its value.
+      const assignees = details.locator("dl > div").filter({
+        has: page.getByRole("term").filter({ hasText: "Assignees" }),
+      });
       if (taskNumber === 3) {
         await expect(assignees.getByText("Unassigned")).toBeVisible();
       } else {
