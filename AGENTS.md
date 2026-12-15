@@ -16,8 +16,10 @@ business logic into a generic package.
 - `apps/ryanmeetup`: the primary Ryan Meetup site.
 - `apps/ryancon`: the RyanCon site.
 - `apps/tasks`: task-management app and workspace.
-- `backend`: the shared RMT database, not an app. It holds the migrations,
-  the scope manifest, the database tests, and the PRD catch-up tooling.
+- [`ryanmeetup-backend`](https://github.com/ryanmeetup/ryanmeetup-backend): a
+  separate repository, checked out beside this one at `../ryanmeetup-backend`.
+  It is the shared RMT database: migrations, the scope manifest, database
+  tests, the public function catalog, and the PRD catch-up tooling.
 - `packages/brand`: shared fonts, brand theme CSS, and brand data such as
   Ryan Meetup's social profiles (`@ryanmeetup/brand/socials`).
 - `packages/ui`: reusable visual primitives and generic compositions.
@@ -69,7 +71,7 @@ How to work with them:
   serves the other workspace's data under the wrong domain, and anything
   written lands in the wrong database. This has happened once already.
 - Shared Tasks migrations must reach **both** projects. Ryan Meetup-only
-  extensions listed in `backend/supabase/migration-scopes.json` reach RMT
+  extensions listed in ryanmeetup-backend's `supabase/migration-scopes.json` reach RMT
   only. Use the scoped planner for PRD; never add fake history entries for
   excluded extensions. See "Supabase database changes" below.
 - `NEXT_PUBLIC_*` values are inlined at build time, so a deployment keeps
@@ -94,11 +96,11 @@ that project with explicit app permissions. Keep Shopify buyer identity
 separate from Tasks membership; a store buyer must not automatically become a
 Tasks workspace member. PRD remains a separate personal instance.
 
-The canonical migration history lives in `backend/supabase/migrations`, in the
-`backend` workspace with its tooling. Moving that workspace to its own
-repository is planned in `docs/planning/ryan-meetup-backend.md`. Do
+The canonical migration history lives in the
+[ryanmeetup-backend](https://github.com/ryanmeetup/ryanmeetup-backend)
+repository, which split out of this one with its history. Do
 not introduce a competing store migration history for the same database.
-`backend/supabase/migration-scopes.json` declares RMT-only versions; other
+Its `supabase/migration-scopes.json` declares RMT-only versions; other
 migrations are shared. Store/shared-backend extensions use `store_` or `rmt_`
 filenames and require an explicit `rmtOnly` entry. Keep applied SQL immutable.
 PRD receives only shared Tasks migrations; existing RMT-only objects/history on
@@ -476,59 +478,19 @@ filters` or `fix(ui): keep breadcrumb labels readable`.
 
 ### Supabase database changes
 
-**`backend/supabase/migrations` is the source of truth, and every schema
-change is a committed migration file.** Two instances run this app —
-`tasks.ryanmeetup.com` and `projects.ryanle.dev` — on separate Supabase
-projects in separate accounts. A change applied to one database and not written
-down cannot reach the other, and the second instance simply comes up missing
-it.
+Every schema change is a committed migration in
+[ryanmeetup-backend](https://github.com/ryanmeetup/ryanmeetup-backend), checked
+out beside this repository at `../ryanmeetup-backend`. Its `AGENTS.md` has the
+full workflow: writing the migration, regenerating the function catalog,
+testing both profiles in isolated stacks, pushing to RMT, and handing PRD its
+SQL Editor block. Never apply a schema change by hand, and never point one
+Tasks instance at the other's Supabase project.
 
-Earlier guidance here said the opposite: write the SQL in a temporary file,
-apply it directly to the linked project, and delete the file. That is how nine
-objects behind workspace provisioning and project visibility ended up in the
-Ryan Meetup database and nowhere else, which broke the second instance's
-deploys. Do not apply schema changes by hand, and never delete an applied
-migration file.
-
-For a database change:
-
-1. Write a new file in `backend/supabase/migrations` with a timestamp after
-   the latest one. Declare Ryan Meetup-only versions in
-   `backend/supabase/migration-scopes.json`; shared Tasks migrations remain
-   the default and must not depend on excluded extension objects on PRD.
-   A new `public` table needs explicit `grant` statements in
-   that same file; Supabase no longer grants new tables to the Data API roles.
-   See "New tables grant nothing" in `backend/docs/DATABASE.md`. When it adds,
-   removes, or changes the parameters of a public function, run
-   `npm run catalog` from `backend` and commit the regenerated
-   `backend/contract/functions.json` with it. That catalog is the contract
-   Tasks checks its `.rpc()` calls against, and backend CI fails when it is
-   stale.
-2. Test both migration profiles from empty in isolated local stacks with
-   `node scripts/test-store-customer-auth.mjs` and its `--target prd` variant
-   from `backend`. The runner selects files before `supabase db reset`;
-   do not reset the existing app stack or use a loopback `--db-url` as isolation.
-   Then run
-   `supabase db diff --linked --schema public` to see exactly what it changes
-   relative to the linked project.
-3. Run the relevant unit and route tests. The Playwright suite runs against a
-   stub and verifies nothing about the schema.
-4. Commit the file with the code that depends on it.
-5. Apply the migration to every target in its scope:
-   - **RMT** (`lvfaartgcpphuokoswcm`): this machine has CLI access. Run
-     `supabase db push` from `backend` yourself and verify the remote migration state.
-   - **PRD** (`vjsnobmfsfrsnwukfaoq`), **shared migrations only**: Ryan does not
-     have CLI access. Never hand him `supabase link`, `supabase db push`, or other CLI instructions
-     for PRD. Give him the exact, complete SQL block to paste into the PRD
-     Supabase dashboard's **SQL Editor**, followed by a concrete verification
-     query and its expected result. Source that SQL from the committed
-     migration, make it safe to re-run where practical, and state explicitly
-     that it must be run against PRD rather than RMT.
-
-Use `backend/scripts/build-catchup-sql.mjs` to generate dashboard catch-up
-SQL from actual history. It defaults to PRD's shared-only profile; `--target rmt`
-includes extensions. Do not move/delete an applied migration, rewrite history,
-or mark an RMT-only version applied on PRD to silence migration tooling.
+A change that needs both a migration and app code lands in two repositories:
+the migration in ryanmeetup-backend first, then the code here. Tasks' unit
+tests check every `.rpc()` call against the backend's
+`contract/functions.json`, read from that checkout or from
+`RYANMEETUP_BACKEND_DIR`; CI checks the backend out for them.
 
 Code that reads a table added by a migration that may not be applied yet can
 tolerate a missing relation through `isMissingRelation` in
@@ -541,10 +503,9 @@ and fails the deploy when the configured database is reachable but missing the
 contract. Fix the database rather than reaching for
 `SKIP_DATABASE_CONTRACT_CHECK=1`.
 
-See `backend/docs/DATABASE.md` for the schema baseline and verification
-detail, and `apps/tasks/docs/MULTI_INSTANCE.md` for everything outside the
-database — including the rule that an instance never borrows the other's
-Supabase credentials, not even as a temporary diagnostic.
+See ryanmeetup-backend's `docs/DATABASE.md` for the schema baseline and
+verification detail, and `apps/tasks/docs/MULTI_INSTANCE.md` for everything
+outside the database.
 
 Minimum expectations:
 
