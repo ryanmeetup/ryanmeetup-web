@@ -48,7 +48,8 @@ export type TaskDetailsPayload = {
   activity: TaskActivity[];
   attachments: TaskAttachment[];
   taskReferences: TaskReference[];
-  activityPage: { page: number; hasMore: boolean };
+  /** `remaining` counts the history past this page. */
+  activityPage: { page: number; hasMore: boolean; remaining: number };
 };
 
 export function fetchTaskDetails(taskId: string, activityPage: number) {

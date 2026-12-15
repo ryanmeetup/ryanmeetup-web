@@ -65,6 +65,7 @@ describe("task history loading", () => {
     return renderToStaticMarkup(
       createElement(TaskActivityPanel, {
         activity: [staleItem],
+        total: 1,
         hasMore: true,
         loading,
         loadingFirstPage,

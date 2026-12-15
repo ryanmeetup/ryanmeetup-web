@@ -155,6 +155,7 @@ export function TaskDetails({
             profiles={data.profiles}
             tasks={data.taskReferences ?? data.tasks}
             accessPreview={data.accessPreview}
+            heading={pageLayout ? "h2" : "h3"}
           />
         </DetailGroup>
       )}
@@ -163,6 +164,7 @@ export function TaskDetails({
         <DetailGroup card={pageLayout} className="overflow-hidden">
           <TaskActivityPanel
             activity={details.activity}
+            total={details.activityTotal}
             hasMore={details.hasMore}
             loading={details.loading}
             loadingFirstPage={details.loadingFirstPage}

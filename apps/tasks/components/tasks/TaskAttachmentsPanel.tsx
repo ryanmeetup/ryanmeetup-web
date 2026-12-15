@@ -8,6 +8,7 @@ import {
   ConfirmationDialog,
   DisclosureCard,
   IconButton,
+  MetaLabel,
   Modal,
   Tooltip,
   SkeletonBar,
@@ -168,10 +169,10 @@ export function TaskAttachmentsPanel({
       panelClassName="pt-3"
       iconClassName="h-3.5 w-3.5"
       summary={
-        <span className="flex items-center gap-2 text-xs font-semibold tracking-caps uppercase">
+        <MetaLabel as="span" className="flex items-center gap-2">
           <FiPaperclip aria-hidden /> Attachments
           {!loading && <CountBadge>{attachments.length}</CountBadge>}
-        </span>
+        </MetaLabel>
       }
     >
       <div

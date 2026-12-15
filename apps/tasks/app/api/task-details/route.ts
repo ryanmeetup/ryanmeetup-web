@@ -128,6 +128,10 @@ export async function GET(request: Request) {
     activityPage: {
       page: activityPage,
       hasMore: from + (activity.data?.length ?? 0) < (activity.count ?? 0),
+      remaining: Math.max(
+        0,
+        (activity.count ?? 0) - from - (activity.data?.length ?? 0),
+      ),
     },
   });
 }

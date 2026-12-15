@@ -33,6 +33,8 @@ export function useTaskDetailData({
   );
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(false);
+  // History the server holds past the pages loaded so far.
+  const [unloaded, setUnloaded] = useState(0);
 
   const activity = useMemo(
     () =>
@@ -52,6 +54,7 @@ export function useTaskDetailData({
       if (nextPage === 0) setData(visibleReferences(result.taskReferences));
       setPage(nextPage);
       setHasMore(result.activityPage.hasMore);
+      setUnloaded(result.activityPage.remaining ?? 0);
     } catch (error) {
       toast.error(errorMessage(error, "Task details could not be loaded."));
     } finally {
@@ -98,6 +101,8 @@ export function useTaskDetailData({
     loadingFirstPage: loadingPage === 0,
     page,
     hasMore,
+    /** Every entry in the task's history, counting pages not yet loaded. */
+    activityTotal: activity.length + unloaded,
     loadMore: () => void load(page + 1),
   };
 }

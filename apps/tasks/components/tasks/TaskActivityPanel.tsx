@@ -1,4 +1,11 @@
-import { Button, DisclosureCard, SkeletonBar, Timestamp } from "@ryanmeetup/ui";
+import {
+  Button,
+  DisclosureCard,
+  MetaLabel,
+  SkeletonBar,
+  Timestamp,
+} from "@ryanmeetup/ui";
+import { FiActivity } from "react-icons/fi";
 import {
   ActivityActorAvatar,
   ActivityChangeList,
@@ -36,6 +43,7 @@ function TaskActivitySkeletons() {
 
 export function TaskActivityPanel({
   activity,
+  total,
   hasMore,
   loading,
   loadingFirstPage,
@@ -44,6 +52,8 @@ export function TaskActivityPanel({
   pageLayout,
 }: {
   activity: TaskActivity[];
+  /** The whole history, counting entries not loaded yet. */
+  total: number;
   hasMore: boolean;
   loading: boolean;
   /** The history is being replaced, not extended by "Load older activity". */
@@ -66,9 +76,10 @@ export function TaskActivityPanel({
       panelClassName="space-y-3 pt-3"
       iconClassName="h-3.5 w-3.5"
       summary={
-        <span className="flex items-center gap-2 text-xs font-semibold tracking-caps uppercase">
-          Activity <CountBadge>{activity.length}</CountBadge>
-        </span>
+        <MetaLabel as="span" className="flex items-center gap-2">
+          <FiActivity aria-hidden /> Activity
+          {!loadingFirstPage && <CountBadge>{total}</CountBadge>}
+        </MetaLabel>
       }
     >
       {loadingFirstPage && (

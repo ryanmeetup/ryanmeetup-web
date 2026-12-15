@@ -33,12 +33,14 @@ import {
   DropdownMenuSeparator,
   IconButton,
   Input,
+  MetaLabel,
   toast,
   Tooltip,
   SkeletonBar,
 } from "@ryanmeetup/ui";
 import {
   FiCheck,
+  FiCheckSquare,
   FiCopy,
   FiEdit2,
   FiMove,
@@ -362,12 +364,10 @@ export function TaskChecklistPanel({
       panelClassName="space-y-3 pt-3"
       iconClassName="h-3.5 w-3.5"
       summary={
-        <span className="flex items-center gap-2">
-          <span className="text-xs font-semibold tracking-caps uppercase">
-            Checklist
-          </span>
+        <MetaLabel as="span" className="flex items-center gap-2">
+          <FiCheckSquare aria-hidden /> Checklist
           {!loading && <CountBadge>{items.length}</CountBadge>}
-        </span>
+        </MetaLabel>
       }
     >
       {loading && (

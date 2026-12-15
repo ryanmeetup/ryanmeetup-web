@@ -1,4 +1,4 @@
-import { SkeletonBar } from "@ryanmeetup/ui";
+import { MetaLabel, SkeletonBar } from "@ryanmeetup/ui";
 import Link from "next/link";
 import { FiMessageSquare } from "react-icons/fi";
 import { CommentComposer, CommentThreads } from "@/components/comments";
@@ -39,6 +39,7 @@ export function TaskCommentsPanel({
   profiles,
   tasks,
   accessPreview,
+  heading = "h3",
 }: {
   taskId: string;
   demoMode: boolean;
@@ -52,15 +53,17 @@ export function TaskCommentsPanel({
   profiles: Profile[];
   tasks: TaskReference[];
   accessPreview?: AccessPreview;
+  /** h2 where the comments are a card of their own on the task page. */
+  heading?: "h2" | "h3";
 }) {
   const comments = loading ? [] : loadedComments;
 
   return (
     <section className="space-y-4">
-      <h3 className="flex items-center gap-2 text-xs font-semibold tracking-caps uppercase">
-        <FiMessageSquare /> Comments{" "}
+      <MetaLabel as={heading} className="flex items-center gap-2">
+        <FiMessageSquare aria-hidden /> Comments
         {!loading && <CountBadge>{comments.length}</CountBadge>}
-      </h3>
+      </MetaLabel>
       <CommentComposer
         id="task-comment"
         label="Comment"
