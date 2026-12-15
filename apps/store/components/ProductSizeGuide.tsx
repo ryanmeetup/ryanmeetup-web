@@ -48,17 +48,15 @@ export function ProductSizeGuide({ html }: { html: string }) {
 
   return (
     <>
-      <span className="-my-2 flex shrink-0">
-        <Button
-          size="sm"
-          variant="link"
-          leftIcon={<LuRuler />}
-          aria-haspopup="dialog"
-          onClick={openGuide}
-        >
-          Size guide
-        </Button>
-      </span>
+      <Button
+        size="sm"
+        variant="link"
+        leftIcon={<LuRuler />}
+        aria-haspopup="dialog"
+        onClick={openGuide}
+      >
+        Size guide
+      </Button>
       <Modal
         open={open}
         setIsOpen={setOpen}

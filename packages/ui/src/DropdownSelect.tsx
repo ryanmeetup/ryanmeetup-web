@@ -252,7 +252,10 @@ const DropdownSelect = ({
             <span>{label}</span>
             {required && <span className="shrink-0 text-red-500">*</span>}
           </label>
-          {labelAction}
+          {labelAction && (
+            // The action is taller than the label; keep it from pushing the field down.
+            <span className="-my-2 flex shrink-0">{labelAction}</span>
+          )}
         </div>
       )}
       <ListboxButton
