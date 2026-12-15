@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { EditTaskPageClient } from "@/components/tasks";
+import { DemoTaskRoute, EditTaskPageClient } from "@/components/tasks";
 import {
   EDITOR_COLLECTIONS,
   redirectAccessPreviewAway,
@@ -66,7 +66,15 @@ export default async function EditTaskPage({
 
   if (await isWorkspaceDemo()) {
     const task = demoData.tasks.find((item) => item.task_number === taskNumber);
-    if (!task) notFound();
+    // A task added in the demo is only in the visitor's browser storage.
+    if (!task)
+      return (
+        <DemoTaskRoute
+          initialData={demoData}
+          taskNumber={taskNumber}
+          view="edit"
+        />
+      );
     return (
       <EditTaskPageClient initialData={demoData} taskId={task.id} demoMode />
     );

@@ -4,6 +4,7 @@ export { StatusSettings } from "./TaskAdministration";
 export { NewTaskModal } from "./NewTaskModal";
 export { NewTaskPageClient } from "./NewTaskPageClient";
 export { EditTaskPageClient } from "./EditTaskPageClient";
+export { DemoTaskRoute } from "./DemoTaskRoute";
 export { TaskCategoryBadge } from "./TaskCategoryBadge";
 export { TaskDueDate } from "./TaskDueDate";
 export { TaskKeyBadge } from "./TaskKeyBadge";

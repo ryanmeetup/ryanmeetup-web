@@ -9,11 +9,11 @@ import {
 } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { subscribeToWorkspace } from "@/lib/workspace/workspace-realtime";
-import { restoreWorkspace } from "@/lib/workspace/workspace-state";
+import {
+  readDemoWorkspace,
+  writeDemoWorkspace,
+} from "@/lib/workspace/demo-storage";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
-
-// Versioned so fixture changes do not restore stale demo branding and content.
-const STORAGE_KEY = "ryanmeetup.tasks.workspace.v2";
 
 export function useWorkspaceData(
   initialData: WorkspaceData,
@@ -28,21 +28,12 @@ export function useWorkspaceData(
 
   useEffect(() => {
     if (!demoMode) return;
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) return;
-    try {
-      queueMicrotask(() =>
-        setData(
-          restoreWorkspace(initialData, JSON.parse(saved) as WorkspaceData),
-        ),
-      );
-    } catch {
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    const saved = readDemoWorkspace(initialData);
+    if (saved) queueMicrotask(() => setData(saved));
   }, [demoMode, initialData]);
 
   useEffect(() => {
-    if (demoMode) localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    if (demoMode) writeDemoWorkspace(data);
   }, [data, demoMode]);
 
   useEffect(() => {

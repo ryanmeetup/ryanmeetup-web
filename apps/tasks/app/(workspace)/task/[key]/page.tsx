@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { TaskPageClient } from "@/components/tasks";
+import { DemoTaskRoute, TaskPageClient } from "@/components/tasks";
 import {
   ACCESS_PREVIEW_PARAM,
   applyAccessPreview,
@@ -75,7 +75,15 @@ export default async function SharedTaskPage({
 
   if (await isWorkspaceDemo()) {
     const task = demoData.tasks.find((item) => item.task_number === taskNumber);
-    if (!task) notFound();
+    // A task added in the demo is only in the visitor's browser storage.
+    if (!task)
+      return (
+        <DemoTaskRoute
+          initialData={demoData}
+          taskNumber={taskNumber}
+          view="detail"
+        />
+      );
     return <TaskPageClient initialData={demoData} taskId={task.id} demoMode />;
   }
 
