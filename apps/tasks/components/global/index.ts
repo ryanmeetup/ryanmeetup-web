@@ -43,6 +43,7 @@ export {
   ResponsiveTableRow,
   type ResponsiveTableColumn,
 } from "./ResponsiveTable";
+export { ShowMoreToggle } from "./ShowMoreToggle";
 export {
   SortHeader,
   parseTableSort,

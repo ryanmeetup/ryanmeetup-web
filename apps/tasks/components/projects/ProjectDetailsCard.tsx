@@ -31,6 +31,7 @@ import {
   ResourceLinksFields,
   useResourceAttachments,
 } from "@/components/resources";
+import { ShowMoreToggle } from "@/components/global";
 
 export type ProjectTeamGroup = {
   label: string;
@@ -51,28 +52,6 @@ const groupCaps = { members: 6, links: 6, notes: 3, files: 3 } as const;
 
 function Subheading({ children }: { children: React.ReactNode }) {
   return <MetaLabel className="mb-2">{children}</MetaLabel>;
-}
-
-function MoreButton({
-  expanded,
-  noun,
-  onClick,
-  total,
-}: {
-  expanded: boolean;
-  noun: string;
-  onClick: () => void;
-  total: number;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="mt-2 cursor-pointer text-xs font-semibold text-black/70 underline decoration-black/25 underline-offset-2 transition hover:text-black focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white/70 dark:decoration-white/25 dark:hover:text-white dark:focus-visible:ring-white/40"
-    >
-      {expanded ? "Show fewer" : `Show all ${total} ${noun}`}
-    </button>
-  );
 }
 
 /**
@@ -109,10 +88,11 @@ function DetailGroup<Item>({
         </p>
       )}
       {items.length > cap && (
-        <MoreButton
+        <ShowMoreToggle
+          className="mt-2"
           expanded={expanded}
           noun={noun}
-          onClick={() => setExpanded(!expanded)}
+          onToggle={() => setExpanded(!expanded)}
           total={items.length}
         />
       )}
