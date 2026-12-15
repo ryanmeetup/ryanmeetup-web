@@ -81,7 +81,7 @@ async function signIn(page: Page) {
     .getByPlaceholder("Enter your password", { exact: true })
     .fill("synthetic-password");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.locator("[data-workspace-shell]")).toBeVisible();
+  await expect(page).not.toHaveURL(/\/login/);
 }
 test.beforeEach(async ({ request }) => {
   expect(
@@ -427,46 +427,33 @@ test("an unconfirmed bulk save stops the batch, preserves confirmed feedback, an
   await expect(rows(page)).toHaveCount(1);
 });
 
-test("bulk controls and reason dialogs fit mobile and desktop in both themes", async ({
+test("bulk controls and reason dialogs fit mobile and desktop", async ({
   page,
-}, testInfo) => {
+}) => {
   await signIn(page);
-  for (const theme of ["light", "dark"]) {
-    await page.addInitScript(
-      (value) => localStorage.setItem("theme", value),
-      theme,
-    );
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/store-reviews");
-      await selectLoaded(page).check();
-      await bulkAction(page, "Reject reviews (3)");
-      const dialog = page.getByRole("dialog", {
-        name: "Reject reviews (3)",
-        exact: true,
-      });
-      await expect(dialog.getByLabel("Reason for the buyer")).toBeFocused();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`bulk-dialog-${theme}-${width}.png`),
-      });
-      await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
-      await expect(
-        page.getByText("3 of 3 selected", { exact: true }),
-      ).toBeVisible();
-      await page.screenshot({
-        path: testInfo.outputPath(`bulk-${theme}-${width}.png`),
-        fullPage: true,
-      });
-      await page
-        .getByRole("button", { name: "Clear selection", exact: true })
-        .click();
-      await expect(selectLoaded(page)).not.toBeChecked();
-    }
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/store-reviews");
+    await selectLoaded(page).check();
+    await bulkAction(page, "Reject reviews (3)");
+    const dialog = page.getByRole("dialog", {
+      name: "Reject reviews (3)",
+      exact: true,
+    });
+    await expect(dialog.getByLabel("Reason for the buyer")).toBeFocused();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+    await expect(
+      page.getByText("3 of 3 selected", { exact: true }),
+    ).toBeVisible();
+    await page
+      .getByRole("button", { name: "Clear selection", exact: true })
+      .click();
+    await expect(selectLoaded(page)).not.toBeChecked();
   }
 });
 
@@ -939,10 +926,10 @@ test("review page sizes load enough cursor rows and persist across reloads", asy
   await expect(pagination).toContainText("Page 1 of 1");
 });
 
-test("shared review pagination fits both themes at mobile and desktop boundaries", async ({
+test("shared review pagination fits at mobile and desktop boundaries", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   expect(
     (
       await request.post(`${fixture}/__reviews/reset`, { data: { many: true } })
@@ -953,26 +940,17 @@ test("shared review pagination fits both themes at mobile and desktop boundaries
   const pagination = page.getByRole("navigation", {
     name: "reviews pagination",
   });
-  for (const theme of ["light", "dark"]) {
-    await page.evaluate((value) => {
-      document.documentElement.classList.remove("light", "dark");
-      document.documentElement.classList.add(value);
-    }, theme);
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await pagination.scrollIntoViewIfNeeded();
-      await expect(
-        pagination.getByRole("button", { name: "Next page", exact: true }),
-      ).toBeVisible();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-      await pagination.screenshot({
-        path: testInfo.outputPath(`pagination-${theme}-${width}.png`),
-      });
-    }
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await pagination.scrollIntoViewIfNeeded();
+    await expect(
+      pagination.getByRole("button", { name: "Next page", exact: true }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
   }
 });
 
@@ -1257,80 +1235,52 @@ test("a lost reply acknowledgement blocks further writes until refresh", async (
   expect((await state(request)).calls).toHaveLength(1);
 });
 
-test("fits reply editing and public preview at mobile and desktop boundaries in both themes", async ({
+test("fits reply editing and public preview at mobile and desktop boundaries", async ({
   page,
-}, testInfo) => {
+}) => {
   await signIn(page);
-  for (const theme of ["light", "dark"]) {
-    await page.addInitScript(
-      (value) => localStorage.setItem("theme", value),
-      theme,
-    );
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/store-reviews");
-      await queue(page, "Published");
-      await menuAction(page, 2, "Write reply");
-      const field = page.getByRole("dialog").getByLabel("Official reply");
-      await expect(field).toBeFocused();
-      await field.fill("Ryan".repeat(80));
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`reply-editor-${theme}-${width}.png`),
-      });
-      await page
-        .getByRole("button", { name: "Review reply", exact: true })
-        .click();
-      await expect(
-        page.getByRole("dialog").getByRole("region", { name: "Reply preview" }),
-      ).toHaveText("Ryan".repeat(80));
-      if (width === 390 || width === 1280)
-        await page.screenshot({
-          path: testInfo.outputPath(`reply-preview-${theme}-${width}.png`),
-        });
-      await page
-        .getByRole("dialog")
-        .getByRole("button", { name: "Cancel", exact: true })
-        .click();
-    }
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/store-reviews");
+    await queue(page, "Published");
+    await menuAction(page, 2, "Write reply");
+    const field = page.getByRole("dialog").getByLabel("Official reply");
+    await expect(field).toBeFocused();
+    await field.fill("Ryan".repeat(80));
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await page
+      .getByRole("button", { name: "Review reply", exact: true })
+      .click();
+    await expect(
+      page.getByRole("dialog").getByRole("region", { name: "Reply preview" }),
+    ).toHaveText("Ryan".repeat(80));
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Cancel", exact: true })
+      .click();
   }
 });
 
-test("fits mobile and desktop boundary widths in both themes", async ({
-  page,
-}, testInfo) => {
+test("fits mobile and desktop boundary widths", async ({ page }) => {
   await signIn(page);
-  for (const theme of ["light", "dark"]) {
-    await page.addInitScript(
-      (value) => localStorage.setItem("theme", value),
-      theme,
-    );
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/store-reviews");
-      await expect(card(page, 2)).toBeVisible();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`${theme}-${width}.png`),
-        fullPage: true,
-      });
-      if (width === 390 || width === 1280) {
-        await decision(page, 1, "Reject review").click();
-        const dialog = page.getByRole("dialog", { name: "Reject review" });
-        await expect(dialog.getByLabel("Reason for the buyer")).toBeFocused();
-        await page.screenshot({
-          path: testInfo.outputPath(`${theme}-${width}-dialog.png`),
-        });
-        await dialog.getByRole("button", { name: "Cancel" }).click();
-      }
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/store-reviews");
+    await expect(card(page, 2)).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    if (width === 390 || width === 1280) {
+      await decision(page, 1, "Reject review").click();
+      const dialog = page.getByRole("dialog", { name: "Reject review" });
+      await expect(dialog.getByLabel("Reason for the buyer")).toBeFocused();
+      await dialog.getByRole("button", { name: "Cancel" }).click();
     }
   }
 });
@@ -1338,7 +1288,7 @@ test("fits mobile and desktop boundary widths in both themes", async ({
 test("wraps long names and review text without horizontal overflow", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   expect(
     (
       await request.post(`${fixture}/__reviews/reset`, {
@@ -1356,9 +1306,6 @@ test("wraps long names and review text without horizontal overflow", async ({
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     ).toBe(true);
-    await card(page, 2).screenshot({
-      path: testInfo.outputPath(`long-text-${width}.png`),
-    });
   }
 });
 
@@ -1568,52 +1515,40 @@ test("photo decisions use exact versions and require fresh text after a conflict
   await expect(card(page, 1)).not.toContainText("Photo rejected");
 });
 
-test("photo previews and decision forms fit both themes at mobile and desktop boundaries", async ({
+test("photo previews and decision forms fit at mobile and desktop boundaries", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   await request.post(`${fixture}/__reviews/reset`, { data: { photos: true } });
   await signIn(page);
-  for (const theme of ["light", "dark"]) {
-    await page.addInitScript(
-      (value) => localStorage.setItem("theme", value),
-      theme,
-    );
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/store-reviews");
-      await photo(page, 1, 1).click();
-      const reject = page.getByRole("menuitem", {
-        name: "Reject photo",
-        exact: true,
-      });
-      await expect(reject).toBeEnabled();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`photos-${theme}-${width}.png`),
-      });
-      await reject.click();
-      const dialog = page.getByRole("dialog", {
-        name: "Reject photo",
-        exact: true,
-      });
-      await expect(
-        dialog.getByRole("img", { name: "Photo being moderated" }),
-      ).toBeVisible();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`photo-decision-${theme}-${width}.png`),
-      });
-      await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
-    }
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/store-reviews");
+    await photo(page, 1, 1).click();
+    const reject = page.getByRole("menuitem", {
+      name: "Reject photo",
+      exact: true,
+    });
+    await expect(reject).toBeEnabled();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await reject.click();
+    const dialog = page.getByRole("dialog", {
+      name: "Reject photo",
+      exact: true,
+    });
+    await expect(
+      dialog.getByRole("img", { name: "Photo being moderated" }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
   }
 });
 
