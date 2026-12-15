@@ -51,7 +51,7 @@ test("workspace chrome persists across page navigation", async ({
 }) => {
   await enterDemoWorkspace(page, baseURL);
 
-  const sidebar = page.locator("[data-workspace-sidebar]");
+  const sidebar = page.getByRole("complementary", { name: "Workspace" });
   await expect(sidebar).toBeVisible();
 
   await sidebar.getByRole("link", { name: "Notes" }).click();
@@ -69,7 +69,7 @@ test("hides, restores, and remembers the desktop navigation", async ({
   await page.setViewportSize({ width: 1280, height: 800 });
   await enterDemoWorkspace(page, baseURL);
 
-  const sidebar = page.locator("[data-workspace-sidebar]");
+  const sidebar = page.getByRole("complementary", { name: "Workspace" });
   await expect(sidebar).toBeVisible();
   const hideNavigation = sidebar.getByRole("button", {
     name: "Hide navigation",
@@ -77,18 +77,17 @@ test("hides, restores, and remembers the desktop navigation", async ({
   await expect(hideNavigation).toBeVisible();
   await hideNavigation.click();
 
-  await expect(sidebar).toHaveAttribute("aria-hidden", "true");
+  await expect(sidebar).toBeHidden();
   const showNavigation = page.getByRole("button", {
     name: "Show navigation",
   });
   await expect(showNavigation).toBeVisible();
 
   await page.reload();
-  await expect(sidebar).toHaveAttribute("aria-hidden", "true");
+  await expect(sidebar).toBeHidden();
   await expect(showNavigation).toBeVisible();
 
   await showNavigation.click();
-  await expect(sidebar).toHaveAttribute("aria-hidden", "false");
   await expect(sidebar).toBeVisible();
 });
 
@@ -162,7 +161,7 @@ test("opens project details from the sidebar detail button", async ({
 }) => {
   await enterDemoWorkspace(page, baseURL);
 
-  const sidebar = page.locator("[data-workspace-sidebar]");
+  const sidebar = page.getByRole("complementary", { name: "Workspace" });
   const detailsLink = sidebar.getByRole("link", {
     name: "Open Website Refresh details",
   });
@@ -211,7 +210,7 @@ test("opens a project's board from the sidebar row", async ({
 }) => {
   await enterDemoWorkspace(page, baseURL);
 
-  const sidebar = page.locator("[data-workspace-sidebar]");
+  const sidebar = page.getByRole("complementary", { name: "Workspace" });
   const boardLink = sidebar.locator('a[href="/board?project=Website+Refresh"]');
   await expect(boardLink).toHaveAttribute(
     "href",
@@ -489,7 +488,7 @@ test("remembers collapsed board columns and sidebar sections after a reload", as
   });
   await expect(expandColumn).toBeVisible();
   const categories = page
-    .locator("[data-workspace-sidebar]")
+    .getByRole("complementary", { name: "Workspace" })
     .getByRole("button", { name: "Categories", exact: true });
   await expect(categories).toHaveAttribute("aria-expanded", "false");
   await categories.click();

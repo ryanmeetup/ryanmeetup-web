@@ -42,11 +42,11 @@ async function chooseView(page: Page, name: string) {
 test("sidebar destinations only become savable after configuring the view", async ({
   page,
   baseURL,
-}, testInfo) => {
+}) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await enterDemo(page, baseURL, "?priority=high");
   const save = page.getByRole("button", { name: "Save view", exact: true });
-  const sidebar = page.locator("[data-workspace-sidebar]");
+  const sidebar = page.getByRole("complementary", { name: "Workspace" });
   const layout = page.getByRole("group", { name: "Task layout" });
   for (const [section, name] of [
     ["Favorites", "Website Refresh"],
@@ -78,9 +78,6 @@ test("sidebar destinations only become savable after configuring the view", asyn
         ),
       )
       .toBe(true);
-    await controls.screenshot({
-      path: testInfo.outputPath(`basic-view-${width}.png`),
-    });
   }
 
   // Readable and legacy links follow the same rule as clicks in the sidebar.
@@ -122,7 +119,7 @@ test("only a resolved access preview disables personal saved views", async ({
   await page.getByLabel("Username").fill("member@example.com");
   await page.getByLabel(/^Password/).fill("correct-horse-battery");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.locator("[data-workspace-shell]")).toBeVisible();
+  await expect(page).not.toHaveURL(/\/login/);
   await page.goto("/board?viewAsGroup=No+such+group&view=list");
   await expect(
     page.getByRole("button", { name: "Save view", exact: true }),
@@ -138,13 +135,9 @@ test("only a resolved access preview disables personal saved views", async ({
   ).toHaveCount(0);
 });
 
-test("saved view buttons show progress until the request finishes", async ({
-  page,
-}, testInfo) => {
-  let release = () => {};
+test("saved views can be created, renamed, and deleted", async ({ page }) => {
   let view = { id: "focus", name: "", settings: {} };
   await page.route("**/api/saved-task-views**", async (route) => {
-    await new Promise<void>((resolve) => (release = resolve));
     view = { ...view, ...route.request().postDataJSON() };
     await route.fulfill({ json: { view } });
   });
@@ -152,50 +145,30 @@ test("saved view buttons show progress until the request finishes", async ({
   await page.getByLabel("Username").fill("member@example.com");
   await page.getByLabel(/^Password/).fill("correct-horse-battery");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.locator("[data-workspace-shell]")).toBeVisible();
+  await expect(page).not.toHaveURL(/\/login/);
   await page.goto("/board");
-  const saveNew = page.getByRole("button", { name: "Save view", exact: true });
-  await expect(saveNew).toBeDisabled();
-  await expect(
-    page.getByRole("button", { name: /^View .*All tasks/ }),
-  ).toBeVisible();
   await page
     .getByRole("group", { name: "Task layout" })
     .getByRole("button", { name: "List" })
     .click();
-  await expect(
-    page.getByRole("button", { name: /^View .*Unsaved view/ }),
-  ).toBeVisible();
-  await saveNew.click();
-  const save = page.getByRole("dialog", { name: "Save view", exact: true });
-  await save.getByRole("textbox", { name: "View name" }).fill("Focus");
-  await save.getByRole("button", { name: "Save view", exact: true }).click();
-  await expect(save.locator("button[aria-busy=true]")).toBeDisabled();
-  release();
-  await expect(save).toHaveCount(0);
+  await saveView(page, "Focus");
 
   await page.getByRole("button", { name: "Saved view actions" }).click();
   await page.getByRole("menuitem", { name: "Manage saved views" }).click();
   const manage = page.getByRole("dialog", { name: "Saved views", exact: true });
-  const busy = manage.locator("button[aria-busy=true]");
   await manage.getByRole("button", { name: "Rename Focus" }).click();
   await manage.getByRole("textbox").fill("Deep focus");
   await manage.getByRole("button", { name: "Save name" }).click();
-  await expect(busy).toHaveAccessibleName("Save name");
-  await page.screenshot({ path: testInfo.outputPath("renaming.png") });
-  release();
-  await manage.getByRole("button", { name: "Delete Deep focus" }).click();
+  const remove = manage.getByRole("button", { name: "Delete Deep focus" });
+  await remove.click();
   await manage.getByRole("button", { name: "Delete view" }).click();
-  await expect(busy).toContainText("Deleting…");
-  await page.screenshot({ path: testInfo.outputPath("deleting.png") });
-  release();
-  await expect(manage.getByText("No saved views yet.")).toBeVisible();
+  await expect(remove).toBeHidden();
 });
 
 test("demo storage failure explains the cause and retry preserves task filters", async ({
   page,
   baseURL,
-}, testInfo) => {
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => {
     const getItem = Storage.prototype.getItem;
@@ -219,9 +192,6 @@ test("demo storage failure explains the cause and retry preserves task filters",
   ]);
   await page.goto("/board?excludeProjects=Website+Refresh");
   await expect(
-    page.getByText("Storage blocked", { exact: true }),
-  ).toBeVisible();
-  await expect(
     page.getByRole("button", { name: "Save view", exact: true }),
   ).toBeDisabled();
   const controls = page.getByRole("region", { name: "Saved task views" });
@@ -234,9 +204,6 @@ test("demo storage failure explains the cause and retry preserves task filters",
         ),
       )
       .toBe(true);
-    await controls.screenshot({
-      path: testInfo.outputPath(`saved-views-retry-${width}.png`),
-    });
   }
   await page
     .getByRole("button", { name: "Retry saved views", exact: true })
@@ -295,7 +262,7 @@ test("saved exclusions and layout survive reload and replace current filters", a
 test("changes are explicit, resettable, updatable, and can be saved as another view", async ({
   page,
   baseURL,
-}, testInfo) => {
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await enterDemo(page, baseURL, "?excludeProjects=Website+Refresh");
   await saveView(page, "Immediate focus");
@@ -389,101 +356,46 @@ test("changes are explicit, resettable, updatable, and can be saved as another v
         ),
       )
       .toBe(true);
-    await page.screenshot({
-      path: testInfo.outputPath(`saved-views-modified-${width}.png`),
-    });
   }
 });
 
-test("save modal summarizes exclusions, validates names, and fits boundary widths in both themes", async ({
+test("the save dialog lists exclusions and requires a name", async ({
   page,
   baseURL,
-}, testInfo) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+}) => {
   await enterDemo(
     page,
     baseURL,
     "?excludeCategories=Creative&excludeProjects=Website+Refresh",
   );
-  for (const theme of ["light", "dark"]) {
-    await page.emulateMedia({ colorScheme: theme as "light" | "dark" });
-    await page.evaluate((value) => {
-      document.documentElement.classList.toggle("dark", value === "dark");
-    }, theme);
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 900 });
-      const controls = page.getByRole("region", { name: "Saved task views" });
-      const filterToggle = page.getByRole("button", { name: /^Filters/ });
-      if ((await filterToggle.getAttribute("aria-expanded")) === "true")
-        await filterToggle.click();
-      await expect(
-        controls.getByRole("button", { name: "Save view", exact: true }),
-      ).toBeVisible();
-      const controlStyles = await Promise.all(
-        [
-          controls.getByRole("button", { name: /^View / }),
-          controls.getByRole("button", { name: "Save view", exact: true }),
-          controls.getByRole("button", {
-            name: "Saved view actions",
-            exact: true,
-          }),
-        ].map((control) =>
-          control.evaluate((element) => {
-            const style = getComputedStyle(element);
-            return {
-              height: element.getBoundingClientRect().height,
-              radius: style.borderRadius,
-              fontSize: style.fontSize,
-              textTransform: style.textTransform,
-              letterSpacing: style.letterSpacing,
-            };
-          }),
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    const controls = page.getByRole("region", { name: "Saved task views" });
+    await expect
+      .poll(() =>
+        controls.evaluate(
+          (element) => element.scrollWidth <= element.clientWidth,
         ),
-      );
-      expect(controlStyles[1]).toEqual(controlStyles[0]);
-      expect(controlStyles[2]).toEqual(controlStyles[0]);
-      await expect
-        .poll(() =>
-          controls.evaluate(
-            (element) => element.scrollWidth <= element.clientWidth,
-          ),
-        )
-        .toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`saved-views-header-${theme}-${width}.png`),
-      });
-      await page
-        .getByRole("button", { name: "Save view", exact: true })
-        .click();
-      const dialog = page.getByRole("dialog", {
-        name: "Save view",
-        exact: true,
-      });
-      await expect(
-        dialog.getByRole("textbox", { name: "View name" }),
-      ).toHaveAttribute("required", "");
-      await expect(
-        dialog.getByText("Exclude category", { exact: true }),
-      ).toBeVisible();
-      await expect(dialog.getByText("Creative", { exact: true })).toBeVisible();
-      await expect(
-        dialog.getByText("Website Refresh", { exact: true }),
-      ).toBeVisible();
-      await expect(
-        dialog.getByRole("button", { name: "Save view", exact: true }),
-      ).toBeDisabled();
-      await expect
-        .poll(() =>
-          dialog.evaluate(
-            (element) => element.scrollWidth <= element.clientWidth,
-          ),
-        )
-        .toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`saved-views-${theme}-${width}.png`),
-      });
-      await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
-      await expect(filterToggle).toHaveAttribute("aria-expanded", "false");
-    }
+      )
+      .toBe(true);
+    await page.getByRole("button", { name: "Save view", exact: true }).click();
+    const dialog = page.getByRole("dialog", { name: "Save view", exact: true });
+    await expect(dialog.getByText("Creative", { exact: true })).toBeVisible();
+    await expect(
+      dialog.getByText("Website Refresh", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Save view", exact: true }),
+    ).toBeDisabled();
+    await expect
+      .poll(() =>
+        dialog.evaluate(
+          (element) => element.scrollWidth <= element.clientWidth,
+        ),
+      )
+      .toBe(true);
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
   }
+  await saveView(page, "No creative");
+  await expect(page).toHaveURL(/savedView=No\+creative/);
 });

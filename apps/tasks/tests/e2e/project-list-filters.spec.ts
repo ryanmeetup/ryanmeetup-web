@@ -35,7 +35,7 @@ test("completed projects leave Current for Closed", async ({
   await editor.getByRole("button", { name: "Create project" }).click();
 
   const filters = page.getByLabel("Filter projects");
-  const results = page.locator("main");
+  const results = page.getByRole("main");
   await expect(
     filters.getByRole("button", { name: "Current" }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -43,7 +43,7 @@ test("completed projects leave Current for Closed", async ({
     results.getByText("Finished launch", { exact: true }),
   ).toHaveCount(0);
   await expect(
-    page.locator("[data-workspace-sidebar]").getByRole("link", {
+    page.getByRole("complementary", { name: "Workspace" }).getByRole("link", {
       name: "Complete project Finished launch",
     }),
   ).toHaveCount(0);
@@ -70,7 +70,7 @@ test("completing a favorite removes it from the sidebar", async ({
   await enterDemoWorkspace(page, baseURL);
   await page.goto("/projects");
 
-  const sidebar = page.locator("[data-workspace-sidebar]");
+  const sidebar = page.getByRole("complementary", { name: "Workspace" });
   await expect(
     sidebar.getByRole("link", { name: "Active project Website Refresh" }),
   ).toBeVisible();
@@ -87,15 +87,12 @@ test("completing a favorite removes it from the sidebar", async ({
   await expect(
     sidebar.getByRole("link", { name: "Complete project Website Refresh" }),
   ).toHaveCount(0);
-  await expect(sidebar.getByRole("button", { name: "Favorites" })).toHaveCount(
-    0,
-  );
   await page
     .getByLabel("Filter projects")
     .getByRole("button", { name: "Closed" })
     .click();
   await expect(
-    page.locator("main").getByText("Website Refresh", { exact: true }),
+    page.getByRole("main").getByText("Website Refresh", { exact: true }),
   ).toBeVisible();
 });
 

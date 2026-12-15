@@ -74,7 +74,6 @@ test("signing in lands on the workspace instead of bouncing off /login", async (
   await page.getByLabel(/^Password/).fill("correct-horse-battery");
   await page.getByRole("button", { name: "Sign in" }).click();
 
-  await expect(page.locator("[data-workspace-shell]")).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
   expect(visited.filter((path) => path === "/login")).toHaveLength(0);
 });

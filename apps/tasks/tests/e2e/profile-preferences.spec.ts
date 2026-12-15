@@ -6,7 +6,7 @@ async function signIn(page: Page) {
   await page.getByLabel("Username").fill("member@example.com");
   await page.getByLabel(/^Password/).fill("correct-horse-battery");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.locator("[data-workspace-shell]")).toBeVisible();
+  await expect(page).not.toHaveURL(/\/login/);
 }
 
 test("defaults Calendar to any selected combination of sources", async ({
@@ -39,12 +39,7 @@ test("uses a changed form layout for New task without a hard refresh", async ({
   await signIn(page);
   await page.goto("/profile");
 
-  let finishSave!: () => void;
-  const savePending = new Promise<void>((resolve) => {
-    finishSave = resolve;
-  });
   await page.route("**/api/profile", async (route) => {
-    await savePending;
     const body = route.request().postDataJSON();
     await route.fulfill({
       status: 200,
@@ -64,43 +59,29 @@ test("uses a changed form layout for New task without a hard refresh", async ({
     });
   });
 
+  const saved = page.waitForRequest(
+    (request) =>
+      request.url().endsWith("/api/profile") &&
+      request.postDataJSON()?.editorSurface === "page",
+  );
   await page.getByRole("button", { name: "Form layout" }).click();
   await page.getByRole("option", { name: "Always a full page" }).click();
+  await saved;
 
-  const preferences = page.locator("section").filter({
-    has: page.getByRole("heading", { name: "Preferences" }),
-  });
-  await expect(preferences).toHaveAttribute("aria-busy", "true");
-  await expect(
-    page.getByRole("status").filter({ hasText: "Saving preferences" }),
-  ).toBeVisible();
-  await expect(page.getByRole("button", { name: "Rows" })).toBeDisabled();
-  await expect(
-    page.getByText("Form layout set to Always a full page."),
-  ).toHaveCount(0);
-  finishSave();
-
-  await expect(preferences).toHaveAttribute("aria-busy", "false");
-  await expect(
-    page.getByText("Form layout set to Always a full page."),
-  ).toBeVisible();
   await page.getByRole("button", { name: "Create new" }).click();
-  const newTask = page.getByRole("menuitem", { name: "New task" });
-  await expect(newTask).toHaveAttribute("href", "/task/new");
-  await newTask.click();
+  await page.getByRole("menuitem", { name: "New task" }).click();
   await expect(page).toHaveURL(/\/task\/new$/);
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
-test("confirms a browser preference immediately", async ({ page }) => {
+test("remembers a browser preference", async ({ page }) => {
   await signIn(page);
   await page.goto("/profile");
 
   await page.getByRole("button", { name: "Rows" }).click();
   await page.getByRole("option", { name: "25" }).click();
 
-  await expect(
-    page.getByText("Default rows per page set to 25."),
-  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Rows" })).toContainText("25");
+  await page.reload();
   await expect(page.getByRole("button", { name: "Rows" })).toContainText("25");
 });

@@ -665,6 +665,7 @@ export function TasksSidebar({
       <aside
         id="desktop-workspace-navigation"
         data-workspace-sidebar
+        aria-label="Workspace"
         aria-hidden={!desktopOpen}
         inert={!desktopOpen}
         className={`fixed inset-y-0 left-0 z-40 hidden w-[17.5rem] flex-col border-r border-black/10 bg-white px-4 pt-4 transition-transform duration-200 ease-out motion-reduce:transition-none lg:flex dark:border-white/10 dark:bg-black ${desktopOpen ? "translate-x-0" : "pointer-events-none -translate-x-full"}`}

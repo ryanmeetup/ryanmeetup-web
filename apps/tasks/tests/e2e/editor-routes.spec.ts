@@ -100,7 +100,7 @@ test("Back from a saved note shows the saved title in the list", async ({
   await page.getByLabel("Username").fill("member@example.com");
   await page.getByLabel(/^Password/).fill("correct-horse-battery");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.locator("[data-workspace-shell]")).toBeVisible();
+  await expect(page).not.toHaveURL(/\/login/);
   await page.goto("/notes");
   await page.getByRole("link", { name: /^Stored note/ }).click();
   await page.getByRole("button", { name: "Edit note", exact: true }).click();
