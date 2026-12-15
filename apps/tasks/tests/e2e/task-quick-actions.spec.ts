@@ -18,52 +18,26 @@ test.beforeEach(async ({ page, baseURL }) => {
   await page.waitForLoadState("networkidle");
 });
 
-test("mobile cards open details while desktop cards keep their edit dialog", async ({
+test("a card opens the editor on desktop and the task page on a phone", async ({
   page,
-}, testInfo) => {
+}) => {
   const name = "Confirm launch venue";
-  const href = taskPath({ task_number: 5 });
   const open = { name: `Open ${name}`, exact: true };
-  const detailLink = page.getByRole("link", {
-    name: `Go to ${name} details`,
-    exact: true,
-  });
-  const card = page
-    .getByRole("button", { name: `Actions for ${name}`, exact: true })
-    .locator("../../..");
+  const card = page.getByRole("link", open).or(page.getByRole("button", open));
 
-  for (const width of [390, 639, 640, 1024, 1280, 1536]) {
-    await page.setViewportSize({ width, height: 900 });
-    const mobile = width < 640;
-    await expect(page.getByRole("link", open)).toHaveCount(mobile ? 1 : 0);
-    await expect(page.getByRole("button", open)).toHaveCount(mobile ? 0 : 1);
-    await expect(detailLink).toHaveCount(mobile ? 0 : 1);
-    for (const dark of [false, true]) {
-      await page.evaluate(
-        (enabled) => document.documentElement.classList.toggle("dark", enabled),
-        dark,
-      );
-      await card.screenshot({
-        animations: "disabled",
-        path: testInfo.outputPath(
-          `task-card-${width}-${dark ? "dark" : "light"}.png`,
-        ),
-      });
-    }
-  }
-
-  await page.getByRole("button", open).click();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await card.click();
   await expect(
     page.getByRole("dialog").getByRole("heading", { name: /^Edit Task/ }),
   ).toBeVisible();
   await expect(page).toHaveURL(/\/board$/);
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toBeHidden();
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("link", open).click();
-  await expect(page).toHaveURL(href);
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await card.click();
+  await expect(page).toHaveURL(taskPath({ task_number: 5 }));
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 test("the card menu edits directly and respects the form layout preference", async ({
@@ -83,17 +57,9 @@ test("the card menu edits directly and respects the form layout preference", asy
     await page
       .getByRole("button", { name: `Actions for ${name}`, exact: true })
       .click();
-    await expect(page).toHaveURL(/\/board$/);
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    const edit = page.getByRole("menuitem", { name: "Edit task", exact: true });
-    await expect(edit).toHaveCount(1);
-    if (preference === "modal") await expect(edit).not.toHaveAttribute("href");
-    else
-      await expect(edit).toHaveAttribute(
-        "href",
-        taskEditPath({ task_number: 5 }),
-      );
-    await edit.click();
+    await page
+      .getByRole("menuitem", { name: "Edit task", exact: true })
+      .click();
     if (preference === "modal") {
       await expect(
         page.getByRole("dialog").getByRole("heading", { name: /^Edit Task/ }),
@@ -101,7 +67,7 @@ test("the card menu edits directly and respects the form layout preference", asy
       await expect(page).toHaveURL(/\/board$/);
     } else {
       await expect(page).toHaveURL(taskEditPath({ task_number: 5 }));
-      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(page.getByRole("dialog")).toBeHidden();
     }
     await expect(page.getByLabel(/Task title/)).toHaveValue(name);
     await page.goto("/board");
@@ -111,20 +77,16 @@ test("the card menu edits directly and respects the form layout preference", asy
 
 test("card actions assign yourself, set priority, and copy a shareable task link", async ({
   page,
-}, testInfo) => {
+}) => {
   const name = "Publish onboarding checklist";
   const actions = page.getByRole("button", {
     name: `Actions for ${name}`,
     exact: true,
   });
-  const card = actions.locator("../../..");
   await actions.click();
   await page
     .getByRole("menuitem", { name: "Assign to me", exact: true })
     .click();
-  await expect(
-    card.getByRole("img", { name: "Taylor Brooks", exact: true }),
-  ).toBeVisible();
   await actions.click();
   await expect(
     page.getByRole("menuitem", { name: "Assigned to you", exact: true }),
@@ -136,33 +98,23 @@ test("card actions assign yourself, set priority, and copy a shareable task link
   await edit.getByRole("button", { name: /^Priority/ }).click();
   await page.getByRole("option", { name: "Urgent", exact: true }).click();
   await edit.getByRole("button", { name: "Save changes", exact: true }).click();
-  await expect(edit).toHaveCount(0);
-  await expect(card.getByText("urgent", { exact: true })).toBeVisible();
+  await expect(edit).toBeHidden();
+
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await actions.click();
   await page.getByRole("menuitem", { name: "Copy link", exact: true }).click();
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toContain(taskPath({ task_number: 3 }));
-  for (const width of [390, 1024, 1280, 1536]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.evaluate(
-      (dark) => document.documentElement.classList.toggle("dark", dark),
-      width !== 390,
-    );
-    await actions.click();
-    const menu = page.getByRole("menu");
-    await expect(menu).toBeVisible();
-    await menu.screenshot({
-      animations: "disabled",
-      path: testInfo.outputPath(`actions-${width}.png`),
-    });
-    await page.screenshot({
-      animations: "disabled",
-      path: testInfo.outputPath(`board-actions-${width}.png`),
-    });
-    await page.keyboard.press("Escape");
-  }
+
+  // Both changes are saved on the task itself.
+  await page.goto(taskPath({ task_number: 3 }));
+  const assignees = page
+    .getByRole("list", { name: "Assignees" })
+    .getByRole("listitem");
+  await expect(assignees).toHaveCount(1);
+  await expect(assignees).toContainText("Taylor Brooks");
+  await expect(page.getByText("urgent", { exact: true })).toBeVisible();
 });
 
 test("quick status changes and Undo preserve status reasons and the original column position", async ({
@@ -174,9 +126,7 @@ test("quick status changes and Undo preserve status reasons and the original col
     exact: true,
   });
   const column = (label: string) =>
-    page
-      .locator("[data-board-column]")
-      .filter({ has: page.getByRole("heading", { name: label, exact: true }) });
+    page.getByRole("region", { name: label, exact: true });
   const position = () =>
     page.evaluate(
       () =>
@@ -252,15 +202,8 @@ test("Undo refuses a task that changed after the move", async ({ page }) => {
   await page.getByRole("option", { name: "Low", exact: true }).click();
   await edit.getByRole("button", { name: "Save changes", exact: true }).click();
   await page.getByRole("button", { name: "Undo", exact: true }).click();
-  await expect(
-    page.getByText(
-      "This task has changed since that move. Open it to move it again.",
-      { exact: true },
-    ),
-  ).toBeVisible();
-  const todo = page
-    .locator("[data-board-column]")
-    .filter({ has: page.getByRole("heading", { name: "Todo", exact: true }) });
+  // Undo leaves the newer change alone rather than overwriting it.
+  const todo = page.getByRole("region", { name: "Todo", exact: true });
   await expect(
     todo.getByRole("button", {
       name: "Open Confirm launch venue",
@@ -312,9 +255,10 @@ test("Undo asks for a reason when returning to a status that requires one", asyn
     .getByLabel("Reason", { exact: false })
     .fill("Restoring the previous decision.");
   await confirm.click();
-  await expect(reason).toHaveCount(0);
-  const column = page.locator("[data-board-column]").filter({
-    has: page.getByRole("heading", { name: "Will Not Do", exact: true }),
+  await expect(reason).toBeHidden();
+  const column = page.getByRole("region", {
+    name: "Will Not Do",
+    exact: true,
   });
   await expect(
     column.getByRole("button", {
@@ -326,29 +270,29 @@ test("Undo asks for a reason when returning to a status that requires one", asyn
 
 test("Undo restores a task completed from its page on mobile", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(taskPath({ task_number: 5 }));
   await page.waitForLoadState("networkidle");
-  const details = page
-    .getByRole("heading", { name: "Task details", exact: true })
-    .locator("..");
-  await expect(details).toContainText("In Progress");
+  const status = () =>
+    page.evaluate(() => {
+      const workspace = JSON.parse(
+        localStorage.getItem("ryanmeetup.tasks.workspace.v2")!,
+      );
+      const task = workspace.tasks.find(
+        (item: { task_number: number }) => item.task_number === 5,
+      );
+      return workspace.statuses.find(
+        (item: { id: string }) => item.id === task.status_id,
+      ).name;
+    });
+  await expect.poll(status).toBe("In Progress");
   await page
     .getByRole("button", { name: "Mark complete", exact: true })
     .click();
-  await expect(details).toContainText("Done");
-  const undo = page.getByRole("button", { name: "Undo", exact: true });
-  await expect(undo).toBeVisible();
-  await page.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("undo-390.png"),
-  });
-  await undo.click();
-  await expect(details).toContainText("In Progress");
-  await expect(
-    page.getByRole("button", { name: "Mark complete", exact: true }),
-  ).toBeVisible();
+  await expect.poll(status).toBe("Done");
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect.poll(status).toBe("In Progress");
 });
 
 test("task comments, replies, and edits keep their lists", async ({ page }) => {

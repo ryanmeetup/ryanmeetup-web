@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { AnimatedCollapse, IconButton } from "@ryanmeetup/ui";
 import { useSearchFilter } from "@ryanmeetup/hooks";
 import { FiChevronDown, FiPlus } from "react-icons/fi";
@@ -37,6 +37,7 @@ export function BoardColumn({
   onCreate: () => void;
   renderTask: (task: Task) => ReactNode;
 }) {
+  const headingId = useId();
   const { query, setQuery, filtered, isPending } = useSearchFilter({
     data: tasks,
     buildHaystack: (task) =>
@@ -51,6 +52,7 @@ export function BoardColumn({
     // its tasks run flush past the rule beneath it.
     <section
       data-board-column=""
+      aria-labelledby={headingId}
       aria-busy={isPending}
       onDragEnter={(event) => {
         event.preventDefault();
@@ -92,7 +94,10 @@ export function BoardColumn({
               className="h-2.5 w-2.5 shrink-0 rounded-full"
               style={{ backgroundColor: status.color }}
             />
-            <h2 className="shrink-0 text-meta font-semibold tracking-caps-tight whitespace-nowrap uppercase">
+            <h2
+              id={headingId}
+              className="shrink-0 text-meta font-semibold tracking-caps-tight whitespace-nowrap uppercase"
+            >
               {status.name}
             </h2>
             <span className="text-meta text-black/70 dark:text-white/70">

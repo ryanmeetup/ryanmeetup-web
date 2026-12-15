@@ -264,9 +264,7 @@ test("drops a task onto a collapsed board column", async ({
   await enterDemoWorkspace(page, baseURL);
   await page.goto("/board");
 
-  const doneColumn = page.locator("section").filter({
-    has: page.getByRole("heading", { level: 2, name: "Done" }),
-  });
+  const doneColumn = page.getByRole("region", { name: "Done", exact: true });
   await doneColumn.getByRole("button", { name: "Collapse “Done”" }).click();
   await dragTaskOnto(page, "Confirm launch venue", "1", doneColumn);
 
@@ -280,9 +278,7 @@ test("puts a column-wide task drop at the top", async ({ page, baseURL }) => {
   await enterDemoWorkspace(page, baseURL);
   await page.goto("/board");
 
-  const todoColumn = page.locator("section").filter({
-    has: page.getByRole("heading", { level: 2, name: "Todo" }),
-  });
+  const todoColumn = page.getByRole("region", { name: "Todo", exact: true });
   await expect(
     todoColumn.getByRole("button", {
       name: "Open Publish onboarding checklist",
@@ -307,9 +303,7 @@ test("expands a collapsed board column when its search begins", async ({
   await enterDemoWorkspace(page, baseURL);
   await page.goto("/board");
 
-  const doneColumn = page.locator("section").filter({
-    has: page.getByRole("heading", { level: 2, name: "Done" }),
-  });
+  const doneColumn = page.getByRole("region", { name: "Done", exact: true });
   await doneColumn.getByRole("button", { name: "Collapse “Done”" }).click();
 
   await doneColumn
