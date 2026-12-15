@@ -279,8 +279,9 @@ const toast = Object.assign(
     ) {
       return hotToast.success(
         (t) => (
-          // The action is a button beside the message, never wrapped under it,
-          // so it sits where a thumb expects it and reads as something to tap.
+          // The action sits beside the message, never wrapped under it, and is
+          // a ghost control like the dismiss X: no border, a tint on hover, and
+          // a full-height tap target that doesn't grow the toast.
           <span className="flex w-full min-w-0 items-center gap-3">
             <span className="min-w-0 flex-1">
               {link ? (
@@ -293,7 +294,7 @@ const toast = Object.assign(
             </span>
             <button
               type="button"
-              className="shrink-0 rounded-lg border border-current/30 px-3 py-1.5 text-sm font-semibold transition hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              className="-my-2.5 inline-flex h-11 shrink-0 items-center rounded-md px-3 text-sm font-semibold transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10"
               onClick={() => {
                 hotToast.dismiss(t.id);
                 onAction();
