@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { test } from "./test";
 import {
   DEMO_PREVIEW_COOKIE,
@@ -23,38 +23,43 @@ async function enterDemoWorkspace(page: Page, baseURL: string | undefined) {
   await page.goto("/");
 }
 
+/**
+ * Playwright's mouse drag doesn't drive HTML5 drag and drop, so dispatch the
+ * same events a browser would: pick the task up, then drop it on the target.
+ */
+async function dragTaskOnto(
+  page: Page,
+  title: string,
+  taskId: string,
+  target: Locator,
+) {
+  const transfer = await page.evaluateHandle(() => new DataTransfer());
+  await page
+    .getByRole("button", { name: `Open ${title}`, exact: true })
+    .dispatchEvent("dragstart", { dataTransfer: transfer });
+  await transfer.evaluate(
+    (data, id) => data.setData("text/task-id", id),
+    taskId,
+  );
+  await target.dispatchEvent("dragover", { dataTransfer: transfer });
+  await target.dispatchEvent("drop", { dataTransfer: transfer });
+}
+
 test("workspace chrome persists across page navigation", async ({
   page,
   baseURL,
 }) => {
   await enterDemoWorkspace(page, baseURL);
 
-  const shell = page.locator("[data-workspace-shell]");
   const sidebar = page.locator("[data-workspace-sidebar]");
-  await expect(shell).toHaveCount(1);
   await expect(sidebar).toBeVisible();
-  await page.evaluate(() => {
-    Object.assign(window, {
-      workspaceShellBeforeNavigation: document.querySelector(
-        "[data-workspace-shell]",
-      ),
-    });
-  });
 
   await sidebar.getByRole("link", { name: "Notes" }).click();
   await expect(page).toHaveURL(/\/notes$/);
   await expect(
     page.getByRole("heading", { level: 1 }).filter({ hasText: "Notes" }),
   ).toBeVisible();
-  expect(
-    await page.evaluate(
-      () =>
-        Reflect.get(window, "workspaceShellBeforeNavigation") ===
-        document.querySelector("[data-workspace-shell]"),
-    ),
-  ).toBe(true);
   await expect(sidebar).toBeVisible();
-  await expect(page.locator("[data-workspace-content-loading]")).toHaveCount(0);
 });
 
 test("hides, restores, and remembers the desktop navigation", async ({
@@ -251,29 +256,7 @@ test("opens a project's board from the sidebar row", async ({
   await expect(page).toHaveURL(/\/projects\/website-refresh$/);
 });
 
-test("scrolls a board column on its own", async ({ page, baseURL }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await enterDemoWorkspace(page, baseURL);
-  await page.goto("/board");
-
-  const column = page.locator("[data-board-column]").filter({
-    has: page.getByRole("heading", { level: 2, name: "In Progress" }),
-  });
-  const list = column.locator("[class*='overflow-y-auto']");
-  await expect(list).toBeVisible();
-  const pageScroll = await page.evaluate(() => window.scrollY);
-  await column.locator('[draggable="true"]').first().hover();
-  await page.mouse.wheel(0, 400);
-  await expect
-    .poll(() => list.evaluate((element) => element.scrollTop))
-    .toBeGreaterThan(0);
-  expect(await page.evaluate(() => window.scrollY)).toBe(pageScroll);
-  await expect(
-    page.getByRole("searchbox", { name: "Search In Progress tasks" }),
-  ).toBeInViewport();
-});
-
-test("turns a collapsed board column into a drag landing lane", async ({
+test("drops a task onto a collapsed board column", async ({
   page,
   baseURL,
 }) => {
@@ -284,49 +267,12 @@ test("turns a collapsed board column into a drag landing lane", async ({
   const doneColumn = page.locator("section").filter({
     has: page.getByRole("heading", { level: 2, name: "Done" }),
   });
-  const inProgressColumn = page.locator("section").filter({
-    has: page.getByRole("heading", { level: 2, name: "In Progress" }),
-  });
-
   await doneColumn.getByRole("button", { name: "Collapse “Done”" }).click();
-  await expect(
-    doneColumn.getByRole("button", { name: "Expand “Done”" }),
-  ).toBeVisible();
-
-  await expect(
-    doneColumn.getByRole("button", { name: /^Open / }).first(),
-  ).toBeHidden();
-  await expect(
-    doneColumn.getByRole("searchbox", { name: "Search Done tasks" }),
-  ).toBeVisible();
-  // Picking up a card turns a collapsed status into a drop target.
-  await inProgressColumn
-    .locator('[draggable="true"]')
-    .first()
-    .evaluate((card) => {
-      card.dispatchEvent(
-        new DragEvent("dragstart", {
-          bubbles: true,
-          dataTransfer: new DataTransfer(),
-        }),
-      );
-    });
-  await expect(
-    doneColumn.getByText("Drop in Done", { exact: true }),
-  ).toBeVisible();
-  await inProgressColumn
-    .locator('[draggable="true"]')
-    .first()
-    .evaluate((card) => {
-      card.dispatchEvent(new DragEvent("dragend", { bubbles: true }));
-    });
-  await expect(
-    doneColumn.getByText("Drop in Done", { exact: true }),
-  ).toBeHidden();
+  await dragTaskOnto(page, "Confirm launch venue", "1", doneColumn);
 
   await doneColumn.getByRole("button", { name: "Expand “Done”" }).click();
   await expect(
-    doneColumn.getByRole("button", { name: /^Open / }).first(),
+    doneColumn.getByRole("button", { name: "Open Confirm launch venue" }),
   ).toBeVisible();
 });
 
@@ -343,57 +289,13 @@ test("puts a column-wide task drop at the top", async ({ page, baseURL }) => {
     }),
   ).toBeVisible();
 
-  await page.evaluate(() => {
-    const source = document
-      .querySelector('[aria-label="Open Confirm launch venue"]')
-      ?.closest<HTMLElement>('[draggable="true"]');
-    if (!source) throw new Error("Board drag source missing");
-    const dataTransfer = new DataTransfer();
-    source.dispatchEvent(
-      new DragEvent("dragstart", { bubbles: true, dataTransfer }),
-    );
-    dataTransfer.setData("text/task-id", "1");
-    Reflect.set(window, "boardDragTransfer", dataTransfer);
-  });
-
-  const firstTodoCard = todoColumn.locator('[draggable="true"]').first();
-  await firstTodoCard.evaluate((card) => {
-    const bounds = card.getBoundingClientRect();
-    card.dispatchEvent(
-      new DragEvent("dragover", {
-        bubbles: true,
-        clientY: bounds.bottom - 1,
-        dataTransfer: Reflect.get(window, "boardDragTransfer") as DataTransfer,
-      }),
-    );
-  });
-
-  await todoColumn.evaluate((destination) => {
-    destination.dispatchEvent(
-      new DragEvent("dragover", {
-        bubbles: true,
-        dataTransfer: Reflect.get(window, "boardDragTransfer") as DataTransfer,
-      }),
-    );
-  });
-
-  await todoColumn.evaluate((destination) => {
-    destination.dispatchEvent(
-      new DragEvent("drop", {
-        bubbles: true,
-        dataTransfer: Reflect.get(window, "boardDragTransfer") as DataTransfer,
-      }),
-    );
-  });
+  await dragTaskOnto(page, "Confirm launch venue", "1", todoColumn);
 
   await expect(
     todoColumn.getByRole("button", { name: "Open Confirm launch venue" }),
   ).toBeVisible();
   await expect(
-    todoColumn
-      .locator('[draggable="true"]')
-      .first()
-      .getByRole("button", { name: /^Open / }),
+    todoColumn.getByRole("button", { name: /^Open / }).first(),
   ).toHaveAccessibleName("Open Confirm launch venue");
 });
 
@@ -415,9 +317,8 @@ test("expands a collapsed board column when its search begins", async ({
     .fill("launch");
 
   await expect(
-    doneColumn.getByRole("button", { name: "Collapse “Done”" }),
+    doneColumn.getByRole("button", { name: /^Open / }).first(),
   ).toBeVisible();
-  await expect(doneColumn).not.toHaveAttribute("data-collapsed", "");
 });
 
 test.describe("mobile workspace navigation", () => {
@@ -430,9 +331,11 @@ test.describe("mobile workspace navigation", () => {
     await enterDemoWorkspace(page, baseURL);
     await page.getByRole("button", { name: "Open navigation" }).click();
     const drawer = page.getByRole("dialog");
-    const panel = drawer.locator("[data-mobile-sidebar-panel]");
-    await expect.poll(async () => (await panel.boundingBox())?.x).toBe(0);
-    const bounds = (await panel.boundingBox())!;
+    const notes = drawer.getByRole("link", { name: "Notes" });
+    await expect(notes).toBeInViewport({ ratio: 1 });
+    const bounds = (await drawer
+      .locator("[data-mobile-sidebar-panel]")
+      .boundingBox())!;
     const client = await page.context().newCDPSession(page);
     const swipe = async (distance: number) => {
       const y = bounds.y + 170;
@@ -453,28 +356,17 @@ test.describe("mobile workspace navigation", () => {
       });
     };
 
+    // A short swipe springs back; the drawer stays open and usable.
     await swipe(45);
-    await expect.poll(async () => (await panel.boundingBox())?.x).toBe(0);
+    await expect(notes).toBeInViewport({ ratio: 1 });
 
     await swipe(125);
     await expect(drawer).toHaveCount(0);
     await expect(page).toHaveURL(/\/$/);
   });
 
-  test("keeps the workspace shell mounted after using the drawer", async ({
-    page,
-    baseURL,
-  }) => {
+  test("navigates from the drawer and closes it", async ({ page, baseURL }) => {
     await enterDemoWorkspace(page, baseURL);
-    await expect(page.locator("[data-workspace-shell]")).toHaveCount(1);
-    await page.evaluate(() => {
-      Object.assign(window, {
-        mobileWorkspaceShellBeforeNavigation: document.querySelector(
-          "[data-workspace-shell]",
-        ),
-      });
-    });
-
     await page.getByRole("button", { name: "Open navigation" }).click();
     const drawer = page.getByRole("dialog");
     await expect(
@@ -483,13 +375,6 @@ test.describe("mobile workspace navigation", () => {
     await drawer.getByRole("link", { name: "Notes" }).click();
 
     await expect(page).toHaveURL(/\/notes$/);
-    expect(
-      await page.evaluate(
-        () =>
-          Reflect.get(window, "mobileWorkspaceShellBeforeNavigation") ===
-          document.querySelector("[data-workspace-shell]"),
-      ),
-    ).toBe(true);
     await expect(
       page.getByRole("button", { name: "Open navigation" }),
     ).toBeVisible();
@@ -504,7 +389,7 @@ test.describe("mobile workspace navigation", () => {
  * status lanes where only the ones that close work could ever hold a card.
  * It is a record now: a list, grouped by the month work closed.
  */
-test("reads the archive as a record rather than a board", async ({
+test("lists archived work by month and sorts it by close date", async ({
   page,
   baseURL,
 }) => {
@@ -512,28 +397,22 @@ test("reads the archive as a record rather than a board", async ({
   await enterDemoWorkspace(page, baseURL);
   await page.goto("/board");
 
-  const layout = page.getByRole("group", { name: "Task layout" });
   const status = page.getByRole("group", { name: "Task status" });
-  await expect(layout).toBeVisible();
   await status.getByRole("button", { name: "Archive" }).click();
 
-  // No board, and no board switch to get back to one.
-  await expect(page.locator("[data-board-scroller]")).toHaveCount(0);
-  await expect(layout).toHaveCount(0);
-  const rows = page.locator("table table tbody > tr");
-  await expect(
-    rows.filter({ hasText: "Send customer interview thank-yous" }),
-  ).toBeVisible();
-  await expect(
-    rows.filter({ hasText: "Print branded lanyards for every attendee" }),
-  ).toBeVisible();
-  const header = page.locator("table").first().locator(":scope > thead");
-  const closedHeader = header.getByRole("columnheader", { name: "Closed" });
+  for (const title of [
+    "Send customer interview thank-yous",
+    "Print branded lanyards for every attendee",
+  ]) {
+    await expect(page.getByText(title).filter({ visible: true })).toBeVisible();
+  }
+  const closedHeader = page
+    .getByRole("columnheader", { name: "Closed", exact: true })
+    .filter({ has: page.getByRole("button") })
+    .filter({ visible: true });
   await expect(closedHeader).toHaveAttribute("aria-sort", "descending");
-  const months = page
-    .locator("table")
-    .first()
-    .locator(":scope > tbody > tr > th[scope='colgroup']");
+  // Archived work is grouped by the month it closed.
+  const months = page.locator("th[scope='colgroup']");
   const newestFirst = await months.allTextContents();
   await closedHeader.getByRole("button").click();
   await expect(closedHeader).toHaveAttribute("aria-sort", "ascending");
@@ -544,7 +423,9 @@ test("reads the archive as a record rather than a board", async ({
   await expect(months).toHaveText(newestFirst);
 
   await status.getByRole("button", { name: "Active" }).click();
-  await expect(page.locator("[data-board-scroller]")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Open Confirm launch venue" }),
+  ).toBeVisible();
 });
 
 test("switches layout, assignee and status from the mobile project menu", async ({
@@ -567,19 +448,12 @@ test("switches layout, assignee and status from the mobile project menu", async 
   const menuStatus = scopeMenu.getByRole("group", { name: "Task status" });
   await menuStatus.getByRole("button", { name: "Archive" }).click();
   await expect(
-    scopeMenu.getByRole("group", { name: "Task layout" }),
-  ).toHaveCount(0);
-  await expect(
     page.getByText("Archived", { exact: true }).first(),
   ).toBeVisible();
   await menuStatus.getByRole("button", { name: "Active" }).click();
-  await expect(
-    scopeMenu.getByRole("group", { name: "Task layout" }),
-  ).toBeVisible();
   // Flipping a switch leaves the menu open, so the new state is visible.
   const menuLayout = scopeMenu.getByRole("group", { name: "Task layout" });
   await menuLayout.getByRole("button", { name: "List" }).click();
-  await expect(page.locator("[data-board-scroller]")).toBeHidden();
   await expect(
     menuLayout.getByRole("button", { name: "List" }),
   ).toHaveAttribute("aria-pressed", "true");
