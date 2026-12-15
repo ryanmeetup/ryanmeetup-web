@@ -82,32 +82,41 @@ export default async function BoardPage({
     tasks = [...tasks, ...linkedTask];
   }
   const taskIds = tasks.map((task) => task.id);
-  const [assigneeResult, categoryResult, labelResult] = taskIds.length
-    ? await Promise.all([
-        supabase
-          .from("task_assignees")
-          .select(WORKSPACE_COLUMNS.taskAssignees)
-          .in("task_id", taskIds),
-        supabase
-          .from("task_categories")
-          .select(WORKSPACE_COLUMNS.taskCategories)
-          .in("task_id", taskIds),
-        supabase
-          .from("task_labels")
-          .select(WORKSPACE_COLUMNS.taskLabels)
-          .in("task_id", taskIds),
-      ])
-    : [
-        { data: [], error: null },
-        { data: [], error: null },
-        { data: [], error: null },
-      ];
+  const [assigneeResult, categoryResult, labelResult, subtaskResult] =
+    taskIds.length
+      ? await Promise.all([
+          supabase
+            .from("task_assignees")
+            .select(WORKSPACE_COLUMNS.taskAssignees)
+            .in("task_id", taskIds),
+          supabase
+            .from("task_categories")
+            .select(WORKSPACE_COLUMNS.taskCategories)
+            .in("task_id", taskIds),
+          supabase
+            .from("task_labels")
+            .select(WORKSPACE_COLUMNS.taskLabels)
+            .in("task_id", taskIds),
+          // Cards show checklist progress, so it cannot wait for a task to open.
+          supabase
+            .from("subtasks")
+            .select(WORKSPACE_COLUMNS.subtasks)
+            .in("task_id", taskIds)
+            .order("sort_order"),
+        ])
+      : [
+          { data: [], error: null },
+          { data: [], error: null },
+          { data: [], error: null },
+          { data: [], error: null },
+        ];
   initialData = {
     ...initialData,
     tasks,
     taskAssignees: requireQueryData("task assignees", assigneeResult),
     taskCategories: requireQueryData("task categories", categoryResult),
     taskLabels: requireQueryData("task labels", labelResult),
+    subtasks: requireQueryData("checklist items", subtaskResult),
     resourceAttachmentCounts: await loadResourceAttachmentCounts(supabase),
   };
   if (requestedGroupPreview || requestedUserPreview) {
