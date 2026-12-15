@@ -53,10 +53,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     const iconPadding = leadingIcon ? "pl-10" : "";
     const actionPadding = trailingAction ? "pr-12" : "";
     // iOS Safari gives native date and time inputs an intrinsic minimum width
-    // that overflows the field, and centres the value; reset both.
+    // that overflows the field, and centres the value; reset both. Use flex
+    // centering because display:block top-aligns the native value on iOS.
+    // https://bugs.webkit.org/show_bug.cgi?id=139848
     const dateTimeClasses =
       type === "date" || type === "time" || type === "datetime-local"
-        ? "block min-w-0 appearance-none text-left [&::-webkit-date-and-time-value]:text-left"
+        ? "flex min-w-0 appearance-none items-center text-left [&::-webkit-date-and-time-value]:text-left"
         : "";
 
     return (
