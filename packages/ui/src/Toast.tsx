@@ -29,13 +29,21 @@ export type ToastHostProps = {
  */
 const TOAST_Z_INDEX = 2147483647;
 
+/**
+ * The shape every toast shares. On a phone it spans the screen, so a message
+ * and its action fit on one row instead of wrapping inside the library's
+ * 350px default.
+ */
+const toastSurface =
+  "!rounded-xl !border !px-4 !py-3 !font-semibold !shadow-xl max-sm:!w-full !max-w-md";
+
 function DismissToastButton({ toast: t }: { toast: Toast }) {
   return (
     <button
       type="button"
       aria-label="Dismiss notification"
       onClick={() => hotToast.dismiss(t.id)}
-      className="-my-2.5 -mr-3 ml-1 inline-flex size-11 shrink-0 items-center justify-center self-start rounded-md text-current opacity-75 transition hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10"
+      className="-my-2.5 -mr-3 ml-1 inline-flex size-11 shrink-0 items-center justify-center self-center rounded-md text-current opacity-75 transition hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10"
     >
       <FiX aria-hidden />
     </button>
@@ -181,17 +189,14 @@ function ToastHost({ duration = 4000 }: ToastHostProps) {
       containerStyle={{ bottom: 24, zIndex: TOAST_Z_INDEX }}
       toastOptions={{
         duration,
-        className:
-          "!rounded-xl !border !border-black/10 !bg-white !px-4 !py-3 !font-semibold !text-black !shadow-xl dark:!border-white/15 dark:!bg-zinc-900 dark:!text-white",
+        className: `${toastSurface} !border-black/10 !bg-white !text-black dark:!border-white/15 dark:!bg-zinc-900 dark:!text-white`,
         success: {
-          className:
-            "!rounded-xl !border !border-emerald-500/35 !bg-emerald-50 !px-4 !py-3 !font-semibold !text-emerald-800 !shadow-xl dark:!border-emerald-400/35 dark:!bg-emerald-950 dark:!text-emerald-100",
+          className: `${toastSurface} !border-emerald-500/35 !bg-emerald-50 !text-emerald-800 dark:!border-emerald-400/35 dark:!bg-emerald-950 dark:!text-emerald-100`,
           iconTheme: { primary: "#16a34a", secondary: "#ffffff" },
         },
         error: {
           duration: Math.max(duration, 5000),
-          className:
-            "!rounded-xl !border !border-red-500/35 !bg-red-50 !px-4 !py-3 !font-semibold !text-red-800 !shadow-xl dark:!border-red-400/35 dark:!bg-red-950 dark:!text-red-100",
+          className: `${toastSurface} !border-red-500/35 !bg-red-50 !text-red-800 dark:!border-red-400/35 dark:!bg-red-950 dark:!text-red-100`,
           iconTheme: { primary: "#dc2626", secondary: "#ffffff" },
         },
       }}
@@ -274,17 +279,21 @@ const toast = Object.assign(
     ) {
       return hotToast.success(
         (t) => (
-          <span className="flex flex-wrap items-center gap-3">
-            {link ? (
-              <LinkedToastMessage href={link.href} linkLabel={link.label}>
-                {message}
-              </LinkedToastMessage>
-            ) : (
-              <span>{message}</span>
-            )}
+          // The action is a button beside the message, never wrapped under it,
+          // so it sits where a thumb expects it and reads as something to tap.
+          <span className="flex w-full min-w-0 items-center gap-3">
+            <span className="min-w-0 flex-1">
+              {link ? (
+                <LinkedToastMessage href={link.href} linkLabel={link.label}>
+                  {message}
+                </LinkedToastMessage>
+              ) : (
+                message
+              )}
+            </span>
             <button
               type="button"
-              className="rounded-sm font-semibold underline decoration-current/50 underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              className="shrink-0 rounded-lg border border-current/30 px-3 py-1.5 text-sm font-semibold transition hover:bg-current/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
               onClick={() => {
                 hotToast.dismiss(t.id);
                 onAction();
