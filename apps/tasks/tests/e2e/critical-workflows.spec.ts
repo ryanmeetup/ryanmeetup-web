@@ -422,6 +422,47 @@ test("keeps the mobile duplicate editor open for create another", async ({
   ).toBeVisible();
 });
 
+for (const from of ["editor", "task page"] as const) {
+  test(`deletes a task from the ${from}`, async ({ page, baseURL }) => {
+    await enterDemoWorkspace(page, baseURL);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const card = page.getByRole("button", {
+      name: "Open Confirm launch venue",
+      exact: true,
+    });
+
+    if (from === "editor") {
+      await page.goto("/board");
+      await card.click();
+      await page
+        .getByRole("dialog")
+        .getByRole("button", { name: "More actions", exact: true })
+        .click();
+    } else {
+      await page.goto(editedTask);
+      await page.getByRole("button", { name: "More task actions" }).click();
+    }
+    await page
+      .getByRole("menuitem", { name: "Delete task", exact: true })
+      .click();
+    await page
+      .getByRole("dialog", { name: "Delete Task?" })
+      .getByRole("button", { name: "Delete task", exact: true })
+      .click();
+
+    await page.goto("/board");
+    await expect(
+      page.getByRole("button", { name: "Open Refresh partner brief" }),
+    ).toBeVisible();
+    await expect(card).toHaveCount(0);
+    await page.reload();
+    await expect(
+      page.getByRole("button", { name: "Open Refresh partner brief" }),
+    ).toBeVisible();
+    await expect(card).toHaveCount(0);
+  });
+}
+
 test("adds and ticks checklist items while creating a task", async ({
   page,
   baseURL,
