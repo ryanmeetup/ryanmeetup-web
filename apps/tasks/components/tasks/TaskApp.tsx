@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { PendingResults, toast } from "@ryanmeetup/ui";
 
 import {
@@ -11,7 +12,7 @@ import {
 import { useToday } from "@ryansle/shared-utils/hooks";
 import type { Task } from "@/lib/tasks/task-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
-import { WorkspacePageShell } from "@/components/global";
+import { editorTriggers, WorkspacePageShell } from "@/components/global";
 import { TaskFilterBar } from "./TaskFilterBar";
 import { TaskListView } from "./TaskListView";
 import { TaskWorkspaceHeader } from "./TaskWorkspaceHeader";
@@ -22,7 +23,7 @@ import { useTaskFilters } from "@/hooks/useTaskFilters";
 import { useCollapsedStatuses } from "@/hooks/useCollapsedStatuses";
 import { useBoardAutoScroll } from "@/hooks/useBoardAutoScroll";
 import { createTaskMutationService } from "@/lib/tasks/task-mutations";
-import { taskKey, parseTaskKey } from "@/lib/tasks/task-key";
+import { taskKey, parseTaskKey, taskPath } from "@/lib/tasks/task-key";
 import { errorMessage } from "@/lib/presentation";
 import {
   deriveVisibleTasks,
@@ -69,6 +70,7 @@ export function TaskApp({
       ) ?? null)
     : null;
   const { data, setData, getData } = useWorkspaceData(initialData, demoMode);
+  const router = useRouter();
   const mutations = useMemo(
     () => createTaskMutationService({ demoMode, getData, setData }),
     [demoMode, getData, setData],
@@ -382,7 +384,14 @@ export function TaskApp({
                 }}
                 loading={taskPageLoading || searchPending}
                 archived={visibility === "archived"}
-                onOpenTask={editor.openEdit}
+                editorSurface={data.currentProfile.editor_surface}
+                // Table rows have no trigger pair; a pinned "page" preference
+                // sends them to the task's page instead of the dialog.
+                onOpenTask={
+                  editorTriggers(data.currentProfile.editor_surface).dialog
+                    ? editor.openEdit
+                    : (task) => router.push(taskPath(task))
+                }
                 pagination={{
                   page: data.taskPage?.page ?? page,
                   pageSize: data.taskPage?.pageSize ?? pageSize,

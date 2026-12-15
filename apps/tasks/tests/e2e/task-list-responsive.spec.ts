@@ -36,3 +36,18 @@ test("task lists fit the available width", async ({ page }) => {
       .toBe(true);
   }
 });
+
+test("a task in the phone list opens its page", async ({ page }) => {
+  await page.goto("/board?view=list");
+  await page
+    .getByRole("group", { name: "Task layout" })
+    .getByRole("button", { name: "List", exact: true })
+    .click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const cards = page.locator("[data-task-list-cards]");
+  await cards
+    .getByRole("link", { name: /^Open / })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/task\/[^/]+$/);
+});

@@ -45,6 +45,7 @@ export function TaskListView({
   sorting,
   loading,
   archived = false,
+  editorSurface,
   onOpenTask,
 }: {
   data: TaskListData;
@@ -53,6 +54,9 @@ export function TaskListView({
   loading: boolean;
   /** The archive reads as a record: grouped by month, dated by when it closed. */
   archived?: boolean;
+  /** The profile's `editor_surface`: whether a task opens its page or the dialog. */
+  editorSurface?: unknown;
+  /** Opens a task from a table row or a card's dialog half. */
   onOpenTask: (task: Task) => void;
 }) {
   const { page, pageSize, totalCount, onPageChange, onPageSizeChange } =
@@ -117,6 +121,7 @@ export function TaskListView({
               items={items}
               archived={archived}
               monthDisclosure={monthDisclosure}
+              editorSurface={editorSurface}
               onOpenTask={onOpenTask}
             />
           )}

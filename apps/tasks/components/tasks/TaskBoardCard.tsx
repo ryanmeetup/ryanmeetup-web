@@ -7,6 +7,7 @@ import type { Profile } from "@/lib/workspace/workspace-types";
 import type { Status, Subtask, Task } from "@/lib/tasks/task-types";
 import { profileDisplayName } from "@/lib/presentation";
 import { taskPath } from "@/lib/tasks/task-key";
+import { editorTriggers } from "@/components/global";
 import { TaskCategoryBadge } from "./TaskCategoryBadge";
 import { TaskDueDate } from "./TaskDueDate";
 import { TaskKeyBadge } from "./TaskKeyBadge";
@@ -90,6 +91,9 @@ export function TaskBoardCard({
   actions,
 }: TaskBoardCardProps) {
   const completedSubtasks = subtasks.filter((item) => item.is_completed).length;
+  // Opening a card follows the profile's editor surface, like every editor
+  // trigger: the route half goes to the task's page, the dialog half edits it.
+  const triggers = editorTriggers(actions.editorSurface);
 
   return (
     <div
@@ -128,30 +132,37 @@ export function TaskBoardCard({
           : ""
       }`}
     >
-      <Link
-        href={taskPath(task)}
-        aria-label={`Open ${task.title}`}
-        draggable={false}
-        className="absolute inset-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-inset sm:hidden dark:focus-visible:ring-white/30"
-      />
-      <button
-        type="button"
-        aria-label={`Open ${task.title}`}
-        onClick={() => onOpen(task)}
-        className="absolute inset-0 hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-inset sm:block dark:focus-visible:ring-white/30"
-      />
+      {triggers.route && (
+        <Link
+          href={taskPath(task)}
+          aria-label={`Open ${task.title}`}
+          draggable={false}
+          className={`absolute inset-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-inset dark:focus-visible:ring-white/30 ${triggers.routeClassName}`}
+        />
+      )}
+      {triggers.dialog && (
+        <button
+          type="button"
+          aria-label={`Open ${task.title}`}
+          onClick={() => onOpen(task)}
+          className={`absolute inset-0 block rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 focus-visible:ring-inset dark:focus-visible:ring-white/30 ${triggers.dialogClassName}`}
+        />
+      )}
       <div className="mb-2 flex items-center justify-between gap-2 sm:mb-3 sm:gap-3">
         <span className="flex shrink-0 items-center gap-1.5">
           <TaskKeyBadge task={task} />
-          <Link
-            href={taskPath(task)}
-            aria-label={`Go to ${task.title} details`}
-            title="Open task details"
-            draggable={false}
-            className="relative z-10 hidden rounded p-0.5 text-black/50 transition hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 sm:inline-flex dark:text-white/50 dark:hover:text-white dark:focus-visible:ring-white/40"
-          >
-            <FiExternalLink aria-hidden="true" />
-          </Link>
+          {/* A separate way to the page wherever the card itself opens the dialog. */}
+          {triggers.dialog && (
+            <Link
+              href={taskPath(task)}
+              aria-label={`Go to ${task.title} details`}
+              title="Open task details"
+              draggable={false}
+              className={`relative z-10 inline-flex rounded p-0.5 text-black/50 transition hover:text-black focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 dark:text-white/50 dark:hover:text-white dark:focus-visible:ring-white/40 ${triggers.dialogClassName}`}
+            >
+              <FiExternalLink aria-hidden="true" />
+            </Link>
+          )}
         </span>
         <span className="flex shrink-0 items-center gap-1.5">
           <TaskPriorityBadge priority={task.priority} size="compact" />

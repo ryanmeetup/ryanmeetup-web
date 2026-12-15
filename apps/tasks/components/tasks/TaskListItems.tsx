@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Link from "next/link";
 import {
   AnimatedCollapse,
   Avatar,
@@ -18,6 +19,8 @@ import { TaskKeyBadge } from "./TaskKeyBadge";
 import { TaskPriorityBadge } from "./TaskPriorityBadge";
 import type { TaskListData } from "./TaskListView";
 import { closesWork } from "@/lib/tasks/status-outcome";
+import { taskPath } from "@/lib/tasks/task-key";
+import { editorTriggers } from "@/components/global";
 
 type TaskListItem = {
   task: Task;
@@ -136,14 +139,18 @@ export function TaskListCards({
   archived = false,
   grouped = archived,
   monthDisclosure,
+  editorSurface,
   onOpenTask,
 }: {
   items: TaskListItem[];
   archived?: boolean;
   grouped?: boolean;
   monthDisclosure: MonthDisclosure;
+  /** The profile's `editor_surface`: whether a task opens its page or the dialog. */
+  editorSurface?: unknown;
   onOpenTask: (task: Task) => void;
 }) {
+  const triggers = editorTriggers(editorSurface);
   if (items.length === 0)
     return (
       <EmptyState
@@ -178,6 +185,7 @@ export function TaskListCards({
                 archived={archived}
                 grouped={false}
                 monthDisclosure={monthDisclosure}
+                editorSurface={editorSurface}
                 onOpenTask={onOpenTask}
               />
             </div>
@@ -186,12 +194,27 @@ export function TaskListCards({
       );
     });
   return items.map(({ task, status, categories, project, people }) => (
-    <button
-      type="button"
+    // The same trigger pair as a board card: the route half opens the task's
+    // page, the dialog half edits it, and the profile decides which is shown.
+    <div
       key={task.id}
-      onClick={() => onOpenTask(task)}
-      className="block w-full p-4 text-left transition hover:bg-black/[0.025] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:hover:bg-white/[0.025] dark:focus-visible:ring-white/30"
+      className="relative block w-full p-4 text-left transition hover:bg-black/[0.025] dark:hover:bg-white/[0.025]"
     >
+      {triggers.route && (
+        <Link
+          href={taskPath(task)}
+          aria-label={`Open ${task.title}`}
+          className={`absolute inset-0 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:focus-visible:ring-white/30 ${triggers.routeClassName}`}
+        />
+      )}
+      {triggers.dialog && (
+        <button
+          type="button"
+          aria-label={`Open ${task.title}`}
+          onClick={() => onOpenTask(task)}
+          className={`absolute inset-0 block focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none focus-visible:ring-inset dark:focus-visible:ring-white/30 ${triggers.dialogClassName}`}
+        />
+      )}
       <span className="flex items-start justify-between gap-3">
         <span className="min-w-0 text-task-title font-semibold">
           <TaskKeyBadge task={task} className="mr-2 align-middle" />
@@ -234,7 +257,7 @@ export function TaskListCards({
           ))}
         </span>
       )}
-    </button>
+    </div>
   ));
 }
 
@@ -251,6 +274,10 @@ export function TaskListRows({
   /** Split the rows into month headings. Off for the rows inside one. */
   grouped?: boolean;
   monthDisclosure: MonthDisclosure;
+  /**
+   * The table only appears in a wide container, past the `sm` breakpoint, so
+   * a row has no trigger pair: the caller passes the dialog or the page.
+   */
   onOpenTask: (task: Task) => void;
 }) {
   if (items.length === 0)

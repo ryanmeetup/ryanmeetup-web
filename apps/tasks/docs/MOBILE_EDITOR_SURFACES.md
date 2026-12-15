@@ -133,6 +133,15 @@ button, so the mobile link/desktop button pair is written once in each rather
 than at every call site. Per-row edit affordances are the exception and are
 paired individually on the management cards.
 
+Opening a task from the board or the list's cards is a pair too, with one
+difference: the route half goes to the task's detail page, `/task/[key]`, not
+its edit route, because on a phone you usually open a task to read it. The
+dialog half opens the editor as before. `TaskBoardCard` and `TaskListCards`
+ask `editorTriggers` like every other trigger, so `modal` opens the dialog at
+any width and `page` opens the task's page at any width. The list's table only
+appears in a wide container, so its rows carry no pair; `TaskApp` passes them
+the dialog, or a navigation to the task's page on `page`.
+
 ## Tier 2: shipped
 
 The same route/dialog pair, through the same `editorTriggers`, for the next
