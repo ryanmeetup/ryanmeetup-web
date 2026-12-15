@@ -83,6 +83,22 @@ On wider screens, a new task's fields and its Task details column each scroll on
 
 Editing a task from the board now changes only its fields. Its checklist, attachments, comments, and activity save on their own, so they live on the task page: Open task page in the editor takes you there. A new task can still collect its checklist and files before you create it.
 
+### Long checklists stay tidy
+
+Done checklist items fold behind Show done items. Items you tick stay in place until you next open the task. Drag an item's handle, or use the keyboard, to change the order. Edit, copy, and delete sit in each item's menu, and a deleted item can be brought back with Undo.
+
+### Attachments, comments, and activity that grow
+
+A task shows its first five attachments, with the rest one click away. Once something is attached, Add link and Add files replace the drop zone, and you can still drop or paste files anywhere in the panel. Image previews open in their own window, and removing an attachment asks first. Comments with more than three replies show the latest two until you open the rest. The Activity count now covers the task's whole history.
+
+### Attachment links keep working
+
+Files and images on a task or project page now open however long the page has been open, instead of failing after an hour.
+
+### Task and project pages scroll as one
+
+The side columns on task and project pages now scroll with the page, so a long activity list or project team never hides out of reach. Needs attention on a project lists every task that needs attention, not just the first six.
+
 ### Return to an empty bullet
 
 Clicking back into a description, note, or comment that ends in an empty bullet puts your cursor in that bullet instead of on the line below.
