@@ -289,6 +289,13 @@ Decided by Ryan on November 28, 2026:
   to `origin` without asking. Pushing triggers Vercel deploys, and the move
   changes no runtime code.
 - **New repository:** to be decided later. Not needed for Phase 1.
+- **Phase 2 (decided December 15, 2026):** the repository is
+  `ryanmeetup/ryanmeetup-backend`, private. The monorepo reaches it as a
+  **sibling checkout**: `../ryanmeetup-backend` locally, and checked out next
+  to this repository in CI with a read-only token. Tests track backend `main`,
+  with no release step per migration. The run creates the repository, pushes
+  its history and gets its CI green, then **stops before deleting `backend/`
+  here**, so Ryan can choose a moment when no session is mid-migration.
 - **Escalation:** log the question here, send a push notification, and keep
   going on anything not blocked by it.
 
