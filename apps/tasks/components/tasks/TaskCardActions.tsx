@@ -14,18 +14,22 @@ import {
 } from "@ryanmeetup/ui";
 import {
   FiColumns,
+  FiEdit2,
   FiFlag,
   FiLink,
   FiMoreHorizontal,
   FiUserCheck,
 } from "react-icons/fi";
 import type { Priority, Status, Task } from "@/lib/tasks/task-types";
-import { taskKey, taskPath } from "@/lib/tasks/task-key";
+import { taskEditPath, taskKey, taskPath } from "@/lib/tasks/task-key";
+import { editorTriggers } from "@/components/global";
+import type { Profile } from "@/lib/workspace/workspace-types";
 
 export type TaskCardActionController = {
   pendingIds: ReadonlySet<string>;
   readOnly: boolean;
   currentProfileId: string;
+  editorSurface: Profile["editor_surface"];
   statuses: Status[];
   move: (id: string, statusId: string) => Promise<void>;
   update: (
@@ -38,15 +42,18 @@ export function TaskCardActions({
   task,
   assignedToMe,
   controller,
+  onEdit,
 }: {
   task: Task;
   assignedToMe: boolean;
   controller: TaskCardActionController;
+  onEdit: () => void;
 }) {
   const [edit, setEdit] = useState<"status" | "priority" | null>(null);
   const [value, setValue] = useState("");
   const pending = controller.pendingIds.has(task.id);
   const disabled = pending || controller.readOnly;
+  const triggers = editorTriggers(controller.editorSurface);
   async function save() {
     if (disabled) return;
     if (edit === "status") {
@@ -83,6 +90,25 @@ export function TaskCardActions({
           <FiMoreHorizontal aria-hidden />
         </DropdownMenuButton>
         <DropdownMenuItems>
+          {!disabled && triggers.route && (
+            <DropdownMenuItem.Link
+              href={taskEditPath(task)}
+              className={triggers.routeClassName}
+            >
+              <FiEdit2 aria-hidden />
+              Edit task
+            </DropdownMenuItem.Link>
+          )}
+          {triggers.dialog && (
+            <DropdownMenuItem
+              disabled={disabled}
+              onClick={onEdit}
+              className={triggers.dialogClassName}
+            >
+              <FiEdit2 aria-hidden />
+              Edit task
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem
             disabled={disabled}
             onClick={() => {

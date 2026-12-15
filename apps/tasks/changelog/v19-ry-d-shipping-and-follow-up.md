@@ -43,6 +43,10 @@ Grouped dropdown sections expand and collapse independently, including each cate
 
 Task board columns are wider on phones, with part of the next column still visible so it is clear there is more to scroll through.
 
+### Open task details from mobile cards
+
+Tap a task card on your phone to open its detail page. To edit straight away, choose Edit task from the card's actions menu. The separate detail-link icon stays on larger screens.
+
 ### Protect task edits before leaving
 
 Existing-task editors offer Save changes, Discard changes, or Keep editing when you try to leave with unsaved edits. Refreshing or closing the browser also warns before losing changes.

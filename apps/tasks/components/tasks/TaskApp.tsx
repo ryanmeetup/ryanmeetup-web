@@ -358,6 +358,7 @@ export function TaskApp({
                 onOpen={editor.openEdit}
                 actions={{
                   currentProfileId: data.currentProfile.id,
+                  editorSurface: data.currentProfile.editor_surface,
                   statuses,
                   readOnly: Boolean(data.accessPreview),
                   pendingIds: new Set([

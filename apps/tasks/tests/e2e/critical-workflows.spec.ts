@@ -247,7 +247,7 @@ test("shows a task's category tags on its card and its page", async ({
 
   await page
     .getByRole("link", {
-      name: "Go to Fix confirmation email copy details",
+      name: "Open Fix confirmation email copy",
       exact: true,
     })
     .click();

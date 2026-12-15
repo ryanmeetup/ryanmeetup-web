@@ -4,7 +4,7 @@ import {
   DEMO_PREVIEW_COOKIE,
   DEMO_PREVIEW_VALUE,
 } from "../../lib/demo-preview";
-import { taskPath } from "../../lib/tasks/task-key";
+import { taskEditPath, taskPath } from "../../lib/tasks/task-key";
 
 test.beforeEach(async ({ page, baseURL }) => {
   await page.context().addCookies([
@@ -16,6 +16,97 @@ test.beforeEach(async ({ page, baseURL }) => {
   ]);
   await page.goto("/board");
   await page.waitForLoadState("networkidle");
+});
+
+test("mobile cards open details while desktop cards keep their edit dialog", async ({
+  page,
+}, testInfo) => {
+  const name = "Confirm launch venue";
+  const href = taskPath({ task_number: 5 });
+  const open = { name: `Open ${name}`, exact: true };
+  const detailLink = page.getByRole("link", {
+    name: `Go to ${name} details`,
+    exact: true,
+  });
+  const card = page
+    .getByRole("button", { name: `Actions for ${name}`, exact: true })
+    .locator("../../..");
+
+  for (const width of [390, 639, 640, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 900 });
+    const mobile = width < 640;
+    await expect(page.getByRole("link", open)).toHaveCount(mobile ? 1 : 0);
+    await expect(page.getByRole("button", open)).toHaveCount(mobile ? 0 : 1);
+    await expect(detailLink).toHaveCount(mobile ? 0 : 1);
+    for (const dark of [false, true]) {
+      await page.evaluate(
+        (enabled) => document.documentElement.classList.toggle("dark", enabled),
+        dark,
+      );
+      await card.screenshot({
+        animations: "disabled",
+        path: testInfo.outputPath(
+          `task-card-${width}-${dark ? "dark" : "light"}.png`,
+        ),
+      });
+    }
+  }
+
+  await page.getByRole("button", open).click();
+  await expect(
+    page.getByRole("dialog").getByRole("heading", { name: /^Edit Task/ }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/\/board$/);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("link", open).click();
+  await expect(page).toHaveURL(href);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the card menu edits directly and respects the form layout preference", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const name = "Confirm launch venue";
+  for (const preference of ["auto", "page", "modal"]) {
+    await page.evaluate((editorSurface) => {
+      const key = "ryanmeetup.tasks.workspace.v2";
+      const workspace = JSON.parse(localStorage.getItem(key)!);
+      workspace.currentProfile.editor_surface = editorSurface;
+      localStorage.setItem(key, JSON.stringify(workspace));
+    }, preference);
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await page
+      .getByRole("button", { name: `Actions for ${name}`, exact: true })
+      .click();
+    await expect(page).toHaveURL(/\/board$/);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    const edit = page.getByRole("menuitem", { name: "Edit task", exact: true });
+    await expect(edit).toHaveCount(1);
+    if (preference === "modal") await expect(edit).not.toHaveAttribute("href");
+    else
+      await expect(edit).toHaveAttribute(
+        "href",
+        taskEditPath({ task_number: 5 }),
+      );
+    await edit.click();
+    if (preference === "modal") {
+      await expect(
+        page.getByRole("dialog").getByRole("heading", { name: /^Edit Task/ }),
+      ).toBeVisible();
+      await expect(page).toHaveURL(/\/board$/);
+    } else {
+      await expect(page).toHaveURL(taskEditPath({ task_number: 5 }));
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+    }
+    await expect(page.getByLabel(/Task title/)).toHaveValue(name);
+    await page.goto("/board");
+    await page.waitForLoadState("networkidle");
+  }
 });
 
 test("card actions assign yourself, set priority, and copy a shareable task link", async ({
