@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
+import { FiRotateCcw } from "react-icons/fi";
 import { toast } from "@ryanmeetup/ui";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import type { createTaskMutationService } from "@/lib/tasks/task-mutations";
@@ -85,12 +86,17 @@ export function useTaskMoves({
         );
         const id = toast.successWithAction(
           task.status_id === moved.status_id
-            ? "Task reordered."
-            : `Moved to ${destination?.name ?? "another status"}.`,
+            ? "reordered."
+            : `moved to ${destination?.name ?? "another status"}.`,
           {
             id: `task-move-${task.id}`,
-            link: { href: taskPath(task), label: taskKey(task) },
+            link: {
+              href: taskPath(task),
+              label: taskKey(task),
+              leading: true,
+            },
             actionLabel: "Undo",
+            actionIcon: createElement(FiRotateCcw, { "aria-hidden": true }),
             duration: 8000,
             onAction: () =>
               void request({

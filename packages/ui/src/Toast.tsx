@@ -211,20 +211,29 @@ function LinkedToastMessage({
   children,
   href,
   linkLabel,
+  leading = false,
 }: {
   children: ReactNode;
   href: string;
   linkLabel: ReactNode;
+  /** Put the link first, as the sentence's subject: "RMT-5 moved to Done." */
+  leading?: boolean;
 }) {
-  return (
+  const link = (
+    <a
+      className="underline decoration-current/50 underline-offset-2 hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+      href={href}
+    >
+      {linkLabel}
+    </a>
+  );
+  return leading ? (
     <span>
-      {children}{" "}
-      <a
-        className="underline decoration-current/50 underline-offset-2 hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-        href={href}
-      >
-        {linkLabel}
-      </a>
+      {link} {children}
+    </span>
+  ) : (
+    <span>
+      {children} {link}
     </span>
   );
 }
@@ -268,24 +277,31 @@ const toast = Object.assign(
       message: ReactNode,
       {
         actionLabel,
+        actionIcon,
         onAction,
         link,
         ...options
       }: ToastOptions & {
         actionLabel: string;
+        /** Shows the action as an icon beside the dismiss X; `actionLabel` names it. */
+        actionIcon?: ReactNode;
         onAction: () => void;
-        link?: { href: string; label: ReactNode };
+        link?: { href: string; label: ReactNode; leading?: boolean };
       },
     ) {
       return hotToast.success(
         (t) => (
-          // The action sits beside the message, never wrapped under it, and is
-          // a ghost control like the dismiss X: no border, a tint on hover, and
-          // a full-height tap target that doesn't grow the toast.
-          <span className="flex w-full min-w-0 items-center gap-3">
+          // The action sits at the end of the row, beside the dismiss X and
+          // styled like it, so the two read as one group of controls. Each
+          // keeps its own 44px target. A minimum width gives the message room.
+          <span className="flex w-full min-w-0 items-center gap-3 sm:min-w-80">
             <span className="min-w-0 flex-1">
               {link ? (
-                <LinkedToastMessage href={link.href} linkLabel={link.label}>
+                <LinkedToastMessage
+                  href={link.href}
+                  linkLabel={link.label}
+                  leading={link.leading}
+                >
                   {message}
                 </LinkedToastMessage>
               ) : (
@@ -294,13 +310,15 @@ const toast = Object.assign(
             </span>
             <button
               type="button"
-              className="-my-2.5 inline-flex h-11 shrink-0 items-center rounded-md px-3 text-sm font-semibold transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10"
+              aria-label={actionIcon ? actionLabel : undefined}
+              title={actionIcon ? actionLabel : undefined}
+              className={`-my-2.5 -mr-2.5 inline-flex h-11 shrink-0 items-center justify-center rounded-md text-sm font-semibold transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10 ${actionIcon ? "w-11 opacity-75 hover:opacity-100 focus-visible:opacity-100" : "px-3"}`}
               onClick={() => {
                 hotToast.dismiss(t.id);
                 onAction();
               }}
             >
-              {actionLabel}
+              {actionIcon ?? actionLabel}
             </button>
           </span>
         ),
