@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildCommentThreads } from "@/lib/comment-threads";
+import {
+  buildCommentThreads,
+  visibleReplies,
+  type CommentThread,
+  type ThreadedComment,
+} from "@/lib/comment-threads";
 import type { TaskComment } from "@/lib/tasks/task-types";
 
 function comment(
@@ -68,5 +73,49 @@ describe("comment threads", () => {
       "earlier",
       "later",
     ]);
+  });
+});
+
+describe("folding long reply chains", () => {
+  const thread = (
+    id: string,
+    replies: CommentThread<ThreadedComment>[] = [],
+  ) => ({
+    comment: {
+      id,
+      parent_id: null,
+      body: id,
+      created_by: "someone",
+      created_at: "2026-12-01T00:00:00Z",
+      edited_at: null,
+    },
+    replies,
+  });
+  const replies = ["r1", "r2", "r3", "r4", "r5"].map((id) => thread(id));
+  const ids = (shown: { comment: { id: string } }[]) =>
+    shown.map((entry) => entry.comment.id);
+
+  it("shows every reply when there are only a few", () => {
+    const { shown, hidden } = visibleReplies(replies.slice(0, 3), false);
+    expect(ids(shown)).toEqual(["r1", "r2", "r3"]);
+    expect(hidden).toBe(0);
+  });
+
+  it("folds all but the latest replies of a long chain", () => {
+    const { shown, hidden } = visibleReplies(replies, false);
+    expect(ids(shown)).toEqual(["r4", "r5"]);
+    expect(hidden).toBe(3);
+    expect(visibleReplies(replies, true).hidden).toBe(0);
+  });
+
+  it("keeps a reply someone is working on, nested or not, in view", () => {
+    expect(ids(visibleReplies(replies, false, "r2").shown)).toEqual([
+      "r2",
+      "r3",
+      "r4",
+      "r5",
+    ]);
+    const nested = [thread("a", [thread("deep")]), ...replies];
+    expect(ids(visibleReplies(nested, false, "deep").shown)[0]).toBe("a");
   });
 });

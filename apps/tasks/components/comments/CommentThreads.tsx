@@ -11,9 +11,11 @@ import {
 import { FiCornerUpLeft, FiEdit2, FiTrash2 } from "react-icons/fi";
 import {
   buildCommentThreads,
+  visibleReplies,
   type CommentThread,
   type ThreadedComment,
 } from "@/lib/comment-threads";
+import { ShowMoreToggle } from "@/components/global";
 import { profileDisplayName } from "@/lib/presentation";
 import type { Profile } from "@/lib/workspace/workspace-types";
 import type { CommentSubject } from "@/lib/comment-reactions";
@@ -57,12 +59,50 @@ export function CommentThreads<T extends ThreadedComment>({
     id: string;
     action: "reply" | "edit";
   } | null>(null);
+  // Comments whose long reply chains the reader unfolded.
+  const [unfolded, setUnfolded] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
 
   async function closeWhenSaved(write: Promise<boolean>) {
     const saved = await write;
     // Another comment may have been opened while this one saved.
     if (saved) setOpen((current) => (current === open ? null : current));
     return saved;
+  }
+
+  function renderReplies(
+    parentId: string,
+    replies: CommentThread<T>[],
+    depth: number,
+  ) {
+    const expanded = unfolded.has(parentId);
+    const { shown, hidden } = visibleReplies(replies, expanded, open?.id);
+    const foldable = replies.length > shown.length || expanded;
+    return (
+      <>
+        {foldable && (
+          <ShowMoreToggle
+            className={
+              depth <= MAX_INDENT ? "ml-3 pl-3 sm:ml-4 sm:pl-4" : undefined
+            }
+            expanded={expanded}
+            total={replies.length}
+            noun="replies"
+            label={`Show ${hidden} earlier ${hidden === 1 ? "reply" : "replies"}`}
+            onToggle={() =>
+              setUnfolded((current) => {
+                const next = new Set(current);
+                if (expanded) next.delete(parentId);
+                else next.add(parentId);
+                return next;
+              })
+            }
+          />
+        )}
+        {shown.map((reply) => renderThread(reply, depth))}
+      </>
+    );
   }
 
   function renderThread(thread: CommentThread<T>, depth = 0): ReactNode {
@@ -179,7 +219,7 @@ export function CommentThreads<T extends ThreadedComment>({
 
         {replies.length > 0 && (
           <div className="mt-3 space-y-3">
-            {replies.map((reply) => renderThread(reply, depth + 1))}
+            {renderReplies(comment.id, replies, depth + 1)}
           </div>
         )}
       </div>
