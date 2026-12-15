@@ -1,9 +1,11 @@
 # Ryan Meetup backend repository
 
-Planning draft, November 28, 2026. **Phase 1 shipped on December 7, 2026**
-(see the run log): the database now lives in `backend/`. Phase 2 is not
-scheduled. Sections below that describe `apps/tasks` paths record the
-starting point.
+Planning draft, November 28, 2026. **Phase 1 shipped on December 7, 2026,
+and Phase 2 on December 15, 2026** (see the run log): the database now lives
+in [ryanmeetup-backend](https://github.com/ryanmeetup/ryanmeetup-backend),
+checked out beside this repository, and `backend/` is gone from here. Sections
+below that describe `apps/tasks` or `backend/` paths record the starting
+point. What remains is the work under "After the split".
 It scopes splitting the backend shared by Ryan Meetup properties out of this
 monorepo into its own repository. The long-term reason is mobile: future apps
 should reach the same data as the websites without depending on Next.js server
@@ -426,8 +428,9 @@ catalog` regenerates it). Tasks CI now triggers on `backend/contract/**`
 1. **What moves.** Decided: the database only. Tasks, `tasks-mcp` and the
    sites stay in the monorepo, so the shared front-end packages don't need
    publishing.
-2. **When Phase 2 happens.** Right after Phase 1, or once the first API
-   endpoint exists and justifies a separate deploy.
-3. **Repository name, GitHub owner and visibility.** Needed for Phase 2. The
-   working name is `ryanmeetup-backend`, private.
+2. **When Phase 2 happens.** Decided: right after Phase 1. It shipped on
+   December 15, 2026.
+3. **Repository name, GitHub owner and visibility.** Decided:
+   `ryanmeetup/ryanmeetup-backend`, private, with Tasks reading its function
+   catalog from a sibling checkout.
 4. **API host and mobile stack.** Not needed until after the split.
