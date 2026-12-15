@@ -176,7 +176,6 @@ export function TaskPageClient({
     });
     if (validationMessage) {
       setTaskMessage(validationMessage);
-      toast.error(validationMessage);
       return false;
     }
     setTaskMessage("");
@@ -194,7 +193,6 @@ export function TaskPageClient({
     } catch (error) {
       const message = errorMessage(error, "The task could not be saved.");
       setTaskMessage(message);
-      toast.error(message);
       return false;
     } finally {
       setTaskSaving(false);
@@ -541,7 +539,7 @@ export function TaskPageClient({
                     aria-busy={assigningToMe}
                   >
                     <div
-                      className={`flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1${assigningToMe ? "invisible" : ""}`}
+                      className={`flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 ${assigningToMe ? "invisible" : ""}`}
                       inert={assigningToMe}
                       aria-hidden={assigningToMe || undefined}
                     >
