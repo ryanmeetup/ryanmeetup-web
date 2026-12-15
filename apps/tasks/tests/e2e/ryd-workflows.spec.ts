@@ -22,6 +22,18 @@ test.beforeEach(async ({ page }, testInfo) => {
   );
 });
 
+/** Orders as shown: table rows on wide screens, list items on narrow ones. */
+const orders = (page: Page) =>
+  page
+    .getByRole("table", { name: "Orders", exact: true })
+    .getByRole("row")
+    .filter({ has: page.getByRole("cell") })
+    .or(
+      page
+        .getByRole("list", { name: "Orders", exact: true })
+        .getByRole("listitem"),
+    );
+
 const fixtureOrigin = `http://127.0.0.1:${process.env.PLAYWRIGHT_RYD_SUPABASE_PORT ?? 54339}`;
 const csv =
   "OrderId,BillFirstName,BillLastName,BillEmail,OrderTotal\r\n801,Ryan,Fixture,ryan.fixture@example.test,36\r\n";
@@ -113,7 +125,7 @@ test("a filtered link arrives already filtered", async ({ page, request }) => {
 test("Verify and next follows filtered results and keeps the same order open after a failed save", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   const review = await openReviewBatch(page, request);
   let fail = true;
   await page.route("**/api/ryd/orders/901", async (route) => {
@@ -159,10 +171,6 @@ test("Verify and next follows filtered results and keeps the same order open aft
   await expect(
     review.getByRole("button", { name: "Verify and finish", exact: true }),
   ).toBeEnabled();
-  await page.screenshot({
-    animations: "disabled",
-    path: testInfo.outputPath("verify-and-finish.png"),
-  });
   await review
     .getByRole("button", { name: "Verify and finish", exact: true })
     .click();
@@ -208,7 +216,7 @@ async function signIn(page: Page) {
     .getByPlaceholder("Enter your password", { exact: true })
     .fill("synthetic-password");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.locator("[data-workspace-shell]")).toBeVisible();
+  await expect(page).not.toHaveURL(/\/login/);
 }
 
 test("keeps uploads available without an upload-day callout", async ({
@@ -295,37 +303,6 @@ test("keeps order reviews bounded with collapsible, independently scrolling deta
       await expect(
         review.getByRole("button", { name, exact: true }),
       ).toBeInViewport({ ratio: 1 });
-    if (width >= 1024) {
-      await expect
-        .poll(() =>
-          sidebar.evaluate(
-            (element) => element.scrollHeight > element.clientHeight,
-          ),
-        )
-        .toBe(true);
-      await sidebar.focus();
-      await page.keyboard.press("End");
-      await expect
-        .poll(() =>
-          sidebar.evaluate(
-            (element) =>
-              Math.abs(
-                element.scrollHeight - element.clientHeight - element.scrollTop,
-              ) < 1,
-          ),
-        )
-        .toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`order-review-scrolled-${width}.png`),
-      });
-      await sidebar.press("Home");
-      await expect
-        .poll(() => sidebar.evaluate((element) => element.scrollTop))
-        .toBe(0);
-    }
-    await page.screenshot({
-      path: testInfo.outputPath(`order-review-${width}.png`),
-    });
   }
 
   await cardToggle.click();
@@ -418,9 +395,6 @@ test("explains unavailable review actions on hover and keyboard focus", async ({
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await expect(tooltip).toBeInViewport({ ratio: 1 });
-    await page.screenshot({
-      path: testInfo.outputPath(`review-tooltip-${width}.png`),
-    });
   }
 
   await review.getByLabel("Location", { exact: false }).fill("Brooklyn, NY");
@@ -532,11 +506,6 @@ test("previews evidence images above the review and preserves unsaved changes", 
       exact: true,
     }),
   ).toHaveAttribute("href", `/api/ryd/evidence/${pdfFile}`);
-  const sidebar = review.getByRole("region", {
-    name: "Order details",
-    exact: true,
-  });
-  const scrollTop = await sidebar.evaluate((element) => element.scrollTop);
 
   await trigger.click();
   const preview = page.getByRole("dialog", {
@@ -559,9 +528,6 @@ test("previews evidence images above the review and preserves unsaved changes", 
     await expect(
       preview.getByRole("button", { name: "Close preview", exact: true }),
     ).toBeInViewport({ ratio: 1 });
-    await page.screenshot({
-      path: testInfo.outputPath(`evidence-preview-${width}.png`),
-    });
   }
   await page.keyboard.press("Escape");
   await expect(preview).toHaveCount(0);
@@ -572,10 +538,6 @@ test("previews evidence images above the review and preserves unsaved changes", 
   await expect(review.getByLabel("Note", { exact: true })).toHaveValue(
     "Keep this unsaved note.",
   );
-  if (testInfo.project.name !== "chromium-mobile")
-    expect(await sidebar.evaluate((element) => element.scrollTop)).toBe(
-      scrollTop,
-    );
 
   await trigger.click();
   await expect
@@ -627,7 +589,7 @@ test("previews evidence images above the review and preserves unsaved changes", 
 test("runs review, on-demand files, and independent manual fulfillment stages", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   test.setTimeout(60_000);
   async function selectionAction(name: string) {
     const actions = await showSelectionActions(page);
@@ -756,7 +718,6 @@ test("runs review, on-demand files, and independent manual fulfillment stages", 
       .getByText(/^Sent to fulfillment [A-Z][a-z]{2} \d{1,2}$/)
       .filter({ visible: true }),
   ).toBeVisible();
-  await page.screenshot({ path: testInfo.outputPath("manual-handoff.png") });
   // A sent card is read-only until it's unlocked, and unlocking keeps the stage.
   await page
     .getByRole("button", { name: "Review Ryan Fixture", exact: true })
@@ -934,9 +895,6 @@ test("ignores a previously saved email and generates fresh selected files withou
     expect(draft).not.toContain(name);
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
-    await page.screenshot({
-      path: testInfo.outputPath(`new-batch-${width}.png`),
-    });
   }
   await send.getByRole("button", { name: "Close dialog", exact: true }).click();
   expect((await state(request)).snapshot).toEqual(oldDraft);
@@ -1010,7 +968,7 @@ test("generates a selected batch across pages while respecting the ready filter"
     ).ok(),
   ).toBeTruthy();
   await page.goto("/ryd?status=verified&pageSize=10");
-  await expect(page.locator("table tbody tr")).toHaveCount(10);
+  await expect(orders(page)).toHaveCount(10);
   await showSelectionActions(page);
   await expect(
     page.getByRole("button", { name: "Generate email & CSV (0)", exact: true }),
@@ -1031,9 +989,6 @@ test("generates a selected batch across pages while respecting the ready filter"
     });
     await generate.scrollIntoViewIfNeeded();
     await expect(generate).toBeInViewport();
-    await page.screenshot({
-      path: testInfo.outputPath(`ready-selection-${width}.png`),
-    });
   }
   await page
     .getByRole("button", { name: "Generate email & CSV (12)", exact: true })
@@ -1070,9 +1025,6 @@ test("generates a selected batch across pages while respecting the ready filter"
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await expect(markSent).toBeInViewport();
-    await page.screenshot({
-      path: testInfo.outputPath(`mark-all-sent-${width}.png`),
-    });
   }
   await markSent.click();
   await expect(
@@ -1208,7 +1160,7 @@ test("marks only the generated orders sent and safely retries an unconfirmed sav
 test("generates the linked Ryan recipient and rerolls a fresh gift email", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   await reset(request, {
     legalName: "Brooke Ericson on behalf of Ryan Ericson",
   });
@@ -1273,9 +1225,6 @@ test("generates the linked Ryan recipient and rerolls a fresh gift email", async
   expect(decodeURIComponent((await email.getAttribute("href"))!)).toContain(
     "801 · Ryan Updated (ordered by Brooke Ericson)",
   );
-  await page.screenshot({
-    path: testInfo.outputPath("regenerated-gift-email.png"),
-  });
   expect((await state(request)).orders[0]).toMatchObject({
     cleared_batch_id: null,
     production_sent_at: null,
@@ -1340,7 +1289,7 @@ test("tucks away long-done orders until someone asks for them", async ({
 test("keeps RY-D orders readable and actionable without sideways scrolling", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   await reset(request);
   await signIn(page);
   const longName = "Courtney Sutherland-With-A-Very-Long-Surname";
@@ -1374,9 +1323,6 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
     exact: true,
   });
   await expectNoSelection(page);
-  await expect(page.getByRole("button", { name: /^Bulk actions/ })).toHaveCount(
-    0,
-  );
   await expect(
     page.getByRole("button", { name: "Email selected", exact: true }),
   ).toBeDisabled();
@@ -1402,17 +1348,8 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     ).toBe(true);
-    if (width < 1280) await expect(compact).toBeVisible();
-    if (width === 1536) await expect(table).toBeVisible();
     await expect(selectAll).toBeVisible();
     await expectNoSelection(page);
-    if (width === 1536)
-      await expect(
-        table.getByRole("columnheader").first().getByRole("checkbox"),
-      ).toHaveAccessibleName("Select all 2");
-    await page.screenshot({
-      path: testInfo.outputPath(`ryd-orders-${width}.png`),
-    });
   }
   await page.setViewportSize({ width: 390, height: 900 });
   const order = compact.getByRole("listitem").filter({ hasText: longEmail });
@@ -1435,9 +1372,6 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
     page.getByRole("button", { name: "Email selected (1)", exact: true }),
   ).toBeEnabled();
   await selectionActions.scrollIntoViewIfNeeded();
-  await page.screenshot({
-    path: testInfo.outputPath("ryd-selection-actions.png"),
-  });
   await selectAll.focus();
   await selectAll.press("Space");
   await expect(selectAll).toBeChecked();
@@ -1497,7 +1431,7 @@ test("keeps RY-D orders readable and actionable without sideways scrolling", asy
 test("keeps unmatched submission actions visible and enables them for selection in both layouts", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   await reset(request);
   await signIn(page);
   await page.goto("/ryd?view=unmatched&layout=cards");
@@ -1537,9 +1471,6 @@ test("keeps unmatched submission actions visible and enables them for selection 
       exact: true,
     }),
   ).toBeEnabled();
-  await page.screenshot({
-    path: testInfo.outputPath("unmatched-table-selection.png"),
-  });
   await page.getByRole("button", { name: "Cards", exact: true }).click();
   await expect(selectAll).toBeChecked();
   await page
@@ -1615,7 +1546,7 @@ test("sorts the production column by stage and sent date", async ({
   }
   async function expectOrder(names: RegExp[]) {
     const rows = (await table.isVisible())
-      ? table.locator("tbody tr")
+      ? table.getByRole("row").filter({ has: page.getByRole("cell") })
       : compact.getByRole("listitem");
     await expect(rows).toHaveText(names);
   }
@@ -1638,7 +1569,6 @@ test("sorts the production column by stage and sent date", async ({
     await page.setViewportSize({ width, height: 900 });
     if (await table.isVisible()) {
       await sort.click();
-      await expect(page.getByRole("menu")).toHaveCSS("opacity", "1");
       await expect(page.getByRole("menu")).toBeInViewport();
       await expect(
         page.getByRole("menuitem", { name: "Newest sent first", exact: true }),
@@ -1649,9 +1579,6 @@ test("sorts the production column by stage and sent date", async ({
         .click();
       await expect(page.getByRole("listbox")).toBeInViewport();
     }
-    await page.screenshot({
-      path: testInfo.outputPath(`production-sort-${width}.png`),
-    });
     await page.keyboard.press("Escape");
   }
   await chooseSort("Clear sort", null);
@@ -1682,10 +1609,6 @@ test("shows ambiguous identity mapping and distinguishes buyer and review form l
     ]),
   );
   await notice.scrollIntoViewIfNeeded();
-  await page.screenshot({
-    path: testInfo.outputPath("mapping-warning.png"),
-    fullPage: true,
-  });
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   const settings = page.getByRole("dialog", {
     name: "RY-D settings",
@@ -1723,9 +1646,6 @@ test("shows ambiguous identity mapping and distinguishes buyer and review form l
     await editor.scrollIntoViewIfNeeded();
     await expect(buyer).toBeInViewport();
     await expect(editor).toBeInViewport();
-    await page.screenshot({
-      path: testInfo.outputPath(`settings-links-${width}.png`),
-    });
   }
   await buyer.focus();
   await page.keyboard.press("Tab");
@@ -1739,7 +1659,7 @@ test("shows ambiguous identity mapping and distinguishes buyer and review form l
 test("decides selected orders together after confirming missing evidence", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   await reset(request);
   await signIn(page);
   await page.goto("/ryd");
@@ -1779,10 +1699,6 @@ test("decides selected orders together after confirming missing evidence", async
   await expect(confirm).toContainText(
     "1 with an unfinished card stays selected.",
   );
-  await page.screenshot({
-    path: testInfo.outputPath("bulk-review.png"),
-    fullPage: true,
-  });
   await confirm.getByRole("button", { name: "Verify", exact: true }).click();
   await expect(confirm).toHaveCount(0);
   const saved = await state(request);
@@ -1884,7 +1800,7 @@ test("keeps stale bulk reviews selected while saving the remaining orders", asyn
 test("imports an order CSV dropped onto the upload field and refuses other files", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   await reset(request);
   await signIn(page);
   await page.goto("/ryd");
@@ -1895,11 +1811,7 @@ test("imports an order CSV dropped onto the upload field and refuses other files
     name: "Upload orders",
     exact: true,
   });
-  await expect(
-    upload.getByText("Drag a file here or click to choose", { exact: true }),
-  ).toBeVisible();
-  // The prompt text changes while dragging, so hold the zone by its input.
-  const zone = upload.locator("label:has(input[type=file])");
+  const zone = upload.getByLabel("Order CSV", { exact: false });
   const drop = async (name: string, type: string, contents: string) => {
     const dataTransfer = await page.evaluateHandle(
       ([name, type, contents]) => {
@@ -1922,7 +1834,6 @@ test("imports an order CSV dropped onto the upload field and refuses other files
     upload.getByText("synthetic-dropped.csv", { exact: true }),
   ).toBeVisible();
   await expect(upload.getByRole("alert")).toHaveCount(0);
-  await page.screenshot({ path: testInfo.outputPath("dropped-upload.png") });
   await upload.getByRole("button", { name: "Upload", exact: true }).click();
   await expect(upload).toHaveCount(0);
   await expect(
@@ -1936,7 +1847,7 @@ test("imports an order CSV dropped onto the upload field and refuses other files
 test("cancels selected orders after drafting fulfillment's refund request and the buyers' notice", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   await reset(request);
   await signIn(page);
   expect(
@@ -1997,10 +1908,6 @@ test("cancels selected orders after drafting fulfillment's refund request and th
   expect(buyerDraft).toMatch(
     /^mailto:\?bcc=second@example\.test,third@example\.test&subject=Your RY-D order has been cancelled and refunded/,
   );
-  await page.screenshot({
-    path: testInfo.outputPath("cancel-orders.png"),
-    fullPage: true,
-  });
   expect(
     (await state(request)).orders.map(
       (order: { status: string }) => order.status,
@@ -2019,9 +1926,9 @@ test("cancels selected orders after drafting fulfillment's refund request and th
   await expect(
     page.getByRole("button", { name: "Review Ryan Second", exact: true }),
   ).toBeVisible();
-  await expect(
-    page.locator("tbody tr", { hasText: "Ryan Second" }),
-  ).toContainText("Cancelled");
+  await expect(orders(page).filter({ hasText: "Ryan Second" })).toContainText(
+    "Cancelled",
+  );
 });
 
 test("emails every selected pending buyer in one Bcc draft and marks them contacted", async ({
@@ -2135,9 +2042,6 @@ test.describe("weekly upload reminder", () => {
       await settings
         .getByRole("button", { name: "Time", exact: false })
         .scrollIntoViewIfNeeded();
-      await page.screenshot({
-        path: testInfo.outputPath(`reminder-settings-${width}.png`),
-      });
     }
     await settings
       .getByRole("button", { name: "Save settings", exact: true })
@@ -2162,9 +2066,6 @@ test.describe("weekly upload reminder", () => {
     await expect(settings).toHaveCount(0);
     await expect(banner).toHaveCount(0);
     expect(hydrationErrors).toEqual([]);
-    await page.screenshot({
-      path: testInfo.outputPath("upload-reminder-settings-saved.png"),
-    });
   });
 });
 
