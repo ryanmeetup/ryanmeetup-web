@@ -49,7 +49,7 @@ Opening a task and returning to the board keeps the same column in view and rest
 
 ### Open task details from mobile cards
 
-Tap a task card on your phone to open its detail page. To edit straight away, choose Edit task from the card's actions menu. The separate detail-link icon stays on larger screens.
+Tap a task card or a task in the list on your phone to open its detail page. To edit straight away, choose Edit task from the card's actions menu. The separate detail-link icon stays on larger screens. Opening a task follows your Form layout preference: Always a dialog opens the editor at any size, and Always a full page opens the task's page from the board and list too.
 
 ### Clearer mobile task actions
 
@@ -77,7 +77,11 @@ Arrow keys move between days in the month view, and Page Up and Page Down change
 
 ### Scroll the task editor's columns separately
 
-On wider screens, a task's fields and its Task details column each scroll on their own, so you can read the checklist, comments, and activity without losing your place in the fields. Phones still scroll the editor as one page.
+On wider screens, a new task's fields and its Task details column each scroll on their own, so you can build the checklist and add files without losing your place in the fields. Phones still scroll the editor as one page.
+
+### Comments and files live on the task page
+
+Editing a task from the board now changes only its fields. Its checklist, attachments, comments, and activity save on their own, so they live on the task page: Open task page in the editor takes you there. A new task can still collect its checklist and files before you create it.
 
 ### Return to an empty bullet
 

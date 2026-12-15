@@ -7,6 +7,7 @@ import {
   type ReactNode,
   type SetStateAction,
 } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUnsavedChanges } from "@ryansle/shared-utils/hooks";
 import {
@@ -34,6 +35,7 @@ import {
   UnsavedChangesDialog,
 } from "@ryanmeetup/ui";
 import {
+  FiArrowRight,
   FiChevronDown,
   FiCopy,
   FiEdit3,
@@ -122,8 +124,6 @@ type TaskEditorProps = TaskEditorSurface &
         controller: TaskEditorController;
         view: TaskEditorViewModel;
         onDelete: (task: Task) => void;
-        taskDetails?: ReactNode;
-        showSupplementalDetails?: boolean;
         showTaskPageLink?: boolean;
       }
     | {
@@ -131,8 +131,6 @@ type TaskEditorProps = TaskEditorSurface &
         form: TaskEditorFormState;
         view: TaskEditorViewModel;
         mode: TaskEditorMode;
-        taskDetails?: ReactNode;
-        showSupplementalDetails?: boolean;
         showTaskPageLink?: boolean;
       }
   );
@@ -181,7 +179,12 @@ export function TaskEditor(props: TaskEditorProps) {
   const duplicatedFrom =
     mode.kind === "create" ? (mode.duplicatedFrom ?? null) : null;
   const titledTask = editing ?? duplicatedFrom;
-  const showSupplementalDetails = props.showSupplementalDetails ?? true;
+  /**
+   * A new task can gather its checklist and files before it exists. An existing
+   * task's checklist, files, comments, and activity save on their own, so they
+   * live on its page rather than inside a form with Save and Cancel.
+   */
+  const showSupplementalDetails = mode.kind === "create";
   const showTaskPageLink = props.showTaskPageLink ?? true;
   const session = open && editing ? editing.id : null;
   const fingerprint = taskDraftFingerprint({
@@ -649,9 +652,7 @@ export function TaskEditor(props: TaskEditorProps) {
                       Task details
                     </span>
                     <span className="mt-1 block text-xs text-black/70 dark:text-white/70">
-                      {editing
-                        ? "Checklist, attachments, comments, and activity"
-                        : "Checklist and attachments"}
+                      Checklist and attachments
                     </span>
                   </span>
                   <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-black/70 dark:text-white/70">
@@ -659,6 +660,25 @@ export function TaskEditor(props: TaskEditorProps) {
                     <FiChevronDown className="transition-transform group-hover:translate-y-0.5 motion-reduce:transform-none" />
                   </span>
                 </button>
+              )}
+              {editing && showTaskPageLink && (
+                <Link
+                  href={taskPath(editing)}
+                  className="group flex w-full items-center gap-4 rounded-xl border border-black/15 bg-black/[0.025] p-4 text-left transition hover:border-black/30 hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/15 dark:bg-white/[0.035] dark:hover:border-white/30 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/30"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">
+                      Open task page
+                    </span>
+                    <span className="mt-1 block text-xs text-black/70 dark:text-white/70">
+                      Checklist, attachments, comments, and activity
+                    </span>
+                  </span>
+                  <FiArrowRight
+                    aria-hidden
+                    className="shrink-0 text-black/50 transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none dark:text-white/50"
+                  />
+                </Link>
               )}
             </div>
           </EditorColumn>
@@ -680,9 +700,7 @@ export function TaskEditor(props: TaskEditorProps) {
                 <div className="w-full min-w-0">
                   <p className="text-sm font-semibold">Task details</p>
                   <p className="text-xs text-black/70 dark:text-white/70">
-                    {editing
-                      ? "Checklist, files, conversation, and history"
-                      : "Checklist and files"}
+                    Checklist and files
                   </p>
                 </div>
                 <Button
@@ -698,9 +716,7 @@ export function TaskEditor(props: TaskEditorProps) {
                   Hide details
                 </Button>
               </div>
-              {mode.kind === "edit" ? (
-                props.taskDetails
-              ) : (
+              {mode.kind === "create" && (
                 <NewTaskDetails
                   value={mode.details}
                   onChange={mode.setDetails}

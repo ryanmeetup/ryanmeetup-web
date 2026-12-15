@@ -452,8 +452,7 @@ export function ProfileForm({
                   Open task details by default
                 </span>
                 <span className="mt-1 block text-xs leading-relaxed text-black/70 dark:text-white/70">
-                  Show checklists, attachments, comments, and activity whenever
-                  you edit a task.
+                  Show the checklist and attachments whenever you create a task.
                 </span>
               </span>
               <Switch

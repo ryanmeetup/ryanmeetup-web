@@ -633,7 +633,6 @@ export function TaskPageClient({
       </WorkspacePageShell>
 
       <TaskEditor
-        showSupplementalDetails={false}
         showTaskPageLink={false}
         modal={{
           open: taskOpen,

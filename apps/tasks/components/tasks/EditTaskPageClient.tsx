@@ -28,9 +28,8 @@ import { BOARD_CRUMB, taskCrumb } from "./task-crumbs";
  * the trail down from the board through the task, and the fields in cards that
  * scroll with the document.
  *
- * Supporting details stay off. The checklist, files, and conversation live on
- * `/task/[key]`, which is one tap away, and leaving them out keeps the form to
- * the single column a phone can actually show.
+ * The checklist, files, and conversation live on `/task/[key]`, one tap back
+ * up the trail. `TaskEditor` leaves them out of every edit.
  */
 export function EditTaskPageClient({
   initialData,
@@ -147,7 +146,6 @@ export function EditTaskPageClient({
           }}
           view={taskEditorView(data)}
           onDelete={setPendingDelete}
-          showSupplementalDetails={false}
           showTaskPageLink={false}
         />
       </WorkspacePageShell>

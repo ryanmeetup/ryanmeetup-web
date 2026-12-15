@@ -10,7 +10,6 @@ import { CategoriesModal } from "@/components/categories";
 import { categoryController } from "@/components/categories/category-workspace";
 import { ProjectsModal } from "@/components/projects";
 import { taskEditorView } from "@/lib/tasks/task-editor-view";
-import { TaskDetails } from "./TaskDetails";
 
 /**
  * The dialog layer that sits above the board and the list: the task editor,
@@ -61,19 +60,6 @@ export function TaskWorkspaceModals({
         controller={editor}
         view={taskEditorView(data, statuses)}
         onDelete={deletion.setTask}
-        taskDetails={
-          editor.mode.kind === "edit" ? (
-            <TaskDetails
-              key={editor.mode.task.id}
-              task={editor.mode.task}
-              workspace={{ data, setData, demoMode }}
-              display={{
-                active: editor.modal.open,
-                className: "!border-t-0 !pt-0",
-              }}
-            />
-          ) : undefined
-        }
       />
       <ConfirmationDialog
         open={Boolean(deletion.task)}

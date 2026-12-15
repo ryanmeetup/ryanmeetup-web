@@ -213,16 +213,4 @@ test("keeps a chosen attachment title when creating a task", async ({
   await expect
     .poll(savedAttachment)
     .toMatchObject({ name: "Reference docs", url: "https://example.com/456" });
-  // Demo-created tasks live in browser storage; reopen through the board.
-  await page.goto("/board");
-  await page
-    .getByRole("button", { name: `Open ${taskTitle}`, exact: true })
-    .click();
-  const link = page.getByRole("link", {
-    name: "Open Reference docs in a new tab",
-    exact: true,
-  });
-  if (!(await link.isVisible()))
-    await page.getByRole("button", { name: /Task details/ }).click();
-  await expect(link).toHaveAttribute("href", "https://example.com/456");
 });
