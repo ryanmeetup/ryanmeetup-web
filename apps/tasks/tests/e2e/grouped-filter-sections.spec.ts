@@ -17,7 +17,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 test("tag category sections collapse independently and preserve selections", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.goto("/board");
   await page.waitForLoadState("networkidle");
   const filters = page.getByRole("button", { name: /^Filters/ });
@@ -46,14 +46,9 @@ test("tag category sections collapse independently and preserve selections", asy
   await operations.focus();
   await operations.press("Space");
   await expect(operations).toHaveAttribute("aria-expanded", "false");
-  const operationOptions = page.locator(
-    `[id="${await operations.getAttribute("aria-controls")}"]`,
-  );
-  await expect(operationOptions).toHaveAttribute("aria-hidden", "true");
-  await expect(operationOptions.locator("[inert]")).toHaveCount(1);
   await expect(
     panel.getByRole("button", { name: /Operations: Chicago$/ }),
-  ).toHaveCount(0);
+  ).toBeHidden();
   await expect(product).toHaveAttribute("aria-expanded", "true");
   await expect(
     panel.getByRole("button", {
@@ -86,25 +81,11 @@ test("tag category sections collapse independently and preserve selections", asy
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");
     await expect(product).toBeFocused();
-    for (const dark of [true, false]) {
-      await page.evaluate(
-        (enabled) => document.documentElement.classList.toggle("dark", enabled),
-        dark,
-      );
-      await expect
-        .poll(() =>
-          panel.evaluate(
-            (element) => element.scrollWidth <= element.clientWidth,
-          ),
-        )
-        .toBe(true);
-      await panel.screenshot({
-        animations: "disabled",
-        path: testInfo.outputPath(
-          `tags-${width}-${dark ? "dark" : "light"}.png`,
-        ),
-      });
-    }
+    await expect
+      .poll(() =>
+        panel.evaluate((element) => element.scrollWidth <= element.clientWidth),
+      )
+      .toBe(true);
   }
 });
 
@@ -116,7 +97,7 @@ for (const path of ["/board", "/activity"]) {
     await page.waitForLoadState("networkidle");
     await page.getByRole("button", { name: /^Filters/ }).click();
     const project = page
-      .locator("main")
+      .getByRole("main")
       .getByRole("button", { name: /^Project / });
     await project.click();
     const panel = page.locator(

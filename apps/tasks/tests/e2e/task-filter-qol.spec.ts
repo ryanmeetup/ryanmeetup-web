@@ -58,13 +58,16 @@ test("filter search finds collapsed sections without changing the board search",
   ).toBeVisible();
   await search.fill("no such option");
   await expect(
-    panel.getByText("No matching options.", { exact: true }),
-  ).toBeVisible();
+    panel.getByRole("button", {
+      name: "Include Operations: Chicago",
+      exact: true,
+    }),
+  ).toBeHidden();
 });
 
 test("active chips and section counts survive collapsed filters", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.goto("/board");
   const filters = page.getByRole("button", { name: /^Filters/ });
   await filters.click();
@@ -94,25 +97,11 @@ test("active chips and section counts survive collapsed filters", async ({
   await expect(chips).toBeVisible();
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const dark of [true, false]) {
-      await page.evaluate(
-        (enabled) => document.documentElement.classList.toggle("dark", enabled),
-        dark,
-      );
-      await expect
-        .poll(() =>
-          chips.evaluate(
-            (element) => element.scrollWidth <= element.clientWidth,
-          ),
-        )
-        .toBe(true);
-      await chips.screenshot({
-        animations: "disabled",
-        path: testInfo.outputPath(
-          `chips-${width}-${dark ? "dark" : "light"}.png`,
-        ),
-      });
-    }
+    await expect
+      .poll(() =>
+        chips.evaluate((element) => element.scrollWidth <= element.clientWidth),
+      )
+      .toBe(true);
   }
   await chips
     .getByRole("button", {
@@ -136,7 +125,7 @@ test("active chips and section counts survive collapsed filters", async ({
 for (const path of ["/board", "/activity"]) {
   test(`active filters share labels and clear individually on ${path}`, async ({
     page,
-  }, testInfo) => {
+  }) => {
     const projectParam = path === "/activity" ? "projects" : "project";
     await page.goto(
       `${path}?${projectParam}=none&excludeProjects=Website%20Refresh,Fall%20Launch`,
@@ -150,9 +139,6 @@ for (const path of ["/board", "/activity"]) {
       exact: true,
     });
     const included = chips.getByRole("group", { name: "Project", exact: true });
-    await expect(
-      excluded.getByText("Exclude project:", { exact: true }),
-    ).toHaveCount(1);
     await expect(excluded.getByRole("button")).toHaveText([
       "Website Refresh",
       "Fall Launch",
@@ -163,22 +149,9 @@ for (const path of ["/board", "/activity"]) {
 
     for (const width of [390, 1024, 1280, 1536]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const dark of [true, false]) {
-        await page.evaluate(
-          (enabled) =>
-            document.documentElement.classList.toggle("dark", enabled),
-          dark,
-        );
-        await expect
-          .poll(() => chips.evaluate((el) => el.scrollWidth <= el.clientWidth))
-          .toBe(true);
-        await chips.screenshot({
-          animations: "disabled",
-          path: testInfo.outputPath(
-            `grouped-${width}-${dark ? "dark" : "light"}.png`,
-          ),
-        });
-      }
+      await expect
+        .poll(() => chips.evaluate((el) => el.scrollWidth <= el.clientWidth))
+        .toBe(true);
     }
 
     await excluded

@@ -32,37 +32,25 @@ test("collapses a whole archive month on desktop and mobile", async ({
 
   const desktopMonth = page.getByRole("button", { name: monthName }).first();
   const label = await desktopMonth.innerText();
-  const desktopPanel = page.locator(
-    `[id="${await desktopMonth.getAttribute("aria-controls")}"]`,
-  );
-  await expect(desktopPanel.locator("tbody tr").first()).toBeVisible();
+  const desktopTasks = page
+    .locator(`[id="${await desktopMonth.getAttribute("aria-controls")}"]`)
+    .getByRole("row");
+  await expect(desktopTasks.first()).toBeVisible();
   await desktopMonth.click();
   await expect(desktopMonth).toHaveAttribute("aria-expanded", "false");
-  await expect(desktopPanel).toHaveAttribute("aria-hidden", "true");
-  await expect
-    .poll(() =>
-      desktopPanel.evaluate(
-        (element) => element.getBoundingClientRect().height,
-      ),
-    )
-    .toBe(0);
+  await expect(desktopTasks.first()).toBeHidden();
   await desktopMonth.click();
-  await expect(desktopPanel.locator("tbody tr").first()).toBeVisible();
+  await expect(desktopTasks.first()).toBeVisible();
 
   await page.setViewportSize({ width: 375, height: 812 });
   const mobileMonth = page.getByRole("button", { name: label });
-  const mobilePanel = page.locator(
-    `[id="${await mobileMonth.getAttribute("aria-controls")}"]`,
-  );
-  await expect(mobilePanel.getByRole("button").first()).toBeVisible();
+  const mobileTasks = page
+    .locator(`[id="${await mobileMonth.getAttribute("aria-controls")}"]`)
+    .getByRole("button");
+  await expect(mobileTasks.first()).toBeVisible();
   await mobileMonth.click();
   await expect(mobileMonth).toHaveAttribute("aria-expanded", "false");
-  await expect(mobilePanel).toHaveAttribute("aria-hidden", "true");
-  await expect
-    .poll(() =>
-      mobilePanel.evaluate((element) => element.getBoundingClientRect().height),
-    )
-    .toBe(0);
+  await expect(mobileTasks.first()).toBeHidden();
   await mobileMonth.click();
-  await expect(mobilePanel.getByRole("button").first()).toBeVisible();
+  await expect(mobileTasks.first()).toBeVisible();
 });

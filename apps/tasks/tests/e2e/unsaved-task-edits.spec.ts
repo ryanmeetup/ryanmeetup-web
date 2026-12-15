@@ -18,7 +18,7 @@ test.beforeEach(async ({ page, baseURL }) => {
 
 test("edited tasks can keep, discard, or save changes before closing", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.goto("/board");
   await page
     .getByRole("button", { name: "Open Confirm launch venue", exact: true })
@@ -34,21 +34,6 @@ test("edited tasks can keep, discard, or save changes before closing", async ({
   await expect(
     prompt.getByRole("heading", { name: "Save your changes?", exact: true }),
   ).toBeVisible();
-  for (const width of [390, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    for (const dark of [true, false]) {
-      await page.evaluate(
-        (enabled) => document.documentElement.classList.toggle("dark", enabled),
-        dark,
-      );
-      await page.screenshot({
-        animations: "disabled",
-        path: testInfo.outputPath(
-          `unsaved-${width}-${dark ? "dark" : "light"}.png`,
-        ),
-      });
-    }
-  }
   await prompt.getByRole("button", { name: "Keep editing" }).click();
   await expect(title).toHaveValue("New venue plan");
   await page.keyboard.press("Escape");
