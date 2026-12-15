@@ -101,6 +101,9 @@ for (const width of [390, 1280]) {
     await page
       .getByRole("button", { name: "Remove “brief”", exact: true })
       .click();
+    await page
+      .getByRole("button", { name: "Remove attachment", exact: true })
+      .click();
     await expect(
       page.getByRole("link", { name: "Open brief in a new tab" }),
     ).toHaveCount(0);
