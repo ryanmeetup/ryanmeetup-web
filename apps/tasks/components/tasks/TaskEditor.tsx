@@ -14,10 +14,15 @@ import {
   Button,
   Checkbox,
   DateInput,
+  DropdownMenu,
+  DropdownMenuButton,
+  DropdownMenuItem,
+  DropdownMenuItems,
+  DropdownMenuSeparator,
   DropdownSelect,
   ErrorCallout,
   getFieldLabelClasses,
-  IconButton,
+  getIconButtonClasses,
   Input,
   ModalActions,
   MultiSelect,
@@ -33,6 +38,7 @@ import {
   FiCopy,
   FiExternalLink,
   FiLink,
+  FiMoreVertical,
   FiTrash2,
 } from "react-icons/fi";
 import type { Priority, Status, Task } from "@/lib/tasks/task-types";
@@ -253,60 +259,61 @@ export function TaskEditor(props: TaskEditorProps) {
     "A new thing to do"
   );
 
-  const supportingActions = (
-    <>
-      {editing && (
-        <>
-          <IconButton
-            type="button"
-            label="Copy task link"
-            size="md"
-            onClick={copyTaskLink}
-          >
-            <FiLink />
-          </IconButton>
-          {showTaskPageLink && (
-            <IconButton.Link
-              href={taskPath(editing)}
-              label="View task page"
-              size="md"
-            >
-              <FiExternalLink />
-            </IconButton.Link>
-          )}
-          {onDuplicate && (
-            <IconButton
-              type="button"
-              label="Duplicate task"
-              size="md"
-              disabled={saving}
-              onClick={onDuplicate}
-            >
-              <FiCopy />
-            </IconButton>
-          )}
-          <IconButton
-            type="button"
-            label="Delete task"
-            variant="danger"
-            size="md"
-            onClick={() => onDelete(editing)}
-          >
-            <FiTrash2 />
-          </IconButton>
-        </>
-      )}
-      {mode.kind === "create" && (
-        <label className="flex w-fit cursor-pointer items-center gap-3 text-sm font-medium text-black/70 dark:text-white/70">
-          <Checkbox
-            checked={mode.createAnother}
-            onChange={(event) => mode.setCreateAnother(event.target.checked)}
-            disabled={saving}
-          />
-          Create another
-        </label>
-      )}
-    </>
+  const taskActions = editing && (
+    <DropdownMenu>
+      <DropdownMenuButton
+        unstyled
+        aria-label="More actions"
+        disabled={saving}
+        className={getIconButtonClasses("sm", "subtle", "rounded-lg!")}
+      >
+        <FiMoreVertical aria-hidden />
+      </DropdownMenuButton>
+      <DropdownMenuItems align="end">
+        <DropdownMenuItem onClick={copyTaskLink}>
+          <FiLink aria-hidden />
+          Copy task link
+        </DropdownMenuItem>
+        {showTaskPageLink && (
+          <DropdownMenuItem.Link href={taskPath(editing)}>
+            <FiExternalLink aria-hidden />
+            View task page
+          </DropdownMenuItem.Link>
+        )}
+        {onDuplicate && (
+          <DropdownMenuItem onClick={onDuplicate}>
+            <FiCopy aria-hidden />
+            Duplicate task
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem destructive onClick={() => onDelete(editing)}>
+          <FiTrash2 aria-hidden />
+          Delete task
+        </DropdownMenuItem>
+      </DropdownMenuItems>
+    </DropdownMenu>
+  );
+
+  const supportingActions = mode.kind === "create" && (
+    <label className="flex w-fit cursor-pointer items-center gap-3 text-sm font-medium text-black/70 dark:text-white/70">
+      <Checkbox
+        checked={mode.createAnother}
+        onChange={(event) => mode.setCreateAnother(event.target.checked)}
+        disabled={saving}
+      />
+      Create another
+    </label>
+  );
+
+  const commitActions = (
+    <ModalActions
+      confirmForm="task-editor-form"
+      confirmLabel={editing ? "Save changes" : "Create task"}
+      onCancel={editing ? undefined : () => setOpen(false)}
+      pending={saving}
+      pendingLabel="Saving..."
+    />
   );
 
   const actions = (
@@ -322,13 +329,24 @@ export function TaskEditor(props: TaskEditorProps) {
           Save draft
         </Button>
       )}
-      <ModalActions
-        confirmForm="task-editor-form"
-        confirmLabel={editing ? "Save changes" : "Create task"}
-        onCancel={() => setOpen(false)}
-        pending={saving}
-        pendingLabel="Saving..."
-      />
+      {editing ? (
+        <>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={saving}
+            onClick={() => setOpen(false)}
+          >
+            Cancel
+          </Button>
+          <div className="flex items-center gap-2">
+            {commitActions}
+            {taskActions}
+          </div>
+        </>
+      ) : (
+        commitActions
+      )}
     </>
   );
 

@@ -409,7 +409,10 @@ test("keeps the mobile duplicate editor open for create another", async ({
   await page.goto(`${editedTask}/edit?from=${encodeURIComponent(editedTask)}`);
   await page.waitForLoadState("networkidle");
 
-  await page.getByRole("button", { name: "Duplicate task" }).click();
+  await page.getByRole("button", { name: "More actions", exact: true }).click();
+  await page
+    .getByRole("menuitem", { name: "Duplicate task", exact: true })
+    .click();
   await page.getByRole("checkbox", { name: "Create another" }).check();
   await page.getByRole("button", { name: "Create task" }).click();
 

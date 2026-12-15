@@ -47,6 +47,10 @@ Task board columns are wider on phones, with part of the next column still visib
 
 Tap a task card on your phone to open its detail page. To edit straight away, choose Edit task from the card's actions menu. The separate detail-link icon stays on larger screens.
 
+### Clearer mobile task actions
+
+The task editor groups copying a link, opening the task page, duplicating, and deleting under the three-dot menu beside Save changes, keeping Save changes and Cancel directly visible.
+
 ### Protect task edits before leaving
 
 Existing-task editors offer Save changes, Discard changes, or Keep editing when you try to leave with unsaved edits. Refreshing or closing the browser also warns before losing changes.
