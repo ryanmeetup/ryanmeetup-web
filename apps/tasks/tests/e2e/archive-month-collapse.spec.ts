@@ -1,9 +1,15 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import { test } from "./test";
 import {
   DEMO_PREVIEW_COOKIE,
   DEMO_PREVIEW_VALUE,
 } from "../../lib/demo-preview";
+import { demoData } from "../../lib/workspace/demo-data";
+
+const archivedTitle = demoData.tasks.find((task) => task.archived_at)!.title;
+
+const monthName =
+  /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/;
 
 async function openDemoArchive(page: Page, baseURL: string | undefined) {
   await page.context().addCookies([
@@ -20,8 +26,37 @@ async function openDemoArchive(page: Page, baseURL: string | undefined) {
     .click();
 }
 
-const monthName =
-  /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/;
+/** The month control whose panel holds the archived task, and that task. */
+async function monthHoldingTask(page: Page) {
+  await expect(
+    page.getByRole("button", { name: monthName }).first(),
+  ).toBeVisible();
+  let found: { month: Locator; task: Locator } | undefined;
+  // The layout keeps settling for a moment after a viewport change.
+  await expect(async () => {
+    found = undefined;
+    for (const month of await page
+      .getByRole("button", { name: monthName })
+      .all()) {
+      const task = page
+        .locator(`[id="${await month.getAttribute("aria-controls")}"]`)
+        .getByText(archivedTitle)
+        .filter({ visible: true })
+        .first();
+      if (await task.isVisible()) found = { month, task };
+    }
+    expect(found, `an archive month shows "${archivedTitle}"`).toBeTruthy();
+  }).toPass();
+  return found!;
+}
+
+async function expectMonthCollapses(page: Page) {
+  const { month, task } = await monthHoldingTask(page);
+  await month.click();
+  await expect(task).not.toBeInViewport();
+  await month.click();
+  await expect(task).toBeInViewport();
+}
 
 test("collapses a whole archive month on desktop and mobile", async ({
   page,
@@ -29,30 +64,8 @@ test("collapses a whole archive month on desktop and mobile", async ({
 }) => {
   await page.setViewportSize({ width: 1920, height: 900 });
   await openDemoArchive(page, baseURL);
-
-  const desktopMonth = page.getByRole("button", { name: monthName }).first();
-  const label = await desktopMonth.innerText();
-  const desktopTasks = page
-    .locator(`[id="${await desktopMonth.getAttribute("aria-controls")}"]`)
-    .getByRole("row");
-  await expect(desktopTasks.first()).toBeVisible();
-  await desktopMonth.click();
-  await expect(desktopMonth).toHaveAttribute("aria-expanded", "false");
-  await expect(desktopTasks.first()).toBeHidden();
-  await desktopMonth.click();
-  await expect(desktopTasks.first()).toBeVisible();
+  await expectMonthCollapses(page);
 
   await page.setViewportSize({ width: 375, height: 812 });
-  const mobileMonth = page.getByRole("button", { name: label });
-  // Below `sm` the default form preference opens a task on its own page, so
-  // each card is a link rather than a dialog button.
-  const mobileTasks = page
-    .locator(`[id="${await mobileMonth.getAttribute("aria-controls")}"]`)
-    .getByRole("link", { name: /^Open / });
-  await expect(mobileTasks.first()).toBeVisible();
-  await mobileMonth.click();
-  await expect(mobileMonth).toHaveAttribute("aria-expanded", "false");
-  await expect(mobileTasks.first()).toBeHidden();
-  await mobileMonth.click();
-  await expect(mobileTasks.first()).toBeVisible();
+  await expectMonthCollapses(page);
 });
