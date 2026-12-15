@@ -336,6 +336,12 @@
         "expected_revision"
       ]
     ],
+    "reorder_subtasks_with_activity": [
+      [
+        "parent_task_id",
+        "ordered_ids"
+      ]
+    ],
     "repair_beginner_flow": [
       []
     ],
