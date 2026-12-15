@@ -1,6 +1,12 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import {
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import {
   ToastBar,
@@ -29,10 +35,74 @@ function DismissToastButton({ toast: t }: { toast: Toast }) {
       type="button"
       aria-label="Dismiss notification"
       onClick={() => hotToast.dismiss(t.id)}
-      className="-my-1 -mr-2 ml-1 inline-flex size-8 shrink-0 items-center justify-center self-start rounded-md text-current opacity-75 transition hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10"
+      className="-my-2.5 -mr-3 ml-1 inline-flex size-11 shrink-0 items-center justify-center self-start rounded-md text-current opacity-75 transition hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10"
     >
       <FiX aria-hidden />
     </button>
+  );
+}
+
+/** How far a toast must be dragged sideways before letting go dismisses it. */
+const SWIPE_DISMISS_DISTANCE = 80;
+
+/**
+ * Lets a finger or pen fling a toast sideways to dismiss it, the gesture phones
+ * teach for notifications. A mouse keeps the dismiss button, so a desktop drag
+ * to select text still works.
+ */
+function SwipeToDismiss({ children, id }: { children: ReactNode; id: string }) {
+  const [offset, setOffset] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const swiping = useRef(false);
+
+  function reset() {
+    start.current = null;
+    swiping.current = false;
+    setDragging(false);
+  }
+
+  return (
+    <div
+      // Vertical scrolling stays with the page; sideways movement is the swipe.
+      className={`touch-pan-y ${dragging ? "" : "transition-[transform,opacity] duration-150 motion-reduce:transition-none"}`}
+      style={{
+        transform: offset ? `translateX(${offset}px)` : undefined,
+        opacity: offset
+          ? Math.max(0.2, 1 - Math.abs(offset) / (SWIPE_DISMISS_DISTANCE * 2))
+          : undefined,
+      }}
+      onPointerDown={(event: PointerEvent<HTMLDivElement>) => {
+        if (event.pointerType === "mouse") return;
+        start.current = { x: event.clientX, y: event.clientY };
+      }}
+      onPointerMove={(event: PointerEvent<HTMLDivElement>) => {
+        if (!start.current) return;
+        const dx = event.clientX - start.current.x;
+        const dy = event.clientY - start.current.y;
+        if (!swiping.current) {
+          if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
+          // Only now, so a plain tap still reaches the button or link under it.
+          swiping.current = true;
+          setDragging(true);
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }
+        setOffset(dx);
+      }}
+      onPointerUp={() => {
+        const dismissed =
+          swiping.current && Math.abs(offset) >= SWIPE_DISMISS_DISTANCE;
+        reset();
+        if (dismissed) hotToast.dismiss(id);
+        else setOffset(0);
+      }}
+      onPointerCancel={() => {
+        reset();
+        setOffset(0);
+      }}
+    >
+      {children}
+    </div>
   );
 }
 
@@ -43,7 +113,7 @@ function DismissToastButton({ toast: t }: { toast: Toast }) {
  * is framed at creation instead (see `CustomToastFrame`).
  */
 function renderToast(t: Toast) {
-  return (
+  const bar = (
     <ToastBar toast={t}>
       {({ icon, message }) => (
         <>
@@ -53,6 +123,12 @@ function renderToast(t: Toast) {
         </>
       )}
     </ToastBar>
+  );
+  // A loading toast is waiting on work, so it is not for dismissing.
+  return t.type === "loading" ? (
+    bar
+  ) : (
+    <SwipeToDismiss id={t.id}>{bar}</SwipeToDismiss>
   );
 }
 
@@ -69,14 +145,16 @@ function CustomToastFrame({
   toast: Toast;
 }) {
   return (
-    <div
-      className={`relative transition-opacity motion-reduce:transition-none [&>:first-child]:!pr-12 ${t.visible ? "opacity-100" : "opacity-0"}`}
-    >
-      {children}
-      <span className="absolute top-3 right-3">
-        <DismissToastButton toast={t} />
-      </span>
-    </div>
+    <SwipeToDismiss id={t.id}>
+      <div
+        className={`relative transition-opacity motion-reduce:transition-none [&>:first-child]:!pr-12 ${t.visible ? "opacity-100" : "opacity-0"}`}
+      >
+        {children}
+        <span className="absolute top-3 right-3">
+          <DismissToastButton toast={t} />
+        </span>
+      </div>
+    </SwipeToDismiss>
   );
 }
 
