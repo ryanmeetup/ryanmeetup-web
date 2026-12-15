@@ -8,6 +8,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import { Fragment, useCallback, useId, useState } from "react";
+import type { ReactNode } from "react";
 import { FiCheck, FiChevronDown, FiSearch } from "react-icons/fi";
 import { AnimatedCollapse } from "./AnimatedCollapse";
 import { Avatar, type AvatarProps } from "./Avatar";
@@ -38,6 +39,8 @@ export type MultiSelectProps = {
   searchable?: boolean;
   searchPlaceholder?: string;
   summaryLimit?: number;
+  /** A small action, such as "Assign to me", beside the field's label. */
+  labelAction?: ReactNode;
 };
 
 const MultiSelect = ({
@@ -53,6 +56,7 @@ const MultiSelect = ({
   searchable = true,
   searchPlaceholder = "Search by name...",
   summaryLimit = 2,
+  labelAction,
 }: MultiSelectProps) => {
   const buttonId = useId();
   const searchId = useId();
@@ -145,10 +149,13 @@ const MultiSelect = ({
       disabled={disabled}
       className={`flex min-w-0 flex-col gap-2 ${className ?? ""}`}
     >
-      <label className={getFieldLabelClasses()} htmlFor={buttonId}>
-        <span>{label}</span>
-        {required && <span className="shrink-0 text-red-500">*</span>}
-      </label>
+      <div className="flex items-center justify-between gap-3">
+        <label className={getFieldLabelClasses()} htmlFor={buttonId}>
+          <span>{label}</span>
+          {required && <span className="shrink-0 text-red-500">*</span>}
+        </label>
+        {labelAction}
+      </div>
       <ListboxButton
         id={buttonId}
         aria-required={required || undefined}
