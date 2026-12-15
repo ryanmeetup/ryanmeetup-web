@@ -135,22 +135,18 @@ Completion criteria:
 
 Current hotspots:
 
-- `components/tasks/TaskDetails.tsx`
 - `components/tasks/TaskEditor.tsx`
 - `components/tasks/NewTaskDetails.tsx`
 - `components/tasks/TaskPageClient.tsx`
 
 Remaining work:
 
-- Extract remaining task-details request and mutation orchestration into a
-  controller hook; the checklist, comments, activity, and attachments panels
-  are already separate.
 - Identify fields shared by task create, edit, and quick-create and give those
   fields one component/API. Preserve workflow-specific layout and copy.
 - Consolidate due/start date and reminder normalization in one task scheduling
   module used by both UI drafts and API validation.
 - Reduce duplicated task relation lookup between `TaskPageClient`, `TaskApp`,
-  and `TaskDetails` with explicit selectors rather than passing full
+  and `TaskDetailCards` with explicit selectors rather than passing full
   `WorkspaceData` everywhere.
 - Keep server-only task loading out of client component modules.
 

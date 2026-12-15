@@ -55,8 +55,12 @@ import type { Status, Task } from "@/lib/tasks/task-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import { taskEditorView } from "@/lib/tasks/task-editor-view";
 import { projectPath } from "@/lib/resources/project-route";
-import { TaskDetails } from "./TaskDetails";
-import { useTaskDetailData } from "./useTaskDetailData";
+import {
+  TaskActivityCard,
+  TaskCommentsCard,
+  TaskWorkCard,
+} from "./TaskDetailCards";
+import { useTaskDetailSections } from "./useTaskDetailSections";
 import { TaskDueDate } from "./TaskDueDate";
 import { TaskEditor } from "./TaskEditor";
 import { BOARD_CRUMB, taskCrumb } from "./task-crumbs";
@@ -98,15 +102,9 @@ export function TaskPageClient({
     data.tasks.find((item) => item.id === taskId) ??
     initialData.tasks.find((item) => item.id === taskId)!;
 
-  // Loaded once here, since the page splits the task's details across three
-  // panels that each need to know the rows are still on their way.
-  const details = useTaskDetailData({
-    task,
-    data,
-    demoMode,
-    setData,
-    enabled: true,
-  });
+  // Created once here; the page lays the task's details out across three
+  // cards that share these rows and controllers.
+  const sections = useTaskDetailSections({ task, data, demoMode, setData });
 
   useEffect(() => {
     document.title = pageTitle(`${taskKey(task)}: ${task.title}`);
@@ -415,27 +413,13 @@ export function TaskPageClient({
               )}
             </Card>
 
-            <TaskDetails
+            <TaskWorkCard task={task} sections={sections} className="order-3" />
+            <TaskCommentsCard
               task={task}
-              details={details}
-              workspace={{ data, demoMode, setData }}
-              display={{
-                active: true,
-                pageLayout: true,
-                section: "work",
-                className: "order-3",
-              }}
-            />
-            <TaskDetails
-              task={task}
-              details={details}
-              workspace={{ data, demoMode, setData }}
-              display={{
-                active: true,
-                pageLayout: true,
-                section: "comment",
-                className: "order-4",
-              }}
+              data={data}
+              demoMode={demoMode}
+              sections={sections}
+              className="order-4"
             />
           </div>
 
@@ -593,16 +577,10 @@ export function TaskPageClient({
               </dl>
             </Card>
 
-            <TaskDetails
-              task={task}
-              details={details}
-              workspace={{ data, demoMode, setData }}
-              display={{
-                active: true,
-                pageLayout: true,
-                section: "activity",
-                className: "order-5",
-              }}
+            <TaskActivityCard
+              data={data}
+              sections={sections}
+              className="order-5"
             />
           </div>
         </div>

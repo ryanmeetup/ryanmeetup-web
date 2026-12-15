@@ -15,21 +15,17 @@ import type { TaskDetailContext } from "./task-detail-context";
  *
  * The first page replaces this task's rows outright; later pages only append
  * activity, so paging back through history never discards the rest.
- *
- * `enabled` is false for a panel whose page already loads the details once
- * for all of its sections.
  */
 export function useTaskDetailData({
   task,
   data,
   demoMode,
   setData,
-  enabled,
-}: Omit<TaskDetailContext, "recordActivity"> & { enabled: boolean }) {
+}: Omit<TaskDetailContext, "recordActivity">) {
   // Which page is in flight: page 0 replaces the task's history, later pages
   // append to it, and the panel shows placeholders only for the former.
   const [loadingPage, setLoadingPage] = useState<number | null>(
-    !demoMode && enabled ? 0 : null,
+    demoMode ? null : 0,
   );
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(false);
@@ -87,13 +83,12 @@ export function useTaskDetailData({
   }
 
   useEffect(() => {
-    if (!enabled) return;
     // Deferred a tick so opening a task paints before its details are fetched.
     const timer = window.setTimeout(() => void load(0), 0);
     return () => window.clearTimeout(timer);
     // Detail data is scoped to the selected task and loaded only when opened.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [task.id, demoMode, enabled]);
+  }, [task.id, demoMode]);
 
   return {
     activity,
