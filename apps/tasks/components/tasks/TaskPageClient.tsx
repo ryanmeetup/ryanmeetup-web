@@ -529,8 +529,21 @@ export function TaskPageClient({
                   </dd>
                 </div>
                 <div>
-                  <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
-                    <FiUserCheck aria-hidden /> Assignees
+                  <dt className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
+                      <FiUserCheck aria-hidden /> Assignees
+                    </span>
+                    {!assigneeIds.has(data.currentProfile.id) && (
+                      <Button
+                        variant="link"
+                        size="xs"
+                        className="whitespace-nowrap"
+                        disabled={assigningToMe}
+                        onClick={() => void assignToMe()}
+                      >
+                        Assign to me
+                      </Button>
+                    )}
                   </dt>
                   <dd
                     className="relative mt-1 min-w-0"
@@ -560,16 +573,6 @@ export function TaskPageClient({
                           <span className="min-w-0">{person.full_name}</span>
                         </div>
                       ))}
-                      {!assigneeIds.has(data.currentProfile.id) && (
-                        <Button
-                          variant="link"
-                          size="xs"
-                          className="whitespace-nowrap"
-                          onClick={() => void assignToMe()}
-                        >
-                          Assign to me
-                        </Button>
-                      )}
                     </div>
                     {assigningToMe && (
                       <div role="status" className="absolute inset-0 space-y-2">

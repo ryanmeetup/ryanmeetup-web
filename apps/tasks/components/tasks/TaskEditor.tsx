@@ -516,6 +516,26 @@ export function TaskEditor(props: TaskEditorProps) {
                       onChange={(assignee_ids) =>
                         setDraft({ ...draft, assignee_ids })
                       }
+                      labelAction={
+                        !draft.assignee_ids.includes(currentProfileId) && (
+                          <Button
+                            variant="link"
+                            size="xs"
+                            className="whitespace-nowrap"
+                            onClick={() =>
+                              setDraft({
+                                ...draft,
+                                assignee_ids: [
+                                  ...draft.assignee_ids,
+                                  currentProfileId,
+                                ],
+                              })
+                            }
+                          >
+                            Assign to me
+                          </Button>
+                        )
+                      }
                       options={profiles.map((item) => ({
                         avatar: {
                           name: profileDisplayName(item),

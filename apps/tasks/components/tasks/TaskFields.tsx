@@ -3,6 +3,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import { FiLock } from "react-icons/fi";
 import {
+  Button,
   DateInput,
   DropdownSelect,
   getFieldLabelClasses,
@@ -249,6 +250,25 @@ export function TaskFields({
           proximityValue={options.currentProfileId}
           value={draft.assignee_ids}
           onChange={(assignee_ids) => patch({ assignee_ids })}
+          labelAction={
+            !draft.assignee_ids.includes(options.currentProfileId) && (
+              <Button
+                variant="link"
+                size="xs"
+                className="whitespace-nowrap"
+                onClick={() =>
+                  patch({
+                    assignee_ids: [
+                      ...draft.assignee_ids,
+                      options.currentProfileId,
+                    ],
+                  })
+                }
+              >
+                Assign to me
+              </Button>
+            )
+          }
           options={options.profiles.map((item) => ({
             avatar: { name: profileDisplayName(item), src: item.avatar_url },
             label: profileDisplayName(item),
