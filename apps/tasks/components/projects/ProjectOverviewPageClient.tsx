@@ -30,6 +30,7 @@ import { categoryController } from "@/components/categories/category-workspace";
 import {
   CountBadge,
   MetricLinkCard,
+  ShowMoreToggle,
   PageHeader,
   WorkspacePageShell,
   editorTriggers,
@@ -81,6 +82,9 @@ import { statusOutcomeLabel } from "@/lib/tasks/status-outcome";
  */
 const chipClassName =
   "inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/[0.035] px-2.5 py-1 font-sans text-2xs font-semibold uppercase tracking-caps-tight dark:border-white/10 dark:bg-white/[0.07]";
+
+/** Tasks needing attention that show before the rest fold behind "Show all". */
+const ATTENTION_SHOWN = 6;
 
 const dueChipToneClass = {
   danger: "text-red-700 dark:text-red-300",
@@ -157,6 +161,7 @@ export function ProjectOverviewPageClient({
   const [projectCreateOpen, setProjectCreateOpen] = useState(false);
   const [categoryCreateOpen, setCategoryCreateOpen] = useState(false);
   const [projectEditOpen, setProjectEditOpen] = useState(false);
+  const [attentionExpanded, setAttentionExpanded] = useState(false);
   const router = useRouter();
   const favorites = useProjectFavorites({ data, setData, demoMode });
   const triggers = editorTriggers(data.currentProfile.editor_surface);
@@ -169,7 +174,12 @@ export function ProjectOverviewPageClient({
     tasks,
     data.statuses,
     data.taskAssignees,
+    new Date(),
+    Infinity,
   );
+  const visibleAttention = attentionExpanded
+    ? attention
+    : attention.slice(0, ATTENTION_SHOWN);
   const progress = projectProgress(tasks, data.statuses);
   const projectUrl = projectPath(project, data.projects);
   const boardHref = withAccessPreview(
@@ -330,10 +340,7 @@ export function ProjectOverviewPageClient({
                 />
               ) : undefined
             }
-            description={
-              project.description ||
-              "A shared view of the work, dates, and context that move this project forward."
-            }
+            description={project.description || undefined}
             actions={
               /*
                 Stacked on a phone. These labels are uppercase and widely
@@ -446,8 +453,11 @@ export function ProjectOverviewPageClient({
                 />
                 <GroupHeading label="Needs attention" />
                 {attention.length ? (
-                  <ul className="divide-y divide-black/10 dark:divide-white/10">
-                    {attention.map(({ task, reason, tone }) => (
+                  <ul
+                    id="project-attention"
+                    className="divide-y divide-black/10 dark:divide-white/10"
+                  >
+                    {visibleAttention.map(({ task, reason, tone }) => (
                       <li key={task.id}>
                         <Link
                           href={withAccessPreview(
@@ -486,7 +496,19 @@ export function ProjectOverviewPageClient({
                       </li>
                     ))}
                   </ul>
-                ) : (
+                ) : null}
+                {attention.length > ATTENTION_SHOWN && (
+                  <div className="border-t border-black/10 px-4 py-3 sm:px-5 dark:border-white/10">
+                    <ShowMoreToggle
+                      expanded={attentionExpanded}
+                      total={attention.length}
+                      noun="tasks"
+                      controls="project-attention"
+                      onToggle={() => setAttentionExpanded(!attentionExpanded)}
+                    />
+                  </div>
+                )}
+                {attention.length ? null : (
                   <EmptyState
                     variant="plain"
                     size="compact"
