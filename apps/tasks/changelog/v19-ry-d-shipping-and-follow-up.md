@@ -55,6 +55,10 @@ Tap a task card on your phone to open its detail page. To edit straight away, ch
 
 The task editor groups copying a link, opening the task page, duplicating, and deleting under the three-dot menu beside Save changes, keeping Save changes and Cancel directly visible. Task detail and edit pages use matching breadcrumb sizes and icons.
 
+### Claim unassigned tasks
+
+Assign to me appears on a task's detail page only when it has no assignees.
+
 ### Protect task edits before leaving
 
 Existing-task editors offer Save changes, Discard changes, or Keep editing when you try to leave with unsaved edits. Refreshing or closing the browser also warns before losing changes.

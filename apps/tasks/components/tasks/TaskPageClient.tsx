@@ -215,7 +215,7 @@ export function TaskPageClient({
   }
 
   async function assignToMe() {
-    if (assigningToMe || assigneeIds.has(data.currentProfile.id)) return;
+    if (assigningToMe || assigneeIds.size > 0) return;
     setAssigningToMe(true);
     try {
       const saved = await mutations.save(
@@ -523,7 +523,7 @@ export function TaskPageClient({
                     <span className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                       <FiUserCheck aria-hidden /> Assignees
                     </span>
-                    {!assigneeIds.has(data.currentProfile.id) && (
+                    {assigneeIds.size === 0 && (
                       <Button
                         variant="link"
                         size="xs"

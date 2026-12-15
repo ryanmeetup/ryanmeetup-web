@@ -27,10 +27,11 @@ for (const viewport of [
   { width: 1536, height: 960 },
 ]) {
   for (const [taskNumber, others] of Object.entries(startingAssignees)) {
-    test(`assigns task ${taskNumber} to me at ${viewport.width}px without removing other assignees`, async ({
-      page,
-      baseURL,
-    }) => {
+    const behavior =
+      others.length === 0
+        ? "offers self-assignment for an unassigned task"
+        : "hides self-assignment when the task already has assignees";
+    test(`${behavior} at ${viewport.width}px`, async ({ page, baseURL }) => {
       await page.context().addCookies([
         {
           name: DEMO_PREVIEW_COOKIE,
@@ -43,11 +44,18 @@ for (const viewport of [
       await page.waitForLoadState("networkidle");
       await expectAssignees(page, others);
 
-      await page.getByRole("button", { name: "Assign to me" }).click();
-      await expectAssignees(page, [...others, ME]);
+      const assignToMe = page.getByRole("button", {
+        name: "Assign to me",
+        exact: true,
+      });
+      const expectedAssignees = others.length === 0 ? [ME] : others;
+      if (others.length === 0) await assignToMe.click();
+      await expect(assignToMe).toHaveCount(0);
+      await expectAssignees(page, expectedAssignees);
 
       await page.reload();
-      await expectAssignees(page, [...others, ME]);
+      await expectAssignees(page, expectedAssignees);
+      await expect(assignToMe).toHaveCount(0);
     });
   }
 }
