@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "@ryanmeetup/ui";
 import { normalizeHttpUrl } from "@ryanmeetup/utils";
 import { MAX_ATTACHMENT_SIZE } from "@/lib/tasks/task-attachments";
@@ -34,6 +34,8 @@ export function useTaskAttachments({
   const [addingUrl, setAddingUrl] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState<TaskAttachment | null>(null);
+  const queue = useRef<File[]>([]);
+  const draining = useRef(false);
 
   // A row with no file, type, size, or real URL is a stub the workspace keeps
   // for a task that has never had an attachment.
@@ -72,18 +74,24 @@ export function useTaskAttachments({
     setData(withTaskAttachment(await uploadAttachment(task.id, file)));
   }
 
+  /**
+   * Files that arrive while a batch is uploading join its queue rather than
+   * being dropped, so a second drop or paste never disappears without a word.
+   */
   async function upload(files: File[]) {
-    if (uploading || files.length === 0) return;
     const valid = files.filter((file) => {
       if (file.size > 0 && file.size <= MAX_ATTACHMENT_SIZE) return true;
       toast.error(`${file.name} must be between 1 byte and 10 MB.`);
       return false;
     });
     if (valid.length === 0) return;
+    queue.current.push(...valid);
+    if (draining.current) return;
 
+    draining.current = true;
     setUploading(true);
     let uploaded = 0;
-    for (const file of valid) {
+    for (let file = queue.current.shift(); file; file = queue.current.shift()) {
       try {
         await uploadOne(file);
         uploaded += 1;
@@ -96,6 +104,7 @@ export function useTaskAttachments({
         );
       }
     }
+    draining.current = false;
     setUploading(false);
     if (uploaded > 0)
       toast.success(
@@ -172,7 +181,6 @@ export function useTaskAttachments({
   useEffect(() => {
     if (!pasteEnabled) return;
     const handlePaste = (event: ClipboardEvent) => {
-      if (uploading) return;
       const files = Array.from(event.clipboardData?.items ?? []).flatMap(
         (item) => {
           if (item.kind !== "file") return [];
