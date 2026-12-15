@@ -70,7 +70,29 @@ test("review reminder dismissals survive reloads and sessions, preserve other pu
   await ready
     .getByRole("button", { name: "Dismissed (1)", exact: true })
     .click();
-  await first.getByRole("button", { name: /^Restore review reminder/ }).click();
+  const restore = first.getByRole("button", {
+    name: /^Restore review reminder/,
+  });
+  await expect(restore).toBeVisible();
+  // The restore button's box can be stable while its panel is still expanding
+  // and clipping it. Wait for the disclosure before scrolling and clicking.
+  await ready.evaluate((section) =>
+    Promise.all(
+      section
+        .getAnimations({ subtree: true })
+        .map((animation) => animation.finished),
+    ),
+  );
+  const [restored] = await Promise.all([
+    page.waitForResponse(
+      (response) =>
+        response.url().endsWith("/api/reviews/suggestions") &&
+        response.request().method() === "POST" &&
+        response.request().postDataJSON()?.action === "restore",
+    ),
+    restore.click(),
+  ]);
+  expect(restored.ok()).toBeTruthy();
   await expect(
     ready.getByRole("button", { name: /^Write a review of/ }),
   ).toHaveCount(2);
