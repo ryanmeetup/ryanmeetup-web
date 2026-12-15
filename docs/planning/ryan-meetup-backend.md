@@ -397,6 +397,16 @@ catalog` regenerates it). Tasks CI now triggers on `backend/contract/**`
   `../ryanmeetup-backend`, rebase the cutover commits onto `main`, and push.
   Sessions in this repository will need permission to edit
   `../ryanmeetup-backend`, which is outside their working directory.
+- **2026-12-15: cutover landed** (`0fc8636b`, `7cfb813a`). No backend commits
+  had landed here after `da313d97`, and the trees still matched. The
+  `BACKEND_REPO_TOKEN` secret is set and the CLI login works again. The clone
+  lives at `~/Desktop/projects/ryanmeetup-backend` with the link state, and
+  `backend/` is gone from this repository.
+- **RMT was one migration behind.** `20261215000000_reorder_checklist`
+  (committed in `cc668658`) had never been pushed, although Tasks already
+  calls `reorder_subtasks_with_activity`. Pushed from the new clone: 101
+  versions, all matched, and the linked diff is empty. It is shared, so PRD
+  needs it through the SQL Editor; Ryan has that block.
 
 ## Risks
 
