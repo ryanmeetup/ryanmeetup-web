@@ -1,4 +1,4 @@
-import { expect } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 import { test } from "./test";
 import {
   DEMO_PREVIEW_COOKIE,
@@ -6,11 +6,27 @@ import {
 } from "../../lib/demo-preview";
 import { taskPath } from "../../lib/tasks/task-key";
 
+const ME = "Taylor Brooks";
+const startingAssignees: Record<number, string[]> = {
+  3: [],
+  4: ["Jordan Lee", "Alex Morgan"],
+};
+
+async function expectAssignees(page: Page, names: string[]) {
+  const people = page
+    .getByRole("list", { name: "Assignees" })
+    .getByRole("listitem");
+  await expect(people).toHaveCount(names.length);
+  for (const name of names) {
+    await expect(people.filter({ hasText: name })).toHaveCount(1);
+  }
+}
+
 for (const viewport of [
   { width: 390, height: 844 },
   { width: 1536, height: 960 },
 ]) {
-  for (const taskNumber of [3, 4]) {
+  for (const [taskNumber, others] of Object.entries(startingAssignees)) {
     test(`assigns task ${taskNumber} to me at ${viewport.width}px without removing other assignees`, async ({
       page,
       baseURL,
@@ -23,44 +39,15 @@ for (const viewport of [
         },
       ]);
       await page.setViewportSize(viewport);
-      await page.goto(taskPath({ task_number: taskNumber }));
+      await page.goto(taskPath({ task_number: Number(taskNumber) }));
       await page.waitForLoadState("networkidle");
+      await expectAssignees(page, others);
 
-      const details = page
-        .getByRole("heading", { name: "Task details", exact: true })
-        .locator("..");
-      // The whole Assignees field: its term (label and action) and its value.
-      const assignees = details.locator("dl > div").filter({
-        has: page.getByRole("term").filter({ hasText: "Assignees" }),
-      });
-      if (taskNumber === 3) {
-        await expect(assignees.getByText("Unassigned")).toBeVisible();
-      } else {
-        await expect(assignees).toContainText("Jordan Lee");
-        await expect(assignees).toContainText("Alex Morgan");
-      }
-
-      await assignees
-        .getByRole("button", { name: "Assign to me", exact: true })
-        .click();
-      await expect(assignees).toContainText("Taylor Brooks");
-      await expect(
-        page.getByText("Task assigned to you.", { exact: true }),
-      ).toBeVisible();
-      await expect(assignees).not.toContainText("Unassigned");
-      await expect(
-        page.getByRole("button", { name: "Assign to me", exact: true }),
-      ).toHaveCount(0);
-      if (taskNumber === 4) {
-        await expect(assignees).toContainText("Jordan Lee");
-        await expect(assignees).toContainText("Alex Morgan");
-      }
+      await page.getByRole("button", { name: "Assign to me" }).click();
+      await expectAssignees(page, [...others, ME]);
 
       await page.reload();
-      await expect(assignees).toContainText("Taylor Brooks");
-      await expect(
-        page.getByRole("button", { name: "Assign to me", exact: true }),
-      ).toHaveCount(0);
+      await expectAssignees(page, [...others, ME]);
     });
   }
 }

@@ -555,25 +555,30 @@ export function TaskPageClient({
                       inert={assigningToMe}
                       aria-hidden={assigningToMe || undefined}
                     >
-                      {assignees.length === 0 && (
+                      {assignees.length === 0 ? (
                         <span className="flex items-center gap-2 font-semibold whitespace-nowrap">
                           <Avatar name="Unassigned" size="sm" />
                           Unassigned
                         </span>
+                      ) : (
+                        <ul aria-label="Assignees" className="w-full space-y-1">
+                          {assignees.map((person) => (
+                            <li
+                              key={person.id}
+                              className="flex min-w-0 items-center gap-2 font-semibold break-words"
+                            >
+                              <Avatar
+                                name={person.full_name}
+                                src={person.avatar_url}
+                                size="sm"
+                              />
+                              <span className="min-w-0">
+                                {person.full_name}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
                       )}
-                      {assignees.map((person) => (
-                        <div
-                          key={person.id}
-                          className="flex w-full min-w-0 items-center gap-2 font-semibold break-words"
-                        >
-                          <Avatar
-                            name={person.full_name}
-                            src={person.avatar_url}
-                            size="sm"
-                          />
-                          <span className="min-w-0">{person.full_name}</span>
-                        </div>
-                      ))}
                     </div>
                     {assigningToMe && (
                       <div role="status" className="absolute inset-0 space-y-2">
