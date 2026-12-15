@@ -360,6 +360,43 @@ catalog` regenerates it). Tasks CI now triggers on `backend/contract/**`
   - Checkouts made before this need `npm install` once, to link the backend
     workspace. The shared worktree has been linked.
   - Pushed with Ryan's go-ahead as `192ac3cc..3a198fe6`.
+- **2026-12-15, Phase 2: repository created.**
+  [`ryanmeetup/ryanmeetup-backend`](https://github.com/ryanmeetup/ryanmeetup-backend)
+  (private) holds `git filter-repo` history from this repository: 175 commits
+  back to 2026-08-01, with `apps/tasks/supabase`, `apps/tasks/tests/database`,
+  the moved scripts and docs, and `backend/` all renamed to the new root
+  layout. Its tree at `eaaba84` is byte-identical to `main:backend` here at
+  `da313d97`. Three commits on top make it standalone: the runner's store step
+  now needs an explicit `--store-dir` (skipped otherwise), docs link to
+  ryanmeetup-web on GitHub, and it has its own README, `AGENTS.md` and CI.
+  Verified from it: `npm test` 19/19, catch-up SQL identical apart from the
+  one comment naming the source, RMT profile (18 files) and PRD profile pass,
+  and the RMT profile with `--store-dir` runs the store spec (2 passed).
+- **Not verified: RMT migration list and linked diff.** The Supabase CLI's
+  login has lapsed on this machine (`LegacyPlatformAuthRequiredError` from
+  the monorepo's `backend/` too), so nothing can reach RMT until Ryan runs
+  `supabase login`.
+- **Cutover prepared, not landed.** A scratch worktree holds two commits that
+  delete `backend/` here: Tasks' contract test reads
+  `../ryanmeetup-backend/contract/functions.json` (or
+  `RYANMEETUP_BACKEND_DIR`), skipping locally and failing in CI when missing;
+  CI checks the backend out with a `BACKEND_REPO_TOKEN` secret; a new
+  `store-database-tests.yml` runs the RMT profile with the store spec; docs
+  and setup hints name the backend repository. Verified: Tasks lint,
+  typecheck, 1,271 tests and build pass against the extracted catalog.
+- **Before cutover, Ryan must:**
+  1. Create a fine-grained token with read-only **Contents** on
+     `ryanmeetup/ryanmeetup-backend`, and save it as the `BACKEND_REPO_TOKEN`
+     secret on ryanmeetup-web. Without it, Tasks CI fails.
+  2. Run `supabase login` so the RMT checks (and every `db push`) work again.
+  3. Pick a moment when no session is mid-migration.
+- **At cutover:** carry over any migration that landed in `backend/` here
+  after `da313d97` into the new repository, then confirm its tree matches
+  `main:backend` again before deleting `backend/`. Move the local link state
+  (`backend/supabase/.temp`) to the new checkout, clone it to
+  `../ryanmeetup-backend`, rebase the cutover commits onto `main`, and push.
+  Sessions in this repository will need permission to edit
+  `../ryanmeetup-backend`, which is outside their working directory.
 
 ## Risks
 
