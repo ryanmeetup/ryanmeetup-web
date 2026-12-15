@@ -1,0 +1,44 @@
+name: Store database tests
+
+# The store keeps buyer sessions in the shared RMT database, whose migrations
+# live in ryanmeetup-backend. This builds the RMT profile from empty in an
+# isolated stack and runs the store's encrypted-storage spec against it.
+on:
+  pull_request:
+    paths:
+      - "apps/store/**"
+      - "package-lock.json"
+      - ".github/workflows/store-database-tests.yml"
+  push:
+    branches: [main]
+
+concurrency:
+  group: store-database-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rmt-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out ryanmeetup-backend
+        uses: actions/checkout@v4
+        with:
+          repository: ryanmeetup/ryanmeetup-backend
+          token: ${{ secrets.BACKEND_REPO_TOKEN }}
+          path: ryanmeetup-backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Allow installing @ryansle/shared-utils
+        run: printenv NPM_RC >> ~/.npmrc
+        env:
+          NPM_RC: ${{ secrets.NPM_RC }}
+      - run: npm ci
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.115.0
+      - name: Test the RMT profile with the store's storage spec
+        run: node scripts/test-store-customer-auth.mjs --store-dir ../apps/store
+        working-directory: ryanmeetup-backend

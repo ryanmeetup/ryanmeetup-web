@@ -59,7 +59,7 @@ export async function PATCH(request: Request) {
     return apiError(
       503,
       "SERVICE_UNAVAILABLE",
-      "The digest_settings table does not exist yet. Apply the pending migration in backend/supabase/migrations, then save again.",
+      "The digest_settings table does not exist yet. Apply the pending migration from ryanmeetup-backend, then save again.",
     );
   if (error || !data) {
     return databaseFailure(

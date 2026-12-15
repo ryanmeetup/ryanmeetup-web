@@ -4,8 +4,6 @@ on:
   pull_request:
     paths:
       - "apps/tasks/**"
-      # The RPC contract test reads the backend's function catalog.
-      - "backend/contract/**"
       - "packages/**"
       - "package-lock.json"
       - ".github/workflows/tasks-tests.yml"
@@ -22,8 +20,17 @@ jobs:
     defaults:
       run:
         working-directory: apps/tasks
+    env:
+      # The RPC contract test reads the backend's function catalog.
+      RYANMEETUP_BACKEND_DIR: ${{ github.workspace }}/ryanmeetup-backend
     steps:
       - uses: actions/checkout@v4
+      - name: Check out ryanmeetup-backend for its function catalog
+        uses: actions/checkout@v4
+        with:
+          repository: ryanmeetup/ryanmeetup-backend
+          token: ${{ secrets.BACKEND_REPO_TOKEN }}
+          path: ryanmeetup-backend
       - uses: actions/setup-node@v4
         with:
           node-version: 22

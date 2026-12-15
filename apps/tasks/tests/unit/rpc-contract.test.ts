@@ -1,5 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { createRequire } from "node:module";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
@@ -11,13 +10,26 @@ import { describe, expect, it } from "vitest";
 // parameter names that function accepts. A rename on either side fails here
 // instead of at runtime on one instance.
 //
-// The backend publishes its function contract as a generated catalog, so this
-// test reads that file rather than the migration SQL behind it.
+// The backend publishes its function contract as a generated catalog,
+// contract/functions.json in the ryanmeetup-backend repository. This test reads
+// it from a checkout beside this one, or from RYANMEETUP_BACKEND_DIR. CI always
+// provides it; locally the test is skipped, with a notice, when it is missing.
 
 const repo = path.resolve(__dirname, "../../../..");
-const catalogPath = createRequire(import.meta.url).resolve(
-  "@ryanmeetup/backend/contract/functions.json",
+const backendDirectory = path.resolve(
+  repo,
+  process.env.RYANMEETUP_BACKEND_DIR ?? "../ryanmeetup-backend",
 );
+const catalogPath = path.join(backendDirectory, "contract/functions.json");
+const catalogAvailable = existsSync(catalogPath);
+if (!catalogAvailable && process.env.CI)
+  throw new Error(
+    `The backend function catalog is missing at ${catalogPath}. Check out ryanmeetup-backend there or set RYANMEETUP_BACKEND_DIR.`,
+  );
+if (!catalogAvailable)
+  console.warn(
+    `Skipping the database function contract: no ryanmeetup-backend checkout at ${backendDirectory}. Clone it there or set RYANMEETUP_BACKEND_DIR.`,
+  );
 const sourceRoots = [
   "apps/tasks/app",
   "apps/tasks/lib",
@@ -104,8 +116,10 @@ function rpcCalls() {
   return calls;
 }
 
-describe("database function contract", () => {
-  const functions = definedFunctions();
+describe.skipIf(!catalogAvailable)("database function contract", () => {
+  const functions = catalogAvailable
+    ? definedFunctions()
+    : new Map<string, Set<string>[]>();
   const calls = rpcCalls();
 
   it("finds the calls and definitions it checks", () => {

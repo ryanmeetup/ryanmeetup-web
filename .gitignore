@@ -43,3 +43,6 @@ apps/*/supabase/.temp/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ryanmeetup-backend, when checked out inside this repository (as in CI)
+/ryanmeetup-backend/
