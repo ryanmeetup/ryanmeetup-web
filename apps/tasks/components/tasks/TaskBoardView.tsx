@@ -7,6 +7,7 @@ import { TaskBoardCard } from "./TaskBoardCard";
 import { BoardColumn } from "./BoardColumn";
 import type { TaskBoardDropTarget } from "@/hooks/useTaskBoardDrag";
 import { useBoardViewportHeight } from "@/hooks/useBoardViewportHeight";
+import { useBoardScrollRestoration } from "@/hooks/useBoardScrollRestoration";
 import type { TaskCardActionController } from "./TaskCardActions";
 
 function indexByTask<T extends { task_id: string }>(rows: T[]) {
@@ -55,6 +56,7 @@ export function TaskBoardView({
   actions: TaskCardActionController;
 }) {
   useBoardViewportHeight(scrollRef);
+  useBoardScrollRestoration(scrollRef, data.currentProfile.id);
   const model = useMemo(() => {
     const profiles = new Map(data.profiles.map((item) => [item.id, item]));
     const categories = new Map(data.categories.map((item) => [item.id, item]));

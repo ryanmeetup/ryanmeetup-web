@@ -31,7 +31,10 @@ export function BoardColumnTasks({
     // inside the clip. Scrolling chains out of it at either end rather than
     // being contained: the columns cover most of the page, and the page above
     // them still has a heading and filters to scroll past.
-    <div className="min-h-0 flex-1 overflow-y-auto px-2 sm:px-3">
+    <div
+      data-board-column-scroller=""
+      className="min-h-0 flex-1 overflow-y-auto px-2 sm:px-3"
+    >
       <div
         className={`space-y-2 px-1 py-3 transition-opacity sm:space-y-3 sm:py-4 ${isPending ? "pointer-events-none opacity-55" : ""}`}
       >

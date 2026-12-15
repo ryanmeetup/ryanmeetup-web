@@ -43,6 +43,10 @@ Grouped dropdown sections expand and collapse independently, including each cate
 
 Task board columns are wider on phones, with part of the next column still visible so it is clear there is more to scroll through.
 
+### Return to your place on the board
+
+Opening a task and returning to the board keeps the same column in view and restores each column's task-list scroll position. Filtered board views remember their own place during navigation in the same tab. Expanded and collapsed columns stay as you left them through navigation and reloads.
+
 ### Open task details from mobile cards
 
 Tap a task card on your phone to open its detail page. To edit straight away, choose Edit task from the card's actions menu. The separate detail-link icon stays on larger screens.

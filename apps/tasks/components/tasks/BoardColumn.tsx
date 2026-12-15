@@ -51,7 +51,7 @@ export function BoardColumn({
     // pinned against the page, which is what lets the chrome hold still while
     // its tasks run flush past the rule beneath it.
     <section
-      data-board-column=""
+      data-board-column={status.id}
       aria-labelledby={headingId}
       aria-busy={isPending}
       onDragEnter={(event) => {
