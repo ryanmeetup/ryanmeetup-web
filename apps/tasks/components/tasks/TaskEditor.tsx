@@ -736,7 +736,7 @@ export function TaskEditor(props: TaskEditorProps) {
             ),
           },
           description: editing
-            ? "Change the task's fields. Its checklist, files, and conversation stay on the task page."
+            ? undefined
             : "Fill in what needs doing and who is on it. Everything else can be added later.",
         } as const)
       : ({ presentation: "modal" } as const);
