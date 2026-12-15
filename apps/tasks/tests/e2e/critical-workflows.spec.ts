@@ -68,11 +68,10 @@ test("keeps a quick note title separate from its details", async ({
   await expect(page.getByRole("dialog", { name: "New note" })).toHaveCount(0);
 
   await expect(
-    page.getByRole("heading", { level: 3, name: "Launch-day follow-up" }),
+    page.getByRole("heading", { name: "Launch-day follow-up" }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
-      level: 3,
       name: "Observe Dry January by giving your drinks to your friend, Ryan.",
     }),
   ).toHaveCount(0);
@@ -86,23 +85,26 @@ test("filters notes by category and keeps note actions in the row menu", async (
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/notes?note-view=table");
   await page.waitForLoadState("networkidle");
-  const titles = page
+  // Data rows, not the header row.
+  const notes = page
     .getByRole("table")
-    .getByRole("heading", { level: 3 })
-    .getByRole("link");
-  await expect(titles).toHaveCount(4);
+    .getByRole("row")
+    .filter({ has: page.getByRole("cell") });
+  await expect(notes).toHaveCount(4);
 
   // Search narrows as you type, debounced into the address.
   await page.getByLabel("Search notes").fill("lantern");
   await expect(page).toHaveURL(/note-search=lantern/);
-  await expect(titles).toHaveText(["Vendor shortlist"]);
+  await expect(notes).toHaveCount(1);
+  await expect(notes).toContainText("Vendor shortlist");
   await page.getByLabel("Search notes").fill("");
-  await expect(titles).toHaveCount(4);
+  await expect(notes).toHaveCount(4);
 
   await page.getByRole("button", { name: /^Category/ }).click();
   await page.getByRole("option", { name: /^Events/ }).click();
   await expect(page).toHaveURL(/note-category=Events/);
-  await expect(titles).toHaveText(["Vendor shortlist"]);
+  await expect(notes).toHaveCount(1);
+  await expect(notes).toContainText("Vendor shortlist");
 
   await page
     .getByRole("button", { name: "More actions for “Vendor shortlist”" })

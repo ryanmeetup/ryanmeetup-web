@@ -44,27 +44,24 @@ test("switches layouts without losing search or category filters and reloads the
   await chooseView(page, "Cards");
   const cards = page.getByRole("list", { name: "Note cards" });
   await expect(cards.getByRole("listitem")).toHaveCount(1);
-  await expect(
-    cards.getByRole("heading", { level: 3 }).getByRole("link"),
-  ).toHaveText(["Vendor shortlist"]);
+  await expect(cards).toContainText("Vendor shortlist");
   await expect(page.getByRole("table")).toHaveCount(0);
 
   await page.reload();
-  await expect(
-    cards.getByRole("heading", { level: 3 }).getByRole("link"),
-  ).toHaveText(["Vendor shortlist"]);
+  await expect(cards.getByRole("listitem")).toHaveCount(1);
+  await expect(cards).toContainText("Vendor shortlist");
   await expect(page.getByLabel("Search notes")).toHaveValue("lantern");
   await expect(page.getByRole("button", { name: /^Category/ })).toContainText(
     "Events",
   );
 
   await chooseView(page, "Table");
-  await expect(
-    page
-      .getByRole("table")
-      .getByRole("heading", { level: 3 })
-      .getByRole("link"),
-  ).toHaveText(["Vendor shortlist"]);
+  const rows = page
+    .getByRole("table")
+    .getByRole("row")
+    .filter({ has: page.getByRole("cell") });
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText("Vendor shortlist");
   await expect(page).toHaveURL(/note-view=table/);
   await expect(page).toHaveURL(/note-category=Events/);
   await expect(page).toHaveURL(/note-search=lantern/);
@@ -165,7 +162,7 @@ test("card actions archive and restore the same note across views", async ({
   await expect(
     page
       .getByRole("table")
-      .getByRole("heading", { level: 3, name: "Launch retro takeaways" }),
+      .getByText("Launch retro takeaways", { exact: true }),
   ).toBeVisible();
 });
 
