@@ -43,7 +43,7 @@ function DismissToastButton({ toast: t }: { toast: Toast }) {
       type="button"
       aria-label="Dismiss notification"
       onClick={() => hotToast.dismiss(t.id)}
-      className="-my-2.5 -mr-3 ml-1 inline-flex size-11 shrink-0 items-center justify-center self-center rounded-md text-current opacity-75 transition hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10"
+      className="-my-1.5 -mr-2 inline-flex size-8 shrink-0 items-center justify-center self-center rounded-md text-current opacity-75 transition hover:bg-black/5 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10"
     >
       <FiX aria-hidden />
     </button>
@@ -293,7 +293,8 @@ const toast = Object.assign(
         (t) => (
           // The action sits at the end of the row, beside the dismiss X and
           // styled like it, so the two read as one group of controls. Each
-          // keeps its own 44px target. A minimum width gives the message room.
+          // uses a compact target without extra space between them. A minimum
+          // width gives the message room.
           <span className="flex w-full min-w-0 items-center gap-3 sm:min-w-80">
             <span className="min-w-0 flex-1">
               {link ? (
@@ -312,7 +313,7 @@ const toast = Object.assign(
               type="button"
               aria-label={actionIcon ? actionLabel : undefined}
               title={actionIcon ? actionLabel : undefined}
-              className={`-my-2.5 -mr-2.5 inline-flex h-11 shrink-0 items-center justify-center rounded-md text-sm font-semibold transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10 ${actionIcon ? "w-11 opacity-75 hover:opacity-100 focus-visible:opacity-100" : "px-3"}`}
+              className={`-my-1.5 -mr-2.5 inline-flex h-8 shrink-0 items-center justify-center rounded-md text-sm font-semibold transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none dark:hover:bg-white/10 ${actionIcon ? "w-8 opacity-75 hover:opacity-100 focus-visible:opacity-100" : "px-3"}`}
               onClick={() => {
                 hotToast.dismiss(t.id);
                 onAction();
