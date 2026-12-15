@@ -44,9 +44,11 @@ test("collapses a whole archive month on desktop and mobile", async ({
 
   await page.setViewportSize({ width: 375, height: 812 });
   const mobileMonth = page.getByRole("button", { name: label });
+  // Below `sm` the default form preference opens a task on its own page, so
+  // each card is a link rather than a dialog button.
   const mobileTasks = page
     .locator(`[id="${await mobileMonth.getAttribute("aria-controls")}"]`)
-    .getByRole("button");
+    .getByRole("link", { name: /^Open / });
   await expect(mobileTasks.first()).toBeVisible();
   await mobileMonth.click();
   await expect(mobileMonth).toHaveAttribute("aria-expanded", "false");
