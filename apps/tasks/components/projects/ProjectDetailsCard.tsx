@@ -22,6 +22,7 @@ import {
   profileDisplayName,
 } from "@/lib/presentation";
 import type { Project, ResourceLink } from "@/lib/resources/resource-types";
+import { resourceAttachmentFileUrl } from "@/lib/resources/attachment-file-url";
 import type { ResourceAttachmentDraft } from "@/lib/resources/resource-management";
 import type { Profile } from "@/lib/workspace/workspace-types";
 import {
@@ -275,11 +276,17 @@ export function ProjectDetailsCard({
                   {visible.map((file) => (
                     <li key={file.id}>
                       <a
-                        href={file.url || undefined}
+                        href={
+                          file.file_path || file.url
+                            ? resourceAttachmentFileUrl(file)
+                            : undefined
+                        }
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-disabled={!file.url || undefined}
-                        className={`flex items-center gap-3 rounded-xl border border-black/10 p-3 text-sm transition focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:focus-visible:ring-white/40 ${file.url ? "hover:bg-black/[0.035] dark:hover:bg-white/[0.04]" : "pointer-events-none opacity-55"}`}
+                        aria-disabled={
+                          !(file.file_path || file.url) || undefined
+                        }
+                        className={`flex items-center gap-3 rounded-xl border border-black/10 p-3 text-sm transition focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:focus-visible:ring-white/40 ${file.file_path || file.url ? "hover:bg-black/[0.035] dark:hover:bg-white/[0.04]" : "pointer-events-none opacity-55"}`}
                       >
                         <FiFile aria-hidden className="shrink-0" />
                         <span className="min-w-0 flex-1">

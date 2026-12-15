@@ -18,6 +18,7 @@ import {
 } from "react-icons/fi";
 import { CountBadge } from "@/components/global";
 import { formatFileSize, formatMimeSubtype } from "@/lib/presentation";
+import { attachmentFileUrl } from "@/lib/resources/attachment-file-url";
 import type { TaskAttachment } from "@/lib/tasks/task-types";
 import { LinkPreviewThumbnail } from "@/components/global/LinkPreviewThumbnail";
 import { TaskLinkFields } from "./TaskLinkFields";
@@ -93,7 +94,7 @@ export function TaskAttachmentsPanel({
         <div className="overflow-hidden rounded-xl border border-black/10 bg-black/[0.025] dark:border-white/10 dark:bg-white/[0.035]">
           <div className="relative aspect-[4/3] w-full bg-black/5 dark:bg-black/30">
             <Image
-              src={previewAttachment.url}
+              src={attachmentFileUrl("task", previewAttachment)}
               alt={`Preview of ${previewAttachment.name}`}
               fill
               unoptimized
@@ -108,7 +109,7 @@ export function TaskAttachmentsPanel({
             <div className="flex shrink-0 gap-1">
               <Tooltip content="Open original">
                 <a
-                  href={previewAttachment.url}
+                  href={attachmentFileUrl("task", previewAttachment)}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Open ${previewAttachment.name} in a new tab`}
@@ -149,7 +150,7 @@ export function TaskAttachmentsPanel({
               className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:bg-white/5 dark:focus-visible:ring-white/30"
             >
               <Image
-                src={item.url}
+                src={attachmentFileUrl("task", item)}
                 alt=""
                 fill
                 unoptimized
@@ -181,7 +182,7 @@ export function TaskAttachmentsPanel({
           </div>
           <Tooltip content="Open in new tab">
             <a
-              href={item.url}
+              href={attachmentFileUrl("task", item)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open ${item.name} in a new tab`}
