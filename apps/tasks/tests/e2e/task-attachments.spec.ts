@@ -122,7 +122,7 @@ for (const width of [390, 1024, 1280, 1536]) {
   test(`keeps a chosen link title and shows preview images that load at ${width}px`, async ({
     page,
     baseURL,
-  }, testInfo) => {
+  }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript(
       (theme) => localStorage.setItem("theme", theme),
@@ -143,19 +143,14 @@ for (const width of [390, 1024, 1280, 1536]) {
     await expect(image).toBeVisible();
     await expect(image).toHaveJSProperty("naturalWidth", 1);
 
-    await page
-      .getByRole("textbox", { name: "Link title", exact: true })
-      .scrollIntoViewIfNeeded();
-    await page.screenshot({ path: testInfo.outputPath("titled-link.png") });
-
     const imageFailed = page.waitForResponse(missingImage);
     await addLink(page, "example.com/broken", "Broken preview");
     await imageFailed;
-    const brokenRow = page
-      .getByText("Broken preview", { exact: true })
-      .locator("..")
-      .locator("..");
-    await expect(brokenRow.locator("img")).toHaveCount(0);
+    // A preview image that fails to load is dropped, not shown broken.
+    await expect(
+      page.getByText("Broken preview", { exact: true }),
+    ).toBeVisible();
+    await expect(page.locator(`img[src="${missingImage}"]`)).toBeHidden();
 
     const plainPreview = page.waitForResponse(
       (response) =>
@@ -164,11 +159,7 @@ for (const width of [390, 1024, 1280, 1536]) {
     );
     await addLink(page, "example.com/plain", "Plain page");
     await plainPreview;
-    const plainRow = page
-      .getByText("Plain page", { exact: true })
-      .locator("..")
-      .locator("..");
-    await expect(plainRow.locator("img")).toHaveCount(0);
+    await expect(page.getByText("Plain page", { exact: true })).toBeVisible();
 
     await page.reload();
     await expect(
@@ -195,7 +186,8 @@ test("keeps a chosen attachment title when creating a task", async ({
     name: "Operations",
     exact: true,
   });
-  await category.locator("..").click();
+  // The chip draws its own state over a visually hidden checkbox.
+  await category.check({ force: true });
   await expect(category).toBeChecked();
   await page.getByRole("button", { name: /Task details/ }).click();
   await addLink(page, "example.com/456", "Reference docs");

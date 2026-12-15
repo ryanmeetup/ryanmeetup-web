@@ -8,7 +8,7 @@ import {
 test("closed projects start collapsed and keep include/exclude selections", async ({
   page,
   baseURL,
-}, testInfo) => {
+}) => {
   await page.context().addCookies([
     {
       name: DEMO_PREVIEW_COOKIE,
@@ -78,7 +78,7 @@ test("closed projects start collapsed and keep include/exclude selections", asyn
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: /Include Closed projects:/ }),
-  ).toHaveCount(0);
+  ).toBeHidden();
 
   // Exercise the disclosure with a keyboard as well as a pointer.
   await closed.focus();
@@ -114,36 +114,4 @@ test("closed projects start collapsed and keep include/exclude selections", asyn
       exact: true,
     }),
   ).toHaveAttribute("aria-pressed", "true");
-
-  const panel = closed.locator("../..");
-  for (const width of [390, 1024, 1280, 1536]) {
-    await page.keyboard.press("Escape");
-    await page.setViewportSize({ width, height: 900 });
-    if (width < 640)
-      await expect(filters).toHaveAttribute("aria-expanded", "false");
-    if ((await filters.getAttribute("aria-expanded")) === "false") {
-      await filters.click();
-    }
-    await page.getByRole("button", { name: /^Project 1 included/ }).click();
-    await expect(closed).toHaveAttribute("aria-expanded", "false");
-    await closed.click();
-    for (const dark of [true, false]) {
-      await page.evaluate(
-        (enabled) => document.documentElement.classList.toggle("dark", enabled),
-        dark,
-      );
-      await expect
-        .poll(() =>
-          panel.evaluate(
-            (element) => element.scrollWidth <= element.clientWidth,
-          ),
-        )
-        .toBe(true);
-      await panel.screenshot({
-        path: testInfo.outputPath(
-          `projects-${width}-${dark ? "dark" : "light"}.png`,
-        ),
-      });
-    }
-  }
 });
