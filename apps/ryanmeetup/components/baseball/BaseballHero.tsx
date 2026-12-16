@@ -5,7 +5,6 @@ import {
   DropdownMenuButton,
   DropdownMenuItemLink,
   DropdownMenuItems,
-  Heading,
   Kicker,
   Text,
   getButtonClasses,
@@ -39,28 +38,20 @@ const PAST_ALBUMS = [
   },
 ];
 
-// The official Ryan Baseball Classic logo. Until the artwork lands this stays
-// null and larger screens show a dashed placeholder where it will sit. To
-// swap it in, drop the file in public/baseball/ and fill in its real pixel size;
-// the logo then stands in for the visible title (which stays as its alt text).
-type ClassicLogo = { src: string; width: number; height: number };
-// Cast so TypeScript doesn't narrow to `null` and flag the logo branch.
-const CLASSIC_LOGO = null as ClassicLogo | null;
+// The official Ryan Baseball Classic logo. It stands in for the visible title,
+// which stays as its alt text. The artwork is cut out with a white edge so its
+// black lettering reads in dark mode. It names the year, so each season needs a
+// new file here.
+const CLASSIC_LOGO = {
+  src: "/baseball/ryan-baseball-classic-2027.png",
+  width: 1344,
+  height: 1254,
+};
 
 const CLASSIC_TITLE = "The Ryan Baseball Classic";
 
 // Ryan's Google Form for national anthem singer auditions.
 const ANTHEM_SINGER_FORM_URL = "https://forms.gle/1i7iNp52M7Dfzp966";
-
-const ClassicLogoPlaceholder = () => (
-  <MetaLabel
-    aria-hidden
-    as="div"
-    className="hidden aspect-[2/1] w-64 items-center justify-center rounded-2xl border-2 border-dashed border-black/20 bg-black/[0.03] sm:flex dark:border-white/20 dark:bg-white/5"
-  >
-    Official logo
-  </MetaLabel>
-);
 
 type Point = [number, number];
 type Seam = [Point, Point, Point, Point];
@@ -146,28 +137,18 @@ const BaseballHero = ({ teams, seasonRange, hasMap }: BaseballHeroProps) => {
       <SeamEdge side="right" />
       <div className="relative flex flex-col items-center gap-4 sm:gap-6">
         <div className="flex flex-col items-center gap-4">
-          {!CLASSIC_LOGO && <ClassicLogoPlaceholder />}
           {seasonRange && <Kicker>{seasonRange}</Kicker>}
-          {CLASSIC_LOGO ? (
-            <h1>
-              <NextImage
-                src={CLASSIC_LOGO.src}
-                width={CLASSIC_LOGO.width}
-                height={CLASSIC_LOGO.height}
-                alt={CLASSIC_TITLE}
-                priority
-                sizes="(min-width: 1024px) 28rem, (min-width: 640px) 24rem, 18rem"
-                className="h-auto w-72 sm:w-96 lg:w-[28rem]"
-              />
-            </h1>
-          ) : (
-            <Heading
-              className="title text-4xl text-balance sm:text-5xl lg:text-6xl"
-              size="h1"
-            >
-              {CLASSIC_TITLE}
-            </Heading>
-          )}
+          <h1>
+            <NextImage
+              src={CLASSIC_LOGO.src}
+              width={CLASSIC_LOGO.width}
+              height={CLASSIC_LOGO.height}
+              alt={CLASSIC_TITLE}
+              preload
+              sizes="(min-width: 1024px) 20rem, (min-width: 640px) 18rem, 15rem"
+              className="h-auto w-60 sm:w-72 lg:w-80"
+            />
+          </h1>
           <Text className="max-w-3xl text-base text-balance text-black/70 sm:text-lg dark:text-white/70">
             Find the official Ryan Baseball Classic night nearest you and get
             tickets today. No Bryans in the bleachers.
