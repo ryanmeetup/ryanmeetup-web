@@ -68,10 +68,15 @@ export function PageHeader({
               the container's width leaves no room beside it, so the badge and
               title actions of a title long enough to wrap would be pushed onto
               a line of their own. Inline boxes ride along with the last word
-              instead. `text-balance` evens out a wrapped title's lines. */}
+              instead. Beside actions, `text-balance` evens out a wrapped
+              title's lines; with the row to itself, the title runs the full
+              width and wraps only when it must. */}
           <Heading
             size="h1"
-            className="text-page-title text-balance wrap-anywhere"
+            className={clsx(
+              "text-page-title wrap-anywhere",
+              actions && "text-balance",
+            )}
           >
             {/* Muted so the icon labels the page without competing with it. */}
             {Icon && (
