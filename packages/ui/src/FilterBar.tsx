@@ -12,7 +12,16 @@ export type FilterBarProps = HTMLAttributes<HTMLDivElement> & {
 
 const layouts = {
   lg: { row: "lg:flex-row lg:items-stretch", actions: "lg:w-auto lg:flex-row" },
-  xl: { row: "xl:flex-row xl:items-stretch", actions: "xl:w-auto xl:flex-row" },
+  /*
+    Filter controls drop to their inline height from lg, expecting the row to
+    stretch them to the search's. Stacked under the search until xl, nothing
+    stretches them, so hold them at the search's 40px. Menus render in a
+    portal, so the only buttons here are the controls themselves.
+  */
+  xl: {
+    row: "xl:flex-row xl:items-stretch",
+    actions: "xl:w-auto xl:flex-row lg:max-xl:[&_button]:min-h-10",
+  },
 } as const;
 
 /**
