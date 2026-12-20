@@ -165,28 +165,28 @@ export function NoteDetail({
   return (
     <div className="mx-auto w-full max-w-3xl min-w-0 space-y-6">
       <div className="min-w-0 space-y-2">
-        <BackLink href="/notes" title="Notes" />
-        <PageHeader
-          title={noteTitle(note)}
-          actions={
-            <div className="flex items-center gap-2">
-              {!archived && (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="secondary"
-                  className="flex-1 whitespace-nowrap sm:flex-none"
-                  leftIcon={<FiEdit2 aria-hidden />}
-                  disabled={actions.disabled}
-                  onClick={startEditing}
-                >
-                  Edit note
-                </Button>
-              )}
-              <NoteActions {...actions} note={note} onPage />
-            </div>
-          }
-        />
+        {/* The actions share the back link's row, leaving the title the
+            full width of the column. */}
+        <div className="flex items-center justify-between gap-4">
+          <BackLink href="/notes" title="Notes" />
+          <div className="flex shrink-0 items-center gap-2">
+            {!archived && (
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                className="whitespace-nowrap"
+                leftIcon={<FiEdit2 aria-hidden />}
+                disabled={actions.disabled}
+                onClick={startEditing}
+              >
+                Edit note
+              </Button>
+            )}
+            <NoteActions {...actions} note={note} onPage />
+          </div>
+        </div>
+        <PageHeader title={noteTitle(note)} />
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs text-black/70 dark:text-white/70">
           <NoteCategory category={category} />
           <span className="inline-flex items-center gap-2 font-semibold">
