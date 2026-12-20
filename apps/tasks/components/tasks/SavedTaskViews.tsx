@@ -39,7 +39,7 @@ import {
   FiLayers,
   FiList,
   FiMinus,
-  FiMoreHorizontal,
+  FiMoreVertical,
   FiRefreshCw,
   FiRotateCcw,
   FiSettings,
@@ -227,7 +227,7 @@ export function SavedTaskViews({
                 className={getIconButtonClasses("sm", "filter")}
                 disabled={!available || pending || views.length === 0}
               >
-                <FiMoreHorizontal aria-hidden />
+                <FiMoreVertical aria-hidden />
               </DropdownMenuButton>
             </Tooltip>
             <DropdownMenuItems>

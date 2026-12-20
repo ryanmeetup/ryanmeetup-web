@@ -9,7 +9,7 @@ import {
   FiClock,
   FiExternalLink,
   FiFolder,
-  FiMoreHorizontal,
+  FiMoreVertical,
   FiPlus,
   FiUsers,
 } from "react-icons/fi";
@@ -370,7 +370,7 @@ export function CalendarPageClient({
             className="flex w-full items-center gap-1 rounded-md px-2 py-1 text-left text-2xs font-semibold text-black/70 transition hover:bg-black/[0.06] focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:text-white/70 dark:hover:bg-white/[0.08] dark:focus-visible:ring-white/40"
             onClick={() => setDayAgenda({ date, items: layout.orderedItems })}
           >
-            <FiMoreHorizontal aria-hidden />
+            <FiMoreVertical aria-hidden />
             View {layout.hiddenCount} more
           </button>
         )}

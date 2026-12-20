@@ -83,7 +83,6 @@ export function NoteActions({
   return (
     <DropdownMenu>
       <ResponsiveTableMenuButton
-        vertical
         label={`More actions for “${title}”`}
         disabled={disabled}
       />

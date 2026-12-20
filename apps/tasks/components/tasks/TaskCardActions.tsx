@@ -17,7 +17,7 @@ import {
   FiEdit2,
   FiFlag,
   FiLink,
-  FiMoreHorizontal,
+  FiMoreVertical,
   FiUserCheck,
 } from "react-icons/fi";
 import type { Priority, Status, Task } from "@/lib/tasks/task-types";
@@ -87,7 +87,7 @@ export function TaskCardActions({
             event.stopPropagation();
           }}
         >
-          <FiMoreHorizontal aria-hidden />
+          <FiMoreVertical aria-hidden />
         </DropdownMenuButton>
         <DropdownMenuItems>
           {!disabled && triggers.route && (
