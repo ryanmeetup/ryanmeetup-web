@@ -16,16 +16,18 @@ export const notePath = (id: string) => `/notes/${encodeURIComponent(id)}`;
 /** The same page, opened straight into the edit form. */
 export const noteEditPath = (id: string) => `${notePath(id)}/edit`;
 
+export type NoteDraft = { title: string; body: string; categoryId: string };
+
 export function applyNoteDraft(
   note: Note,
-  title: string,
-  body: string,
+  { title, body, categoryId }: NoteDraft,
   updatedAt = new Date().toISOString(),
 ): Note {
   return {
     ...note,
     title: title.trim(),
     body: body.trim(),
+    category_id: categoryId || null,
     updated_at: updatedAt,
   };
 }

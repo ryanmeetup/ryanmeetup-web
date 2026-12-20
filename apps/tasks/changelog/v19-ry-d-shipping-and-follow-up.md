@@ -111,6 +111,10 @@ The New note dialog, note comments, and task comments now support lists, heading
 
 Selecting a note opens its page on every screen size instead of a dialog, so each note you read has a link you can share.
 
+### Move a note to another category
+
+Editing a note now includes its category, so a note filed in the wrong place, or left uncategorized, can be moved without recreating it.
+
 ### Reply to note comments
 
 Reply to a comment on a note the way you can on a task. Replies on both open right under the comment, ready to type, and ⌘ or Ctrl + Enter posts them.

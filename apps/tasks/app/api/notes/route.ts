@@ -61,6 +61,7 @@ export async function PATCH(request: Request) {
           id?: unknown;
           body?: unknown;
           title?: unknown;
+          categoryId?: unknown;
           archived?: unknown;
           convertedTaskId?: unknown;
           convertedProjectId?: unknown;
@@ -93,6 +94,18 @@ export async function PATCH(request: Request) {
         { status: 400 },
       );
     values.title = title;
+  }
+  if (input.categoryId !== undefined) {
+    const categoryId =
+      input.categoryId === null || input.categoryId === ""
+        ? null
+        : input.categoryId;
+    if (categoryId !== null && !isUuid(categoryId))
+      return NextResponse.json(
+        { error: "Choose a category from the list." },
+        { status: 400 },
+      );
+    values.category_id = categoryId;
   }
   if (typeof input.archived === "boolean")
     values.archived_at = input.archived ? new Date().toISOString() : null;

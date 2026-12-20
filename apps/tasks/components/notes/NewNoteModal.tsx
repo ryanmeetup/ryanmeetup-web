@@ -3,7 +3,6 @@
 import { useId, useState } from "react";
 import { FiPlus } from "react-icons/fi";
 import {
-  DropdownSelect,
   getFieldLabelClasses,
   Input,
   Modal,
@@ -11,8 +10,8 @@ import {
   RichTextarea,
 } from "@ryanmeetup/ui";
 import type { Category } from "@/lib/resources/resource-types";
-
-export type NewNoteDraft = { title: string; body: string; categoryId: string };
+import type { NoteDraft } from "@/lib/resources/notes";
+import { NoteCategorySelect } from "./NoteCategorySelect";
 
 /** Captures a note in a dialog; resolves `onCreate` to true once it is saved. */
 export function NewNoteModal({
@@ -24,7 +23,7 @@ export function NewNoteModal({
   open: boolean;
   setOpen: (open: boolean) => void;
   categories: Category[];
-  onCreate: (draft: NewNoteDraft) => Promise<boolean>;
+  onCreate: (draft: NoteDraft) => Promise<boolean>;
 }) {
   const formId = useId();
   const [title, setTitle] = useState("");
@@ -107,21 +106,10 @@ export function NewNoteModal({
             onChange={(event) => setBody(event.target.value)}
           />
         </div>
-        <DropdownSelect
-          variant="field"
-          label="Category"
+        <NoteCategorySelect
+          categories={categories}
           value={categoryId}
           onChange={setCategoryId}
-          options={[
-            { label: "Uncategorized", value: "" },
-            ...categories
-              .filter((category) => !category.archived_at)
-              .map((category) => ({
-                label: category.name,
-                value: category.id,
-                color: category.color,
-              })),
-          ]}
           disabled={saving}
         />
       </div>

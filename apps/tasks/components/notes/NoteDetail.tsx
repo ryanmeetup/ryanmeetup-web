@@ -15,7 +15,7 @@ import {
 } from "@ryanmeetup/ui";
 import { FiEdit2 } from "react-icons/fi";
 import { BackLink, EditorPageSurface, PageHeader } from "@/components/global";
-import { noteTitle } from "@/lib/resources/notes";
+import { noteTitle, type NoteDraft } from "@/lib/resources/notes";
 import type {
   Category,
   Note,
@@ -27,6 +27,7 @@ import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import { NoteComments } from "./NoteComments";
 import { NoteLinks } from "./NoteLinks";
 import { NoteActions, NoteCategory } from "./NoteItemParts";
+import { NoteCategorySelect } from "./NoteCategorySelect";
 import type { NoteActionHandlers } from "./useNoteActions";
 
 /** A note read or edited in place, with its comment thread. */
@@ -34,6 +35,7 @@ export function NoteDetail({
   note,
   actions,
   category,
+  categories,
   profiles,
   demoMode,
   editing,
@@ -48,6 +50,7 @@ export function NoteDetail({
   note: Note;
   actions: NoteActionHandlers;
   category: Category | null;
+  categories: Category[];
   profiles: WorkspaceData["profiles"];
   demoMode: boolean;
   editing: boolean;
@@ -57,26 +60,31 @@ export function NoteDetail({
   comments: NoteComment[];
   currentProfileId: string;
   onCommentsChange: (update: (current: NoteComment[]) => NoteComment[]) => void;
-  onSave: (title: string, body: string) => Promise<boolean>;
+  onSave: (draft: NoteDraft) => Promise<boolean>;
 }) {
   const [title, setTitle] = useState(note.title ?? "");
   const [body, setBody] = useState(note.body);
+  const [categoryId, setCategoryId] = useState(note.category_id ?? "");
   const [saving, setSaving] = useState(false);
   const author = profiles.find((profile) => profile.id === note.created_by);
   const formId = `edit-note-form-${note.id}`;
   const archived = Boolean(note.archived_at);
-  const changed = title.trim() !== (note.title ?? "") || body !== note.body;
+  const changed =
+    title.trim() !== (note.title ?? "") ||
+    body !== note.body ||
+    categoryId !== (note.category_id ?? "");
 
   function startEditing() {
     setTitle(note.title ?? "");
     setBody(note.body);
+    setCategoryId(note.category_id ?? "");
     setEditing(true);
   }
 
   async function save() {
     if (!title.trim() || !body.trim() || saving) return;
     setSaving(true);
-    const saved = await onSave(title, body);
+    const saved = await onSave({ title, body, categoryId });
     setSaving(false);
     if (saved) setEditing(false);
   }
@@ -144,6 +152,12 @@ export function NoteDetail({
               Format with headings, lists, links, and other Markdown.
             </p>
           </div>
+          <NoteCategorySelect
+            categories={categories}
+            value={categoryId}
+            onChange={setCategoryId}
+            disabled={saving}
+          />
         </form>
       </EditorPageSurface>
     );

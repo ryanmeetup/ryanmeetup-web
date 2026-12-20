@@ -111,9 +111,10 @@ export function NotePageClient({
           setComments(update);
           refreshList();
         }}
-        onSave={async (title, body) => {
+        categories={data.categories}
+        onSave={async (draft) => {
           try {
-            setNote(await saveNoteDraft(note, title, body, demoMode));
+            setNote(await saveNoteDraft(note, draft, demoMode));
             unrefreshedSave.current = true;
             toast.success("Note saved.");
             return true;

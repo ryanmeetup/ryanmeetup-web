@@ -134,10 +134,22 @@ describe("workspace notes", () => {
   });
 
   it("normalizes drafts saved from the note editor", () => {
-    const note = { title: null, body: "Old", updated_at: "old" } as never;
-    expect(applyNoteDraft(note, "  Title ", " Body ", "new")).toMatchObject({
+    const note = {
+      title: null,
+      body: "Old",
+      category_id: "design",
+      updated_at: "old",
+    } as never;
+    expect(
+      applyNoteDraft(
+        note,
+        { title: "  Title ", body: " Body ", categoryId: "" },
+        "new",
+      ),
+    ).toMatchObject({
       title: "Title",
       body: "Body",
+      category_id: null,
       updated_at: "new",
     });
   });

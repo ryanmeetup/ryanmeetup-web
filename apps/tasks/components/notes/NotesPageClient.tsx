@@ -21,6 +21,7 @@ import {
   filterNotes,
   groupNotesByCategory,
   noteTitle,
+  type NoteDraft,
 } from "@/lib/resources/notes";
 import type { Note, NoteComment } from "@/lib/resources/resource-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
@@ -31,7 +32,7 @@ import { NoteCard } from "./NoteCard";
 import { NoteActionDialogs } from "./NoteActionDialogs";
 import { useNoteActions } from "./useNoteActions";
 import { useNotesView } from "./useNotesView";
-import { NewNoteModal, type NewNoteDraft } from "./NewNoteModal";
+import { NewNoteModal } from "./NewNoteModal";
 import { errorMessage } from "@/lib/presentation";
 export function NotesPageClient({
   initialData,
@@ -71,7 +72,7 @@ export function NotesPageClient({
       setNotes((current) => current.filter((note) => note.id !== removed.id)),
   });
 
-  async function createNote({ title, body, categoryId }: NewNoteDraft) {
+  async function createNote({ title, body, categoryId }: NoteDraft) {
     if (!title.trim() || !body.trim()) return false;
     try {
       const note: Note = demoMode
