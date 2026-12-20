@@ -10,7 +10,6 @@ import {
   Card,
   ConfirmationDialog,
   DropdownMenu,
-  DropdownMenuButton,
   DropdownMenuItem,
   DropdownMenuItems,
   DropdownMenuSeparator,
@@ -29,7 +28,6 @@ import {
   FiFlag,
   FiFolder,
   FiLink,
-  FiMoreVertical,
   FiSlash,
   FiTag,
   FiTrash2,
@@ -38,6 +36,7 @@ import {
 } from "react-icons/fi";
 import {
   editorTriggers,
+  PageMenuButton,
   useInstancePageTitle,
   WorkspacePageShell,
 } from "@/components/global";
@@ -304,13 +303,7 @@ export function TaskPageClient({
                 )}
               </>
               <DropdownMenu>
-                <DropdownMenuButton
-                  unstyled
-                  aria-label="More task actions"
-                  className="inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg border border-black/10 text-black transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/10 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/30"
-                >
-                  <FiMoreVertical aria-hidden />
-                </DropdownMenuButton>
+                <PageMenuButton label="More task actions" />
                 <DropdownMenuItems align="end">
                   <DropdownMenuItem onClick={copyLink}>
                     <FiLink aria-hidden /> Copy link

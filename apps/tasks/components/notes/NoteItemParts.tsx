@@ -18,7 +18,7 @@ import {
   FiRotateCcw,
   FiTrash2,
 } from "react-icons/fi";
-import { ResponsiveTableMenuButton } from "@/components/global";
+import { PageMenuButton, ResponsiveTableMenuButton } from "@/components/global";
 import { noteEditPath, notePath, noteTitle } from "@/lib/resources/notes";
 import type { Category, Note, Project } from "@/lib/resources/resource-types";
 import type { Task } from "@/lib/tasks/task-types";
@@ -82,10 +82,17 @@ export function NoteActions({
     !note.converted_task_id && !note.converted_project_id && !archived;
   return (
     <DropdownMenu>
-      <ResponsiveTableMenuButton
-        label={`More actions for “${title}”`}
-        disabled={disabled}
-      />
+      {onPage ? (
+        <PageMenuButton
+          label={`More actions for “${title}”`}
+          disabled={disabled}
+        />
+      ) : (
+        <ResponsiveTableMenuButton
+          label={`More actions for “${title}”`}
+          disabled={disabled}
+        />
+      )}
       <DropdownMenuItems align="end">
         {convertible && (
           <>

@@ -174,6 +174,7 @@ export function NoteDetail({
                 <Button
                   type="button"
                   size="sm"
+                  variant="secondary"
                   className="flex-1 whitespace-nowrap sm:flex-none"
                   leftIcon={<FiEdit2 aria-hidden />}
                   disabled={actions.disabled}
