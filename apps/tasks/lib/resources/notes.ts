@@ -114,6 +114,45 @@ export function groupNotesByCategory(
     : categorized;
 }
 
+export const noteSorts = {
+  updated: "Recently updated",
+  category: "Category",
+} as const;
+export type NoteSort = keyof typeof noteSorts;
+
+export const isNoteSort = (value: string): value is NoteSort =>
+  Object.hasOwn(noteSorts, value);
+
+/**
+ * Orders notes newest change first, or by category name with uncategorized
+ * last and the newest change first inside each category.
+ */
+export function sortNotes(
+  notes: Note[],
+  sort: NoteSort,
+  categories: Category[],
+): Note[] {
+  const newestFirst = (a: Note, b: Note) =>
+    b.updated_at.localeCompare(a.updated_at);
+  if (sort === "updated") return [...notes].sort(newestFirst);
+  // A category missing from the list sorts with the uncategorized notes rather than dropping out.
+  const names = new Map(
+    categories.map((category) => [category.id, category.name]),
+  );
+  const nameOf = (note: Note) =>
+    note.category_id ? names.get(note.category_id) : undefined;
+  return [...notes].sort((a, b) => {
+    const nameA = nameOf(a);
+    const nameB = nameOf(b);
+    if (nameA !== nameB) {
+      if (nameA === undefined) return 1;
+      if (nameB === undefined) return -1;
+      return nameA.localeCompare(nameB) || newestFirst(a, b);
+    }
+    return newestFirst(a, b);
+  });
+}
+
 export function paginateNotes(notes: Note[], page: number, pageSize: number) {
   const pageCount = Math.max(1, Math.ceil(notes.length / pageSize));
   const safePage = Math.min(Math.max(1, page), pageCount);

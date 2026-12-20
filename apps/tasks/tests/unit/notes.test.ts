@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   applyNoteDraft,
+  sortNotes,
   filterNotes,
   groupNotesByCategory,
   linkNoteToProject,
@@ -212,5 +213,27 @@ describe("workspace notes", () => {
     ).toEqual(["Backend", "Design", "Uncategorized"]);
     expect(groups[0].notes).toEqual([backendNote]);
     expect(groups[2].notes).toEqual([uncategorized]);
+  });
+
+  it("sorts notes by category name, uncategorized last, newest first within each", () => {
+    const categories = [
+      { id: "design", name: "Design" },
+      { id: "backend", name: "Backend" },
+    ] as Category[];
+    const note = (id: string, category_id: string | null, updated_at: string) =>
+      ({ id, category_id, updated_at }) as Note;
+    const notes = [
+      note("loose", null, "2026-12-05"),
+      note("design-old", "design", "2026-12-01"),
+      note("hidden", "removed", "2026-12-09"),
+      note("backend", "backend", "2026-12-02"),
+      note("design-new", "design", "2026-12-08"),
+    ];
+    expect(
+      sortNotes(notes, "category", categories).map((item) => item.id),
+    ).toEqual(["backend", "design-new", "design-old", "hidden", "loose"]);
+    expect(
+      sortNotes(notes, "updated", categories).map((item) => item.id),
+    ).toEqual(["hidden", "design-new", "loose", "backend", "design-old"]);
   });
 });

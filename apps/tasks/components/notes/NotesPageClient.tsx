@@ -6,6 +6,7 @@ import {
   Button,
   DropdownSelect,
   EmptyState,
+  FilterBar,
   ManagementSurface,
   PendingResults,
   SearchInput,
@@ -20,8 +21,12 @@ import {
 import {
   filterNotes,
   groupNotesByCategory,
+  isNoteSort,
+  noteSorts,
   noteTitle,
+  sortNotes,
   type NoteDraft,
+  type NoteSort,
 } from "@/lib/resources/notes";
 import type { Note, NoteComment } from "@/lib/resources/resource-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
@@ -57,6 +62,13 @@ export function NotesPageClient({
     "note-category",
     "all",
   );
+  const [noteSortParam, setNoteSort] = useQueryParamState(
+    "note-sort",
+    "updated",
+  );
+  const noteSort: NoteSort = isNoteSort(noteSortParam)
+    ? noteSortParam
+    : "updated";
   const [noteView, setNoteView] = useNotesView();
   const cardsView = noteView === "cards";
   const NoteItem = cardsView ? NoteCard : NoteRow;
@@ -112,8 +124,11 @@ export function NotesPageClient({
       group.category.id === noteCategoryParam
     );
   });
-  const categoryNotes =
-    noteCategoryParam === "all" ? activeNotes : (selectedGroup?.notes ?? []);
+  const categoryNotes = sortNotes(
+    noteCategoryParam === "all" ? activeNotes : (selectedGroup?.notes ?? []),
+    noteSort,
+    data.categories,
+  );
   const authorNames = new Map(
     data.profiles.map((profile) => [profile.id, profile.full_name ?? ""]),
   );
@@ -162,6 +177,20 @@ export function NotesPageClient({
       item
     );
   });
+
+  const viewSelect = (
+    <DropdownSelect
+      label="View"
+      variant="compact"
+      className="w-full sm:w-auto"
+      value={cardsView ? "cards" : "table"}
+      onChange={setNoteView}
+      options={[
+        { label: "Cards", value: "cards" },
+        { label: "Table", value: "table" },
+      ]}
+    />
+  );
 
   return (
     <>
@@ -216,54 +245,64 @@ export function NotesPageClient({
               </h2>
             )}
 
-            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              {activeNotes.length > 0 && (
-                <>
-                  <div className="min-w-0 flex-1 sm:min-w-64">
-                    <SearchInput
-                      label="Search notes"
-                      name="note-search"
-                      value={query}
-                      onChange={(event) => setQuery(event.target.value)}
-                      placeholder="Search by title, details, or author..."
-                      pending={searchPending}
-                      pendingLabel="Loading note results"
-                    />
-                  </div>
-                  <DropdownSelect
-                    label="Category"
-                    active={noteCategoryParam !== "all"}
-                    value={
-                      selectedGroup
-                        ? (selectedGroup.category?.name ?? "uncategorized")
-                        : "all"
-                    }
-                    onChange={setNoteCategory}
-                    options={[
-                      {
-                        label: `All categories (${activeNotes.length})`,
-                        value: "all",
-                      },
-                      ...noteGroups.map((group) => ({
-                        label: `${group.category?.name ?? "Uncategorized"} (${group.notes.length})`,
-                        value: group.category?.name ?? "uncategorized",
-                        color: group.category?.color ?? "#8a8a8a",
-                      })),
-                    ]}
+            {/* The view applies to the empty state too, so it stays without notes. */}
+            {activeNotes.length > 0 ? (
+              <FilterBar
+                inlineFrom="xl"
+                className="mb-4"
+                search={
+                  <SearchInput
+                    label="Search notes"
+                    name="note-search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Search by title, details, or author..."
+                    pending={searchPending}
+                    pendingLabel="Loading note results"
                   />
-                </>
-              )}
-              <DropdownSelect
-                label="View"
-                variant="compact"
-                value={cardsView ? "cards" : "table"}
-                onChange={setNoteView}
-                options={[
-                  { label: "Cards", value: "cards" },
-                  { label: "Table", value: "table" },
-                ]}
+                }
+                actions={
+                  <div className="flex flex-col gap-3 sm:flex-row">
+                    <DropdownSelect
+                      label="Category"
+                      variant="compact"
+                      className="w-full sm:w-auto"
+                      active={noteCategoryParam !== "all"}
+                      value={
+                        selectedGroup
+                          ? (selectedGroup.category?.name ?? "uncategorized")
+                          : "all"
+                      }
+                      onChange={setNoteCategory}
+                      options={[
+                        {
+                          label: `All categories (${activeNotes.length})`,
+                          value: "all",
+                        },
+                        ...noteGroups.map((group) => ({
+                          label: `${group.category?.name ?? "Uncategorized"} (${group.notes.length})`,
+                          value: group.category?.name ?? "uncategorized",
+                          color: group.category?.color ?? "#8a8a8a",
+                        })),
+                      ]}
+                    />
+                    <DropdownSelect
+                      label="Sort"
+                      variant="compact"
+                      className="w-full sm:w-auto"
+                      value={noteSort}
+                      onChange={setNoteSort}
+                      options={Object.entries(noteSorts).map(
+                        ([value, label]) => ({ value, label }),
+                      )}
+                    />
+                    {viewSelect}
+                  </div>
+                }
               />
-            </div>
+            ) : (
+              <div className="mb-4 flex">{viewSelect}</div>
+            )}
 
             {activeNotes.length ? (
               <div>

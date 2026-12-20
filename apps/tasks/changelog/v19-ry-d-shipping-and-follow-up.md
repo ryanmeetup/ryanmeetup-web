@@ -115,6 +115,10 @@ Selecting a note opens its page on every screen size instead of a dialog, so eac
 
 Editing a note now includes its category, so a note filed in the wrong place, or left uncategorized, can be moved without recreating it.
 
+### Sort notes by category
+
+Sort the notes page by category to keep each category's notes together, newest first, with uncategorized notes last. The choice stays in the link, so a shared or reloaded page keeps it.
+
 ### Reply to note comments
 
 Reply to a comment on a note the way you can on a task. Replies on both open right under the comment, ready to type, and ⌘ or Ctrl + Enter posts them.
