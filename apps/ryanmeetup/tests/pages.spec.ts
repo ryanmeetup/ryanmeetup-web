@@ -71,6 +71,10 @@ const redirectRoutes = [
   },
   { path: "/ryanday/join", location: "https://meet.google.com/smt-ubsk-aeo" },
   {
+    path: "/srd",
+    location: "https://partiful.com/e/TUGe50sNhsnpu0BHpu8P?c=322xezRr",
+  },
+  {
     path: "/wild",
     location:
       "https://seatgeek.com/minnesota-wild-tickets/2-15-2027-saint-paul-minnesota-grand-casino-arena/nhl/18369618?sgo_ac=RYAN&quantity=1",
