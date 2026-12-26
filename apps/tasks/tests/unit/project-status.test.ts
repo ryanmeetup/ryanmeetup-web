@@ -25,6 +25,13 @@ describe("project list filters", () => {
     expect(projectListFilter("closed")).toBe("closed");
   });
 
+  it("keeps ongoing projects with current work, never closed", () => {
+    const ongoing = { name: "Newsletter", status: "ongoing" as const };
+    expect(filterProjects([ongoing], "current")).toEqual([ongoing]);
+    expect(filterProjects([ongoing], "closed")).toEqual([]);
+    expect(projectClosedAt(null, "ongoing")).toBeNull();
+  });
+
   it("splits projects by whether their status closed them", () => {
     expect(projects.map(isCurrentProject)).toEqual([true, false, false]);
     expect(
@@ -103,6 +110,7 @@ describe("project status grouping", () => {
     );
     expect(groups.map((group) => group.value)).toEqual([
       "active",
+      "ongoing",
       "queued",
       "discovery",
       "paused",

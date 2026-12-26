@@ -8,6 +8,8 @@ export const projectStatusOptions: {
   { label: "Discovery", value: "discovery", color: "#7c3aed" },
   { label: "Queued", value: "queued", color: "#2563eb" },
   { label: "Active", value: "active", color: "#d97706" },
+  // Continuing work with no planned end, so it never reads as nearly done.
+  { label: "Ongoing", value: "ongoing", color: "#0891b2" },
   { label: "Complete", value: "complete", color: "#059669" },
   { label: "Paused", value: "paused", color: "#64748b" },
   { label: "Dropped", value: "dropped", color: "#e11d48" },
@@ -19,6 +21,7 @@ export const defaultProjectStatus: ProjectStatus = "discovery";
 // projects page leads with the work that wants attention now.
 export const projectStatusSectionOrder: ProjectStatus[] = [
   "active",
+  "ongoing",
   "queued",
   "discovery",
   "paused",

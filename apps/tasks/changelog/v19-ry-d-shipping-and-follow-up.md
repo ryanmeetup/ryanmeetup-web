@@ -33,6 +33,10 @@ Shipped RY-D orders show their carrier and tracking number under Progress and
 in the order's review, with the shipping service and ship date. The number
 opens the carrier's live tracking page in a new tab.
 
+### Mark projects as Ongoing
+
+Give a project the Ongoing status when its work continues without a set end date. Ongoing projects stay in the Current view, in their own section after Active, and the due date can stay blank.
+
 ## Improved
 
 ### Expand and collapse dropdown sections
