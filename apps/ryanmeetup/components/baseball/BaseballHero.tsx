@@ -21,6 +21,8 @@ type BaseballHeroProps = {
   seasonRange: string | null;
   /** The map only renders once a team is announced. */
   hasMap: boolean;
+  /** The FAQ section only renders once Contentful has a Classic question. */
+  hasFaqs: boolean;
 };
 
 // Albums from earlier installments, copied from their Contentful `gallery`
@@ -124,8 +126,16 @@ const SeamEdge = ({ side }: { side: "left" | "right" }) => (
   </svg>
 );
 
-const BaseballHero = ({ teams, seasonRange, hasMap }: BaseballHeroProps) => {
+const BaseballHero = ({
+  teams,
+  seasonRange,
+  hasMap,
+  hasFaqs,
+}: BaseballHeroProps) => {
   const stats = getSeasonStats(teams);
+  // On phones the secondary buttons pair up two per row; with an odd number,
+  // the albums trigger comes last and takes the whole row.
+  const albumsSpan = hasMap === hasFaqs ? "col-span-2" : "";
 
   return (
     <section className="relative overflow-hidden rounded-3xl border border-black/10 bg-white/80 p-6 text-center shadow-drop lg:p-10 dark:border-white/10 dark:bg-white/5">
@@ -224,13 +234,24 @@ const BaseballHero = ({ teams, seasonRange, hasMap }: BaseballHeroProps) => {
             >
               Shop the merch
             </Button.Link>
+            {hasFaqs && (
+              <Button.Link
+                href="#faq"
+                size="sm"
+                variant="secondary"
+                fullWidth
+                className="min-h-11 sm:w-auto"
+              >
+                FAQ
+              </Button.Link>
+            )}
             {/* One trigger for every past album, so the row doesn't grow a
                 button each year. Menu renders no wrapper, so the trigger stays
                 a direct child of this row. */}
             <DropdownMenu>
               <DropdownMenuButton
                 unstyled
-                className={`${getButtonClasses("secondary", "sm", true)} min-h-11 px-3! sm:w-auto sm:px-4!`}
+                className={`${getButtonClasses("secondary", "sm", true)} ${albumsSpan} min-h-11 px-3! sm:w-auto sm:px-4!`}
               >
                 <span>Photo albums</span>
                 <span className="text-base">

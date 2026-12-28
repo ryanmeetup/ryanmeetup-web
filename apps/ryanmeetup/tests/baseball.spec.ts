@@ -67,6 +67,24 @@ test("paginates teams with tickets and merch on mobile", async ({ page }) => {
   await expect(pagination).toContainText("Page 1 of 2");
 });
 
+test("answers Classic FAQs without the home page's", async ({ page }) => {
+  await page.goto("/baseball");
+
+  // The hero's button; the floating nav's FAQ link is an icon with no text.
+  await page
+    .getByRole("link", { name: "FAQ", exact: true })
+    .filter({ hasText: "FAQ" })
+    .click();
+  await expect(page).toHaveURL("/baseball#faq");
+  await page
+    .getByRole("button", { name: "Does my fixture ticket include a nametag?" })
+    .click();
+  await expect(page.getByText("Every fixture ticket does.")).toBeVisible();
+  await expect(page.getByText("Who can come to a fixture meetup?")).toHaveCount(
+    0,
+  );
+});
+
 test("a state without a team shows the team that covers it", async ({
   page,
 }) => {
@@ -144,6 +162,7 @@ for (const width of [390, 1280]) {
       ["Classic merch", "#merch"],
       ["Find your game", "#find"],
       ["Team map", "#map"],
+      ["FAQ", "#faq"],
       ["Questions", "#questions"],
     ]) {
       await nav.getByRole("link", { name, exact: true }).click();

@@ -11,9 +11,10 @@ import {
 import { buildContactHref } from "@ryanmeetup/contact/topics";
 import { FaBaseballBall } from "react-icons/fa";
 import { FaShirt } from "react-icons/fa6";
-import { FiGift, FiHelpCircle, FiMap } from "react-icons/fi";
+import { FiGift, FiHelpCircle, FiMap, FiMessageCircle } from "react-icons/fi";
 import {
   BaseballHero,
+  ClassicFaqs,
   MerchStrip,
   NightIncludes,
   TeamFinder,
@@ -21,12 +22,12 @@ import {
 } from "@/components/baseball";
 
 // Types
-import type { BaseballTeam } from "@/lib/types";
+import type { BaseballTeam, FrequentlyAskedQuestion } from "@/lib/types";
 import type { MerchCollection } from "@/actions/fetchShopify";
 import type { MerchPlaceholder } from "@/components/baseball";
 
 // Utilities
-import { fetchBaseballTeams } from "@/actions/fetchContent";
+import { fetchBaseballTeams, fetchFAQs } from "@/actions/fetchContent";
 import { fetchMerchCollection } from "@/actions/fetchShopify";
 import {
   getBaseballFixtures,
@@ -87,8 +88,23 @@ const loadMerch = async (): Promise<MerchCollection | null> => {
   return fetchMerchCollection(MERCH_COLLECTION_HANDLE);
 };
 
+const loadFaqs = async (): Promise<FrequentlyAskedQuestion[]> => {
+  const faqs = (await fetchFAQs()) as unknown as FrequentlyAskedQuestion[];
+  const order = (faq: FrequentlyAskedQuestion) =>
+    faq.loadOrder ?? Number.MAX_SAFE_INTEGER;
+
+  return faqs
+    .filter((faq) => faq.type === "baseball")
+    .sort((a, b) => order(a) - order(b));
+};
+
 const BaseballPage = async () => {
-  const [teams, merch] = await Promise.all([loadTeams(), loadMerch()]);
+  const [teams, merch, faqs] = await Promise.all([
+    loadTeams(),
+    loadMerch(),
+    loadFaqs(),
+  ]);
+  const hasFaqs = faqs.length > 0;
   const iconStyle = "h-5 w-5";
   const anchors = [
     {
@@ -115,8 +131,17 @@ const BaseballPage = async () => {
       href: "#merch",
       tooltip: "Classic merch",
     },
+    ...(hasFaqs
+      ? [
+          {
+            icon: <FiHelpCircle className={iconStyle} aria-hidden />,
+            href: "#faq",
+            tooltip: "FAQ",
+          },
+        ]
+      : []),
     {
-      icon: <FiHelpCircle className={iconStyle} aria-hidden />,
+      icon: <FiMessageCircle className={iconStyle} aria-hidden />,
       href: "#questions",
       tooltip: "Questions",
     },
@@ -133,6 +158,7 @@ const BaseballPage = async () => {
           <BaseballHero
             teams={teams}
             hasMap={teams.length > 0}
+            hasFaqs={hasFaqs}
             seasonRange={getSeasonRange(teams)}
           />
         </div>
@@ -156,6 +182,8 @@ const BaseballPage = async () => {
           fallbackHref={STORE_URL}
           placeholders={MERCH_PLACEHOLDERS}
         />
+
+        {hasFaqs && <ClassicFaqs faqs={faqs} />}
 
         <Divider margins="lg" />
 

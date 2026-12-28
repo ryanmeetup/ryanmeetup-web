@@ -80,6 +80,11 @@ const cmsEntries: Record<string, Fields[]> = {
       answer: "Yes, and the home page should not show it.",
       type: "chapter",
     },
+    {
+      question: "Does my fixture ticket include a nametag?",
+      answer: "Every fixture ticket does.",
+      type: "baseball",
+    },
   ],
   article: [
     {

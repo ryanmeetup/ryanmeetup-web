@@ -51,7 +51,7 @@ type RyanEvent = {
 type FrequentlyAskedQuestion = {
   question: string;
   answer: string;
-  type: "home" | "chapter";
+  type: "home" | "chapter" | "baseball";
   loadOrder?: number;
 };
 
