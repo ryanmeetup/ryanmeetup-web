@@ -25,9 +25,14 @@ export async function uploadAttachmentObject(
 }
 
 export async function removeAttachmentObject(path: string, bucket: string) {
+  return removeAttachmentObjects([path], bucket);
+}
+
+export async function removeAttachmentObjects(paths: string[], bucket: string) {
+  if (!paths.length) return null;
   const admin = getAdminClient();
   if (!admin) return new Error("Attachment storage cleanup is unavailable.");
-  const { error } = await admin.storage.from(bucket).remove([path]);
+  const { error } = await admin.storage.from(bucket).remove(paths);
   return error;
 }
 

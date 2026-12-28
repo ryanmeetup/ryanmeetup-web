@@ -2,6 +2,7 @@ import {
   defaultProjectStatus,
   isProjectStatus,
 } from "@/lib/resources/project-status";
+import { isProjectContentsChoice } from "@/lib/resources/project-deletion";
 import { projectLinks } from "./resource-links";
 import {
   calendarDate,
@@ -121,4 +122,12 @@ export function projectPatchSchema(value: unknown) {
     startDate: startDate?.date,
     dueDate: dueDate?.date,
   };
+}
+
+/** The choice is required, so no caller can delete tasks by omission. */
+export function projectDeleteSchema(value: unknown) {
+  const body = objectWithKeys(value, ["id", "contents"]);
+  const id = body && parseUuid(body.id);
+  if (!id || !isProjectContentsChoice(body.contents)) return null;
+  return { id, contents: body.contents };
 }

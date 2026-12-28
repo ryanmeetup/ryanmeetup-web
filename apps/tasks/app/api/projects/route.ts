@@ -1,12 +1,19 @@
 import { NextResponse } from "next/server";
 import {
-  idSchema,
   projectCreateSchema,
+  projectDeleteSchema,
   projectPatchSchema,
 } from "@/lib/api-schema";
-import { apiError, databaseFailure, notFound } from "@/lib/server/api-response";
+import {
+  apiError,
+  databaseFailure,
+  logServerFailure,
+  notFound,
+} from "@/lib/server/api-response";
 import { authorize } from "@/lib/server/auth";
 import { readJson } from "@/lib/server/request";
+import { removeAttachmentObjects } from "@/lib/server/resource-attachment-storage";
+import { isRejectedResourceValue } from "@/lib/server/supabase-errors";
 
 export async function POST(request: Request) {
   const parsed = await readJson(request, projectCreateSchema);
@@ -71,7 +78,7 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const parsed = await readJson(request, idSchema);
+  const parsed = await readJson(request, projectDeleteSchema);
   if ("response" in parsed) return parsed.response;
   const authorization = await authorize({ onboarded: true });
   if ("response" in authorization) return authorization.response;
@@ -85,33 +92,25 @@ export async function DELETE(request: Request) {
       error: "Project permissions are temporarily unavailable.",
     });
   if (!canManage) return notFound();
-  const projectResult = await supabase
-    .from("projects")
-    .select("id,name")
-    .eq("id", parsed.data.id)
-    .single();
-  if (projectResult.error) return notFound();
-  const { count, error: countError } = await supabase
-    .from("tasks")
-    .select("id", { count: "exact", head: true })
-    .eq("project_id", parsed.data.id);
-  if (countError)
-    return databaseFailure(request, "project.delete-check", countError, {
-      error: "The project could not be checked for tasks. Try again.",
-    });
-  if (count)
-    return apiError(
-      409,
-      "CONFLICT",
-      "Move or delete every task in this project before deleting it.",
-    );
-  const { error } = await supabase
-    .from("projects")
-    .delete()
-    .eq("id", parsed.data.id);
+  const { data: filePaths, error } = await supabase.rpc("delete_project", {
+    requested_project_id: parsed.data.id,
+    delete_contents: parsed.data.contents === "delete",
+  });
+  if (isRejectedResourceValue(error?.code))
+    return apiError(409, "CONFLICT", error!.message);
   if (error)
     return databaseFailure(request, "project.delete", error, {
       error: "The project could not be deleted. Try again.",
+      conflictError: "That project no longer exists.",
+    });
+  // The project is already gone, so a leftover file is logged, not reported.
+  const cleanup = await removeAttachmentObjects(
+    (filePaths as string[] | null) ?? [],
+    "project-attachments",
+  );
+  if (cleanup)
+    logServerFailure(request, "project.delete.storage-cleanup", {
+      message: cleanup.message,
     });
   return NextResponse.json({ ok: true });
 }

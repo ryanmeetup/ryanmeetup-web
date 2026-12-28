@@ -69,6 +69,15 @@ selected groups in one transaction. Changing visibility replaces the complete
 selected-group set atomically. A failed or incomplete write must never broaden
 visibility.
 
+Deleting a project goes through `delete_project`, which requires manager access
+and an explicit choice about its contents, in one transaction. Keeping them
+clears the project from its tasks and calendar events, which then follow the
+projectless rules: open to every non-guest member, still subject to category
+restrictions. The dialog says so before a non-open project is deleted, and guest
+assignees are removed because they can no longer reach the task. Deleting them
+is refused if any task is one the caller cannot edit, such as one hidden by a
+restricted category.
+
 There are no direct per-user project grants. A person reaches a project only as
 an app owner or workspace-wide manager, as a named project owner, through the
 project's visibility mode, or through an access-group grant (including tier

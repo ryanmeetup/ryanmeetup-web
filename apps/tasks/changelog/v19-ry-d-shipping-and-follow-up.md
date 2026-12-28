@@ -37,6 +37,10 @@ opens the carrier's live tracking page in a new tab.
 
 Give a project the Ongoing status when its work continues without a set end date. Ongoing projects stay in the Current view, in their own section after Active, and the due date can stay blank.
 
+### Delete a project and choose what happens to its tasks
+
+You can now delete a project that still has tasks. Delete only the project to keep its tasks and calendar events with no project, or delete everything in it. Kept tasks open up to the whole team unless a restricted category limits them.
+
 ## Improved
 
 ### Expand and collapse dropdown sections

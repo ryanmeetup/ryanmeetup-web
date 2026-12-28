@@ -259,23 +259,65 @@ describe("project route contracts", () => {
     });
   });
 
-  it("prevents deleting a project that still contains tasks", async () => {
-    const rpc = vi.fn().mockResolvedValue({ data: true, error: null });
-    const from = vi
-      .fn()
-      .mockReturnValueOnce(
-        query({ data: { id: projectId, name: "Annual meetup" }, error: null }),
-      )
-      .mockReturnValueOnce(query({ data: null, count: 3, error: null }));
-    authorize.mockResolvedValue({
-      user: { id: ownerId },
-      supabase: { rpc, from },
-    });
+  it("requires a choice about the project's contents", async () => {
     const { DELETE } = await import("@/app/api/projects/route");
 
     const response = await DELETE(request("DELETE", { id: projectId }));
 
+    expect(response.status).toBe(400);
+    expect(authorize).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["keep", false],
+    ["delete", true],
+  ])("deletes a project and can %s its contents", async (contents, flag) => {
+    const rpc = vi.fn(async (name: string) => ({
+      data: name === "can_manage_project" ? true : [],
+      error: null,
+    }));
+    authorize.mockResolvedValue({ user: { id: ownerId }, supabase: { rpc } });
+    const { DELETE } = await import("@/app/api/projects/route");
+
+    const response = await DELETE(
+      request("DELETE", { id: projectId, contents }),
+    );
+
+    expect(response.status).toBe(200);
+    expect(rpc).toHaveBeenCalledWith("delete_project", {
+      requested_project_id: projectId,
+      delete_contents: flag,
+    });
+  });
+
+  it("explains why a project's tasks cannot be deleted", async () => {
+    const message = "This project has tasks you cannot delete.";
+    const rpc = vi.fn(async (name: string) =>
+      name === "can_manage_project"
+        ? { data: true, error: null }
+        : { data: null, error: { code: "RS001", message } },
+    );
+    authorize.mockResolvedValue({ user: { id: ownerId }, supabase: { rpc } });
+    const { DELETE } = await import("@/app/api/projects/route");
+
+    const response = await DELETE(
+      request("DELETE", { id: projectId, contents: "delete" }),
+    );
+
     expect(response.status).toBe(409);
-    expect((await response.json()).error).toContain("every task");
+    expect((await response.json()).error).toBe(message);
+  });
+
+  it("does not delete a project the caller cannot manage", async () => {
+    const rpc = vi.fn().mockResolvedValue({ data: false, error: null });
+    authorize.mockResolvedValue({ user: { id: ownerId }, supabase: { rpc } });
+    const { DELETE } = await import("@/app/api/projects/route");
+
+    const response = await DELETE(
+      request("DELETE", { id: projectId, contents: "keep" }),
+    );
+
+    expect(response.status).toBe(404);
+    expect(rpc).toHaveBeenCalledTimes(1);
   });
 });

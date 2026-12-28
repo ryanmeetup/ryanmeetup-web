@@ -40,8 +40,8 @@ export const isNoRowsFound = (code?: string) => code === "PGRST116";
  *
  * `RS001` is raised only by `create_project_with_visibility`,
  * `replace_project_owners_and_update`, `create_category_with_owners`,
- * `update_category_with_owners`, `set_project_visibility`, and
- * `set_category_access`, the way `save_task` raises `TK001` for a missing
+ * `update_category_with_owners`, `set_project_visibility`,
+ * `set_category_access`, and `delete_project`, the way `save_task` raises `TK001` for a missing
  * status reason. The message is authored by the migration and names what the
  * person has to change, so callers return it verbatim; every other code still
  * goes through `databaseFailure`, which never repeats what the database said.

@@ -122,3 +122,36 @@ test("all project filters fit at mobile and desktop widths", async ({
       .toBe(true);
   }
 });
+
+for (const everything of [false, true]) {
+  test(`deleting a project ${everything ? "with" : "without"} its tasks`, async ({
+    page,
+    baseURL,
+  }) => {
+    await enterDemoWorkspace(page, baseURL);
+    await page.goto("/projects");
+
+    await page
+      .locator("main")
+      .getByRole("button", { name: "Delete “Website Refresh”" })
+      .click();
+    const dialog = page.getByRole("dialog", { name: "Delete this project?" });
+    await expect(
+      dialog.getByRole("radio", { name: "Delete only the project" }),
+    ).toBeChecked();
+    if (everything) {
+      await dialog
+        .getByRole("radio", { name: "Delete the project and everything in it" })
+        .check();
+      await dialog
+        .getByRole("button", { name: /^Delete project and \d+ tasks?$/ })
+        .click();
+    } else {
+      await dialog.getByRole("button", { name: "Delete project" }).click();
+    }
+    await expect(dialog).toHaveCount(0);
+    await expect(
+      page.locator("main").getByText("Website Refresh", { exact: true }),
+    ).toHaveCount(0);
+  });
+}

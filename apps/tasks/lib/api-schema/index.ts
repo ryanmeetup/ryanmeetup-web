@@ -7,7 +7,11 @@ export {
 export { categorySchema } from "./category";
 export { digestSettingsSchema } from "./digest";
 export { instanceSettingsSchema } from "./instance-settings";
-export { projectCreateSchema, projectPatchSchema } from "./project";
+export {
+  projectCreateSchema,
+  projectDeleteSchema,
+  projectPatchSchema,
+} from "./project";
 export { statusCreateSchema, statusPatchSchema } from "./status";
 export { taskMoveSchema, taskSaveSchema } from "./task";
 export {

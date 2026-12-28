@@ -43,7 +43,6 @@ import {
   useEditorReturnPath,
   OwnerSummary,
   resourceDeleteAction,
-  ResourceDeleteDialog,
   resourceEditActions,
 } from "@/components/global";
 import { errorMessage } from "@/lib/presentation";
@@ -57,6 +56,10 @@ import {
   projectListFilter,
   type ProjectListFilter,
 } from "@/lib/resources/project-status";
+import {
+  removeProject,
+  type ProjectContentsChoice,
+} from "@/lib/resources/project-deletion";
 import { projectPath } from "@/lib/resources/project-route";
 import {
   defaultProjectStartDate,
@@ -78,6 +81,7 @@ import {
 } from "@/lib/resources/resource-management";
 import { useProjectFavorites } from "@/hooks/useProjectFavorites";
 import { type ProjectAccessGroup } from "./ProjectAccessFields";
+import { ProjectDeleteDialog } from "./ProjectDeleteDialog";
 import { ProjectAccessSection } from "./ProjectAccessSection";
 import { ProjectStatusField } from "./ProjectStatusField";
 import { ProjectTimelineFields } from "./ProjectTimelineFields";
@@ -567,25 +571,18 @@ export function ProjectsModal({
     if (editState.close() && editProjectId) setOpen?.(false);
   }
 
-  async function deleteProject() {
+  const projectTaskCount = (projectId: string) =>
+    data.projectTaskCounts?.[projectId] ??
+    data.tasks.filter((task) => task.project_id === projectId).length;
+
+  async function deleteProject(contents: ProjectContentsChoice) {
     if (!deleteTarget) return;
     const project = deleteTarget;
     setDeletePending(true);
     try {
-      if (!demoMode) await resourceMutations.save("DELETE", { id: project.id });
-      setData((current) => ({
-        ...current,
-        projects: current.projects.filter((item) => item.id !== project.id),
-        projectOwners: current.projectOwners.filter(
-          (item) => item.project_id !== project.id,
-        ),
-        currentProfile: {
-          ...current.currentProfile,
-          favorite_project_ids: (
-            current.currentProfile.favorite_project_ids ?? []
-          ).filter((id) => id !== project.id),
-        },
-      }));
+      if (!demoMode)
+        await resourceMutations.save("DELETE", { id: project.id, contents });
+      setData((current) => removeProject(current, project.id, contents));
       setDeleteTarget(null);
       toast.success(`${project.name} deleted.`);
     } catch (error) {
@@ -615,9 +612,7 @@ export function ProjectsModal({
   }
 
   function renderProjectCard(project: Project) {
-    const taskCount =
-      data.projectTaskCounts?.[project.id] ??
-      data.tasks.filter((task) => task.project_id === project.id).length;
+    const taskCount = projectTaskCount(project.id);
     const isFavorite =
       !isClosedProjectStatus(project.status) &&
       favorites.isFavorite(project.id);
@@ -653,15 +648,12 @@ export function ProjectsModal({
           triggers,
         }),
       );
-      // The database refuses to delete a project that still has tasks; close
-      // it instead by setting its status to Complete or Dropped.
-      if (taskCount === 0)
-        actions.push(
-          resourceDeleteAction({
-            name: project.name,
-            onDelete: () => setDeleteTarget(project),
-          }),
-        );
+      actions.push(
+        resourceDeleteAction({
+          name: project.name,
+          onDelete: () => setDeleteTarget(project),
+        }),
+      );
     }
     return (
       <ManagementCard
@@ -1155,14 +1147,16 @@ export function ProjectsModal({
             </EditorSurface>
           );
         })()}
-      <ResourceDeleteDialog
-        noun="project"
-        name={deleteTarget?.name}
-        open={Boolean(deleteTarget)}
-        pending={deletePending}
-        onClose={() => setDeleteTarget(null)}
-        onConfirm={() => void deleteProject()}
-      />
+      {deleteTarget && (
+        <ProjectDeleteDialog
+          key={deleteTarget.id}
+          project={deleteTarget}
+          taskCount={projectTaskCount(deleteTarget.id)}
+          pending={deletePending}
+          onClose={() => setDeleteTarget(null)}
+          onConfirm={(contents) => void deleteProject(contents)}
+        />
+      )}
     </>
   );
 }
