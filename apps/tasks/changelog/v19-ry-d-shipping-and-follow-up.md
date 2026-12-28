@@ -85,7 +85,7 @@ On wider screens, a new task's fields and its Task details column each scroll on
 
 ### Comments and files live on the task page
 
-Editing a task from the board now changes only its fields. Its checklist, attachments, comments, and activity save on their own, so they live on the task page: Open task page in the editor takes you there. A new task can still collect its checklist and files before you create it.
+Editing a task from the board now changes only its fields. Its checklist, attachments, comments, and activity save on their own, so they live on the task page: Open task page in the editor opens it in a new tab, so your place on the board stays put. A new task can still collect its checklist and files before you create it.
 
 ### Long checklists stay tidy
 

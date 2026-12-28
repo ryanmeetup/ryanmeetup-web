@@ -37,7 +37,6 @@ import {
   UnsavedChangesDialog,
 } from "@ryanmeetup/ui";
 import {
-  FiArrowRight,
   FiChevronDown,
   FiCopy,
   FiEdit3,
@@ -298,9 +297,14 @@ export function TaskEditor(props: TaskEditorProps) {
           Copy task link
         </DropdownMenuItem>
         {showTaskPageLink && (
-          <DropdownMenuItem.Link href={taskPath(editing)}>
+          <DropdownMenuItem.Link
+            href={taskPath(editing)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <FiExternalLink aria-hidden />
             View task page
+            <span className="sr-only"> (opens in a new tab)</span>
           </DropdownMenuItem.Link>
         )}
         {onDuplicate && (
@@ -682,19 +686,22 @@ export function TaskEditor(props: TaskEditorProps) {
               {editing && showTaskPageLink && (
                 <Link
                   href={taskPath(editing)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group flex w-full items-center gap-4 rounded-xl border border-black/15 bg-black/[0.025] p-4 text-left transition hover:border-black/30 hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:border-white/15 dark:bg-white/[0.035] dark:hover:border-white/30 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/30"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold">
                       Open task page
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </span>
                     <span className="mt-1 block text-xs text-black/70 dark:text-white/70">
                       Checklist, attachments, comments, and activity
                     </span>
                   </span>
-                  <FiArrowRight
+                  <FiExternalLink
                     aria-hidden
-                    className="shrink-0 text-black/50 transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none dark:text-white/50"
+                    className="shrink-0 text-black/50 dark:text-white/50"
                   />
                 </Link>
               )}
