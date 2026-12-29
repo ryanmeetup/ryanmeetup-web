@@ -7,7 +7,9 @@ import {
   DialogTitle,
 } from "@headlessui/react";
 import { MdClose as Close } from "react-icons/md";
+import { useLayoutEffect, useRef } from "react";
 import type { FormEventHandler, ReactNode } from "react";
+import { FiLoader } from "react-icons/fi";
 import { EditorFooter, EditorHeader } from "./editorChrome";
 import { IconButton } from "./IconButton";
 import { ScrollRegion } from "./scrollRegion";
@@ -22,6 +24,11 @@ export type ModalProps = {
   description?: ReactNode;
   children: ReactNode;
   closable?: boolean;
+  /**
+   * While set, covers the whole dialog with a loader showing this message.
+   * Nothing inside can be used, and the dialog cannot be closed.
+   */
+  busyLabel?: string;
   /**
    * Let a click on the dimmed area dismiss the dialog. Off by default so a
    * stray click can't discard a half-filled form: closing then takes an
@@ -66,6 +73,41 @@ const sizeStyles: Record<ModalSize, string> = {
   fit: "max-w-[calc(100vw-2rem)]",
 };
 
+/**
+ * Takes focus while the dialog is covered, since its own fields are inert and
+ * would drop it, then hands it back to whichever field had it.
+ */
+function BusyOverlay({ label }: { label: string }) {
+  const overlay = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const previous = document.activeElement;
+    overlay.current?.focus({ preventScroll: true });
+    return () => {
+      // The fields stop being inert in this same commit.
+      requestAnimationFrame(() => {
+        if (previous instanceof HTMLElement && previous.isConnected)
+          previous.focus({ preventScroll: true });
+      });
+    };
+  }, []);
+  return (
+    <div
+      ref={overlay}
+      tabIndex={-1}
+      role="status"
+      className="absolute inset-0 z-30 grid place-items-center bg-white/80 p-6 backdrop-blur-sm outline-none dark:bg-[#181818]/80"
+    >
+      <span className="flex items-center gap-3 rounded-xl border border-black/15 bg-white px-5 py-3 text-sm font-semibold shadow-lg dark:border-white/15 dark:bg-[#181818]">
+        <FiLoader
+          aria-hidden
+          className="h-5 w-5 shrink-0 animate-spin motion-reduce:animate-none"
+        />
+        {label}
+      </span>
+    </div>
+  );
+}
+
 const Modal = ({
   open,
   setIsOpen,
@@ -73,6 +115,7 @@ const Modal = ({
   description,
   children,
   closable = true,
+  busyLabel,
   dismissOnOutsideClick = false,
   actions,
   supportingActions,
@@ -93,35 +136,38 @@ const Modal = ({
           ...(maxWidth ? { maxWidth } : {}),
         }
       : undefined;
-  const cardClassName = `mx-auto flex ${size === "fit" ? "w-fit" : "w-full"} min-h-0 flex-col ${maxWidth ? "" : sizeStyles[size]} ${maxHeight ? "" : "max-h-[min(42rem,calc(100dvh-max(1rem,env(safe-area-inset-top))-max(1rem,env(safe-area-inset-bottom))))] sm:max-h-[calc(100dvh-max(1rem,env(safe-area-inset-top))-max(1rem,env(safe-area-inset-bottom)))]"} overflow-hidden rounded-2xl border border-black/15 bg-white shadow-overlay ring-1 ring-black/5 dark:border-white/20 dark:bg-[#181818] dark:ring-white/10 ${panelClassName ?? ""}`;
+  const cardClassName = `relative mx-auto flex ${size === "fit" ? "w-fit" : "w-full"} min-h-0 flex-col ${maxWidth ? "" : sizeStyles[size]} ${maxHeight ? "" : "max-h-[min(42rem,calc(100dvh-max(1rem,env(safe-area-inset-top))-max(1rem,env(safe-area-inset-bottom))))] sm:max-h-[calc(100dvh-max(1rem,env(safe-area-inset-top))-max(1rem,env(safe-area-inset-bottom)))]"} overflow-hidden rounded-2xl border border-black/15 bg-white shadow-overlay ring-1 ring-black/5 dark:border-white/20 dark:bg-[#181818] dark:ring-white/10 ${panelClassName ?? ""}`;
 
   const cardContent = (
     <>
-      <EditorHeader
-        title={title}
-        description={description}
-        titleAs={DialogTitle}
-        descriptionAs={DialogDescription}
-        action={
-          closable && (
-            <IconButton label="Close dialog" onClick={() => setIsOpen(false)}>
-              <Close className="h-5 w-5" />
-            </IconButton>
-          )
-        }
-      />
-      <ScrollRegion
-        contentClassName={bodyClassName}
-        scrolls={scrollColumns ? "below-lg" : "always"}
-        hasFooter={Boolean(actions || supportingActions || footerContent)}
-      >
-        {children}
-      </ScrollRegion>
-      <EditorFooter
-        actions={actions}
-        supportingActions={supportingActions}
-        footerContent={footerContent}
-      />
+      {busyLabel && <BusyOverlay label={busyLabel} />}
+      <div className="contents" inert={Boolean(busyLabel)}>
+        <EditorHeader
+          title={title}
+          description={description}
+          titleAs={DialogTitle}
+          descriptionAs={DialogDescription}
+          action={
+            closable && (
+              <IconButton label="Close dialog" onClick={() => setIsOpen(false)}>
+                <Close className="h-5 w-5" />
+              </IconButton>
+            )
+          }
+        />
+        <ScrollRegion
+          contentClassName={bodyClassName}
+          scrolls={scrollColumns ? "below-lg" : "always"}
+          hasFooter={Boolean(actions || supportingActions || footerContent)}
+        >
+          {children}
+        </ScrollRegion>
+        <EditorFooter
+          actions={actions}
+          supportingActions={supportingActions}
+          footerContent={footerContent}
+        />
+      </div>
     </>
   );
 
@@ -160,7 +206,7 @@ const Modal = ({
     <Dialog
       open={open}
       onClose={() => {
-        if (closable) setIsOpen(false);
+        if (closable && !busyLabel) setIsOpen(false);
       }}
       className="relative z-50"
     >
