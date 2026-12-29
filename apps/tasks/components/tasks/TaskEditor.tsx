@@ -842,11 +842,7 @@ export function TaskEditor(props: TaskEditorProps) {
         open={open}
         setOpen={setOpen}
         closable={!saving}
-        busyLabel={
-          checking
-            ? "Checking for changes made while you were away..."
-            : undefined
-        }
+        busyLabel={checking ? "Checking for changes..." : undefined}
         footerContent={
           session && baseline.notice ? (
             <div

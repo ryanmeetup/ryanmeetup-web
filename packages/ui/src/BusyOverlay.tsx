@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { FiLoader } from "react-icons/fi";
+import { Spinner } from "./Spinner";
 
 export type BusyOverlayProps = {
   /** Shown beside the loader and announced, so it should say what is happening. */
@@ -45,15 +45,12 @@ export function BusyOverlay({
       ref={overlay}
       tabIndex={-1}
       role="status"
-      className={`absolute inset-0 z-30 grid justify-items-center bg-white/80 p-6 backdrop-blur-sm outline-none dark:bg-[#181818]/80 ${tall ? "items-start" : "items-center"} ${className ?? ""}`}
+      className={`absolute inset-0 z-30 grid justify-items-center bg-white/65 p-6 outline-none motion-safe:animate-fade-in dark:bg-[#181818]/65 ${tall ? "items-start" : "items-center"} ${className ?? ""}`}
     >
       <span
-        className={`flex items-center gap-3 rounded-xl border border-black/15 bg-white px-5 py-3 text-sm font-semibold shadow-lg dark:border-white/15 dark:bg-[#181818] ${tall ? "sticky top-[45dvh]" : ""}`}
+        className={`flex items-center gap-2.5 rounded-full border border-black/10 bg-white py-2 pr-4 pl-3 text-sm font-medium text-black shadow-drop dark:border-white/10 dark:bg-[#222] dark:text-white ${tall ? "sticky top-[45dvh]" : ""}`}
       >
-        <FiLoader
-          aria-hidden
-          className="h-5 w-5 shrink-0 animate-spin motion-reduce:animate-none"
-        />
+        <Spinner aria-hidden size={16} className="shrink-0" />
         {label}
       </span>
     </div>
