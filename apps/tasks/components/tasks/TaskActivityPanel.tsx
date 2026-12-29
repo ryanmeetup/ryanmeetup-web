@@ -5,7 +5,7 @@ import {
   SkeletonBar,
   Timestamp,
 } from "@ryanmeetup/ui";
-import { FiActivity } from "react-icons/fi";
+import { FiActivity, FiChevronDown } from "react-icons/fi";
 import {
   ActivityActorAvatar,
   ActivityChangeList,
@@ -63,17 +63,14 @@ export function TaskActivityPanel({
   pageLayout: boolean;
 }) {
   const settledActivity = loadingFirstPage ? [] : activity;
-  // On the page the history bleeds to the card's edges: a rule below the
-  // header, and with nothing to load it scrolls straight into the card's own
-  // bottom border. Collapsed, there is no history to bleed, so the card keeps
-  // its padding and the header stays centred.
-  const bleedToBorder = pageLayout && !hasMore;
+  // History and pagination meet the card's edges. Collapsed, the header
+  // keeps the card's padding, with no empty footer beneath it.
   return (
     <DisclosureCard
       defaultOpen={pageLayout}
-      className={pageLayout ? `-mx-5 ${hasMore ? "" : "data-open:-mb-5"}` : ""}
+      className={pageLayout ? "-mx-5 data-open:-mb-5" : ""}
       buttonClassName={`flex w-full items-center justify-between gap-3 rounded-lg py-1 text-left ${pageLayout ? "px-5" : ""} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black/25 dark:focus-visible:ring-white/30`}
-      panelClassName="space-y-3 pt-3"
+      panelClassName={pageLayout ? "pt-3" : "space-y-3 pt-3"}
       iconClassName="h-3.5 w-3.5"
       summary={
         <MetaLabel as="span" className="flex items-center gap-2">
@@ -91,7 +88,7 @@ export function TaskActivityPanel({
         aria-busy={loading}
         // A fixed cap rather than one measured against the viewport: the
         // history scrolls inside it however tall the cards above it grow.
-        className={`${pageLayout ? "max-h-[min(32rem,60dvh)] px-5" : "max-h-32 pr-2"} ${bleedToBorder ? "border-t" : "border-y"} space-y-3 overflow-y-auto overscroll-contain border-black/10 py-3 dark:border-white/10`}
+        className={`${pageLayout ? "max-h-[min(32rem,60dvh)] border-t px-5" : "max-h-32 border-y pr-2"} space-y-3 overflow-y-auto overscroll-contain border-black/10 py-3 dark:border-white/10`}
       >
         {loadingFirstPage && <TaskActivitySkeletons />}
         {settledActivity.map((item) => {
@@ -139,11 +136,23 @@ export function TaskActivityPanel({
         })}
       </div>
       {hasMore && (
-        <div className={pageLayout ? "px-5 pb-5" : ""}>
+        <div
+          className={
+            pageLayout ? "border-t border-black/10 dark:border-white/10" : ""
+          }
+        >
           <Button
             type="button"
-            variant="secondary"
+            variant={pageLayout ? "ghost" : "secondary"}
+            fullWidth={pageLayout}
+            className={
+              pageLayout
+                ? "rounded-none py-3 focus:ring-inset"
+                : "w-full sm:w-auto"
+            }
+            rightIcon={pageLayout ? <FiChevronDown aria-hidden /> : undefined}
             loading={loading}
+            loadingText="Loading older activity..."
             onClick={onLoadMore}
           >
             Load older activity
