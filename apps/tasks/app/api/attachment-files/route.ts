@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isUuid } from "@/lib/api-schema/shared";
 import { databaseFailure } from "@/lib/server/api-response";
+import { attachmentThumbnail } from "@/lib/server/attachment-thumbnail";
 import { authorize } from "@/lib/server/auth";
 import {
   ATTACHMENT_FILE_KINDS,
@@ -21,6 +22,9 @@ const sources: Record<AttachmentFileKind, { table: string; bucket: string }> = {
 /** Long enough to open a large file; the redirect itself is never reused. */
 const SIGNED_URL_SECONDS = 120;
 
+/** A stored file never changes, so its thumbnail can be kept for a day. */
+const THUMBNAIL_CACHE = "private, max-age=86400";
+
 /**
  * Opens a stored attachment through a link that never expires.
  *
@@ -28,6 +32,10 @@ const SIGNED_URL_SECONDS = 120;
  * served thumbnails and links that answered 403. Pages link here instead, and
  * each visit signs a fresh, short-lived URL. The row is read with the
  * reader's own client, so RLS decides whether they may see the file at all.
+ *
+ * With `size=thumb` an image answers with a small copy instead, so a list of
+ * photos does not download every original. Anything that cannot be resized
+ * falls through to the original.
  */
 export async function GET(request: Request) {
   const authorization = await authorize();
@@ -61,6 +69,23 @@ export async function GET(request: Request) {
       { error: "That attachment could not be found." },
       { status: 404 },
     );
+
+  if (params.get("size") === "thumb") {
+    const original = await authorization.supabase.storage
+      .from(source.bucket)
+      .download(data.file_path);
+    const thumbnail =
+      original.data && (await attachmentThumbnail(original.data));
+    if (thumbnail)
+      return new NextResponse(thumbnail, {
+        headers: {
+          "Content-Type": "image/webp",
+          "Cache-Control": THUMBNAIL_CACHE,
+          // Another account on this browser must not reuse it.
+          Vary: "Cookie",
+        },
+      });
+  }
 
   const signed = await authorization.supabase.storage
     .from(source.bucket)

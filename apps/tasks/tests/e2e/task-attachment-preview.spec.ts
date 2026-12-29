@@ -328,3 +328,32 @@ test.describe("on a touch screen", () => {
     );
   });
 });
+
+test("downloads a full-size image only when it is opened or next in line", async ({
+  page,
+  baseURL,
+}) => {
+  await seedAttachments(page, baseURL);
+  const originals = new Set<string>();
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (
+      url.pathname === "/api/attachment-files" &&
+      url.searchParams.get("size") !== "thumb"
+    )
+      originals.add(url.searchParams.get("id")!);
+  });
+  await page.goto(taskPath({ task_number: 5 }));
+  const preview = page.getByRole("button", {
+    name: "Preview File 2",
+    exact: true,
+  });
+  await expect(preview).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  expect([...originals]).toEqual([]);
+
+  await preview.click();
+  await expect
+    .poll(() => [...originals].sort())
+    .toEqual(["preview-1", "preview-2", "preview-3"]);
+});

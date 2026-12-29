@@ -29,7 +29,10 @@ import {
   FiTrash2,
 } from "react-icons/fi";
 import { formatFileSize } from "@/lib/presentation";
-import { resourceAttachmentFileUrl } from "@/lib/resources/attachment-file-url";
+import {
+  resourceAttachmentFileUrl,
+  resourceAttachmentThumbnailUrl,
+} from "@/lib/resources/attachment-file-url";
 import type { ResourceAttachmentDraft } from "@/lib/resources/resource-management";
 
 type DropEdge = "before" | "after";
@@ -182,7 +185,7 @@ export function AttachmentList({
               item.url !== "#" ? (
                 <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-black/5 dark:bg-white/5">
                   <Image
-                    src={resourceAttachmentFileUrl(item)}
+                    src={resourceAttachmentThumbnailUrl(item)}
                     alt=""
                     fill
                     unoptimized

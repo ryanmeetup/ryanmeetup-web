@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { FiFile, FiLink } from "react-icons/fi";
-import { attachmentFileUrl } from "@/lib/resources/attachment-file-url";
+import { attachmentThumbnailUrl } from "@/lib/resources/attachment-file-url";
 import {
   isImageAttachment,
   isLinkAttachment,
@@ -84,7 +84,7 @@ export function AttachmentThumbnailStrip({
               >
                 {isImageAttachment(item) ? (
                   <Image
-                    src={attachmentFileUrl("task", item)}
+                    src={attachmentThumbnailUrl("task", item)}
                     alt=""
                     fill
                     unoptimized

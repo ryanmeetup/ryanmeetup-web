@@ -53,6 +53,8 @@ Use the previous and next arrows or your keyboard's left and right arrow keys to
 
 Thumbnails of every attachment sit under the preview, so you can jump straight to one. Click, pinch, or press + and - to zoom in on an image, then drag to move around it. On a phone, swipe to change attachments. The images on either side load ahead of time, so they are ready when you get there.
 
+Attachment lists on tasks, projects, and categories now load small thumbnails instead of full-size images, so they open faster and use less data.
+
 ### Expand and collapse dropdown sections
 
 Grouped dropdown sections expand and collapse independently, including each category under Tags and project favorites. Sections start expanded; Closed projects starts collapsed. Selections stay active when their section is collapsed.

@@ -21,7 +21,10 @@ import {
 } from "react-icons/fi";
 import { CountBadge, ShowMoreToggle } from "@/components/global";
 import { formatFileSize, formatMimeSubtype } from "@/lib/presentation";
-import { attachmentFileUrl } from "@/lib/resources/attachment-file-url";
+import {
+  attachmentFileUrl,
+  attachmentThumbnailUrl,
+} from "@/lib/resources/attachment-file-url";
 import {
   isImageAttachment,
   isLinkAttachment,
@@ -206,7 +209,7 @@ export function TaskAttachmentsPanel({
                       className="relative h-12 w-12 shrink-0 cursor-zoom-in overflow-hidden rounded-lg bg-black/5 focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:bg-white/5 dark:focus-visible:ring-white/30"
                     >
                       <Image
-                        src={href}
+                        src={attachmentThumbnailUrl("task", item)}
                         alt=""
                         fill
                         unoptimized

@@ -18,14 +18,25 @@ export function attachmentFileUrl(
   return `/api/attachment-files?${query}`;
 }
 
-/** A project or category attachment, whose owning column names its kind. */
-export function resourceAttachmentFileUrl(
-  attachment: { id: string; file_path: string | null; url: string } & (
-    { project_id: string } | { category_id: string }
-  ),
+/** A small copy of a stored image, for lists that show it at thumbnail size. */
+export function attachmentThumbnailUrl(
+  kind: AttachmentFileKind,
+  attachment: { id: string; file_path: string | null; url: string },
 ) {
-  return attachmentFileUrl(
-    "category_id" in attachment ? "category" : "project",
-    attachment,
-  );
+  const url = attachmentFileUrl(kind, attachment);
+  return attachment.file_path ? `${url}&size=thumb` : url;
 }
+
+type ResourceFile = { id: string; file_path: string | null; url: string } & (
+  { project_id: string } | { category_id: string }
+);
+
+/** A resource attachment's owning column names its kind. */
+const resourceKind = (attachment: ResourceFile) =>
+  "category_id" in attachment ? "category" : "project";
+
+export const resourceAttachmentFileUrl = (attachment: ResourceFile) =>
+  attachmentFileUrl(resourceKind(attachment), attachment);
+
+export const resourceAttachmentThumbnailUrl = (attachment: ResourceFile) =>
+  attachmentThumbnailUrl(resourceKind(attachment), attachment);
