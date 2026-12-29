@@ -5,6 +5,7 @@ import {
   DEMO_PREVIEW_VALUE,
 } from "../../lib/demo-preview";
 import { taskPath } from "../../lib/tasks/task-key";
+import { demoData } from "../../lib/workspace/demo-data";
 
 const ME = "Taylor Brooks";
 const startingAssignees: Record<number, string[]> = {
@@ -20,6 +21,76 @@ async function expectAssignees(page: Page, names: string[]) {
   for (const name of names) {
     await expect(people.filter({ hasText: name })).toHaveCount(1);
   }
+}
+
+for (const width of [390, 1024, 1280, 1536]) {
+  test(`keeps Project below Reported by beside a tall assignee list at ${width}px`, async ({
+    page,
+    baseURL,
+  }, testInfo) => {
+    await page.context().addCookies([
+      {
+        name: DEMO_PREVIEW_COOKIE,
+        value: DEMO_PREVIEW_VALUE,
+        url: baseURL ?? "http://127.0.0.1:3100",
+      },
+    ]);
+    await page.setViewportSize({ width, height: 900 });
+    const profiles = [
+      ...demoData.profiles,
+      ...Array.from({ length: 3 }, (_, index) => ({
+        ...demoData.profiles[0],
+        id: `extra-${index}`,
+        full_name: `Extra assignee ${index + 1}`,
+      })),
+    ];
+    await page.addInitScript(
+      ({ data, theme }) => {
+        localStorage.setItem(
+          "ryanmeetup.tasks.workspace.v2",
+          JSON.stringify(data),
+        );
+        localStorage.setItem("theme", theme);
+      },
+      {
+        data: {
+          ...demoData,
+          profiles,
+          taskAssignees: profiles.map((person) => ({
+            task_id: "1",
+            profile_id: person.id,
+          })),
+        },
+        theme: width === 1024 || width === 1536 ? "dark" : "light",
+      },
+    );
+    await page.goto(taskPath({ task_number: 5 }));
+    const people = page
+      .getByRole("list", { name: "Assignees", exact: true })
+      .getByRole("listitem");
+    await expect(people).toHaveCount(profiles.length);
+    const reporter = await page
+      .getByRole("term")
+      .filter({ hasText: "Reported by" })
+      .locator("..")
+      .boundingBox();
+    const project = await page
+      .getByRole("term")
+      .filter({ hasText: "Project" })
+      .locator("..")
+      .boundingBox();
+    const lastAssignee = await people.last().boundingBox();
+    expect(reporter).not.toBeNull();
+    expect(project).not.toBeNull();
+    expect(lastAssignee).not.toBeNull();
+    expect(project!.x).toBe(reporter!.x);
+    expect(project!.y - reporter!.y - reporter!.height).toBeCloseTo(16, 0);
+    expect(project!.y).toBeLessThan(lastAssignee!.y);
+    await page
+      .getByRole("heading", { name: "Task details", exact: true })
+      .locator("..")
+      .screenshot({ path: testInfo.outputPath("task-details.png") });
+  });
 }
 
 for (const viewport of [

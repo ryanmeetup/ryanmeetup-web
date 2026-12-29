@@ -421,7 +421,7 @@ export function TaskPageClient({
           <div className="contents min-w-0 xl:block xl:space-y-6">
             <Card className="order-2 min-w-0 space-y-5">
               <MetaLabel as="h2">Task details</MetaLabel>
-              <dl className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-4 text-sm sm:gap-x-6">
+              <dl className="grid min-w-0 grid-cols-2 grid-rows-[auto_auto_auto_1fr] items-start gap-x-4 gap-y-4 text-sm sm:gap-x-6">
                 <div>
                   <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiCalendar aria-hidden /> Created
@@ -481,7 +481,7 @@ export function TaskPageClient({
                     {reporter?.full_name ?? "Unknown"}
                   </dd>
                 </div>
-                <div>
+                <div className="row-span-2 min-w-0">
                   <dt className="flex items-center justify-between gap-3">
                     <span className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                       <FiUserCheck aria-hidden /> Assignees
@@ -547,7 +547,7 @@ export function TaskPageClient({
                     )}
                   </dd>
                 </div>
-                <div className="col-span-2 min-w-0">
+                <div className="min-w-0">
                   <dt className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
                     <FiFolder aria-hidden /> Project
                   </dt>
