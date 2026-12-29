@@ -1,9 +1,12 @@
 "use client";
 
-import { Card, ConfirmationDialog, MetaLabel } from "@ryanmeetup/ui";
+import { useState } from "react";
+import { Card, MetaLabel } from "@ryanmeetup/ui";
 import { AttachmentUploadDialog } from "@/components/resources/AttachmentUploadDialog";
 import type { Task } from "@/lib/tasks/task-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
+import { AttachmentComments } from "./AttachmentComments";
+import { DeleteCommentDialog } from "./DeleteCommentDialog";
 import { TaskActivityPanel } from "./TaskActivityPanel";
 import { TaskAttachmentsPanel } from "./TaskAttachmentsPanel";
 import { TaskChecklistPanel } from "./TaskChecklistPanel";
@@ -13,13 +16,17 @@ import type { TaskDetailSections } from "./useTaskDetailSections";
 /** The checklist and attachments: the work the task carries. */
 export function TaskWorkCard({
   task,
-  sections: { details, checklist, attachments },
+  data,
+  sections: { details, checklist, attachments, comments },
   className = "",
 }: {
   task: Task;
+  data: WorkspaceData;
   sections: TaskDetailSections;
   className?: string;
 }) {
+  // Kept here so text typed about an attachment survives closing the preview.
+  const [commentDrafts] = useState(() => new Map<string, string>());
   return (
     <Card className={`min-w-0 space-y-6 ${className}`}>
       <MetaLabel as="h2">Task work</MetaLabel>
@@ -43,6 +50,23 @@ export function TaskWorkCard({
         attachmentUrl={attachments.url}
         attachmentTitle={attachments.title}
         attachments={attachments.attachments}
+        comments={{
+          open: attachments.previewComments,
+          setOpen: attachments.setPreviewComments,
+          countFor: (attachment) =>
+            comments.comments.filter(
+              (comment) => comment.attachment_id === attachment.id,
+            ).length,
+          render: (attachment, id) => (
+            <AttachmentComments
+              id={id}
+              attachment={attachment}
+              data={data}
+              controls={comments}
+              drafts={commentDrafts}
+            />
+          ),
+        }}
         loading={details.loadingFirstPage}
         onAddUrl={() => void attachments.addUrl()}
         onAttachmentUrlChange={attachments.setUrl}
@@ -60,47 +84,28 @@ export function TaskWorkCard({
 }
 
 export function TaskCommentsCard({
-  task,
   data,
-  demoMode,
-  sections: { details, comments },
+  sections: { details, comments, attachments },
   className = "",
 }: {
-  task: Task;
   data: WorkspaceData;
-  demoMode: boolean;
   sections: TaskDetailSections;
   className?: string;
 }) {
   return (
     <Card className={`min-w-0 space-y-6 !pt-5 ${className}`}>
       <TaskCommentsPanel
-        taskId={task.id}
-        demoMode={demoMode}
-        comments={comments.comments}
+        data={data}
+        controls={comments}
+        attachments={attachments.attachments}
         loading={details.loadingFirstPage}
-        currentProfileId={data.currentProfile.id}
-        onAdd={comments.add}
-        onDelete={comments.setPendingDelete}
-        onEdit={comments.edit}
-        profiles={data.profiles}
-        tasks={data.taskReferences ?? data.tasks}
-        accessPreview={data.accessPreview}
+        onOpenAttachment={attachments.openWithComments}
         heading="h2"
       />
-      <ConfirmationDialog
-        open={Boolean(comments.pendingDelete)}
-        setOpen={(open) => {
-          if (!open) comments.setPendingDelete(null);
-        }}
-        title="Delete Comment?"
-        description="This comment will be permanently removed."
-        confirmLabel="Delete comment"
-        pendingLabel="Deleting..."
-        pending={comments.saving}
-        destructive
-        onConfirm={() => void comments.confirmDelete()}
-      />
+      {/* The preview shows its own while its comments are open. */}
+      {!attachments.previewComments && (
+        <DeleteCommentDialog controls={comments} />
+      )}
     </Card>
   );
 }

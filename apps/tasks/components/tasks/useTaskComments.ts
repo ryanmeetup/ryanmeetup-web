@@ -7,6 +7,7 @@ import {
   deleteComment,
   updateComment,
 } from "@/lib/tasks/task-detail-mutations";
+import { useCommentReactions } from "@/components/comments";
 import { useWorkspaceWrite } from "@/hooks/useWorkspaceWrite";
 import { withRecordedRows } from "@/lib/activity/activity-state";
 import type { TaskComment } from "@/lib/tasks/task-types";
@@ -31,11 +32,30 @@ export function useTaskComments({
     [data.comments, task.id],
   );
 
-  async function add(body: string, parent?: TaskComment) {
+  const reactions = useCommentReactions({
+    subject: { kind: "task", id: task.id },
+    currentProfileId: data.currentProfile.id,
+    enabled: !demoMode && comments.length > 0,
+  });
+
+  async function add(
+    body: string,
+    {
+      parent,
+      attachmentId,
+    }: { parent?: TaskComment; attachmentId?: string } = {},
+  ) {
+    // A reply stays with the attachment its thread is about, unless that
+    // attachment has been removed since.
+    const about = attachmentId ?? parent?.attachment_id;
+    const attachment_id = data.attachments.some((entry) => entry.id === about)
+      ? about
+      : null;
     const item: TaskComment = {
       id: crypto.randomUUID(),
       task_id: task.id,
       parent_id: parent?.id ?? null,
+      attachment_id,
       body,
       created_by: data.currentProfile.id,
       created_at: new Date().toISOString(),
@@ -57,6 +77,7 @@ export function useTaskComments({
             createComment({
               taskId: task.id,
               parentId: parent?.id ?? null,
+              attachmentId: attachment_id,
               body,
             }),
       reconcile:
@@ -140,6 +161,7 @@ export function useTaskComments({
 
   return {
     comments,
+    reactions,
     pendingDelete,
     setPendingDelete,
     saving,
@@ -148,3 +170,5 @@ export function useTaskComments({
     confirmDelete,
   };
 }
+
+export type TaskCommentControls = ReturnType<typeof useTaskComments>;

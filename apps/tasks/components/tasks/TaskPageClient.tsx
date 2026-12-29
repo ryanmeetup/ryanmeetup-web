@@ -406,11 +406,14 @@ export function TaskPageClient({
               )}
             </Card>
 
-            <TaskWorkCard task={task} sections={sections} className="order-3" />
-            <TaskCommentsCard
+            <TaskWorkCard
               task={task}
               data={data}
-              demoMode={demoMode}
+              sections={sections}
+              className="order-3"
+            />
+            <TaskCommentsCard
+              data={data}
               sections={sections}
               className="order-4"
             />

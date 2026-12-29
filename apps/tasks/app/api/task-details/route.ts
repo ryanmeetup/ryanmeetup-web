@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { databaseFailure, operationFailed } from "@/lib/server/api-response";
 import { authorize } from "@/lib/server/auth";
+import { isMissingColumn } from "@/lib/server/supabase-errors";
 import { isUuid, requiredTrimmedText } from "@/lib/api-schema/shared";
 import { MAX_CHECKLIST_PASTE_ITEMS } from "@/lib/tasks/checklist-paste";
 import type { Subtask, TaskComment } from "@/lib/tasks/task-types";
@@ -145,6 +146,7 @@ export async function POST(request: Request) {
     id?: string;
     taskId?: string;
     parentId?: string | null;
+    attachmentId?: unknown;
     value?: string;
     sortOrder?: number;
     items?: unknown;
@@ -190,12 +192,16 @@ export async function POST(request: Request) {
     );
   }
   if (body.kind === "comment") {
+    const attachmentId = body.attachmentId ?? null;
+    if (attachmentId !== null && !isUuid(attachmentId))
+      return failure("Invalid attachment.");
     const { data, error } = await supabase
       .from("task_comments")
       .insert({
         id: crypto.randomUUID(),
         task_id: body.taskId,
         parent_id: body.parentId ?? null,
+        ...(attachmentId && { attachment_id: attachmentId }),
         body: body.value.trim(),
         created_by: user.id,
       })
@@ -203,7 +209,10 @@ export async function POST(request: Request) {
       .single();
     if (error)
       return databaseFailure(request, "comment.create", error, {
-        error: "The comment could not be added. Try again.",
+        error:
+          attachmentId && isMissingColumn(error.code)
+            ? "Commenting on attachments needs a database update first. Comment on the task instead."
+            : "The comment could not be added. Try again.",
       });
     const activity = await recordTaskActivity(
       supabase,

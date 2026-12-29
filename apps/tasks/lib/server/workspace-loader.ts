@@ -98,7 +98,9 @@ export const WORKSPACE_COLUMNS = {
   categoryOwners: "category_id,profile_id",
   tasks: TASK_COLUMNS,
   subtasks: "id,task_id,title,is_completed,sort_order,created_by,created_at",
-  comments: "id,task_id,parent_id,body,created_by,created_at,edited_at",
+  // Every column, so an instance whose database has not gained `attachment_id`
+  // yet still loads its comments instead of failing on the missing name.
+  comments: "*",
   activity: "id,task_id,actor_id,action,details,created_at",
   attachments:
     "id,task_id,name,url,file_path,mime_type,size_bytes,created_by,created_at",

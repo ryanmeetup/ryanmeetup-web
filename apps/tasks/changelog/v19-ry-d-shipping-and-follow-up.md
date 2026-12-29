@@ -19,6 +19,10 @@ overview:
 
 Choose a title for each file before attaching it to a task, project, or category. Files you paste or drop use the same naming step, and filenames remain the default.
 
+### Comment on a task's attachments
+
+Open an attachment and choose Comments to talk about it right beside it. Each comment also appears in the task's comments with the attachment's name and thumbnail, which take you back to it. Removing an attachment keeps its comments.
+
 ### Take quick actions from task cards
 
 Use a task card's actions menu to change its status or priority, assign yourself without removing other assignees, or copy its link.
@@ -115,7 +119,7 @@ Done checklist items fold behind Show done items. Items you tick stay in place u
 
 ### Attachments, comments, and activity that grow
 
-A task shows its first five attachments, with the rest one click away. Once something is attached, Add link and Add files replace the drop zone, and you can still drop or paste files anywhere in the panel. Image previews open in their own window, and removing an attachment asks first. Comments with more than three replies show the latest two until you open the rest. The Activity count now covers the task's whole history.
+A task shows its first five attachments, with the rest one click away. Once something is attached, the drop zone shrinks to a single strip with Add link and Add files, and you can still drop or paste files anywhere in the panel. Image previews open in their own window, and removing an attachment asks first. Comments with more than three replies show the latest two until you open the rest. The Activity count now covers the task's whole history.
 
 ### Attachment links keep working
 

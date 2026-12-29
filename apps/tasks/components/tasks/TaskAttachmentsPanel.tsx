@@ -18,6 +18,7 @@ import {
   FiLink,
   FiPaperclip,
   FiTrash2,
+  FiUploadCloud,
 } from "react-icons/fi";
 import { CountBadge, ShowMoreToggle } from "@/components/global";
 import { formatFileSize, formatMimeSubtype } from "@/lib/presentation";
@@ -32,7 +33,10 @@ import {
 import type { TaskAttachment } from "@/lib/tasks/task-types";
 import { LinkPreviewThumbnail } from "@/components/global/LinkPreviewThumbnail";
 import { TaskLinkFields } from "./TaskLinkFields";
-import { TaskAttachmentPreview } from "./TaskAttachmentPreview";
+import {
+  TaskAttachmentPreview,
+  type PreviewComments,
+} from "./TaskAttachmentPreview";
 
 /** How many attachments show before the rest fold behind "Show all". */
 const VISIBLE_ATTACHMENTS = 5;
@@ -62,6 +66,7 @@ export function TaskAttachmentsPanel({
   attachmentUrl,
   attachmentTitle,
   attachments: loadedAttachments,
+  comments,
   loading,
   onAddUrl,
   onAttachmentUrlChange,
@@ -77,6 +82,7 @@ export function TaskAttachmentsPanel({
   attachmentUrl: string;
   attachmentTitle: string;
   attachments: TaskAttachment[];
+  comments: PreviewComments;
   /** The task's attachments are being fetched, so any held here may be stale. */
   loading: boolean;
   onAddUrl: () => void;
@@ -98,9 +104,12 @@ export function TaskAttachmentsPanel({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const attachments = loading ? [] : loadedAttachments;
   const hasAttachments = attachments.length > 0;
-  const visible = expanded
-    ? attachments
-    : attachments.slice(0, VISIBLE_ATTACHMENTS);
+  // Folding a single attachment would only swap its row for the toggle's.
+  const foldable = attachments.length > VISIBLE_ATTACHMENTS + 1;
+  const visible =
+    expanded || !foldable
+      ? attachments
+      : attachments.slice(0, VISIBLE_ATTACHMENTS);
   const listId = `task-${taskId}-attachments`;
   const linkFieldsId = `task-${taskId}-attachment-link-fields`;
 
@@ -266,8 +275,9 @@ export function TaskAttachmentsPanel({
             })}
           </ul>
         )}
-        {attachments.length > VISIBLE_ATTACHMENTS && (
+        {foldable && (
           <ShowMoreToggle
+            variant="row"
             expanded={expanded}
             total={attachments.length}
             noun="attachments"
@@ -278,9 +288,35 @@ export function TaskAttachmentsPanel({
 
         {hasAttachments ? (
           // Once something is attached, adding more is a choice rather than
-          // the panel's main content, so it folds to two buttons.
+          // the panel's main content, so it folds to one strip.
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
+            <div
+              className={`flex flex-wrap items-center gap-3 rounded-xl border border-dashed p-3 transition duration-200 ease-in-out ${
+                draggingFiles
+                  ? "border-black/50 dark:border-white/60"
+                  : "border-black/20 dark:border-white/20"
+              }`}
+            >
+              <div className="flex min-w-56 flex-1 items-center gap-3">
+                <FiUploadCloud
+                  aria-hidden
+                  className="h-5 w-5 shrink-0 text-black/70 dark:text-white/70"
+                />
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold">
+                    <span className="sm:hidden">Attach something else</span>
+                    <span className="hidden sm:inline">
+                      {draggingFiles
+                        ? "Drop to attach"
+                        : "Drop or paste files here"}
+                    </span>
+                  </p>
+                  <p className="mt-0.5 text-xs text-black/70 dark:text-white/70">
+                    PDF, text, or image, up to 10 MB each
+                  </p>
+                </div>
+              </div>
+              <div className="flex w-full gap-2 sm:w-auto">
               <Button
                 type="button"
                 variant="secondary"
@@ -305,9 +341,7 @@ export function TaskAttachmentsPanel({
               >
                 Add files
               </Button>
-              <p className="hidden text-xs text-black/70 sm:block dark:text-white/70">
-                Or paste or drop files · 10 MB maximum each
-              </p>
+              </div>
               {fileInput}
             </div>
             <AnimatedCollapse id={linkFieldsId} open={linkFieldsOpen}>
@@ -359,6 +393,7 @@ export function TaskAttachmentsPanel({
         <TaskAttachmentPreview
           attachments={attachments}
           selectedId={previewAttachment.id}
+          comments={comments}
           onSelect={setPreviewAttachment}
         />
       )}

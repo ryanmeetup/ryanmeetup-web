@@ -138,6 +138,24 @@ describe("task detail requests", () => {
     });
   });
 
+  it("sends the attachment a comment is about", async () => {
+    const fetch = stubFetch({
+      comment: { id: "comment-3" },
+      activity: { id: "activity-1" },
+    });
+    await createComment({
+      taskId: "task-1",
+      parentId: null,
+      attachmentId: "attachment-1",
+      body: "Crop this",
+    });
+
+    expect(requestOf(fetch).body).toMatchObject({
+      attachmentId: "attachment-1",
+      value: "Crop this",
+    });
+  });
+
   it("posts an uploaded file as multipart form data", async () => {
     const fetch = stubFetch({ attachment: { id: "attachment-1" } });
     await uploadAttachment(

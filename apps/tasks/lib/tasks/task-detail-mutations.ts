@@ -153,6 +153,7 @@ export function deleteSubtask(id: string) {
 export function createComment(input: {
   taskId: string;
   parentId: string | null;
+  attachmentId?: string | null;
   body: string;
 }) {
   return expectRow(
@@ -162,6 +163,7 @@ export function createComment(input: {
         kind: "comment",
         taskId: input.taskId,
         parentId: input.parentId,
+        ...(input.attachmentId && { attachmentId: input.attachmentId }),
         value: input.body,
       }),
     ),

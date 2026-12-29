@@ -2,7 +2,11 @@
 
 import { useId } from "react";
 import { Card, MetaLabel, toast } from "@ryanmeetup/ui";
-import { CommentComposer, CommentThreads } from "@/components/comments";
+import {
+  CommentComposer,
+  CommentThreads,
+  useCommentReactions,
+} from "@/components/comments";
 import { CountBadge } from "@/components/global";
 import { mutate } from "@/lib/mutation-client";
 import { errorMessage } from "@/lib/presentation";
@@ -27,6 +31,11 @@ export function NoteComments({
   onChange: (update: (current: NoteComment[]) => NoteComment[]) => void;
 }) {
   const headingId = useId();
+  const reactions = useCommentReactions({
+    subject: { kind: "note", id: noteId },
+    currentProfileId,
+    enabled: !demoMode && comments.length > 0,
+  });
 
   async function add(body: string, parent?: NoteComment) {
     try {
@@ -105,8 +114,7 @@ export function NoteComments({
         />
         {comments.length > 0 && (
           <CommentThreads
-            subject={{ kind: "note", id: noteId }}
-            demoMode={demoMode}
+            reactions={reactions}
             comments={comments}
             currentProfileId={currentProfileId}
             profiles={profiles}

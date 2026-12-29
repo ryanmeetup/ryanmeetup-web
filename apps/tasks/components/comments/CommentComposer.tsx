@@ -11,6 +11,8 @@ export function CommentComposer({
   placeholder,
   submitLabel,
   initialBody = "",
+  draft = "",
+  onDraftChange,
   maxLength,
   autoFocus = false,
   onSubmit,
@@ -22,13 +24,16 @@ export function CommentComposer({
   submitLabel: string;
   /** The comment being edited. */
   initialBody?: string;
+  /** Unposted text to start from, for a composer that comes and goes. */
+  draft?: string;
+  onDraftChange?: (body: string) => void;
   maxLength?: number;
   autoFocus?: boolean;
   /** Resolves to whether it saved; text that did not save is kept. */
   onSubmit: (body: string) => Promise<boolean>;
   onCancel?: () => void;
 }) {
-  const [body, setBody] = useState(initialBody);
+  const [body, setBody] = useState(initialBody || draft);
   const [saving, setSaving] = useState(false);
   // The server can't know the keyboard, so the first render assumes Ctrl.
   const hydrated = useHydrated();
@@ -39,9 +44,15 @@ export function CommentComposer({
     const text = body.trim();
     if (!text || saving) return;
     setSaving(true);
-    if (!initialBody) setBody("");
+    if (!initialBody) {
+      setBody("");
+      onDraftChange?.("");
+    }
     const saved = await onSubmit(text);
-    if (!saved) setBody((current) => current || text);
+    if (!saved) {
+      setBody((current) => current || text);
+      onDraftChange?.(text);
+    }
     setSaving(false);
   }
 
@@ -76,7 +87,10 @@ export function CommentComposer({
         maxLength={maxLength}
         compact
         autoFocus={autoFocus}
-        onChange={(event) => setBody(event.target.value)}
+        onChange={(event) => {
+          setBody(event.target.value);
+          onDraftChange?.(event.target.value);
+        }}
       />
       <div className="flex items-center justify-end gap-2">
         <p className="mr-auto hidden items-center gap-1.5 text-xs text-black/70 sm:flex dark:text-white/70">

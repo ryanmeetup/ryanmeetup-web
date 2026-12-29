@@ -1,13 +1,12 @@
 import { MetaLabel, SkeletonBar } from "@ryanmeetup/ui";
-import Link from "next/link";
 import { FiMessageSquare } from "react-icons/fi";
-import { CommentComposer, CommentThreads } from "@/components/comments";
+import { CommentComposer } from "@/components/comments";
 import { CountBadge } from "@/components/global";
-import { withAccessPreview } from "@/lib/access/access-preview";
-import { taskCommentSegments } from "@/lib/tasks/task-comment-references";
-import { taskPath } from "@/lib/tasks/task-key";
-import type { TaskComment, TaskReference } from "@/lib/tasks/task-types";
-import type { AccessPreview, Profile } from "@/lib/workspace/workspace-types";
+import type { TaskAttachment } from "@/lib/tasks/task-types";
+import type { WorkspaceData } from "@/lib/workspace/workspace-types";
+import { CommentAttachmentLink } from "./CommentAttachmentLink";
+import { TaskCommentThreads } from "./TaskCommentThreads";
+import type { TaskCommentControls } from "./useTaskComments";
 
 /** Mirrors a comment's avatar, author line, and body while they load. */
 function TaskCommentSkeletons() {
@@ -28,35 +27,24 @@ function TaskCommentSkeletons() {
 }
 
 export function TaskCommentsPanel({
-  taskId,
-  demoMode,
-  comments: loadedComments,
+  data,
+  controls,
+  attachments,
   loading,
-  currentProfileId,
-  onAdd,
-  onDelete,
-  onEdit,
-  profiles,
-  tasks,
-  accessPreview,
+  onOpenAttachment,
   heading = "h3",
 }: {
-  taskId: string;
-  demoMode: boolean;
-  comments: TaskComment[];
+  data: WorkspaceData;
+  controls: TaskCommentControls;
+  /** The task's attachments, which comments may be about. */
+  attachments: TaskAttachment[];
   /** The task's comments are being fetched, so any held here may be stale. */
   loading: boolean;
-  currentProfileId: string;
-  onAdd: (body: string, parent?: TaskComment) => Promise<boolean>;
-  onDelete: (comment: TaskComment) => void;
-  onEdit: (comment: TaskComment, body: string) => Promise<boolean>;
-  profiles: Profile[];
-  tasks: TaskReference[];
-  accessPreview?: AccessPreview;
+  onOpenAttachment: (attachment: TaskAttachment) => void;
   /** h2 where the comments are a card of their own on the task page. */
   heading?: "h2" | "h3";
 }) {
-  const comments = loading ? [] : loadedComments;
+  const comments = loading ? [] : controls.comments;
 
   return (
     <section className="space-y-4">
@@ -69,7 +57,7 @@ export function TaskCommentsPanel({
         label="Comment"
         placeholder="Add a comment…"
         submitLabel="Comment"
-        onSubmit={(body) => onAdd(body)}
+        onSubmit={(body) => controls.add(body)}
       />
       {loading && (
         <div className="space-y-3">
@@ -79,36 +67,24 @@ export function TaskCommentsPanel({
           <TaskCommentSkeletons />
         </div>
       )}
-      {comments.length > 0 && (
-        <CommentThreads
-          subject={{ kind: "task", id: taskId }}
-          demoMode={demoMode}
-          comments={comments}
-          currentProfileId={currentProfileId}
-          profiles={profiles}
-          renderText={(text) =>
-            taskCommentSegments(text, tasks).map((segment, index) =>
-              segment.kind === "task" ? (
-                <Link
-                  key={`${segment.task.id}-${index}`}
-                  className="font-semibold underline decoration-black/30 underline-offset-2 hover:decoration-black focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 dark:decoration-white/30 dark:hover:decoration-white"
-                  href={withAccessPreview(
-                    taskPath(segment.task),
-                    accessPreview,
-                  )}
-                >
-                  {segment.value}
-                </Link>
-              ) : (
-                segment.value
-              ),
-            )
-          }
-          onReply={(parent, body) => onAdd(body, parent)}
-          onEdit={onEdit}
-          onDelete={onDelete}
-        />
-      )}
+      <TaskCommentThreads
+        data={data}
+        controls={controls}
+        comments={comments}
+        renderAbout={(comment) => {
+          const about = attachments.find(
+            (item) => item.id === comment.attachment_id,
+          );
+          // A reply is about whatever its thread is about.
+          const parent = comments.find((item) => item.id === comment.parent_id);
+          return about && parent?.attachment_id !== about.id ? (
+            <CommentAttachmentLink
+              attachment={about}
+              onOpen={() => onOpenAttachment(about)}
+            />
+          ) : null;
+        }}
+      />
     </section>
   );
 }

@@ -35,7 +35,19 @@ export function useTaskAttachments({
   const [title, setTitle] = useState("");
   const [addingUrl, setAddingUrl] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [preview, setPreview] = useState<TaskAttachment | null>(null);
+  const [preview, setPreviewed] = useState<TaskAttachment | null>(null);
+  const [previewComments, setPreviewComments] = useState(false);
+
+  /** Moving between attachments keeps the comments open; closing resets them. */
+  function setPreview(attachment: TaskAttachment | null) {
+    setPreviewed(attachment);
+    if (!attachment) setPreviewComments(false);
+  }
+
+  function openWithComments(attachment: TaskAttachment) {
+    setPreviewed(attachment);
+    setPreviewComments(true);
+  }
   const queue = useRef<NamedAttachmentFile[]>([]);
   const draining = useRef(false);
 
@@ -214,6 +226,9 @@ export function useTaskAttachments({
     uploading,
     preview,
     setPreview,
+    previewComments,
+    setPreviewComments,
+    openWithComments,
     upload: naming.requestUpload,
     naming,
     addUrl,

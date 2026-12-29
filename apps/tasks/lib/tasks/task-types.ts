@@ -55,6 +55,11 @@ export type TaskComment = {
   id: string;
   task_id: string;
   parent_id: string | null;
+  /**
+   * The task attachment this comment is about. Null once that attachment is
+   * removed, and absent where the database has no such column yet.
+   */
+  attachment_id?: string | null;
   body: string;
   created_by: string;
   created_at: string;

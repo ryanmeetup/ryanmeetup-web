@@ -9,6 +9,7 @@ import type {
   TaskAttachment,
   TaskComment,
 } from "@/lib/tasks/task-types";
+import { demoData } from "@/lib/workspace/demo-data";
 
 const staleItem = {
   id: "stale-item",
@@ -85,6 +86,12 @@ describe("attachment loading", () => {
         attachmentUrl: "",
         attachmentTitle: "",
         attachments: [staleAttachment],
+        comments: {
+          open: false,
+          setOpen: () => {},
+          countFor: () => 0,
+          render: () => null,
+        },
         loading,
         onAddUrl: () => {},
         onAttachmentUrlChange: () => {},
@@ -119,16 +126,20 @@ describe("comment loading", () => {
   function renderPanel(loading: boolean) {
     return renderToStaticMarkup(
       createElement(TaskCommentsPanel, {
-        taskId: "task",
-        demoMode: true,
-        comments: [staleComment],
+        data: demoData,
+        controls: {
+          comments: [staleComment],
+          reactions: { reactions: [], toggle: async () => {} },
+          pendingDelete: null,
+          setPendingDelete: () => {},
+          saving: false,
+          add: async () => true,
+          edit: async () => true,
+          confirmDelete: async () => {},
+        },
+        attachments: [],
         loading,
-        currentProfileId: "me",
-        onAdd: async () => true,
-        onDelete: () => {},
-        onEdit: async () => true,
-        profiles: [],
-        tasks: [],
+        onOpenAttachment: () => {},
       }),
     );
   }

@@ -17,16 +17,17 @@ import { errorMessage } from "@/lib/presentation";
 export function useCommentReactions({
   subject: { kind, id },
   currentProfileId,
-  demoMode,
+  enabled,
 }: {
   subject: CommentSubject;
   currentProfileId: string;
-  demoMode: boolean;
+  /** Off in demo mode, and while there are no comments to react to. */
+  enabled: boolean;
 }) {
   const [reactions, setReactions] = useState<CommentReaction[]>([]);
 
   useEffect(() => {
-    if (demoMode) return;
+    if (!enabled) return;
     const controller = new AbortController();
     const params = new URLSearchParams({ kind, id });
     fetch(`/api/comment-reactions?${params}`, { signal: controller.signal })
@@ -39,7 +40,7 @@ export function useCommentReactions({
           toast.error(errorMessage(error, "Reactions could not be loaded."));
       });
     return () => controller.abort();
-  }, [demoMode, id, kind]);
+  }, [enabled, id, kind]);
 
   async function toggle(commentId: string, emoji: string) {
     const reaction = {
@@ -54,7 +55,7 @@ export function useCommentReactions({
         item.emoji === emoji,
     );
     setReactions((current) => withReaction(current, reaction, active));
-    if (demoMode) return;
+    if (!enabled) return;
     try {
       await mutate("/api/comment-reactions", {
         method: "PUT",
@@ -68,3 +69,5 @@ export function useCommentReactions({
 
   return { reactions, toggle };
 }
+
+export type CommentReactionControls = ReturnType<typeof useCommentReactions>;

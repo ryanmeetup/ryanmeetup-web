@@ -18,43 +18,38 @@ import {
 import { ShowMoreToggle } from "@/components/global";
 import { profileDisplayName } from "@/lib/presentation";
 import type { Profile } from "@/lib/workspace/workspace-types";
-import type { CommentSubject } from "@/lib/comment-reactions";
 import { CommentComposer } from "./CommentComposer";
 import { CommentReactions } from "./CommentReactions";
-import { useCommentReactions } from "./useCommentReactions";
+import type { CommentReactionControls } from "./useCommentReactions";
 
 /** Deeper replies stop indenting, so they stay readable on a phone. */
 const MAX_INDENT = 3;
 
 /** Task and note comments, each with its replies and reactions. */
 export function CommentThreads<T extends ThreadedComment>({
-  subject,
+  reactions: { reactions, toggle },
   comments,
   currentProfileId,
-  demoMode,
   profiles,
   maxLength,
   renderText,
+  renderAbout,
   onReply,
   onEdit,
   onDelete,
 }: {
-  subject: CommentSubject;
+  reactions: CommentReactionControls;
   comments: T[];
   currentProfileId: string;
-  demoMode: boolean;
   profiles: Profile[];
   maxLength?: number;
   renderText?: (text: string) => ReactNode;
+  /** What a comment refers to, shown above its text. */
+  renderAbout?: (comment: T) => ReactNode;
   onReply: (parent: T, body: string) => Promise<boolean>;
   onEdit: (comment: T, body: string) => Promise<boolean>;
   onDelete: (comment: T) => void;
 }) {
-  const { reactions, toggle } = useCommentReactions({
-    subject,
-    currentProfileId,
-    demoMode,
-  });
   const [open, setOpen] = useState<{
     id: string;
     action: "reply" | "edit";
@@ -150,6 +145,7 @@ export function CommentThreads<T extends ThreadedComment>({
                     {comment.edited_at && " · Edited"}
                   </span>
                 </div>
+                {renderAbout?.(comment)}
                 <FormattedText
                   compact
                   linkify

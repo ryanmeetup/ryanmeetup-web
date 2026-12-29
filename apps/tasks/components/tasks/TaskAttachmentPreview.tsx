@@ -3,6 +3,7 @@
 import {
   useEffect,
   useEffectEvent,
+  useId,
   useState,
   type ReactNode,
   type Ref,
@@ -14,6 +15,7 @@ import {
   FiChevronRight,
   FiExternalLink,
   FiFile,
+  FiMessageSquare,
   FiMinimize,
   FiZoomIn,
   FiZoomOut,
@@ -100,19 +102,30 @@ function PreviewImage({
   );
 }
 
+/** How the preview shows an attachment's comments, without owning them. */
+export type PreviewComments = {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  countFor: (attachment: TaskAttachment) => number;
+  render: (attachment: TaskAttachment, id: string) => ReactNode;
+};
+
 export function TaskAttachmentPreview({
   attachments,
   selectedId,
+  comments,
   onSelect,
 }: {
   attachments: TaskAttachment[];
   selectedId: string;
+  comments: PreviewComments;
   onSelect: (attachment: TaskAttachment | null) => void;
 }) {
   const index = attachments.findIndex((item) => item.id === selectedId);
   const selected = attachments[index] as TaskAttachment | undefined;
   const count = attachments.length;
   const hasMultiple = count > 1;
+  const commentsId = useId();
   const showsImage = Boolean(selected && isImageAttachment(selected));
 
   function move(offset: number) {
@@ -179,6 +192,7 @@ export function TaskAttachmentPreview({
     attachments[(index - 1 + count) % count],
   ]);
   const zoomed = zoom.scale > MIN_ZOOM;
+  const commentCount = comments.countFor(selected);
 
   return (
     <Modal
@@ -191,10 +205,10 @@ export function TaskAttachmentPreview({
           {selected.name}
         </span>
       }
-      maxWidth="52rem"
+      maxWidth={comments.open ? "66rem" : "52rem"}
       maxHeight="min(42rem, 100%)"
       panelClassName="h-full"
-      bodyClassName="flex h-full flex-col !p-3 sm:!p-4"
+      bodyClassName="flex h-full flex-col gap-3 !p-3 sm:!p-4 md:flex-row"
       dismissOnOutsideClick
       footerContent={
         hasMultiple && (
@@ -283,6 +297,19 @@ export function TaskAttachmentPreview({
             <span className="sr-only">: {selected.name}</span>
           </span>
         )}
+        <button
+          type="button"
+          aria-expanded={comments.open}
+          aria-controls={comments.open ? commentsId : undefined}
+          onClick={() => comments.setOpen(!comments.open)}
+          className="absolute top-3 right-3 flex h-10 items-center gap-2 rounded-full border border-white/50 bg-black/70 px-4 text-sm font-semibold text-white shadow-lg backdrop-blur transition hover:bg-black/85 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none"
+        >
+          <FiMessageSquare aria-hidden />
+          {comments.open ? "Hide comments" : "Comments"}
+          {commentCount > 0 && (
+            <span className="tabular-nums">{commentCount}</span>
+          )}
+        </button>
         {showsImage && (
           <div className="absolute right-3 bottom-3 flex items-center gap-2">
             {zoomed && (
@@ -333,6 +360,7 @@ export function TaskAttachmentPreview({
           </div>
         )}
       </div>
+      {comments.open && comments.render(selected, commentsId)}
     </Modal>
   );
 }
