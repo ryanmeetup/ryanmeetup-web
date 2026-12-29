@@ -60,6 +60,9 @@ export function TaskWorkspaceModals({
         controller={editor}
         view={taskEditorView(data, statuses)}
         onDelete={deletion.setTask}
+        onTaskReloaded={
+          demoMode || data.accessPreview ? undefined : editor.acceptReloadedTask
+        }
       />
       <ConfirmationDialog
         open={Boolean(deletion.task)}

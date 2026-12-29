@@ -49,6 +49,8 @@ type EditorDialogProps = {
   maxWidth?: string;
   panelClassName?: string;
   closable?: boolean;
+  /** See `Modal`: covers the dialog with a loader and this message. */
+  busyLabel?: string;
   /** See `Modal`: the body's columns scroll on their own from `lg`. */
   scrollColumns?: boolean;
 };
@@ -128,6 +130,7 @@ export function EditorSurface(props: EditorSurfaceProps) {
       maxWidth={props.maxWidth}
       panelClassName={props.panelClassName}
       closable={props.closable}
+      busyLabel={props.busyLabel}
       scrollColumns={props.scrollColumns}
       actions={actions}
       supportingActions={supportingActions}

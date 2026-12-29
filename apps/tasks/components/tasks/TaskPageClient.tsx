@@ -581,6 +581,11 @@ export function TaskPageClient({
 
       <TaskEditor
         showTaskPageLink={false}
+        onTaskReloaded={
+          demoMode || data.accessPreview
+            ? undefined
+            : (saved) => mutations.applySaved(saved, true)
+        }
         modal={{
           open: taskOpen,
           setOpen: setTaskOpen,

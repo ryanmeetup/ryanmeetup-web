@@ -49,7 +49,7 @@ import {
 import type { Priority, Status, Task } from "@/lib/tasks/task-types";
 import type { Category, Project } from "@/lib/resources/resource-types";
 import type { Profile } from "@/lib/workspace/workspace-types";
-import type { TaskDraft } from "@/lib/tasks/task-mutations";
+import type { SavedTask, TaskDraft } from "@/lib/tasks/task-mutations";
 import { taskKey, taskPath } from "@/lib/tasks/task-key";
 import { profileDisplayName } from "@/lib/presentation";
 import { TaskKeyBadge } from "./TaskKeyBadge";
@@ -60,6 +60,13 @@ import type { TaskEditorController } from "@/hooks/useTaskEditorController";
 import { EditorSurface, type EditorCrumb } from "@/components/global";
 import { isClosedProjectStatus } from "@/lib/resources/project-status";
 import { taskDraftFingerprint } from "@/lib/tasks/task-draft-changes";
+import { taskDraftFromTask } from "@/lib/tasks/task-draft-factory";
+import { mergeTaskDraft } from "@/lib/tasks/task-draft-merge";
+import { useLatestTaskOnReturn } from "@/hooks/useLatestTaskOnReturn";
+import {
+  TaskEditorNotice,
+  type TaskEditorNoticeState,
+} from "./TaskEditorNotice";
 
 const priorities: Priority[] = ["low", "medium", "high", "urgent"];
 
@@ -119,8 +126,14 @@ type TaskEditorSurface =
    */
   | { presentation: "page"; parents: readonly EditorCrumb[] };
 
-type TaskEditorProps = TaskEditorSurface &
-  (
+type TaskEditorProps = TaskEditorSurface & {
+  /**
+   * Turns on the check for newer changes when the reader returns to the tab,
+   * and receives the saved task it found. Dialogs only; omit where there is
+   * nothing to reread, as in demo mode.
+   */
+  onTaskReloaded?: (saved: SavedTask) => void;
+} & (
     | {
         controller: TaskEditorController;
         view: TaskEditorViewModel;
@@ -188,30 +201,66 @@ export function TaskEditor(props: TaskEditorProps) {
   const showSupplementalDetails = mode.kind === "create";
   const showTaskPageLink = props.showTaskPageLink ?? true;
   const session = open && editing ? editing.id : null;
+  /** The saved values this edit started from, and any news about them. */
+  const [baseline, setBaseline] = useState<{
+    session: string | null;
+    draft: TaskDraft;
+    notice: TaskEditorNoticeState | null;
+  }>({ session, draft, notice: null });
+  if (baseline.session !== session)
+    setBaseline({ session, draft, notice: null });
+  const { onTaskReloaded } = props;
+  const checking = useLatestTaskOnReturn(
+    onTaskReloaded && props.presentation !== "page" && !saving ? session : null,
+    (result) => {
+      if (result.kind !== "loaded") {
+        setBaseline({ ...baseline, notice: { kind: result.kind } });
+        return;
+      }
+      const { task, categories, assignees } = result.saved;
+      const saved = taskDraftFromTask(
+        task,
+        categories.map((row) => row.category_id),
+        assignees.map((row) => row.profile_id),
+      );
+      const merged = mergeTaskDraft(baseline.draft, draft, saved);
+      setDraft(merged.draft);
+      setBaseline({
+        session,
+        draft: saved,
+        notice:
+          merged.updated.length || merged.kept.length
+            ? { kind: "changed", updated: merged.updated, kept: merged.kept }
+            : // An earlier warning about an edit of theirs still applies.
+              baseline.notice?.kind === "changed"
+              ? baseline.notice
+              : null,
+      });
+      onTaskReloaded?.(result.saved);
+    },
+  );
   const fingerprint = taskDraftFingerprint({
     ...draft,
     status_reason:
-      editing && draft.status_id !== editing.status_id
-        ? draft.status_reason
-        : "",
+      draft.status_id !== baseline.draft.status_id ? draft.status_reason : "",
   });
-  const [baseline, setBaseline] = useState({ session, fingerprint });
-  if (baseline.session !== session) setBaseline({ session, fingerprint });
   const router = useRouter();
   const unsaved = useUnsavedChanges(
     Boolean(
       session &&
       baseline.session === session &&
-      baseline.fingerprint !== fingerprint,
+      taskDraftFingerprint({ ...baseline.draft, status_reason: "" }) !==
+        fingerprint,
     ),
     router.push,
   );
   const setOpen = (next: boolean) => {
-    if (saving) return;
+    if (saving || checking) return;
     if (next) changeOpen(true);
     else unsaved.request(() => changeOpen(false));
   };
   async function saveBeforeLeaving() {
+    if (checking) return;
     const element = document.getElementById("task-editor-form");
     if (element instanceof HTMLFormElement && !element.checkValidity()) {
       unsaved.keepEditing();
@@ -793,6 +842,19 @@ export function TaskEditor(props: TaskEditorProps) {
         open={open}
         setOpen={setOpen}
         closable={!saving}
+        busyLabel={
+          checking
+            ? "Checking for changes made while you were away..."
+            : undefined
+        }
+        footerContent={
+          session && baseline.notice ? (
+            <TaskEditorNotice
+              notice={baseline.notice}
+              onDismiss={() => setBaseline({ ...baseline, notice: null })}
+            />
+          ) : undefined
+        }
         title={title}
         scrollColumns={scrollColumns}
         size={supplementalDetailsOpen ? "2xl" : "lg"}

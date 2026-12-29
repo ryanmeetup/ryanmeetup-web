@@ -170,6 +170,14 @@ export function useTaskEditorController({
     setOpen(true);
   }
 
+  /** The open task was reread from the server, and the form already merged it. */
+  function acceptReloadedTask(saved: SavedTask) {
+    setEditing((current) =>
+      current?.id === saved.task.id ? saved.task : current,
+    );
+    mutations.applySaved(saved, true);
+  }
+
   /**
    * Turn the open edit dialog into a new task carrying the same fields, edits
    * included. Nothing is written until the copy is created, so the original is
@@ -319,5 +327,6 @@ export function useTaskEditorController({
     openCreate,
     openEdit,
     openDuplicate,
+    acceptReloadedTask,
   };
 }
