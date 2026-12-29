@@ -47,6 +47,12 @@ You can now delete a project that still has tasks. Delete only the project to ke
 
 ## Improved
 
+### Browse task attachments without closing the preview
+
+Use the previous and next arrows or your keyboard's left and right arrow keys to browse every attachment on a task, including those under Show all. The preview shows your place in the list and loops from the last attachment back to the first.
+
+Thumbnails of every attachment sit under the preview, so you can jump straight to one. Click, pinch, or press + and - to zoom in on an image, then drag to move around it. On a phone, swipe to change attachments. The images on either side load ahead of time, so they are ready when you get there.
+
 ### Expand and collapse dropdown sections
 
 Grouped dropdown sections expand and collapse independently, including each category under Tags and project favorites. Sections start expanded; Closed projects starts collapsed. Selections stay active when their section is collapsed.

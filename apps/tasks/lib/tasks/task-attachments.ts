@@ -1,3 +1,5 @@
+import type { TaskAttachment } from "@/lib/tasks/task-types";
+
 export const MAX_ATTACHMENT_SIZE = 10 * 1024 * 1024;
 
 export const ALLOWED_ATTACHMENT_MIME_TYPES = [
@@ -42,3 +44,11 @@ export function detectAttachmentMimeType(
   }
   return null;
 }
+
+export const isLinkAttachment = (item: TaskAttachment) =>
+  item.file_path === null && item.mime_type === null && item.url !== "#";
+
+/** An image with something to show; a demo upload keeps no file. */
+export const isImageAttachment = (item: TaskAttachment) =>
+  Boolean(item.mime_type?.startsWith("image/")) &&
+  (Boolean(item.file_path) || item.url !== "#");

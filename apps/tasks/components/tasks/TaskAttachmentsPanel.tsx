@@ -9,7 +9,6 @@ import {
   DisclosureCard,
   IconButton,
   MetaLabel,
-  Modal,
   Tooltip,
   SkeletonBar,
 } from "@ryanmeetup/ui";
@@ -23,9 +22,14 @@ import {
 import { CountBadge, ShowMoreToggle } from "@/components/global";
 import { formatFileSize, formatMimeSubtype } from "@/lib/presentation";
 import { attachmentFileUrl } from "@/lib/resources/attachment-file-url";
+import {
+  isImageAttachment,
+  isLinkAttachment,
+} from "@/lib/tasks/task-attachments";
 import type { TaskAttachment } from "@/lib/tasks/task-types";
 import { LinkPreviewThumbnail } from "@/components/global/LinkPreviewThumbnail";
 import { TaskLinkFields } from "./TaskLinkFields";
+import { TaskAttachmentPreview } from "./TaskAttachmentPreview";
 
 /** How many attachments show before the rest fold behind "Show all". */
 const VISIBLE_ATTACHMENTS = 5;
@@ -49,12 +53,6 @@ function TaskAttachmentSkeletons() {
     </div>
   ));
 }
-
-const isLink = (item: TaskAttachment) =>
-  item.file_path === null && item.mime_type === null && item.url !== "#";
-
-const isImage = (item: TaskAttachment) =>
-  Boolean(item.mime_type?.startsWith("image/")) && item.url !== "#";
 
 export function TaskAttachmentsPanel({
   addingUrl,
@@ -200,7 +198,7 @@ export function TaskAttachmentsPanel({
                   key={item.id}
                   className="flex items-center gap-3 rounded-xl border border-black/10 p-2 dark:border-white/10"
                 >
-                  {isImage(item) ? (
+                  {isImageAttachment(item) ? (
                     <button
                       type="button"
                       aria-label={`Preview ${item.name}`}
@@ -216,7 +214,7 @@ export function TaskAttachmentsPanel({
                         className="object-cover"
                       />
                     </button>
-                  ) : isLink(item) ? (
+                  ) : isLinkAttachment(item) ? (
                     <LinkPreviewThumbnail url={item.url} size="lg" />
                   ) : (
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-black/5 text-black/70 dark:bg-white/5 dark:text-white/70">
@@ -224,11 +222,15 @@ export function TaskAttachmentsPanel({
                     </span>
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewAttachment(item)}
+                      className="block max-w-full truncate rounded-sm text-left text-sm font-semibold hover:underline focus-visible:ring-2 focus-visible:ring-black/30 focus-visible:outline-none dark:focus-visible:ring-white/30"
+                    >
                       {item.name}
-                    </p>
+                    </button>
                     <p className="mt-0.5 truncate text-xs text-black/70 dark:text-white/70">
-                      {isLink(item)
+                      {isLinkAttachment(item)
                         ? item.url
                         : [
                             formatMimeSubtype(item.mime_type),
@@ -351,38 +353,11 @@ export function TaskAttachmentsPanel({
       </div>
 
       {previewAttachment && (
-        <Modal
-          open
-          setIsOpen={(open) => {
-            if (!open) setPreviewAttachment(null);
-          }}
-          title={previewAttachment.name}
-          size="xl"
-          dismissOnOutsideClick
-          actions={
-            <Button.Link
-              href={attachmentFileUrl("task", previewAttachment)}
-              newTab
-              prefetch={false}
-              variant="secondary"
-              leftIcon={<FiExternalLink aria-hidden />}
-              className="w-full sm:w-auto"
-            >
-              Open original
-            </Button.Link>
-          }
-        >
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-black/5 dark:bg-black/30">
-            <Image
-              src={attachmentFileUrl("task", previewAttachment)}
-              alt={`Preview of ${previewAttachment.name}`}
-              fill
-              unoptimized
-              sizes="(min-width: 1280px) 64rem, 100vw"
-              className="object-contain"
-            />
-          </div>
-        </Modal>
+        <TaskAttachmentPreview
+          attachments={attachments}
+          selectedId={previewAttachment.id}
+          onSelect={setPreviewAttachment}
+        />
       )}
 
       <ConfirmationDialog
@@ -392,7 +367,7 @@ export function TaskAttachmentsPanel({
         }}
         title="Remove attachment?"
         description={
-          pendingRemove && isLink(pendingRemove)
+          pendingRemove && isLinkAttachment(pendingRemove)
             ? `The link to “${pendingRemove.name}” will be removed from this task.`
             : `“${pendingRemove?.name ?? ""}” will be permanently deleted.`
         }
