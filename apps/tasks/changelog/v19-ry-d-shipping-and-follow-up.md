@@ -55,6 +55,10 @@ Task board columns are wider on phones, with part of the next column still visib
 
 Opening a task and returning to the board keeps the same column in view and restores each column's task-list scroll position. Filtered board views remember their own place during navigation in the same tab. Expanded and collapsed columns stay as you left them through navigation and reloads.
 
+### The board keeps itself current
+
+The board and task list catch up when you return to the tab, and every minute while it's open. A task you complete in another tab moves to its new column without a refresh.
+
 ### Open task details from mobile cards
 
 Tap a task card or a task in the list on your phone to open its detail page. To edit straight away, choose Edit task from the card's actions menu. The separate detail-link icon stays on larger screens. Opening a task follows your Form layout preference: Always a dialog opens the editor at any size, and Always a full page opens the task's page from the board and list too.

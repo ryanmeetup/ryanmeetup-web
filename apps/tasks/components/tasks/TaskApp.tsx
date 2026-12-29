@@ -21,6 +21,7 @@ import { useWorkspaceData } from "@/hooks/useWorkspaceData";
 import { useProjectFavorites } from "@/hooks/useProjectFavorites";
 import { useTaskFilters } from "@/hooks/useTaskFilters";
 import { useCollapsedStatuses } from "@/hooks/useCollapsedStatuses";
+import { useBackgroundRefresh } from "@/hooks/useBackgroundRefresh";
 import { useBoardAutoScroll } from "@/hooks/useBoardAutoScroll";
 import { createTaskMutationService } from "@/lib/tasks/task-mutations";
 import { taskKey, parseTaskKey, taskPath } from "@/lib/tasks/task-key";
@@ -124,9 +125,14 @@ export function TaskApp({
   useReadableFilterParams({ data, filters, resolved });
   const { collapsedStatusIds, expandStatusSection, toggleStatusSection } =
     useCollapsedStatuses();
-  const { loading: taskPageLoading, loadTaskPage } = useTaskPageLoader({
+  const {
+    loading: taskPageLoading,
+    loadTaskPage,
+    refreshTaskPage,
+  } = useTaskPageLoader({
     demoMode,
     preview: data.accessPreview,
+    getData,
     setData,
     filters: resolved.queryFilters,
     page,
@@ -235,6 +241,16 @@ export function TaskApp({
   });
   const quick = useTaskQuickActions({ getData, mutations });
   const boardDrag = useTaskBoardDrag(moves.move);
+  useBackgroundRefresh({
+    enabled: !demoMode,
+    paused:
+      moves.pendingIds.size > 0 ||
+      quick.pendingIds.size > 0 ||
+      Boolean(boardDrag.state.draggedTaskId) ||
+      editor.form.saving ||
+      taskDeleting,
+    refresh: refreshTaskPage,
+  });
   useBoardAutoScroll(Boolean(boardDrag.state.draggedTaskId), boardScrollRef);
 
   return (
