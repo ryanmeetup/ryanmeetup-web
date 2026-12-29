@@ -146,6 +146,7 @@ export function EditTaskPageClient({
           }}
           view={taskEditorView(data)}
           onDelete={setPendingDelete}
+          onTaskReloaded={demoMode ? undefined : editor.acceptReloadedTask}
           showTaskPageLink={false}
         />
       </WorkspacePageShell>

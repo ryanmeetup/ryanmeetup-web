@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import type { FormEventHandler, ReactNode } from "react";
 import {
   Breadcrumbs,
+  BusyOverlay,
   Card,
   footerActionGroup,
   type ModalSize,
@@ -69,6 +70,8 @@ export type EditorPageSurfaceProps = {
    * way the dialog does when the form grows a second column.
    */
   size?: EditorSize;
+  /** Covers the form with a loader and this message, and blocks it. */
+  busyLabel?: string;
   /** Omit when the children carry their own `<form>`. */
   formId?: string;
   onSubmit?: FormEventHandler<HTMLFormElement>;
@@ -109,6 +112,7 @@ export function EditorPageSurface({
   supportingActions,
   footerContent,
   size = "lg",
+  busyLabel,
   formId,
   onSubmit,
   className,
@@ -116,26 +120,38 @@ export function EditorPageSurface({
   const pathname = usePathname();
 
   const body = (
-    <Card size="lg">
-      {children}
-      {footerContent}
-      {(supportingActions || actions) && (
-        <div className="mt-6 flex flex-col gap-3 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
-          {supportingActions && (
-            <div className="flex flex-wrap items-center gap-2">
-              {supportingActions}
-            </div>
-          )}
-          {actions && (
-            <div
-              className={`${footerActionGroup} flex-col-reverse sm:ml-auto sm:justify-end`}
-            >
-              {actions}
-            </div>
-          )}
-        </div>
+    <div className="relative">
+      {busyLabel && (
+        <BusyOverlay label={busyLabel} tall className="rounded-2xl" />
       )}
-    </Card>
+      <div inert={Boolean(busyLabel)}>
+        <Card size="lg">
+          {children}
+          {/* Pinned until the reader reaches the actions, which can be screens away. */}
+          {footerContent && (
+            <div className="sticky bottom-4 z-20 mt-6 rounded-xl bg-white shadow-drop dark:bg-[#181818]">
+              {footerContent}
+            </div>
+          )}
+          {(supportingActions || actions) && (
+            <div className="mt-6 flex flex-col gap-3 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
+              {supportingActions && (
+                <div className="flex flex-wrap items-center gap-2">
+                  {supportingActions}
+                </div>
+              )}
+              {actions && (
+                <div
+                  className={`${footerActionGroup} flex-col-reverse sm:ml-auto sm:justify-end`}
+                >
+                  {actions}
+                </div>
+              )}
+            </div>
+          )}
+        </Card>
+      </div>
+    </div>
   );
 
   return (

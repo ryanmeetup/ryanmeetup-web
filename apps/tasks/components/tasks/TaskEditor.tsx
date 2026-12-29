@@ -129,8 +129,8 @@ type TaskEditorSurface =
 type TaskEditorProps = TaskEditorSurface & {
   /**
    * Turns on the check for newer changes when the reader returns to the tab,
-   * and receives the saved task it found. Dialogs only; omit where there is
-   * nothing to reread, as in demo mode.
+   * and receives the saved task it found. Omit where there is nothing to
+   * reread, as in demo mode.
    */
   onTaskReloaded?: (saved: SavedTask) => void;
 } & (
@@ -211,7 +211,7 @@ export function TaskEditor(props: TaskEditorProps) {
     setBaseline({ session, draft, notice: null });
   const { onTaskReloaded } = props;
   const checking = useLatestTaskOnReturn(
-    onTaskReloaded && props.presentation !== "page" && !saving ? session : null,
+    onTaskReloaded && !saving ? session : null,
     (result) => {
       if (result.kind !== "loaded") {
         setBaseline({ ...baseline, notice: { kind: result.kind } });

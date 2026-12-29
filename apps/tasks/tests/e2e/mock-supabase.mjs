@@ -96,6 +96,29 @@ const note = {
   archived_at: null,
 };
 
+/** Served only when asked for by number, so signed-in boards stay empty. */
+const task = {
+  id: "55555555-5555-4555-8555-555555555555",
+  task_number: 700,
+  title: "Stored task",
+  description: "Original description",
+  status_id: "44444444-4444-4444-8444-444444444444",
+  project_id: null,
+  priority: "medium",
+  start_date: null,
+  due_date: null,
+  due_time: null,
+  reminder_at: null,
+  category_tags: {},
+  board_position: 1024,
+  created_by: MEMBER_ID,
+  reported_by: MEMBER_ID,
+  created_at: new Date(0).toISOString(),
+  updated_at: new Date(0).toISOString(),
+  completed_at: null,
+  archived_at: null,
+};
+
 /**
  * Every collection the workspace loads, empty apart from the member itself.
  * The specs that assert on content enter through demo mode and its fixtures;
@@ -220,6 +243,15 @@ const server = createServer(async (request, response) => {
   /** Kept, so a spec can check what another page shows after a save. */
   if (url.pathname === "/rest/v1/notes" && request.method === "PATCH")
     Object.assign(note, await readBody(request));
+
+  if (
+    signedIn &&
+    url.pathname === "/rest/v1/tasks" &&
+    url.searchParams.get("task_number") === `eq.${task.task_number}`
+  ) {
+    json(response, 200, [task]);
+    return;
+  }
 
   if (url.pathname.startsWith("/rest/v1/")) {
     const rows = signedIn

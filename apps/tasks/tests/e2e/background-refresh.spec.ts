@@ -1,5 +1,6 @@
 import { expect, type Page } from "@playwright/test";
 import { test } from "./test";
+import { taskEditPath } from "../../lib/tasks/task-key";
 
 const task = {
   id: "33333333-3333-4333-8333-333333333333",
@@ -23,6 +24,14 @@ const task = {
   archived_at: null,
 };
 
+async function signIn(page: Page) {
+  await page.goto("/login");
+  await page.getByLabel("Username").fill("member@example.com");
+  await page.getByLabel(/^Password/).fill("correct-horse-battery");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/\/$/);
+}
+
 /** Signs in to a list holding one task, which `saved` can change server-side. */
 async function openList(page: Page, saved: { task: typeof task }) {
   await page.route("**/api/tasks?*", (route) =>
@@ -36,11 +45,7 @@ async function openList(page: Page, saved: { task: typeof task }) {
       },
     }),
   );
-  await page.goto("/login");
-  await page.getByLabel("Username").fill("member@example.com");
-  await page.getByLabel(/^Password/).fill("correct-horse-battery");
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/\/$/);
+  await signIn(page);
   await page.goto("/board?view=list");
   await expect(page.getByText(task.title).first()).toBeVisible();
 }
@@ -110,4 +115,46 @@ test("an open editor warns instead of staying blocked when the check fails", asy
   await editor
     .getByRole("textbox", { name: /^Task title/ })
     .fill("Still editable");
+});
+
+test("the full-page editor catches up on a phone with its messages on screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/rest/v1/tasks?*id=eq.*", async (route) => {
+    await held;
+    await route.fulfill({
+      json: [
+        {
+          ...task,
+          id: "55555555-5555-4555-8555-555555555555",
+          task_number: 700,
+          title: "Theirs",
+          description: "Changed in the other tab",
+        },
+      ],
+      headers: { "access-control-allow-origin": "*" },
+    });
+  });
+  await signIn(page);
+  await page.goto(taskEditPath({ task_number: 700 }));
+  const title = page.getByRole("textbox", { name: /^Task title/ });
+  await title.fill("Mine");
+
+  await returnToTab(page);
+  const checking = page.getByText(/^Checking for changes/);
+  await expect(checking).toBeInViewport();
+  await page.keyboard.type("ignored");
+
+  release();
+  await expect(checking).toHaveCount(0);
+  await expect(title).toHaveValue("Mine");
+  await expect(
+    page.getByText("Changed in the other tab").first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("alert").filter({ hasText: /You also edited Title/ }),
+  ).toBeInViewport();
 });

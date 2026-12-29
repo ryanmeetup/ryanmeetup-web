@@ -59,7 +59,7 @@ Opening a task and returning to the board keeps the same column in view and rest
 
 The board and task list catch up when you return to the tab, and every minute while it's open. A task you complete in another tab moves to its new column without a refresh.
 
-If you left a task open in the editor, it checks for newer changes when you come back, before you can edit again. Fields you haven't touched update, your unsaved edits stay, and a note tells you what changed.
+If you left a task open in the editor, in a dialog or on its own page, it checks for newer changes when you come back, before you can edit again. Fields you haven't touched update, your unsaved edits stay, and a note tells you what changed.
 
 ### Open task details from mobile cards
 

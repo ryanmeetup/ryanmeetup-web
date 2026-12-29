@@ -1,5 +1,5 @@
-import { SuccessCallout } from "@ryanmeetup/ui";
-import { FiAlertTriangle } from "react-icons/fi";
+import { IconButton, SuccessCallout } from "@ryanmeetup/ui";
+import { FiAlertTriangle, FiX } from "react-icons/fi";
 
 export type TaskEditorNoticeState =
   | { kind: "missing" }
@@ -30,7 +30,7 @@ export function TaskEditorNotice({
       className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-relaxed text-amber-950 dark:text-amber-50"
     >
       <FiAlertTriangle aria-hidden className="mt-0.5 shrink-0 text-lg" />
-      <p className="min-w-0 break-words">
+      <p className="min-w-0 flex-1 break-words">
         {notice.kind === "missing" ? (
           "This task was deleted, or you no longer have access to it. Your changes can’t be saved here."
         ) : notice.kind === "failed" ? (
@@ -45,6 +45,16 @@ export function TaskEditorNotice({
           </>
         )}
       </p>
+      <IconButton
+        label="Dismiss message"
+        size="sm"
+        variant="plain"
+        tooltip={false}
+        className="-my-1 -mr-2 shrink-0"
+        onClick={onDismiss}
+      >
+        <FiX aria-hidden className="text-lg" />
+      </IconButton>
     </div>
   );
 }
