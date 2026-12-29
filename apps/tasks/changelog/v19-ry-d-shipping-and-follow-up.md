@@ -15,6 +15,10 @@ overview:
 
 ## New
 
+### Name file attachments
+
+Choose a title for each file before attaching it to a task, project, or category. Files you paste or drop use the same naming step, and filenames remain the default.
+
 ### Take quick actions from task cards
 
 Use a task card's actions menu to change its status or priority, assign yourself without removing other assignees, or copy its link.

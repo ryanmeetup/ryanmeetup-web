@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "@ryanmeetup/ui";
 import { MAX_ATTACHMENT_SIZE } from "@/lib/tasks/task-attachments";
+import type { NamedAttachmentFile } from "@/lib/resources/attachment-upload";
 import { errorMessage } from "@/lib/presentation";
 import type { ResourceAttachment } from "@/lib/resources/resource-types";
 import type { ResourceAttachmentDraft } from "@/lib/resources/resource-management";
@@ -179,11 +180,11 @@ export function useResourceAttachments({
     }
   }
 
-  async function uploadFiles(files: File[]) {
+  async function uploadFiles(files: NamedAttachmentFile[]) {
     if (files.length === 0 || saving) return;
     setSaving(true);
     let uploaded = 0;
-    for (const file of files) {
+    for (const { file, title } of files) {
       if (file.size > MAX_ATTACHMENT_SIZE) {
         toast.error(`${file.name} is larger than the 10 MB limit.`);
         continue;
@@ -194,12 +195,14 @@ export function useResourceAttachments({
           resourceId,
           currentUserId,
           file,
+          title,
           retainFile: !resourceId,
         });
         if (!demoMode && resourceId) {
           const formData = new FormData();
           formData.set(idKey, resourceId);
           formData.set("file", file);
+          formData.set("title", title);
           const response = await fetch(endpoint, {
             method: "POST",
             body: formData,

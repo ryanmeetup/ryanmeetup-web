@@ -3,6 +3,9 @@
 import { useRef } from "react";
 import { Button } from "@ryanmeetup/ui";
 import { FiPlus } from "react-icons/fi";
+import type { NamedAttachmentFile } from "@/lib/resources/attachment-upload";
+import { AttachmentUploadDialog } from "./AttachmentUploadDialog";
+import { useAttachmentUploadNames } from "./useAttachmentUploadNames";
 
 export function AttachmentUploadControl({
   kind,
@@ -13,9 +16,10 @@ export function AttachmentUploadControl({
   kind: "category" | "project";
   disabled: boolean;
   saving: boolean;
-  onFiles: (files: File[]) => void;
+  onFiles: (files: NamedAttachmentFile[]) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
+  const naming = useAttachmentUploadNames(onFiles);
   return (
     <>
       <Button
@@ -38,10 +42,11 @@ export function AttachmentUploadControl({
         aria-label={`Upload ${kind} attachments`}
         className="sr-only"
         onChange={(event) => {
-          onFiles(Array.from(event.target.files ?? []));
+          naming.requestUpload(Array.from(event.target.files ?? []));
           event.target.value = "";
         }}
       />
+      <AttachmentUploadDialog {...naming} />
     </>
   );
 }

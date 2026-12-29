@@ -140,7 +140,11 @@ describe("task detail requests", () => {
 
   it("posts an uploaded file as multipart form data", async () => {
     const fetch = stubFetch({ attachment: { id: "attachment-1" } });
-    await uploadAttachment("task-1", new File(["hi"], "notes.txt"));
+    await uploadAttachment(
+      "task-1",
+      new File(["hi"], "notes.txt"),
+      "Meeting notes",
+    );
 
     const [url, options] = fetch.mock.calls[0] as unknown as [
       string,
@@ -148,6 +152,7 @@ describe("task detail requests", () => {
     ];
     expect(url).toBe("/api/task-attachments");
     expect(options.body).toBeInstanceOf(FormData);
+    expect((options.body as FormData).get("title")).toBe("Meeting notes");
     // The browser has to set the multipart boundary itself.
     expect(options.headers).not.toMatchObject({
       "Content-Type": "application/json",

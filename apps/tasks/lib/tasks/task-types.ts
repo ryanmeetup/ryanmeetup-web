@@ -1,3 +1,4 @@
+import type { AttachmentUploadDraft } from "@/lib/resources/attachment-upload";
 import type { StatusOutcome } from "./status-outcome";
 
 export type Priority = "low" | "medium" | "high" | "urgent";
@@ -85,6 +86,6 @@ export type TaskCategory = { task_id: string; category_id: string };
 
 export type NewTaskDetailsDraft = {
   checklist: { id: string; title: string; completed: boolean }[];
-  files: File[];
+  files: AttachmentUploadDraft[];
   urls: { id: string; url: string; title?: string }[];
 };

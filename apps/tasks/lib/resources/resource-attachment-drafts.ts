@@ -94,12 +94,14 @@ export function createFileDraft({
   resourceId = "",
   currentUserId,
   file,
+  title,
   retainFile,
 }: {
   kind: ResourceKind;
   resourceId?: string;
   currentUserId: string;
   file: File;
+  title?: string;
   retainFile: boolean;
 }): ResourceAttachmentDraft {
   return {
@@ -108,7 +110,7 @@ export function createFileDraft({
       ? { category_id: resourceId }
       : { project_id: resourceId }),
     kind: "file",
-    name: file.name,
+    name: title?.trim() || file.name,
     body: null,
     url: "#",
     file_path: null,

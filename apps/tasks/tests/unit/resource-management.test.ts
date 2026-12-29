@@ -6,6 +6,7 @@ import {
   sameIds,
   uploadResourceAttachments,
 } from "@/lib/resources/resource-management";
+import { createFileDraft } from "@/lib/resources/resource-attachment-drafts";
 
 const resources = [
   { name: "Zulu", archived_at: null },
@@ -14,6 +15,35 @@ const resources = [
 ];
 
 describe("resource management", () => {
+  it("uploads a new resource's file drafts with their chosen titles", async () => {
+    const originalFetch = global.fetch;
+    let submitted: FormData | undefined;
+    global.fetch = (async (_url, options) => {
+      submitted = options?.body as FormData;
+      return new Response(null, { status: 200 });
+    }) as typeof fetch;
+    try {
+      const file = new File(["brief"], "photo.txt");
+      const draft = createFileDraft({
+        kind: "project",
+        currentUserId: "user",
+        file,
+        title: "Venue entrance",
+        retainFile: true,
+      });
+      expect(
+        await uploadResourceAttachments({
+          attachments: [draft],
+          resourceId: "project",
+          resourceKind: "project",
+        }),
+      ).toBe(0);
+      expect(submitted?.get("title")).toBe("Venue entrance");
+      expect((submitted?.get("file") as File).name).toBe("photo.txt");
+    } finally {
+      global.fetch = originalFetch;
+    }
+  });
   it("normalizes archive filters", () => {
     expect(archiveFilter("archived")).toBe("archived");
     expect(archiveFilter("all")).toBe("all");

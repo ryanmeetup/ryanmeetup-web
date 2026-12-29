@@ -36,10 +36,10 @@ export async function persistNewTaskDetails({
         })),
       ],
       attachments: mergeTaskAttachments(current.attachments, [
-        ...draft.files.map((file) => ({
+        ...draft.files.map(({ file, title }) => ({
           id: crypto.randomUUID(),
           task_id: taskId,
-          name: file.name,
+          name: title,
           url: "#",
           file_path: null,
           mime_type: file.type || null,
@@ -91,11 +91,12 @@ export async function persistNewTaskDetails({
       failures += items.length;
     }
   }
-  for (const file of draft.files) {
+  for (const { file, title } of draft.files) {
     try {
       const formData = new FormData();
       formData.set("taskId", taskId);
       formData.set("file", file);
+      formData.set("title", title);
       const result = await mutate<{
         attachment?: TaskAttachment;
         activity?: TaskActivity;

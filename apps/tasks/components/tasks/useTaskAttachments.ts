@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "@ryanmeetup/ui";
 import { normalizeHttpUrl } from "@ryanmeetup/utils";
 import { MAX_ATTACHMENT_SIZE } from "@/lib/tasks/task-attachments";
+import type { NamedAttachmentFile } from "@/lib/resources/attachment-upload";
+import { useAttachmentUploadNames } from "@/components/resources/useAttachmentUploadNames";
 import { attachmentUrlName } from "@/lib/tasks/task-attachment-urls";
 import {
   attachUrl,
@@ -34,7 +36,7 @@ export function useTaskAttachments({
   const [addingUrl, setAddingUrl] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState<TaskAttachment | null>(null);
-  const queue = useRef<File[]>([]);
+  const queue = useRef<NamedAttachmentFile[]>([]);
   const draining = useRef(false);
 
   // A row with no file, type, size, or real URL is a stub the workspace keeps
@@ -56,12 +58,12 @@ export function useTaskAttachments({
     await recordActivity(`attached “${attachment.name}”`);
   }
 
-  async function uploadOne(file: File) {
+  async function uploadOne({ file, title }: NamedAttachmentFile) {
     if (demoMode) {
       await addLocally({
         id: crypto.randomUUID(),
         task_id: task.id,
-        name: file.name,
+        name: title,
         url: "#",
         file_path: null,
         mime_type: file.type || null,
@@ -71,15 +73,15 @@ export function useTaskAttachments({
       });
       return;
     }
-    setData(withTaskAttachment(await uploadAttachment(task.id, file)));
+    setData(withTaskAttachment(await uploadAttachment(task.id, file, title)));
   }
 
   /**
    * Files that arrive while a batch is uploading join its queue rather than
    * being dropped, so a second drop or paste never disappears without a word.
    */
-  async function upload(files: File[]) {
-    const valid = files.filter((file) => {
+  async function upload(files: NamedAttachmentFile[]) {
+    const valid = files.filter(({ file }) => {
       if (file.size > 0 && file.size <= MAX_ATTACHMENT_SIZE) return true;
       toast.error(`${file.name} must be between 1 byte and 10 MB.`);
       return false;
@@ -91,16 +93,20 @@ export function useTaskAttachments({
     draining.current = true;
     setUploading(true);
     let uploaded = 0;
-    for (let file = queue.current.shift(); file; file = queue.current.shift()) {
+    for (
+      let entry = queue.current.shift();
+      entry;
+      entry = queue.current.shift()
+    ) {
       try {
-        await uploadOne(file);
+        await uploadOne(entry);
         uploaded += 1;
       } catch (error) {
         // Named per file, since the rest of the batch still goes through.
         toast.error(
           error instanceof Error
-            ? `${file.name}: ${error.message}`
-            : `${file.name} could not be uploaded.`,
+            ? `${entry.file.name}: ${error.message}`
+            : `${entry.file.name} could not be uploaded.`,
         );
       }
     }
@@ -177,6 +183,8 @@ export function useTaskAttachments({
     });
   }
 
+  const naming = useAttachmentUploadNames((files) => void upload(files));
+
   // Pasting a file anywhere on an open task attaches it.
   useEffect(() => {
     if (!pasteEnabled) return;
@@ -190,7 +198,7 @@ export function useTaskAttachments({
       );
       if (files.length === 0) return;
       event.preventDefault();
-      void upload(files);
+      naming.requestUpload(files);
     };
     document.addEventListener("paste", handlePaste);
     return () => document.removeEventListener("paste", handlePaste);
@@ -206,7 +214,8 @@ export function useTaskAttachments({
     uploading,
     preview,
     setPreview,
-    upload,
+    upload: naming.requestUpload,
+    naming,
     addUrl,
     remove,
   };

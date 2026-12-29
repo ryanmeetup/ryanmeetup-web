@@ -43,7 +43,7 @@ describe("new task details", () => {
         const attachment: TaskAttachment = {
           id: isFile ? "saved-file" : "saved-link",
           task_id: taskId,
-          name: isFile ? "brief.txt" : "Reference docs",
+          name: isFile ? "Project brief" : "Reference docs",
           url: isFile
             ? "https://example.com/signed-file"
             : "https://example.com/reference",
@@ -72,7 +72,13 @@ describe("new task details", () => {
         taskId,
         draft: {
           checklist: [],
-          files: [new File(["brief"], "brief.txt", { type: "text/plain" })],
+          files: [
+            {
+              id: "draft-file",
+              file: new File(["brief"], "brief.txt", { type: "text/plain" }),
+              title: "Project brief",
+            },
+          ],
           urls: [
             {
               id: "draft-link",
@@ -86,6 +92,9 @@ describe("new task details", () => {
       });
       if (delivery === "after response") saved.forEach(receive);
 
+      expect((request.mock.calls[0][1]?.body as FormData).get("title")).toBe(
+        "Project brief",
+      );
       expect(failures).toBe(0);
       expect(request).toHaveBeenCalledTimes(2);
       expect(JSON.parse(String(request.mock.calls[1][1]?.body))).toMatchObject({

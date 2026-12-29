@@ -15,7 +15,8 @@ import {
   toast,
 } from "@ryanmeetup/ui";
 import { FiCheck, FiFile, FiPaperclip, FiPlus, FiTrash2 } from "react-icons/fi";
-import { MAX_ATTACHMENT_SIZE } from "@/lib/tasks/task-attachments";
+import { AttachmentUploadDialog } from "@/components/resources/AttachmentUploadDialog";
+import { useAttachmentUploadNames } from "@/components/resources/useAttachmentUploadNames";
 import { attachmentUrlName } from "@/lib/tasks/task-attachment-urls";
 import { CountBadge } from "@/components/global";
 import { normalizeHttpUrl } from "@ryanmeetup/utils";
@@ -39,6 +40,13 @@ export function NewTaskDetails({
   const [attachmentTitle, setAttachmentTitle] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
 
+  const naming = useAttachmentUploadNames((files) => {
+    onChange((current) => ({
+      ...current,
+      files: [...current.files, ...files],
+    }));
+  });
+
   function addChecklistItem() {
     const title = checklistTitle.trim();
     if (!title) return;
@@ -50,18 +58,6 @@ export function NewTaskDetails({
       ],
     }));
     setChecklistTitle("");
-  }
-
-  function addFiles(files: File[]) {
-    const accepted = files.filter((file) => {
-      if (file.size > 0 && file.size <= MAX_ATTACHMENT_SIZE) return true;
-      toast.error(`${file.name} must be between 1 byte and 10 MB.`);
-      return false;
-    });
-    onChange((current) => ({
-      ...current,
-      files: [...current.files, ...accepted],
-    }));
   }
 
   useEffect(() => {
@@ -78,7 +74,7 @@ export function NewTaskDetails({
 
       if (files.length === 0) return;
       event.preventDefault();
-      addFiles(files);
+      naming.requestUpload(files);
     };
 
     document.addEventListener("paste", handlePaste);
@@ -217,30 +213,30 @@ export function NewTaskDetails({
             <CountBadge>{value.files.length + value.urls.length}</CountBadge>
           )}
         </h3>
-        {value.files.map((file, index) => (
+        {value.files.map(({ id, file, title }) => (
           <div
-            key={`${file.name}-${file.size}-${index}`}
+            key={id}
             className="flex items-center gap-3 rounded-xl border border-black/10 p-2 dark:border-white/10"
           >
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-black/5 text-black/70 dark:bg-white/5 dark:text-white/70">
               <FiFile aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">{file.name}</p>
+              <p className="truncate text-sm font-semibold">{title}</p>
               <p className="text-xs text-black/70 dark:text-white/70">
                 {formatFileSize(file.size)}
               </p>
             </div>
             <IconButton
               type="button"
-              label={`Remove “${file.name}”`}
+              label={`Remove “${title}”`}
               variant="danger"
               disabled={disabled}
               onClick={() =>
                 onChange((current) => ({
                   ...current,
                   files: current.files.filter(
-                    (_, fileIndex) => fileIndex !== index,
+                    (candidate) => candidate.id !== id,
                   ),
                 }))
               }
@@ -312,7 +308,7 @@ export function NewTaskDetails({
           onDrop={(event) => {
             event.preventDefault();
             setDraggingFiles(false);
-            addFiles(Array.from(event.dataTransfer.files));
+            naming.requestUpload(Array.from(event.dataTransfer.files));
           }}
         >
           <FiPaperclip className="mx-auto mb-2 h-5 w-5 text-black/50 dark:text-white/50" />
@@ -323,7 +319,7 @@ export function NewTaskDetails({
           <Button
             type="button"
             variant="secondary"
-            className="mt-3"
+            className="mt-3 w-full sm:w-auto"
             disabled={disabled}
             onClick={() => fileInput.current?.click()}
           >
@@ -338,11 +334,12 @@ export function NewTaskDetails({
           accept=".pdf,.txt,image/jpeg,image/png,image/webp"
           className="sr-only"
           onChange={(event) => {
-            addFiles(Array.from(event.target.files ?? []));
+            naming.requestUpload(Array.from(event.target.files ?? []));
             event.target.value = "";
           }}
         />
       </section>
+      <AttachmentUploadDialog {...naming} />
     </div>
   );
 }

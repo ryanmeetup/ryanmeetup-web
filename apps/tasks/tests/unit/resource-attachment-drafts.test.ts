@@ -2,12 +2,26 @@ import { describe, expect, it } from "vitest";
 import {
   appendAttachmentDraft,
   createNoteDraft,
+  createFileDraft,
   partitionAttachmentDrafts,
   removeAttachmentDraft,
   normalizeResourceLinks,
 } from "@/lib/resources/resource-attachment-drafts";
 
 describe("resource attachment drafts", () => {
+  it("keeps a file's chosen title while retaining the original file for upload", () => {
+    const file = new File(["brief"], "IMG_0123.txt");
+    const draft = createFileDraft({
+      kind: "project",
+      currentUserId: "profile-1",
+      file,
+      title: "  Venue entrance  ",
+      retainFile: true,
+    });
+    expect(draft.name).toBe("Venue entrance");
+    expect(draft.file).toBe(file);
+    expect(file.name).toBe("IMG_0123.txt");
+  });
   it("creates trimmed category notes and preserves their resource shape", () => {
     const draft = createNoteDraft({
       kind: "category",

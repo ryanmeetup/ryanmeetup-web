@@ -69,6 +69,7 @@ export async function uploadResourceAttachments({
             const formData = new FormData();
             formData.set(idKey, resourceId);
             formData.set("file", attachment.file);
+            formData.set("title", attachment.name);
             return formData;
           })()
         : JSON.stringify({

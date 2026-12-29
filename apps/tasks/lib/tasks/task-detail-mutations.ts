@@ -194,10 +194,11 @@ export type AttachmentResult = {
   activity?: TaskActivity;
 };
 
-export function uploadAttachment(taskId: string, file: File) {
+export function uploadAttachment(taskId: string, file: File, title?: string) {
   const formData = new FormData();
   formData.set("taskId", taskId);
   formData.set("file", file);
+  if (title !== undefined) formData.set("title", title);
   // `mutate` leaves FormData alone so the browser sets its multipart boundary.
   return expectRow(
     mutate<Partial<AttachmentResult>>(ATTACHMENTS, {

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { databaseFailure, logServerFailure } from "@/lib/server/api-response";
 import { authorize } from "@/lib/server/auth";
+import { attachmentFileTitle } from "@/lib/resources/attachment-upload";
 import { detectAttachmentMimeType } from "@/lib/tasks/task-attachments";
 import {
   attachmentResource,
@@ -159,6 +160,15 @@ export async function POST(request: Request) {
       { error: validatedFile.error },
       { status: validatedFile.status },
     );
+  const name = attachmentFileTitle(
+    formData.get("title"),
+    validatedFile.file.name,
+  );
+  if (name === null)
+    return NextResponse.json(
+      { error: "Add an attachment title of up to 200 characters." },
+      { status: 400 },
+    );
   if (
     !(resource.kind === "category"
       ? await canEditCategory(supabase)
@@ -208,7 +218,7 @@ export async function POST(request: Request) {
     id,
     [resource.foreignKey]: resource.id,
     kind: "file" as const,
-    name: validatedFile.file.name,
+    name,
     body: null,
     url: "",
     file_path: path,

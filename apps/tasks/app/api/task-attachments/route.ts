@@ -9,6 +9,7 @@ import {
 import { attachmentUrlName } from "@/lib/tasks/task-attachment-urls";
 import { taskLinkAttachmentSchema } from "@/lib/api-schema";
 import { readJson } from "@/lib/server/request";
+import { attachmentFileTitle } from "@/lib/resources/attachment-upload";
 
 export const runtime = "nodejs";
 
@@ -108,6 +109,13 @@ export async function POST(request: Request) {
   if (!(file instanceof File))
     return NextResponse.json({ error: "A file is required." }, { status: 400 });
 
+  const name = attachmentFileTitle(formData?.get("title"), file.name);
+  if (name === null)
+    return NextResponse.json(
+      { error: "Add an attachment title of up to 200 characters." },
+      { status: 400 },
+    );
+
   const bytes = new Uint8Array(await file.arrayBuffer());
   const mimeType = detectAttachmentMimeType(bytes);
   if (!mimeType)
@@ -137,7 +145,7 @@ export async function POST(request: Request) {
   const attachment = {
     id,
     task_id: taskId,
-    name: file.name,
+    name,
     url: "",
     file_path: path,
     mime_type: mimeType,
@@ -178,7 +186,7 @@ export async function POST(request: Request) {
     .insert({
       task_id: taskId,
       actor_id: user.id,
-      action: `attached “${file.name}”`,
+      action: `attached “${name}”`,
       details: { attachment_id: id },
     })
     .select("*")

@@ -1,6 +1,7 @@
 "use client";
 
 import { Card, ConfirmationDialog, MetaLabel } from "@ryanmeetup/ui";
+import { AttachmentUploadDialog } from "@/components/resources/AttachmentUploadDialog";
 import type { Task } from "@/lib/tasks/task-types";
 import type { WorkspaceData } from "@/lib/workspace/workspace-types";
 import { TaskActivityPanel } from "./TaskActivityPanel";
@@ -53,6 +54,7 @@ export function TaskWorkCard({
         taskId={task.id}
         uploadingFiles={attachments.uploading}
       />
+      <AttachmentUploadDialog {...attachments.naming} />
     </Card>
   );
 }
