@@ -317,30 +317,30 @@ export function TaskAttachmentsPanel({
                 </div>
               </div>
               <div className="flex w-full gap-2 sm:w-auto">
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                leftIcon={<FiLink aria-hidden />}
-                aria-expanded={linkFieldsOpen}
-                aria-controls={linkFieldsId}
-                onClick={() => setLinkFieldsOpen(!linkFieldsOpen)}
-                className="flex-1 sm:flex-none"
-              >
-                Add link
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                leftIcon={<FiPaperclip aria-hidden />}
-                loading={uploadingFiles}
-                loadingText="Uploading..."
-                onClick={() => fileInputRef.current?.click()}
-                className="flex-1 sm:flex-none"
-              >
-                Add files
-              </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  leftIcon={<FiLink aria-hidden />}
+                  aria-expanded={linkFieldsOpen}
+                  aria-controls={linkFieldsId}
+                  onClick={() => setLinkFieldsOpen(!linkFieldsOpen)}
+                  className="flex-1 sm:flex-none"
+                >
+                  Add link
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  leftIcon={<FiPaperclip aria-hidden />}
+                  loading={uploadingFiles}
+                  loadingText="Uploading..."
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex-1 sm:flex-none"
+                >
+                  Add files
+                </Button>
               </div>
               {fileInput}
             </div>
