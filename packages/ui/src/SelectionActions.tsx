@@ -74,9 +74,10 @@ export function SelectionActions({
       </div>
       <AnimatedCollapse
         id={actionsId}
-        open={phone === false || open}
-        // No transition for the first measurement, and hidden on a phone
-        // until then so the actions never flash open on load.
+        // Open until measured, so wider screens load with the actions in place
+        // instead of sliding the list down under a click. A phone hides them
+        // until then, so they never flash open on load.
+        open={phone !== true || open}
         animate={phone !== null}
         className={`min-w-0 ${phone === null ? "max-sm:hidden" : ""}`}
       >
