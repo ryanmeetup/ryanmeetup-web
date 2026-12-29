@@ -849,10 +849,20 @@ export function TaskEditor(props: TaskEditorProps) {
         }
         footerContent={
           session && baseline.notice ? (
-            <TaskEditorNotice
-              notice={baseline.notice}
-              onDismiss={() => setBaseline({ ...baseline, notice: null })}
-            />
+            <div
+              className={
+                props.presentation === "page"
+                  ? // Pinned until the reader reaches Save, which can be
+                    // screens away on a phone.
+                    "sticky bottom-4 z-20 mt-6 rounded-xl bg-white shadow-drop dark:bg-[#181818]"
+                  : undefined
+              }
+            >
+              <TaskEditorNotice
+                notice={baseline.notice}
+                onDismiss={() => setBaseline({ ...baseline, notice: null })}
+              />
+            </div>
           ) : undefined
         }
         title={title}

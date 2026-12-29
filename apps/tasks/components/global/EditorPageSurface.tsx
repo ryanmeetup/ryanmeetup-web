@@ -127,12 +127,7 @@ export function EditorPageSurface({
       <div inert={Boolean(busyLabel)}>
         <Card size="lg">
           {children}
-          {/* Pinned until the reader reaches the actions, which can be screens away. */}
-          {footerContent && (
-            <div className="sticky bottom-4 z-20 mt-6 rounded-xl bg-white shadow-drop dark:bg-[#181818]">
-              {footerContent}
-            </div>
-          )}
+          {footerContent}
           {(supportingActions || actions) && (
             <div className="mt-6 flex flex-col gap-3 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between dark:border-white/10">
               {supportingActions && (
