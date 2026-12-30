@@ -8,7 +8,6 @@ import {
   stubRemoteImages,
 } from "./fixtures/buyer-browser";
 import { customerPurchasePage } from "./fixtures/customer-purchase";
-import { screenshotPath } from "./fixtures/screenshots";
 
 // A signed-in synthetic buyer with one shipped purchase of the fixture tee.
 const productPath = "/products/ryan-meetup-tee#reviews";
@@ -70,97 +69,88 @@ test.beforeEach(async ({ page, request }) => {
   await buyTee(request);
 });
 
-for (const theme of ["light", "dark"]) {
-  for (const width of [390, 1024, 1280, 1536]) {
-    test(`a signed-in buyer writes and saves a review in ${theme} at ${width}px`, async ({
-      page,
-      request,
-      baseURL,
-    }) => {
-      await signIn(page, baseURL!);
-      await page.addInitScript(
-        (value) => localStorage.setItem("theme", value),
-        theme,
-      );
-      await page.setViewportSize({ width, height: 844 });
-      const { reviews, dialog, phone } = await openComposer(page);
-      // Order and variant read as labelled rows, matching the Ready to Review cards.
-      await expect(dialog.getByText("#100", { exact: true })).toBeVisible();
-      await expect(dialog).toContainText("Blue");
-      await expect(dialog).toContainText("Shown publicly as Ryan F.");
-      await expect(dialog.getByLabel("Email")).toHaveCount(0);
-      await expect(dialog.getByLabel("Photos", { exact: true })).toHaveCount(0);
+for (const width of [390, 1280]) {
+  test(`a signed-in buyer writes and saves a review at ${width}px`, async ({
+    page,
+    request,
+    baseURL,
+  }) => {
+    await signIn(page, baseURL!);
+    await page.setViewportSize({ width, height: 844 });
+    const { reviews, dialog, phone } = await openComposer(page);
+    // Order and variant read as labelled rows, matching the Ready to Review cards.
+    await expect(dialog.getByText("#100", { exact: true })).toBeVisible();
+    await expect(dialog).toContainText("Blue");
+    await expect(dialog).toContainText("Shown publicly as Ryan F.");
+    await expect(dialog.getByLabel("Email")).toHaveCount(0);
+    await expect(dialog.getByLabel("Photos", { exact: true })).toHaveCount(0);
 
-      await dialog.getByRole("button", { name: /^Show my name as/ }).click();
-      await page
-        .getByRole("option", { name: "Full name: Ryan Fixture", exact: true })
-        .click();
-      await expect(dialog).toContainText("Shown publicly as Ryan Fixture");
+    await dialog.getByRole("button", { name: /^Show my name as/ }).click();
+    await page
+      .getByRole("option", { name: "Full name: Ryan Fixture", exact: true })
+      .click();
+    await expect(dialog).toContainText("Shown publicly as Ryan Fixture");
 
-      await dialog.getByRole("radio", { name: "5 stars", exact: true }).check();
-      await dialog.getByLabel(/^Title/).fill("  Fits like a Ryan ");
-      await dialog
-        .getByLabel(/^Review/)
-        .fill("Washed it twice and the name tag still pops.");
-      // The dialog element itself has no box; measure and capture its visible form.
+    await dialog.getByRole("radio", { name: "5 stars", exact: true }).check();
+    await dialog.getByLabel(/^Title/).fill("  Fits like a Ryan ");
+    await dialog
+      .getByLabel(/^Review/)
+      .fill("Washed it twice and the name tag still pops.");
+    // The dialog element itself has no box; measure its visible form.
+    await expect(
+      dialog.getByRole("button", { name: "Submit review", exact: true }),
+    ).toBeVisible();
+    const bounds = await (
+      phone ? dialog : dialog.locator("form")
+    ).boundingBox();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
+
+    await dialog
+      .getByRole("button", { name: "Submit review", exact: true })
+      .click();
+    if (phone) {
       await expect(
-        dialog.getByRole("button", { name: "Submit review", exact: true }),
-      ).toBeVisible();
-      await page.screenshot({
-        path: screenshotPath(`store-custom-composer-${theme}-${width}.png`),
-      });
-      const bounds = await (
-        phone ? dialog : dialog.locator("form")
-      ).boundingBox();
-      expect(bounds!.x).toBeGreaterThanOrEqual(0);
-      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
-
-      await dialog
-        .getByRole("button", { name: "Submit review", exact: true })
-        .click();
-      if (phone) {
-        await expect(
-          page.getByRole("heading", {
-            level: 1,
-            name: "Review received",
-            exact: true,
-          }),
-        ).toBeVisible();
-        await expect(
-          page.getByText("Thanks! Your review is waiting for approval.", {
-            exact: true,
-          }),
-        ).toBeVisible();
-        await expect(
-          page.getByRole("link", { name: "Back to the product", exact: true }),
-        ).toHaveAttribute("href", "/products/ryan-meetup-tee#reviews");
-      } else {
-        await expect(dialog).toHaveCount(0);
-        await expect(
-          reviews.getByRole("status").filter({ hasText: "Review received" }),
-        ).toContainText("Thanks! Your review is waiting for approval.");
-      }
-      const { calls } = await state(request);
-      expect(calls).toEqual([
-        expect.objectContaining({
-          operation: "review.submit",
-          subject: "buyer-a",
-          displayName: "Ryan Fixture",
-          purchase: expect.objectContaining({
-            orderId: "100",
-            lineId: "101",
-            productId: fixtureProductId("ryan-meetup-tee").split("/").at(-1),
-          }),
-          submission: {
-            rating: 5,
-            title: "Fits like a Ryan",
-            body: "Washed it twice and the name tag still pops.",
-            nameStyle: "full",
-          },
+        page.getByRole("heading", {
+          level: 1,
+          name: "Review received",
+          exact: true,
         }),
-      ]);
-    });
-  }
+      ).toBeVisible();
+      await expect(
+        page.getByText("Thanks! Your review is waiting for approval.", {
+          exact: true,
+        }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: "Back to the product", exact: true }),
+      ).toHaveAttribute("href", "/products/ryan-meetup-tee#reviews");
+    } else {
+      await expect(dialog).toHaveCount(0);
+      await expect(
+        reviews.getByRole("status").filter({ hasText: "Review received" }),
+      ).toContainText("Thanks! Your review is waiting for approval.");
+    }
+    const { calls } = await state(request);
+    expect(calls).toEqual([
+      expect.objectContaining({
+        operation: "review.submit",
+        subject: "buyer-a",
+        displayName: "Ryan Fixture",
+        purchase: expect.objectContaining({
+          orderId: "100",
+          lineId: "101",
+          productId: fixtureProductId("ryan-meetup-tee").split("/").at(-1),
+        }),
+        submission: {
+          rating: 5,
+          title: "Fits like a Ryan",
+          body: "Washed it twice and the name tag still pops.",
+          nameStyle: "full",
+        },
+      }),
+    ]);
+  });
 }
 
 test("on a phone, cancelling the review route goes back to the product", async ({

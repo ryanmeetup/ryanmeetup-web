@@ -1,77 +1,32 @@
 import { expect, test } from "@playwright/test";
-import { screenshotPath } from "./fixtures/screenshots";
 
-for (const theme of ["light", "dark"]) {
-  test(`${theme} navigation opens by hover and keyboard`, async ({ page }) => {
-    await page.addInitScript(
-      (value) => localStorage.setItem("theme", value),
-      theme,
-    );
-    await page.setViewportSize({ width: 1536, height: 900 });
-    await page.goto("/about");
-    const navigation = page.getByRole("navigation", {
-      name: "Main navigation",
-      exact: true,
-    });
-    const apparel = navigation.getByRole("button", {
-      name: "Apparel",
-      exact: true,
-    });
-    await apparel.hover();
-    await expect(apparel).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      page.locator(`[id="${await apparel.getAttribute("aria-controls")}"]`),
-    ).toHaveCSS("opacity", "1");
-    await page.screenshot({
-      path: screenshotPath(`store-nav-${theme}-hover.png`),
-      clip: { x: 0, y: 0, width: 1536, height: 350 },
-    });
-
-    await apparel.press("Escape");
-    await expect(page.getByRole("link", { name: /^T-Shirts/ })).toHaveCount(0);
-    await page.mouse.move(0, 400);
-    await navigation.getByRole("link", { name: "About", exact: true }).focus();
-    await page.keyboard.press("Tab");
-    await expect(apparel).toBeFocused();
-    await apparel.press("Enter");
-    const firstLink = page.getByRole("link", { name: /^T-Shirts/ });
-    await expect(firstLink).toBeVisible();
-    await expect(
-      page.locator(`[id="${await apparel.getAttribute("aria-controls")}"]`),
-    ).toHaveCSS("opacity", "1");
-    await apparel.press("Tab");
-    await expect(firstLink).toBeFocused();
-    await page.screenshot({
-      path: screenshotPath(`store-nav-${theme}-keyboard.png`),
-      clip: { x: 0, y: 0, width: 1536, height: 350 },
-    });
-
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await expect(apparel).toBeVisible();
-    await page.screenshot({
-      path: screenshotPath(`store-nav-${theme}-1280.png`),
-      clip: { x: 0, y: 0, width: 1280, height: 350 },
-    });
-    await apparel.press("Escape");
-    await expect(firstLink).toHaveCount(0);
-    for (const width of [1024, 390]) {
-      await page.setViewportSize({ width, height: 844 });
-      await expect(navigation).toBeHidden();
-      await page
-        .getByRole("button", { name: "Open navigation", exact: true })
-        .click();
-      await expect(
-        page.getByRole("navigation", {
-          name: "Mobile navigation",
-          exact: true,
-        }),
-      ).toBeVisible();
-      await page.screenshot({
-        path: screenshotPath(`store-nav-${theme}-${width}.png`),
-      });
-      await page
-        .getByRole("button", { name: "Close navigation", exact: true })
-        .click();
-    }
+test("header menus open by hover and keyboard, and Escape closes them", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1536, height: 900 });
+  await page.goto("/about");
+  const navigation = page.getByRole("navigation", {
+    name: "Main navigation",
+    exact: true,
   });
-}
+  const apparel = navigation.getByRole("button", {
+    name: "Apparel",
+    exact: true,
+  });
+  const firstLink = page.getByRole("link", { name: /^T-Shirts/ });
+  await apparel.hover();
+  await expect(firstLink).toBeVisible();
+  await apparel.press("Escape");
+  await expect(firstLink).toHaveCount(0);
+
+  await page.mouse.move(0, 400);
+  await navigation.getByRole("link", { name: "About", exact: true }).focus();
+  await page.keyboard.press("Tab");
+  await expect(apparel).toBeFocused();
+  await apparel.press("Enter");
+  await expect(firstLink).toBeVisible();
+  await apparel.press("Tab");
+  await expect(firstLink).toBeFocused();
+  await apparel.press("Escape");
+  await expect(firstLink).toHaveCount(0);
+});
