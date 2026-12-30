@@ -154,7 +154,7 @@ const pageSections = [
   },
   {
     id: "audience",
-    label: "The audience you reach",
+    label: "Audience",
     icon: <Attendance className="h-4 w-4" />,
   },
   {
@@ -220,10 +220,10 @@ const PartnershipsPage = async () => {
 
   return (
     <Layout className="space-y-12">
-      <div className="flex flex-wrap gap-y-8">
+      <div className="xl:flex xl:gap-10">
         <aside
           // Repeats links from the main column, so phones go straight to it.
-          className="hidden xl:block xl:w-4/12 xl:pr-6"
+          className="hidden xl:block xl:w-60 xl:shrink-0"
           aria-label="Page menu"
         >
           <div className="space-y-4 xl:sticky xl:top-24 xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto">
@@ -259,7 +259,7 @@ const PartnershipsPage = async () => {
           </div>
         </aside>
 
-        <div className="w-full xl:w-8/12 xl:pl-6">
+        <div className="min-w-0 xl:flex-1">
           <Breadcrumbs
             className="mb-1"
             crumbs={[
@@ -375,7 +375,7 @@ const PartnershipsPage = async () => {
                 </Text>
               </div>
 
-              <ul className="grid gap-4 @4xl:grid-cols-3">
+              <ul className="grid gap-4 @3xl:grid-cols-3">
                 {scopedCollaborationTypes.map((type) => (
                   <li key={type.slug}>
                     <Card variant="soft" size="md" className="h-full space-y-3">
@@ -421,7 +421,7 @@ const PartnershipsPage = async () => {
                 </Heading>
                 <IconList
                   items={inclusions}
-                  className="@lg:grid-cols-2 @4xl:grid-cols-3"
+                  className="@lg:grid-cols-2 @2xl:grid-cols-3"
                 />
               </Card>
 
@@ -484,7 +484,7 @@ const PartnershipsPage = async () => {
                 </div>
                 <IconList
                   items={recapReport}
-                  className="@lg:grid-cols-2 @4xl:grid-cols-4"
+                  className="@lg:grid-cols-2 @3xl:grid-cols-4"
                 />
               </Card>
             </section>
