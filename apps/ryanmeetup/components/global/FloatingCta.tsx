@@ -4,7 +4,7 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 
 // Componenets
 import NextLink from "next/link";
-import { Heading } from "@ryanmeetup/ui";
+import { Heading, Text } from "@ryanmeetup/ui";
 import { useCampaignActive } from "@/components/global/useCampaignActive";
 
 // Utilities
@@ -47,10 +47,12 @@ type FloatingCtaProps = {
   id: string;
   href: string;
   label: string;
+  description?: string;
+  action?: ReactNode;
   sublabel?: string;
   secondarySublabel?: string;
   details?: {
-    title: string;
+    title?: string;
     href?: string;
     rows: {
       icon?: ReactNode;
@@ -87,6 +89,8 @@ const FloatingCta = (props: FloatingCtaProps) => {
     id,
     href,
     label,
+    description,
+    action,
     sublabel,
     secondarySublabel,
     details,
@@ -123,8 +127,8 @@ const FloatingCta = (props: FloatingCtaProps) => {
       className={`fixed ${positionClassName} pointer-events-auto right-6 z-[9999] ${className ?? ""}`}
     >
       <div className="group relative">
-        {hasDetailLinks ? (
-          <div aria-label={ariaLabel}>
+        {hasDetailLinks || action ? (
+          <aside aria-label={ariaLabel}>
             <div className="relative">
               <div
                 className={`absolute -inset-2 rounded-3xl opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100 ${resolvedTheme.glow}`}
@@ -133,107 +137,134 @@ const FloatingCta = (props: FloatingCtaProps) => {
                 className={`absolute -inset-1 rounded-3xl opacity-40 blur-md ${resolvedTheme.halo}`}
               />
               <div
-                className={`relative inline-flex min-h-[78px] w-[18.75rem] items-start gap-3 rounded-2xl border px-3 py-3 shadow-drop transition group-hover:-translate-y-1 hover:-translate-y-1 sm:min-h-[92px] sm:w-fit sm:max-w-[calc(100vw-3rem)] sm:gap-4 sm:px-5 sm:py-4 sm:shadow-drop-lg ${resolvedTheme.panel} ${resolvedTheme.border} ${resolvedTheme.text}`}
+                className={`relative flex min-h-[78px] w-[min(18.75rem,calc(100vw-3rem))] flex-col gap-4 rounded-2xl border px-3 py-3 shadow-drop transition group-hover:-translate-y-1 hover:-translate-y-1 sm:min-h-[92px] sm:w-112 sm:max-w-[calc(100vw-3rem)] sm:px-5 sm:py-4 sm:shadow-drop-lg ${resolvedTheme.panel} ${resolvedTheme.border} ${resolvedTheme.text}`}
               >
-                {icon && (
-                  <NextLink
-                    href={href}
-                    className={`mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl shadow-md transition hover:scale-105 focus-visible:ring-2 focus-visible:outline-none sm:h-11 sm:w-11 ${resolvedTheme.iconPanel} ${resolvedTheme.iconText} ${resolvedTheme.focusRing}`}
-                    aria-label={label}
-                  >
-                    {icon}
-                  </NextLink>
-                )}
-                <div className="min-w-0 flex-1">
-                  <NextLink
-                    href={href}
-                    className={`inline-block focus-visible:ring-2 focus-visible:outline-none ${resolvedTheme.focusRing}`}
-                  >
-                    <Heading
-                      className={`text-lg sm:text-2xl ${resolvedTheme.text}`}
-                      size="h4"
+                <div className="flex items-start gap-3 sm:gap-4">
+                  {icon && (
+                    <NextLink
+                      href={href}
+                      className={`mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl shadow-md transition hover:scale-105 focus-visible:ring-2 focus-visible:outline-none sm:h-11 sm:w-11 ${resolvedTheme.iconPanel} ${resolvedTheme.iconText} ${resolvedTheme.focusRing}`}
+                      aria-label={label}
                     >
-                      {label}
-                    </Heading>
-                  </NextLink>
-                  {details && details.length > 0 ? (
-                    <div className="mt-1.5 grid gap-4 sm:max-w-[42rem] sm:grid-cols-[repeat(3,max-content)] sm:gap-8">
-                      {details.map((detail) => {
-                        const content = (
-                          <>
-                            <p
-                              className={`text-sm leading-tight font-semibold tracking-caps-tight whitespace-nowrap uppercase ${resolvedTheme.subtext}`}
-                            >
-                              {detail.title}
-                            </p>
-                            <div className="mt-auto space-y-1 pt-1">
-                              {detail.rows.map((row) => (
-                                <div
-                                  key={`${detail.title}-${row.text}`}
-                                  className="flex min-w-0 items-center gap-1.5"
-                                >
-                                  {row.icon && (
-                                    <span
-                                      className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center ${resolvedTheme.detailIcon}`}
-                                    >
-                                      {row.icon}
-                                    </span>
-                                  )}
-                                  <p
-                                    className={`truncate text-xs leading-tight tracking-caps-tight uppercase sm:text-xs ${resolvedTheme.subtext}`}
-                                  >
-                                    {row.text}
-                                  </p>
-                                </div>
-                              ))}
-                            </div>
-                          </>
-                        );
-
-                        return detail.href ? (
-                          <NextLink
-                            key={detail.title}
-                            href={detail.href}
-                            className={`-m-1 flex min-w-0 flex-col rounded-lg p-1 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:outline-none ${resolvedTheme.focusRing}`}
-                          >
-                            {content}
-                          </NextLink>
-                        ) : (
-                          <div
-                            key={detail.title}
-                            className="flex min-w-0 flex-col"
-                          >
-                            {content}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    (sublabel || secondarySublabel) && (
-                      <div className="space-y-0.5">
-                        {sublabel && (
-                          <p
-                            className={`text-xs leading-relaxed tracking-caps-tight uppercase md:text-sm ${resolvedTheme.subtext}`}
-                          >
-                            {sublabel}
-                          </p>
-                        )}
-                        {secondarySublabel && (
-                          <p
-                            className={`text-xs leading-relaxed tracking-caps-tight uppercase sm:whitespace-nowrap md:text-sm ${resolvedTheme.subtext}`}
-                          >
-                            {secondarySublabel}
-                          </p>
-                        )}
-                      </div>
-                    )
+                      {icon}
+                    </NextLink>
                   )}
+                  <div className="min-w-0 flex-1">
+                    <NextLink
+                      href={href}
+                      className={`inline-block focus-visible:ring-2 focus-visible:outline-none ${resolvedTheme.focusRing}`}
+                    >
+                      <Heading
+                        className={`text-lg sm:text-2xl ${resolvedTheme.text}`}
+                        size="h4"
+                        ignoreColorMode
+                      >
+                        {label}
+                      </Heading>
+                    </NextLink>
+                    {description && (
+                      <div className={resolvedTheme.subtext}>
+                        <Text className="mt-1 text-sm! text-inherit! dark:text-inherit!">
+                          {description}
+                        </Text>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <div className="min-w-0">
+                    {details && details.length > 0 ? (
+                      <div className="grid gap-4 sm:max-w-[42rem] sm:auto-cols-max sm:grid-flow-col sm:gap-8">
+                        {details.map((detail) => {
+                          const content = (
+                            <>
+                              {detail.title && (
+                                <p
+                                  className={`text-sm leading-tight font-semibold ${resolvedTheme.subtext}`}
+                                >
+                                  {detail.title}
+                                </p>
+                              )}
+                              <div className="space-y-1">
+                                {detail.rows.map((row) => (
+                                  <div
+                                    key={`${detail.title}-${row.text}`}
+                                    className="flex min-w-0 items-center gap-1.5"
+                                  >
+                                    {row.icon && (
+                                      <span
+                                        className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center ${resolvedTheme.detailIcon}`}
+                                      >
+                                        {row.icon}
+                                      </span>
+                                    )}
+                                    <p
+                                      className={`text-xs leading-tight ${resolvedTheme.subtext}`}
+                                    >
+                                      {row.text}
+                                    </p>
+                                  </div>
+                                ))}
+                              </div>
+                            </>
+                          );
+
+                          return detail.href ? (
+                            <NextLink
+                              key={
+                                detail.title ??
+                                detail.rows.map((row) => row.text).join("|")
+                              }
+                              href={detail.href}
+                              className={`-m-1 flex min-w-0 flex-col rounded-lg p-1 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:outline-none ${resolvedTheme.focusRing}`}
+                            >
+                              {content}
+                            </NextLink>
+                          ) : (
+                            <div
+                              key={
+                                detail.title ??
+                                detail.rows.map((row) => row.text).join("|")
+                              }
+                              className="flex min-w-0 flex-col"
+                            >
+                              {content}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      (sublabel || secondarySublabel) && (
+                        <div className="space-y-0.5">
+                          {sublabel && (
+                            <p
+                              className={`text-xs leading-relaxed tracking-caps-tight uppercase md:text-sm ${resolvedTheme.subtext}`}
+                            >
+                              {sublabel}
+                            </p>
+                          )}
+                          {secondarySublabel && (
+                            <p
+                              className={`text-xs leading-relaxed tracking-caps-tight uppercase sm:whitespace-nowrap md:text-sm ${resolvedTheme.subtext}`}
+                            >
+                              {secondarySublabel}
+                            </p>
+                          )}
+                        </div>
+                      )
+                    )}
+                  </div>
+                  {action && <div className="shrink-0">{action}</div>}
                 </div>
               </div>
             </div>
-          </div>
+          </aside>
         ) : (
-          <NextLink href={href} aria-label={ariaLabel}>
+          <NextLink
+            href={href}
+            aria-label={ariaLabel}
+            className={`block rounded-2xl focus-visible:ring-2 focus-visible:outline-none ${resolvedTheme.focusRing}`}
+          >
             <div className="relative">
               <div
                 className={`absolute -inset-2 rounded-3xl opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100 ${resolvedTheme.glow}`}
@@ -242,7 +273,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                 className={`absolute -inset-1 rounded-3xl opacity-40 blur-md ${resolvedTheme.halo}`}
               />
               <div
-                className={`relative inline-flex min-h-[78px] w-[18.75rem] items-start gap-3 rounded-2xl border px-3 py-3 shadow-drop transition group-hover:-translate-y-1 hover:-translate-y-1 sm:min-h-[92px] sm:w-fit sm:max-w-[calc(100vw-3rem)] sm:gap-4 sm:px-5 sm:py-4 sm:shadow-drop-lg ${resolvedTheme.panel} ${resolvedTheme.border} ${resolvedTheme.text}`}
+                className={`relative inline-flex min-h-[78px] w-[min(18.75rem,calc(100vw-3rem))] items-start gap-3 rounded-2xl border px-3 py-3 shadow-drop transition group-hover:-translate-y-1 hover:-translate-y-1 sm:min-h-[92px] sm:w-fit sm:max-w-[calc(100vw-3rem)] sm:gap-4 sm:px-5 sm:py-4 sm:shadow-drop-lg ${resolvedTheme.panel} ${resolvedTheme.border} ${resolvedTheme.text}`}
               >
                 {icon && (
                   <div
@@ -255,21 +286,34 @@ const FloatingCta = (props: FloatingCtaProps) => {
                   <Heading
                     className={`text-lg sm:text-2xl ${resolvedTheme.text}`}
                     size="h4"
+                    ignoreColorMode
                   >
                     {label}
                   </Heading>
+                  {description && (
+                    <div className={resolvedTheme.subtext}>
+                      <Text className="mt-1 text-sm! text-inherit! dark:text-inherit!">
+                        {description}
+                      </Text>
+                    </div>
+                  )}
                   {details && details.length > 0 ? (
                     <div className="mt-1.5 grid gap-4 sm:max-w-[42rem] sm:grid-cols-[repeat(3,max-content)] sm:gap-8">
                       {details.map((detail) => (
                         <div
-                          key={detail.title}
+                          key={
+                            detail.title ??
+                            detail.rows.map((row) => row.text).join("|")
+                          }
                           className="flex min-w-0 flex-col"
                         >
-                          <p
-                            className={`text-sm leading-tight font-semibold tracking-caps-tight whitespace-nowrap uppercase ${resolvedTheme.subtext}`}
-                          >
-                            {detail.title}
-                          </p>
+                          {detail.title && (
+                            <p
+                              className={`text-sm leading-tight font-semibold ${resolvedTheme.subtext}`}
+                            >
+                              {detail.title}
+                            </p>
+                          )}
                           <div className="mt-auto space-y-1 pt-1">
                             {detail.rows.map((row) => (
                               <div
@@ -284,7 +328,7 @@ const FloatingCta = (props: FloatingCtaProps) => {
                                   </span>
                                 )}
                                 <p
-                                  className={`truncate text-xs leading-tight tracking-caps-tight uppercase sm:text-xs ${resolvedTheme.subtext}`}
+                                  className={`text-xs leading-tight ${resolvedTheme.subtext}`}
                                 >
                                   {row.text}
                                 </p>

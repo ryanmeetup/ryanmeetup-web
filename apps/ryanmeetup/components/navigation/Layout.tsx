@@ -3,18 +3,18 @@ import { Banner } from "@/components/navigation";
 import { FloatingCta } from "@/components/global";
 import {
   RyanMeetupFooter,
+  Button,
   SiteHeader,
   sitePaddingX,
   ThemeToggle,
 } from "@ryanmeetup/ui";
 import { FaDollarSign as Dollar } from "react-icons/fa";
-import { FiSun } from "react-icons/fi";
 import {
   FaCalendarAlt as Calendar,
   FaMapMarkerAlt as MapPin,
 } from "react-icons/fa";
 import { routes } from "@/lib/constants";
-import { siteBanners } from "@/lib/banners";
+import { siteBanners, stRyansDayBanner, stRyansDayEvent } from "@/lib/banners";
 
 // Types
 import type { ReactNode } from "react";
@@ -36,8 +36,6 @@ type LayoutProps = {
   children: ReactNode;
   fullscreen?: boolean;
 };
-
-const californiaCampaignExpiresAt = "2026-09-13T00:00:00-07:00";
 
 const Layout = (props: LayoutProps) => {
   const { className, children, fullscreen = false } = props;
@@ -61,64 +59,54 @@ const Layout = (props: LayoutProps) => {
       </section>
 
       <FloatingCta
-        id="ryan-meetup-california-2026"
-        href="/rsvp"
-        label="RSVP"
-        expiresAt={californiaCampaignExpiresAt}
+        id={stRyansDayBanner.id}
+        href={stRyansDayBanner.href}
+        label={stRyansDayEvent.name}
+        description="St. Ryan returns with a Tennessee twang."
+        className="max-w-md"
+        action={
+          <Button.Link
+            href={stRyansDayBanner.href}
+            aria-label={`RSVP to ${stRyansDayEvent.name}`}
+            variant="secondary"
+            leftIcon={stRyansDayBanner.actionIcon}
+            className="border-[#b9934a]! bg-[#b9934a]! text-[#063426]! hover:border-[#d4b66e]! hover:bg-[#d4b66e]! focus-visible:ring-[#fffbe2]! dark:text-[#063426]!"
+          >
+            RSVP
+          </Button.Link>
+        }
+        expiresAt={stRyansDayBanner.expiresAt}
         details={[
           {
-            title: "Ready Player Ryan",
-            href: "/rpr",
             rows: [
               {
-                icon: <Calendar className="h-3 w-3 fill-current" />,
-                text: "September 11, 2026",
+                icon: <Calendar className="h-3 w-3 fill-current" aria-hidden />,
+                text: stRyansDayEvent.date,
               },
               {
-                icon: <MapPin className="h-3 w-3 fill-current" />,
-                text: "Orange, CA",
-              },
-            ],
-          },
-          {
-            title: "Ryan Meetup × Sun Soaked",
-            href: "/sunsoaked",
-            rows: [
-              {
-                icon: <Calendar className="h-3 w-3 fill-current" />,
-                text: "September 12, 2026",
-              },
-              {
-                icon: <MapPin className="h-3 w-3 fill-current" />,
-                text: "Huntington Beach, CA",
+                icon: <MapPin className="h-3 w-3 fill-current" aria-hidden />,
+                text: stRyansDayEvent.location,
               },
             ],
           },
         ]}
-        ariaLabel="RSVP to upcoming California events"
-        hiddenRoutes={[
-          "/rsvp",
-          "/rpr",
-          "/sunsoaked",
-          "/awards",
-          "/baseball",
-          "/name-change",
-        ]}
+        ariaLabel={`RSVP to ${stRyansDayBanner.ariaLabel}`}
+        hiddenRoutes={["/rsvp", "/srd", "/awards", "/baseball", "/name-change"]}
         theme={{
-          panel: "bg-[#ef3d23]",
-          border: "border-[#f6c500] hover:border-[#ffe168]",
-          text: "text-[#f4f0df]",
-          subtext: "text-[#f4f0df]",
-          detailIcon: "text-[#f6c500]",
-          iconPanel: "bg-[#f6c500]",
-          iconText: "text-[#4b210f]",
+          panel: "bg-[#063426]",
+          border: "border-[#b9934a] hover:border-[#d4b66e]",
+          text: "text-[#b9934a]",
+          subtext: "text-[#fffbe2]",
+          detailIcon: "text-[#b9934a]",
+          iconPanel: "bg-[#b9934a]",
+          iconText: "text-[#063426]",
           dismissPanel:
-            "border-[#f6c500] bg-[#ef3d23] text-[#f4f0df] hover:border-[#ffe168]",
-          glow: "bg-[radial-gradient(circle_at_top,_rgba(246,197,0,0.4),_transparent_60%)]",
-          halo: "bg-[conic-gradient(from_180deg,_rgba(246,197,0,0.65),_rgba(244,240,223,0.15),_rgba(246,197,0,0.65))]",
-          focusRing: "focus-visible:ring-[#f6c500]/80",
+            "border-[#b9934a] bg-[#063426] text-[#fffbe2] hover:border-[#d4b66e]",
+          glow: "bg-[radial-gradient(circle_at_top,_rgba(185,147,74,0.25),_transparent_60%)]",
+          halo: "bg-[conic-gradient(from_180deg,_rgba(185,147,74,0.4),_rgba(6,52,38,0.15),_rgba(185,147,74,0.4))]",
+          focusRing: "focus-visible:ring-[#d4b66e]",
         }}
-        icon={<FiSun className="h-7 w-7" aria-hidden />}
+        icon={stRyansDayBanner.icon}
       />
 
       <RyanMeetupFooter
