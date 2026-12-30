@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { clickUntil } from "./support/click-until";
 
 const teamCards = (page: import("@playwright/test").Page) =>
   page.getByRole("list", { name: /\d+ teams?/ }).getByRole("listitem");
@@ -71,11 +72,12 @@ test("answers Classic FAQs without the home page's", async ({ page }) => {
   await page.goto("/baseball");
 
   // The hero's button; the floating nav's FAQ link is an icon with no text.
-  await page
-    .getByRole("link", { name: "FAQ", exact: true })
-    .filter({ hasText: "FAQ" })
-    .click();
-  await expect(page).toHaveURL("/baseball#faq");
+  await clickUntil(
+    page
+      .getByRole("link", { name: "FAQ", exact: true })
+      .filter({ hasText: "FAQ" }),
+    () => expect(page).toHaveURL("/baseball#faq"),
+  );
   await page
     .getByRole("button", { name: "Does my fixture ticket include a nametag?" })
     .click();

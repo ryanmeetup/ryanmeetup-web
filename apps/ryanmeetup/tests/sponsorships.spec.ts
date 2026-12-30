@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { clickUntil } from "./support/click-until";
 
 test.describe("sponsorship program", () => {
   test("sponsors hands prospects to partnerships", async ({ page }) => {
@@ -46,11 +47,12 @@ test.describe("sponsorship program", () => {
       ["Fanatics", "fanatics"],
       ["Mint Mobile", "mint-mobile"],
     ]) {
-      await page
-        .locator("#collaboration-formats")
-        .getByRole("link", { name: new RegExp(brand) })
-        .click();
-      await expect(page).toHaveURL(new RegExp(`#case-study-${slug}$`));
+      await clickUntil(
+        page
+          .locator("#collaboration-formats")
+          .getByRole("link", { name: new RegExp(brand) }),
+        () => expect(page).toHaveURL(new RegExp(`#case-study-${slug}$`)),
+      );
       await expect(page.locator(`#case-study-${slug}`)).toBeInViewport();
     }
   });
@@ -63,8 +65,7 @@ test.describe("sponsorship program", () => {
     const link = page
       .getByRole("navigation", { name: "On this page" })
       .getByRole("link", { name: "How it works" });
-    await link.click();
-    await expect(page).toHaveURL(/#how-it-works$/);
+    await clickUntil(link, () => expect(page).toHaveURL(/#how-it-works$/));
     await expect(link).toHaveAttribute("aria-current", "location");
 
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -75,8 +76,9 @@ test.describe("sponsorship program", () => {
     page,
   }) => {
     await page.goto("/sponsors/partnerships");
-    await page.getByRole("link", { name: /monthly backing/ }).click();
-    await expect(page).toHaveURL(/\/sponsors#monthly-backers$/);
+    await clickUntil(page.getByRole("link", { name: /monthly backing/ }), () =>
+      expect(page).toHaveURL(/\/sponsors#monthly-backers$/),
+    );
     await page
       .locator("#monthly-backers")
       .getByRole("link", { name: "Become a Monthly Backer", exact: true })

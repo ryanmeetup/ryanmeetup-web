@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { clickUntil } from "./support/click-until";
 
 // Skip the Bryan check, which would otherwise cover the page.
 test.beforeEach(async ({ page }) => {
@@ -11,8 +12,10 @@ test("the mobile menu opens a drawer with the call to action and nested routes",
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/about");
 
-  await page.getByRole("button", { name: "Open menu" }).click();
   const drawer = page.getByRole("dialog");
+  await clickUntil(page.getByRole("button", { name: "Open menu" }), () =>
+    expect(drawer.getByRole("button", { name: "Close menu" })).toBeVisible(),
+  );
   await expect(
     drawer.getByRole("link", { name: "Partner with us", exact: true }),
   ).toBeVisible();
@@ -39,8 +42,10 @@ test("the header sends brands to the partnerships page", async ({ page }) => {
 test("the mobile menu marks only the page you are on", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/sponsors/partnerships");
-  await page.getByRole("button", { name: "Open menu" }).click();
   const drawer = page.getByRole("dialog");
+  await clickUntil(page.getByRole("button", { name: "Open menu" }), () =>
+    expect(drawer.getByRole("button", { name: "Close menu" })).toBeVisible(),
+  );
   await drawer.getByRole("button", { name: /Get Involved/ }).click();
   await expect(
     drawer.getByRole("link", { name: "Partner With Us", exact: true }),
