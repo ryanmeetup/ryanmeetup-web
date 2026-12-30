@@ -17,12 +17,12 @@ const MonthlyBackerTiers = () => (
         className="title text-3xl sm:text-4xl lg:text-5xl"
         size="h2"
       >
-        Pick the support level that fits
+        Back the Ryans every month
       </Heading>
       <Text className="max-w-4xl text-base text-black/70 dark:text-white/70">
-        Every tier helps keep Ryan Meetup active, welcoming, and increasingly
-        difficult to explain to non-Ryans. We will talk through the best fit
-        before anything starts.
+        Not planning a campaign? Monthly Backers keep Ryan Meetup running and
+        get steady visibility in return. It suits local and Ryan-owned
+        businesses.
       </Text>
     </div>
 
@@ -119,9 +119,8 @@ const MonthlyBackerTiers = () => (
       </div>
 
       <Text className="border-t border-black/10 pt-4 text-xs leading-5 text-black/70 dark:border-white/10 dark:text-white/70">
-        Newsletter benefits begin when the monthly newsletter is actively
-        publishing. Monthly Backers receive visibility, not dedicated email
-        blasts or access to private community spaces.
+        Billed monthly through Stripe. Monthly Backers receive visibility, not
+        dedicated email blasts or access to private community spaces.
       </Text>
     </Card>
   </section>

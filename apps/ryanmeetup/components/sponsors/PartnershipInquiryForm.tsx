@@ -14,7 +14,7 @@ import {
   Textarea,
 } from "@ryanmeetup/ui";
 import { sendContactMessage } from "@ryanmeetup/contact";
-import { normalizeHttpUrl, validateEmail } from "@ryanmeetup/utils";
+import { validateEmail } from "@ryanmeetup/utils";
 import { Controller, useForm } from "react-hook-form";
 import { useRef, useState } from "react";
 import { BiMailSend as Send } from "react-icons/bi";
@@ -30,7 +30,6 @@ type PartnershipInquiryFields = {
   firstName: string;
   lastName: string;
   email: string;
-  website: string;
   goals: string;
   timing: string;
 };
@@ -41,7 +40,6 @@ const defaultValues: PartnershipInquiryFields = {
   firstName: "",
   lastName: "",
   email: "",
-  website: "",
   goals: "",
   timing: "",
 };
@@ -67,8 +65,7 @@ const PartnershipInquiryForm = () => {
     const integration = collaborationTypes.find(
       (item) => item.slug === form.integration,
     );
-    const website = normalizeHttpUrl(form.website);
-    if (!integration || !website) return;
+    if (!integration) return;
 
     setLoading(true);
     try {
@@ -85,9 +82,8 @@ const PartnershipInquiryForm = () => {
         subject: `Brand collaboration inquiry: ${form.brandName} — ${integration.shortName}`,
         message: [
           `Brand/company: ${form.brandName}`,
-          `Website: ${website}`,
           `Integration: ${integration.name}`,
-          `Desired timing: ${form.timing}`,
+          `Desired timing: ${form.timing.trim() || "Not given"}`,
           "",
           "Campaign goals:",
           form.goals,
@@ -101,8 +97,7 @@ const PartnershipInquiryForm = () => {
         <SuccessCallout className="!bg-emerald-50 shadow-xl dark:!bg-emerald-950">
           <strong className="block">Inquiry sent!</strong>
           <span className="block font-normal">
-            Thanks for reaching out. A Ryan will review the fit and follow up
-            soon.
+            Thanks for reaching out. A Ryan will reply within about a week.
           </span>
         </SuccessCallout>
       ));
@@ -114,7 +109,7 @@ const PartnershipInquiryForm = () => {
           <ErrorCallout className="!bg-red-50 shadow-xl dark:!bg-red-950">
             <strong className="block">Inquiry not sent</strong>
             <span className="block font-normal">
-              Please try again. If it still fails, email {SPONSORSHIP_INBOX}
+              Please try again. If it still fails, email {SPONSORSHIP_INBOX}{" "}
               directly.
             </span>
             {error instanceof Error && error.message ? (
@@ -143,17 +138,17 @@ const PartnershipInquiryForm = () => {
             <Controller
               control={control}
               name="integration"
-              rules={{ required: "Choose the kind of collaboration" }}
+              rules={{ required: "Choose a format" }}
               render={({ field }) => (
                 <DropdownSelect
-                  label="Desired integration"
+                  label="What are you interested in?"
                   variant="field"
                   required
                   value={field.value}
                   options={[
                     ...(field.value
                       ? []
-                      : [{ label: "Choose a collaboration type", value: "" }]),
+                      : [{ label: "Choose a format", value: "" }]),
                     ...collaborationTypes.map((item) => ({
                       label: item.name,
                       value: item.slug,
@@ -171,47 +166,26 @@ const PartnershipInquiryForm = () => {
             <FieldError>{errors.integration?.message}</FieldError>
           </div>
 
-          <div>
-            <Input
-              label="Desired timing"
-              placeholder="Fall 2026, next quarter, or still flexible"
-              required
-              error={Boolean(errors.timing)}
-              {...register("timing", {
-                required: "Share the desired timing",
-              })}
-            />
-            <FieldError>{errors.timing?.message}</FieldError>
-          </div>
+          <Input
+            label="Desired timing"
+            placeholder="Next quarter, or still flexible"
+            {...register("timing")}
+          />
         </div>
 
         <div className="space-y-6 border-t border-black/10 pt-6 dark:border-white/10">
           <div className="grid gap-6 2xl:grid-cols-2">
-            <div>
+            <div className="2xl:col-span-2">
               <Input
-                label="Brand or company name"
+                label="Brand or agency"
                 placeholder="Ryan & Sons"
                 required
                 error={Boolean(errors.brandName)}
                 {...register("brandName", {
-                  required: "Enter the brand or company name",
+                  required: "Enter the brand or agency name",
                 })}
               />
               <FieldError>{errors.brandName?.message}</FieldError>
-            </div>
-            <div>
-              <Input
-                label="Brand website"
-                placeholder="example.com"
-                required
-                error={Boolean(errors.website)}
-                {...register("website", {
-                  required: "Enter the brand website",
-                  validate: (value) =>
-                    Boolean(normalizeHttpUrl(value)) || "Enter a valid website",
-                })}
-              />
-              <FieldError>{errors.website?.message}</FieldError>
             </div>
             <div>
               <Input
@@ -253,20 +227,20 @@ const PartnershipInquiryForm = () => {
           <div>
             <Textarea
               id="sponsorship-goals"
-              label="What do you want to build?"
-              placeholder="Tell us the idea, the goal behind it, and what would make it a win for your brand. We will work out the shape and the pricing together."
+              label="What do you want to accomplish?"
+              placeholder="The goal, the audience or city you care about, and a budget range if you have one. A rough idea is plenty."
               rows={7}
               required
               aria-invalid={Boolean(errors.goals) || undefined}
               {...register("goals", {
-                required: "Tell us what you want to build",
+                required: "Tell us what you want to accomplish",
               })}
             />
             <FieldError>{errors.goals?.message}</FieldError>
           </div>
 
           <FormActions>
-            <RequiredFieldsNote />
+            <RequiredFieldsNote>* Required</RequiredFieldsNote>
             <Button
               type="submit"
               size="md"

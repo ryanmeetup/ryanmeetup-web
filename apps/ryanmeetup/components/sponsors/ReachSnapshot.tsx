@@ -5,17 +5,27 @@ import { useState } from "react";
 import Image from "next/image";
 import NextLink from "next/link";
 
-import { Card, Heading, Kicker, Modal, Text } from "@ryanmeetup/ui";
+import { Card, Heading, Modal, Text } from "@ryanmeetup/ui";
 import {
   GoArrowRight as ArrowRight,
   GoArrowUpRight as ArrowUpRight,
 } from "react-icons/go";
 
-const reachSnapshot = [
+type ReachSnapshotProps = {
+  /** Counted from Contentful, so these three never go stale. */
+  activeChapters: number;
+  eventsPastYear: number;
+  pressFeatures: number;
+};
+
+const buildReachSnapshot = ({
+  activeChapters,
+  eventsPastYear,
+  pressFeatures,
+}: ReachSnapshotProps) => [
   {
     value: "112k+",
-    label:
-      "Followers on Instagram; and we're still consistently growing even bigger",
+    label: "Followers on Instagram",
     href: "https://www.instagram.com/ryanmeetup/",
     cta: "Instagram",
     external: true,
@@ -34,37 +44,35 @@ const reachSnapshot = [
     modal: true,
   },
   {
-    value: "400+",
-    label: "Ryans attending each of our events on average",
-    href: "/gallery",
-    cta: "Past events",
+    value: String(pressFeatures),
+    label: "Press features, from local news to ESPN and The New York Times",
+    href: "/press",
+    cta: "Press",
     external: false,
   },
   {
-    value: "13+",
-    label: "Active chapters across North America, with more to come",
+    value: String(activeChapters),
+    label: "Active chapters across the US and Canada",
     href: "/chapters",
     cta: "Chapters",
     external: false,
   },
   {
-    value: "20+",
-    label:
-      "Events hosted each year across our national calendar and local chapters",
+    value: String(eventsPastYear),
+    label: "National and chapter events in the past 12 months",
     href: "/events/all",
     cta: "All events",
     external: false,
   },
 ];
 
-const ReachSnapshot = () => {
+const ReachSnapshot = (props: ReachSnapshotProps) => {
+  const reachSnapshot = buildReachSnapshot(props);
   const [showTrafficModal, setShowTrafficModal] = useState(false);
 
   return (
     <>
       <Card variant="solid" size="lg" className="space-y-4">
-        <Kicker>Reach snapshot</Kicker>
-
         <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
           {reachSnapshot.map((item) => {
             const content = (

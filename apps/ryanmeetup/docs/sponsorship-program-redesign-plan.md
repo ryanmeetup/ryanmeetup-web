@@ -2,6 +2,20 @@
 
 Status: Planning approved in principle; business rules below are recommended defaults pending final confirmation.
 
+## Changes since this plan (December 30, 2026)
+
+Where the sections below disagree with this list, this list wins.
+
+- `/sponsors/partnerships` leads with past brand work, logos, and reach, then formats and the intake. Monthly Backers sit below the intake as a side offer at unchanged prices.
+- Custom Brand Event joins Event Sponsorship and Custom Brand Collaboration as an intake choice.
+- Newsletter benefits are gone from every tier until the newsletter has a schedule.
+- No price is published for events or collaborations. The page says each project is priced once scoped, and does not advertise "no minimum".
+- The page describes the calendar in general terms and links to `/events`. Unannounced events are never listed there.
+- The intake drops the website field, and timing is optional.
+- Case studies live in `lib/sponsorship-case-studies.ts`. Turnout figures must match the linked coverage.
+- Chapter, event, and press counts come from Contentful. The social and site-traffic figures in `ReachSnapshot` are typed by hand and need rechecking.
+- Sponsor pages, and the contact form opened from them, skip the Bryan check.
+
 ## Goal
 
 Restructure the public sponsorship experience around two distinct paths:

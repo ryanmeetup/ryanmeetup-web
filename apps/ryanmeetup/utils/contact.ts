@@ -88,6 +88,7 @@ const contactTopics: ContactTopic[] = [
             "Tell us about your brand, preferred tier, website, and what you would like the sponsorship to accomplish.",
         },
         { value: "event-sponsorship", label: "Sponsor an event" },
+        { value: "custom-event", label: "Create a custom brand event" },
         {
           value: "brand-collaboration",
           label: "Propose a custom brand collaboration",

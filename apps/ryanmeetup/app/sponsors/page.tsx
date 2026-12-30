@@ -9,33 +9,32 @@ import { GoSponsorTiers as SponsorDetails } from "react-icons/go";
 
 // Types
 import { Sponsor } from "@/lib/types";
-import { contactHrefs } from "@/utils/contact";
 import { buildPageMetadata } from "@/utils/metadata";
 
 const partnershipPerks: PartnershipPerk[] = [
   {
-    label: "Backer recognition",
-    text: "Logo placement in the Monthly Backers grid, from a standard listing up to a larger, first-row spot depending on tier.",
+    label: "Event sponsorship",
+    text: "Signage, giveaways, or a product moment at a national event or a local chapter meetup.",
   },
   {
-    label: "Newsletter recognition",
-    text: "From plain-text mentions to full visual logo placement whenever we send a newsletter — new events, chapters, or big Ryan news.",
+    label: "Custom brand events",
+    text: "An event designed around your launch, venue, or season, and filled with Ryans.",
   },
   {
-    label: "Instagram recognition",
-    text: "Periodic Instagram Stories recognition and rotating sponsor spotlights for Operations and Sustaining Partners.",
+    label: "Brand collaborations",
+    text: "Campaigns, content, and products built with your team or your agency.",
   },
   {
-    label: "Event-recap visibility",
-    text: "Logo inclusion in event-recap content, with expanded credits in National Event recap graphics for Sustaining Partners.",
+    label: "Social and recap content",
+    text: "A place in the photos, video, and Instagram or TikTok coverage that come out of the work.",
   },
   {
-    label: "On-site presence",
-    text: "Agreed signage, a verbal thank-you, and an on-site activation at a National Event for Sustaining Partners.",
+    label: "Press",
+    text: "Media-story support when the idea has a strong public angle.",
   },
   {
-    label: "Custom collaborations",
-    text: "Custom event and brand collaborations scoped around your specific idea — pricing discussed based on scope.",
+    label: "Monthly backing",
+    text: "Year-round recognition for businesses that want to support the community, from $100 a month.",
   },
 ];
 
@@ -104,38 +103,26 @@ const SponsorsPage = async () => {
       >
         <div className="space-y-6">
           <Text className="mx-0 text-lg text-black/70 lg:mx-32 dark:text-white/70">
-            Ryan Meetup is a growing community with real-world events, internet
-            momentum, and a name brands do not forget. We work with sponsors who
-            want to support the community on a recurring basis or help bring
-            specific events to life.
+            We fill ballparks, malls, and bars with people named Ryan, and the
+            internet and the news tend to show up too. Brands sponsor our
+            events, build their own with us, or back the community every month.
           </Text>
           <PartnershipPerks
             perks={partnershipPerks}
-            intro="Sponsor opportunities may include"
+            intro="Ways to work with us"
             details={{
               href: "/sponsors/partnerships",
-              label: "View partnership details",
+              label: "See past work and formats",
               icon: <SponsorDetails className="h-4 w-4" />,
             }}
             contact={{
-              href: contactHrefs.sponsorship,
-              label: "Get in contact",
+              href: "/sponsors/partnerships#partnership-intake",
+              label: "Start a partnership",
               icon: <Send className="h-4 w-4" />,
             }}
           />
         </div>
       </Blurb>
-
-      <Divider margins="xl" />
-
-      <SponsorSection
-        id="current-monthly-backers"
-        title="Current Monthly Backers"
-        description="The businesses providing ongoing support for Ryan Meetup operations, events, and community growth."
-        sponsors={recurringSponsors}
-        kicker={false}
-        emptyMessage="Monthly Backer spots are open."
-      />
 
       <Divider margins="xl" />
 
@@ -146,6 +133,17 @@ const SponsorsPage = async () => {
         sponsors={featuredBrandPartners}
         sponsorSize="featured"
         emptyMessage="Major brand collaborations will appear here as sponsor entries are updated in Contentful."
+      />
+
+      <Divider margins="xl" />
+
+      <SponsorSection
+        id="current-monthly-backers"
+        title="Current Monthly Backers"
+        description="The businesses providing ongoing support for Ryan Meetup operations, events, and community growth."
+        sponsors={recurringSponsors}
+        kicker={false}
+        emptyMessage="Monthly Backer spots are open."
       />
 
       <Divider margins="xl" />

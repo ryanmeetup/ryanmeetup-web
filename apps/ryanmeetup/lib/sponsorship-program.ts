@@ -9,7 +9,6 @@ export const monthlyBackerTiers = [
     deliverables: [
       "Standard logo in the Monthly Backers grid, linked to your website",
       "Short company description beneath your roster logo",
-      "Plain-text newsletter recognition when the monthly newsletter is active",
       "Inclusion in the annual sponsor thank-you recap",
       "Annual visibility summary with Monthly Backers roster click totals",
     ],
@@ -24,11 +23,10 @@ export const monthlyBackerTiers = [
     deliverables: [
       "Everything in Community Backer",
       "Larger logo in the Monthly Backers grid, linked to your website",
-      "Visual logo in the newsletter partner block when the monthly newsletter is active",
       "One grouped Instagram Stories recognition per quarter",
-      "One rotating sponsor spotlight per quarter in an existing newsletter or social roundup",
+      "One rotating sponsor spotlight per quarter in a social roundup",
       "Logo in applicable event-recap content",
-      "Quarterly visibility summary covering roster clicks, newsletter placement, and Stories fulfillment",
+      "Quarterly visibility summary covering roster clicks and Stories fulfillment",
     ],
   },
   {
@@ -41,12 +39,11 @@ export const monthlyBackerTiers = [
     deliverables: [
       "Everything in Operations Partner",
       "Larger linked logo in the first row of the Monthly Backers grid",
-      "One Supported by newsletter banner per month when the monthly newsletter is active",
-      "Logo on agreed physical signage at one National Event during the active term",
+      "Logo on agreed physical signage at one National Event while you are a backer",
       "Verbal sponsor thank-you at that National Event",
       "Inclusion in that National Event's recap graphics or video credits",
       "One agreed on-site activation or product integration at that National Event, subject to venue and production requirements",
-      "Limited category exclusivity during the active term, when agreed in writing and available",
+      "Limited category exclusivity while you are a backer, when agreed in writing and available",
     ],
   },
 ] as const;
@@ -71,13 +68,28 @@ export const collaborationTypes = [
     ],
   },
   {
+    slug: "custom-event",
+    name: "Custom Brand Event",
+    shortName: "Custom event",
+    focus: "Made for you",
+    description:
+      "An in-person event we design with you around your launch, venue, or season, then fill with Ryans.",
+    bestFor: "Brands and agencies that want their own moment",
+    typicallyIncludes: [
+      "A concept and name written for your brand",
+      "Ryan recruitment through our social channels and local chapters",
+      "Run of show planned with your team, venue, and production partners",
+      "A story built for press and social before the doors open",
+    ],
+  },
+  {
     slug: "brand-collaboration",
     name: "Custom Brand Collaboration",
     shortName: "Custom collaboration",
     focus: "Built together",
     description:
-      "Bring us an idea that does not fit neatly into an event format and we will scope the strongest version together.",
-    bestFor: "Brands with a specific campaign idea or activation",
+      "A campaign, video, or product that uses the Ryans without needing an event. Bring a brief or a blank page.",
+    bestFor: "Campaigns, content, and product tie-ins",
     typicallyIncludes: [
       "A format invented for the campaign—a challenge, a series, a one-off spectacle",
       "Creative scoped with your team before anything gets priced",
@@ -91,7 +103,7 @@ export const collaborationTypes = [
     shortName: "Not sure yet",
     focus: "Find the fit",
     description:
-      "Share the outcome you want and we will determine whether an event sponsorship or a custom collaboration makes sense.",
+      "Share the outcome you want and we will determine which format gets you there.",
     bestFor: "Teams that know their goal but not the format",
     typicallyIncludes: [
       "A short call to talk through the outcome you are after",

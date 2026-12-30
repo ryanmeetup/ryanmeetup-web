@@ -5,8 +5,33 @@ test.describe("sponsorship program", () => {
     await page.goto("/sponsors");
 
     await expect(
-      page.getByRole("link", { name: "View partnership details" }),
+      page.getByRole("link", { name: "See past work and formats" }),
     ).toHaveAttribute("href", "/sponsors/partnerships");
+  });
+
+  test("a brand contact is never asked to certify they are not a Bryan, but other visitors are", async ({
+    page,
+  }) => {
+    const check = page.getByText("I certify my name is not Bryan or Brian.");
+
+    await page.goto("/sponsors/partnerships");
+    await expect(
+      page.getByRole("button", { name: "Send collaboration inquiry" }),
+    ).toBeEnabled();
+    await expect(check).toBeHidden();
+
+    await page.goto("/events");
+    await expect(check).toBeVisible();
+  });
+
+  test("partnerships shows past brand partners", async ({ page }) => {
+    await page.goto("/sponsors/partnerships");
+    await expect(
+      page
+        .locator("#brand-partners")
+        .getByRole("img", { name: "Retired Fixture Brand" })
+        .first(),
+    ).toBeAttached();
   });
 
   test("each tier CTA opens the contact form prefilled with that tier", async ({
@@ -49,30 +74,29 @@ test.describe("sponsorship program", () => {
     );
   });
 
-  test("the intake requires a work email and an idea", async ({ page }) => {
+  test("the intake requires a work email and a goal", async ({ page }) => {
     await page.goto("/sponsors/partnerships#partnership-intake");
 
     await expect(page.getByLabel("Work email")).toHaveAttribute("required", "");
-    await expect(page.getByLabel("What do you want to build?")).toHaveAttribute(
-      "required",
-      "",
-    );
+    await expect(
+      page.getByLabel("What do you want to accomplish?"),
+    ).toHaveAttribute("required", "");
   });
 
   test("collaboration inquiries can be submitted", async ({ page }) => {
     await page.goto("/sponsors/partnerships#partnership-intake");
 
-    await page.getByRole("button", { name: /Desired integration/ }).click();
+    await page
+      .getByRole("button", { name: /What are you interested in/ })
+      .click();
     await page.getByRole("option", { name: "Event Sponsorship" }).click();
 
-    await page.getByLabel("Brand or company name").fill("Ryan & Sons");
-    await page.getByLabel("Brand website").fill("example.com");
+    await page.getByLabel("Brand or agency").fill("Ryan & Sons");
     await page.getByLabel("First name").fill("Ryan");
     await page.getByLabel("Last name").fill("Tester");
     await page.getByLabel("Work email").fill("ryan@example.com");
-    await page.getByLabel("Desired timing").fill("Fall 2026");
     await page
-      .getByLabel("What do you want to build?")
+      .getByLabel("What do you want to accomplish?")
       .fill("Create a memorable community event for local Ryans.");
     await page
       .getByRole("button", { name: "Send collaboration inquiry" })
