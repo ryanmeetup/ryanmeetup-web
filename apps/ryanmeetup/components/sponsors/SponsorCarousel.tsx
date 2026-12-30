@@ -83,7 +83,7 @@ const SponsorCarousel = (props: SponsorCarousel) => {
             <div className="grid gap-6 rounded-3xl border border-white/70 bg-white/75 p-6 backdrop-blur sm:p-8 xl:grid-cols-[0.8fr_1.55fr] xl:items-center dark:border-white/10 dark:bg-black/20">
               <div className="space-y-3 text-center xl:text-left">
                 <p className="text-xs font-bold tracking-caps-wide text-black/70 uppercase dark:text-white/70">
-                  Monthly Backer spotlight
+                  <span aria-hidden>💡</span> Monthly Backer spotlight
                 </p>
                 <h3 className="text-3xl font-black tracking-tight text-black sm:text-4xl dark:text-white">
                   {featuredRecurringSponsor.name} keeps Ryan Meetup moving
