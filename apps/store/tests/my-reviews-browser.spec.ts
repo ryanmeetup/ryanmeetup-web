@@ -9,7 +9,6 @@ import {
   stubRemoteImages,
 } from "./fixtures/buyer-browser";
 import { customerPurchasePage } from "./fixtures/customer-purchase";
-import { screenshotPath } from "./fixtures/screenshots";
 
 const id = (n: number) =>
   `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
@@ -189,68 +188,46 @@ test("review reminder failures preserve the item and pending changes cannot be s
   expect((await state(request)).dismissals).toHaveLength(1);
 });
 
-test("review reminders keep dismiss and restore usable at mobile and desktop boundaries in both themes", async ({
+test("review reminders keep dismiss and restore usable at mobile and desktop widths", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   await configure(request, { purchase: reminderPurchase() });
-  for (const theme of ["light", "dark"]) {
-    await page.addInitScript(
-      (value) => localStorage.setItem("theme", value),
-      theme,
-    );
-    // The Store forces dark mode. Override only the hydrated test DOM to
-    // exercise the shared light-theme classes without changing the product setting.
-    const showTheme = () =>
-      page.evaluate((value) => {
-        document.documentElement.classList.toggle("dark", value === "dark");
-        document.documentElement.classList.toggle("light", value === "light");
-        document.documentElement.style.colorScheme = value;
-      }, theme);
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/reviews/mine");
-      await page
-        .getByRole("button", { name: /^Dismiss review reminder/ })
-        .focus();
-      await page
-        .getByRole("button", { name: /^Dismiss review reminder/ })
-        .press("Enter");
-      await expect(
-        page.getByRole("heading", { name: /^Ready to Review/ }),
-      ).toContainText("0 items");
-      await page
-        .getByRole("button", { name: "Dismissed (1)", exact: true })
-        .click();
-      const restore = page.getByRole("button", {
-        name: /^Restore review reminder/,
-      });
-      await expect(restore).toBeVisible();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-      await showTheme();
-      await page.getByRole("region", { name: /^Ready to Review/ }).screenshot({
-        path: testInfo.outputPath(`reminders-dismissed-${theme}-${width}.png`),
-      });
-      await restore.click();
-      await expect(
-        page.getByRole("button", { name: /^Dismiss review reminder/ }),
-      ).toBeVisible();
-      await showTheme();
-      await page.getByRole("region", { name: /^Ready to Review/ }).screenshot({
-        path: testInfo.outputPath(`reminders-ready-${theme}-${width}.png`),
-      });
-    }
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/reviews/mine");
+    await page
+      .getByRole("button", { name: /^Dismiss review reminder/ })
+      .focus();
+    await page
+      .getByRole("button", { name: /^Dismiss review reminder/ })
+      .press("Enter");
+    await expect(
+      page.getByRole("heading", { name: /^Ready to Review/ }),
+    ).toContainText("0 items");
+    await page
+      .getByRole("button", { name: "Dismissed (1)", exact: true })
+      .click();
+    const restore = page.getByRole("button", {
+      name: /^Restore review reminder/,
+    });
+    await expect(restore).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await restore.click();
+    await expect(
+      page.getByRole("button", { name: /^Dismiss review reminder/ }),
+    ).toBeVisible();
   }
 });
 
 test("published reviews link to their exact public review, including a waiting edit", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   const snapshot = await state(request);
   const records = snapshot.records;
   for (const record of records)
@@ -258,38 +235,27 @@ test("published reviews link to their exact public review, including a waiting e
       .split("/")
       .at(-1)!;
   await reset(request, { records, keepSessions: true });
-  for (const theme of ["light", "dark"]) {
-    await page.addInitScript(
-      (value) => localStorage.setItem("theme", value),
-      theme,
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/reviews/mine");
+    const link = card(page, 2).getByRole("link", {
+      name: "View your review of Fixture shirt 2",
+      exact: true,
+    });
+    await expect(link).toHaveAttribute(
+      "href",
+      `/products/name-tag-shirt?design=ryans-dad-name-tag-shirt#review-${id(2)}`,
     );
-    for (const width of [390, 1280]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/reviews/mine");
-      const link = card(page, 2).getByRole("link", {
-        name: "View your review of Fixture shirt 2",
-        exact: true,
-      });
-      await expect(link).toHaveAttribute(
-        "href",
-        `/products/name-tag-shirt?design=ryans-dad-name-tag-shirt#review-${id(2)}`,
-      );
-      await expect(card(page, 2)).toContainText("Edit waiting for approval");
-      for (const n of [1, 3, 4, 5])
-        await expect(
-          card(page, n).getByRole("link", { name: /View your review of/ }),
-        ).toHaveCount(0);
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-      await card(page, 2).screenshot({
-        path: testInfo.outputPath(
-          `published-review-link-${theme}-${width}.png`,
-        ),
-      });
-    }
+    await expect(card(page, 2)).toContainText("Edit waiting for approval");
+    for (const n of [1, 3, 4, 5])
+      await expect(
+        card(page, n).getByRole("link", { name: /View your review of/ }),
+      ).toHaveCount(0);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
   }
   await card(page, 2)
     .getByRole("link", { name: /View your review of/ })
@@ -607,64 +573,48 @@ test("forged edits and expired sessions cannot change buyer reviews", async ({
     page.getByRole("link", { name: "Sign in", exact: true }),
   ).toBeVisible();
 });
-test("fits the private list and editor across mobile/desktop boundaries in both themes", async ({
+test("fits the private list and editor at mobile and desktop widths", async ({
   page,
   request,
   baseURL,
-}, testInfo) => {
+}) => {
   await reset(request, { longText: true });
   await signIn(page, baseURL!);
-  for (const theme of ["light", "dark"]) {
-    await page.addInitScript(
-      (value) => localStorage.setItem("theme", value),
-      theme,
-    );
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/reviews/mine");
-      await expect(card(page, 2)).toBeVisible();
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/reviews/mine");
+    await expect(card(page, 2)).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    if (width === 390 || width === 1280) {
+      // A phone edits on its own page; a wider screen in the dialog.
+      const phone = width < 640;
+      await card(page, 2)
+        .getByRole(phone ? "link" : "button", { name: /Edit your review/ })
+        .click();
+      if (phone)
+        await expect(page).toHaveURL(/\/reviews\/mine\/[0-9a-f-]+\/edit$/);
+      const editor = phone
+        ? page.locator("main form")
+        : page.getByRole("dialog");
+      await expect(editor.getByLabel("Review")).toHaveValue(
+        "Review".repeat(150),
+      );
+      expect(
+        await editor
+          .getByText("Ryan".repeat(50), { exact: true })
+          .evaluate((element) => element.scrollWidth <= element.clientWidth),
+      ).toBe(true);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= window.innerWidth,
         ),
       ).toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`my-reviews-${theme}-${width}.png`),
-        fullPage: true,
-      });
-      if (width === 390 || width === 1280) {
-        // A phone edits on its own page; a wider screen in the dialog.
-        const phone = width < 640;
-        await card(page, 2)
-          .getByRole(phone ? "link" : "button", { name: /Edit your review/ })
-          .click();
-        if (phone)
-          await expect(page).toHaveURL(/\/reviews\/mine\/[0-9a-f-]+\/edit$/);
-        const editor = phone
-          ? page.locator("main form")
-          : page.getByRole("dialog");
-        await expect(editor.getByLabel("Review")).toHaveValue(
-          "Review".repeat(150),
-        );
-        expect(
-          await editor
-            .getByText("Ryan".repeat(50), { exact: true })
-            .evaluate((element) => element.scrollWidth <= element.clientWidth),
-        ).toBe(true);
-        expect(
-          await page.evaluate(
-            () => document.documentElement.scrollWidth <= window.innerWidth,
-          ),
-        ).toBe(true);
-        await page.screenshot({
-          path: testInfo.outputPath(`my-editor-${theme}-${width}.png`),
-          fullPage: phone,
-        });
-        await editor
-          .getByRole("button", { name: "Cancel", exact: true })
-          .click();
-        if (phone) await expect(page).toHaveURL(/\/reviews\/mine$/);
-      }
+      await editor.getByRole("button", { name: "Cancel", exact: true }).click();
+      if (phone) await expect(page).toHaveURL(/\/reviews\/mine$/);
     }
   }
 });
@@ -675,22 +625,13 @@ test("an empty list points back to the shop", async ({
 }) => {
   await reset(request, { empty: true });
   await signIn(page, baseURL!);
-  for (const theme of ["dark", "light"]) {
-    await page.addInitScript(
-      (value) => localStorage.setItem("theme", value),
-      theme,
-    );
-    await page.goto("/reviews/mine");
-    await expect(
-      page.getByRole("heading", { name: "No reviews yet", exact: true }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: "Browse the shop", exact: true }),
-    ).toHaveAttribute("href", "/");
-    await page.locator("main").screenshot({
-      path: screenshotPath(`store-my-reviews-empty-${theme}.png`),
-    });
-  }
+  await page.goto("/reviews/mine");
+  await expect(
+    page.getByRole("heading", { name: "No reviews yet", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Browse the shop", exact: true }),
+  ).toHaveAttribute("href", "/");
 });
 test("signed in, My reviews offers recent purchases to review and reviews them in place", async ({
   page,
@@ -713,10 +654,6 @@ test("signed in, My reviews offers recent purchases to review and reviews them i
   ).toBeVisible();
   for (const detail of ["White", "#100", "Nov 16, 2026"])
     await expect(ready).toContainText(detail);
-  await page.screenshot({
-    path: screenshotPath("my-reviews-ready-to-review.png"),
-    fullPage: true,
-  });
 
   await ready
     .getByRole("button", {

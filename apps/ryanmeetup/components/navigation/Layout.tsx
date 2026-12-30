@@ -14,7 +14,12 @@ import {
   FaMapMarkerAlt as MapPin,
 } from "react-icons/fa";
 import { routes } from "@/lib/constants";
-import { siteBanners, stRyansDayBanner, stRyansDayEvent } from "@/lib/banners";
+import {
+  getLiveBanner,
+  siteBanners,
+  stRyansDayBanner,
+  stRyansDayEvent,
+} from "@/lib/banners";
 
 // Types
 import type { ReactNode } from "react";
@@ -42,7 +47,11 @@ const Layout = (props: LayoutProps) => {
 
   return (
     <main>
-      <Banner banners={siteBanners} className={sitePaddingX} />
+      <Banner
+        banners={siteBanners}
+        initialBanner={getLiveBanner()}
+        className={sitePaddingX}
+      />
       <SiteHeader
         wordmark="RYAN"
         routes={routes}

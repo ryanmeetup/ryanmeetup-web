@@ -59,7 +59,7 @@ for (const width of [390, 1024, 1280, 1536]) {
   test(`browses every task attachment with buttons and arrow keys at ${width}px`, async ({
     page,
     baseURL,
-  }, testInfo) => {
+  }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript(
       (theme) => localStorage.setItem("theme", theme),
@@ -91,9 +91,6 @@ for (const width of [390, 1024, 1280, 1536]) {
     await expect(
       viewer.getByRole("img", { name: /^Preview of / }),
     ).toHaveJSProperty("naturalWidth", 1);
-    await page.screenshot({
-      path: testInfo.outputPath("attachment-preview.png"),
-    });
     const bounds = await viewer
       .locator('[id^="headlessui-dialog-panel-"]')
       .boundingBox();
@@ -205,7 +202,7 @@ async function openPreview(page: Page, name: string) {
 test("zooms and pans an image, then starts the next one unzoomed", async ({
   page,
   baseURL,
-}, testInfo) => {
+}) => {
   await seedAttachments(page, baseURL);
   await serveLargeImages(page);
   const { viewer, image, width } = await openPreview(page, "File 1");
@@ -223,7 +220,6 @@ test("zooms and pans an image, then starts the next one unzoomed", async ({
 
   await page.mouse.click(center.x, center.y);
   await expect.poll(width).toBeCloseTo(fitted * 2.5, 0);
-  await page.screenshot({ path: testInfo.outputPath("zoomed.png") });
 
   const before = (await image.boundingBox())!;
   await page.mouse.move(center.x, center.y);

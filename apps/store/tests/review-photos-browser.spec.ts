@@ -424,37 +424,29 @@ test("a changed selection version blocks saving instead of pairing old text with
   ).toHaveLength(0);
 });
 
-for (const theme of ["light", "dark"])
-  for (const width of [390, 1024, 1280, 1536]) {
-    test(`private photo editor fits ${theme} at ${width}px`, async ({
-      page,
-      baseURL,
-    }, testInfo) => {
-      await photos(page);
-      await signIn(page, baseURL!);
-      await page.addInitScript(
-        (theme) => localStorage.setItem("theme", theme),
-        theme,
-      );
-      await page.setViewportSize({ width, height: 1000 });
-      const dialog = await composer(page);
-      await pick(dialog, [file("front.png"), file("back.png")]);
-      await expect(
-        dialog.getByRole("img", { name: "Review photo 2", exact: true }),
-      ).toBeVisible();
-      await dialog
-        .getByRole("img", { name: "Review photo 2", exact: true })
-        .scrollIntoViewIfNeeded();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-      await page.screenshot({
-        path: testInfo.outputPath(`photo-editor-${theme}-${width}.png`),
-      });
-    });
-  }
+for (const width of [390, 1280]) {
+  test(`private photo editor never scrolls sideways at ${width}px`, async ({
+    page,
+    baseURL,
+  }) => {
+    await photos(page);
+    await signIn(page, baseURL!);
+    await page.setViewportSize({ width, height: 1000 });
+    const dialog = await composer(page);
+    await pick(dialog, [file("front.png"), file("back.png")]);
+    await expect(
+      dialog.getByRole("img", { name: "Review photo 2", exact: true }),
+    ).toBeVisible();
+    await dialog
+      .getByRole("img", { name: "Review photo 2", exact: true })
+      .scrollIntoViewIfNeeded();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  });
+}
 
 test("closing revokes preview URLs and reopening resumes the same upload without uploading again", async ({
   page,

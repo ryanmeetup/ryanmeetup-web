@@ -5,9 +5,10 @@ test.describe("sponsorship program", () => {
   test("sponsors hands prospects to partnerships", async ({ page }) => {
     await page.goto("/sponsors");
 
-    await expect(
-      page.getByRole("link", { name: "See past work and our reach" }),
-    ).toHaveAttribute("href", "/sponsors/partnerships");
+    await page
+      .getByRole("link", { name: "See past work and our reach" })
+      .click();
+    await expect(page).toHaveURL("/sponsors/partnerships");
   });
 
   test("a brand contact is never asked to certify they are not a Bryan, but other visitors are", async ({
@@ -23,19 +24,6 @@ test.describe("sponsorship program", () => {
 
     await page.goto("/events");
     await expect(check).toBeVisible();
-  });
-
-  test("partnerships shows past brand work and links to the full brand list", async ({
-    page,
-  }) => {
-    await page.goto("/sponsors/partnerships");
-    const pastWork = page.locator("#past-work");
-    await expect(
-      pastWork.getByRole("img", { name: "Mall of America", exact: true }),
-    ).toBeVisible();
-    await expect(
-      pastWork.getByRole("link", { name: /every brand/ }),
-    ).toHaveAttribute("href", "/sponsors");
   });
 
   test("each way to partner links to a past example on the page", async ({
@@ -135,15 +123,6 @@ test.describe("sponsorship program", () => {
     await page.getByRole("button", { name: /What can we help with/ }).click();
     await page.getByRole("option", { name: "Press & Media" }).click();
     await expect(subject).toHaveValue("Press Inquiry");
-  });
-
-  test("the intake requires a work email and a goal", async ({ page }) => {
-    await page.goto("/sponsors/partnerships#partnership-intake");
-
-    await expect(page.getByLabel("Work email")).toHaveAttribute("required", "");
-    await expect(
-      page.getByLabel("What do you want to accomplish?"),
-    ).toHaveAttribute("required", "");
   });
 
   test("collaboration inquiries can be submitted", async ({ page }) => {

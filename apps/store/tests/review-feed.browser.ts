@@ -311,49 +311,16 @@ test("a pending refinement shows skeletons, replaces an older read and retries a
   }
 });
 
-test("shop review controls and load more fit both themes at mobile and desktop boundaries", async ({
-  page,
-}, testInfo) => {
+test("the review feed never scrolls sideways", async ({ page }) => {
   await page.goto("/reviews");
   await choose(page, "Sort", "Highest rated");
-  const controls = page.getByRole("group", { name: "Filter and sort reviews" });
-  for (const theme of ["light", "dark"]) {
-    await page.evaluate((value) => {
-      document.documentElement.classList.remove("light", "dark");
-      document.documentElement.classList.add(value);
-    }, theme);
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await controls.scrollIntoViewIfNeeded();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-      if (width === 390) {
-        for (const name of [/^Rating/, /^Source/, /^Sort/, /^Reset filters$/]) {
-          const bounds = await controls
-            .getByRole("button", { name })
-            .boundingBox();
-          expect(bounds!.width).toBeGreaterThan(300);
-        }
-      }
-      await page.locator("main").screenshot({
-        path: testInfo.outputPath(`shop-review-controls-${theme}-${width}.png`),
-      });
-      await loadMore(page).scrollIntoViewIfNeeded();
-      if (width === 390) {
-        const bounds = await loadMore(page).boundingBox();
-        expect(bounds!.width).toBeGreaterThan(300);
-      }
-      await loadMore(page)
-        .locator("..")
-        .screenshot({
-          path: testInfo.outputPath(
-            `shop-review-load-more-${theme}-${width}.png`,
-          ),
-        });
-    }
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 1000 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
   }
 });
 

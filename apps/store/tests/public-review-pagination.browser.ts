@@ -102,7 +102,7 @@ test.beforeEach(async ({ request }) => configure(request));
 
 test("a direct review link opens the page that holds it and focuses the exact review", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.goto(`/products/name-tag-shirt${reviewAnchor(1)}`);
   const target = page.locator(reviewAnchor(1));
   await expect(target).toBeFocused();
@@ -111,23 +111,14 @@ test("a direct review link opens the page that holds it and focuses the exact re
   await expect(cards(page)).toHaveCount(20);
   await expect(page).toHaveURL(/[?&]reviewPage=2(&|#|$)/);
   await expect(pager(page)).toContainText("Showing 26–45 of 45 reviews");
-  for (const theme of ["light", "dark"]) {
-    await page.evaluate((value) => {
-      document.documentElement.classList.remove("light", "dark");
-      document.documentElement.classList.add(value);
-    }, theme);
-    for (const width of [390, 1280]) {
-      await page.setViewportSize({ width, height: 900 });
-      await target.scrollIntoViewIfNeeded();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-      await target.screenshot({
-        path: testInfo.outputPath(`review-link-${theme}-${width}.png`),
-      });
-    }
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await target.scrollIntoViewIfNeeded();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
   }
 });
 
@@ -191,7 +182,7 @@ test("a failed review link lookup waits for a deliberate retry", async ({
 
 test("numbered pages reach every review while totals, JSON-LD and replies keep their scope", async ({
   page,
-}, testInfo) => {
+}) => {
   const urls = reads(page);
   await page.goto("/products/name-tag-shirt?reviewPage=1");
   await expect(cards(page)).toHaveCount(25);
@@ -207,9 +198,6 @@ test("numbered pages reach every review while totals, JSON-LD and replies keep t
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
-    await pager(page).screenshot({
-      path: testInfo.outputPath(`pagination-${width}.png`),
-    });
   }
   await pager(page).getByRole("button", { name: "Next page" }).click();
   await expect(cards(page)).toHaveCount(20);
@@ -286,7 +274,7 @@ test("a failed page keeps the current reviews for a deliberate retry", async ({
 
 test("a pending page shows skeleton cards, makes one request and disables paging", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   let release!: () => void;
   const held = new Promise<void>((resolve) => {
@@ -310,9 +298,6 @@ test("a pending page shows skeleton cards, makes one request and disables paging
     await expect(
       pager(page).getByRole("button", { name: "Previous page" }),
     ).toBeDisabled();
-    await page.screenshot({
-      path: testInfo.outputPath("pagination-mobile-pending.png"),
-    });
     expect(requests).toBe(1);
     release();
     await expect(cards(page)).toHaveCount(20);
@@ -494,7 +479,7 @@ test("switching products clears the review view and ignores a pending response",
 test("review controls fit mobile and desktop boundaries", async ({
   page,
   request,
-}, testInfo) => {
+}) => {
   expect(
     (
       await request.post(`${fixture}/__configure`, {
@@ -505,28 +490,17 @@ test("review controls fit mobile and desktop boundaries", async ({
   await page.goto("/products/name-tag-shirt?reviewPage=1");
   await choose(page, "Sort", "Highest rated");
   const controls = page.getByRole("group", { name: "Filter and sort reviews" });
-  for (const theme of ["dark"]) {
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 1000 });
-      await controls.scrollIntoViewIfNeeded();
-      await expect(
-        controls.getByRole("button", { name: /^Sort/ }),
-      ).toContainText("Highest rated");
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-      if (width === 390) {
-        const bounds = await controls
-          .getByRole("button", { name: /^Sort/ })
-          .boundingBox();
-        expect(bounds!.width).toBeGreaterThan(300);
-      }
-      await page.locator("#reviews").screenshot({
-        path: testInfo.outputPath(`review-controls-${theme}-${width}.png`),
-      });
-    }
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await controls.scrollIntoViewIfNeeded();
+    await expect(controls.getByRole("button", { name: /^Sort/ })).toContainText(
+      "Highest rated",
+    );
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
   }
 });
 

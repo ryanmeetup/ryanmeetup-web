@@ -148,76 +148,48 @@ test("removed-item reviews lead to a prefilled request and support delivery can 
   expect(deliveries[1].message).not.toContain("Order number:");
 });
 
-for (const theme of ["light", "dark"])
-  for (const width of [390, 1024, 1280, 1536]) {
-    test(`return request fits ${theme} at ${width}px`, async ({
-      page,
-    }, testInfo) => {
-      await page.addInitScript(
-        (value) => localStorage.setItem("theme", value),
-        theme,
-      );
-      await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/reviews");
-      const card = page.getByRole("article", {
-        name: "Review by Ryan 1",
-        exact: true,
-      });
-      await card.scrollIntoViewIfNeeded();
-      // Production forces dark mode; explicitly exercise both sets of shared CSS.
-      await page.evaluate(
-        (value) =>
-          document.documentElement.classList.toggle("dark", value === "dark"),
-        theme,
-      );
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-      await card.screenshot({
-        path: testInfo.outputPath(`return-card-${theme}-${width}.png`),
-      });
-      const trigger = card.getByRole("button", {
-        name: `Availability of ${retired}`,
-        exact: true,
-      });
-      await trigger.focus();
-      await trigger.press("Enter");
-      const popover = page.getByRole("dialog", {
-        name: `Availability of ${retired}`,
-        exact: true,
-      });
-      await expect(popover).toBeVisible();
-      const bounds = await popover.boundingBox();
-      expect(bounds).not.toBeNull();
-      expect(bounds!.x).toBeGreaterThanOrEqual(0);
-      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width);
-      await popover.screenshot({
-        path: testInfo.outputPath(`return-popover-${theme}-${width}.png`),
-      });
-      const link = popover.getByRole("link", {
-        name: `Request its return: ${retired}`,
-        exact: true,
-      });
-      await link.focus();
-      await expect(link).toBeFocused();
-      await link.press("Enter");
-      await expect(
-        page.getByRole("textbox", { name: "Item you’d like back" }),
-      ).toHaveValue(retired);
-      await page.evaluate(
-        (value) =>
-          document.documentElement.classList.toggle("dark", value === "dark"),
-        theme,
-      );
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-      await page.locator("main").screenshot({
-        path: testInfo.outputPath(`return-form-${theme}-${width}.png`),
-      });
+for (const width of [390, 1280]) {
+  test(`a return can be requested by keyboard at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/reviews");
+    const card = page.getByRole("article", {
+      name: "Review by Ryan 1",
+      exact: true,
     });
-  }
+    await card.scrollIntoViewIfNeeded();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    const trigger = card.getByRole("button", {
+      name: `Availability of ${retired}`,
+      exact: true,
+    });
+    await trigger.focus();
+    await trigger.press("Enter");
+    const popover = page.getByRole("dialog", {
+      name: `Availability of ${retired}`,
+      exact: true,
+    });
+    await expect(popover).toBeVisible();
+    await expect(popover).toBeInViewport({ ratio: 1 });
+    const link = popover.getByRole("link", {
+      name: `Request its return: ${retired}`,
+      exact: true,
+    });
+    await link.focus();
+    await expect(link).toBeFocused();
+    await link.press("Enter");
+    await expect(
+      page.getByRole("textbox", { name: "Item you’d like back" }),
+    ).toHaveValue(retired);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  });
+}

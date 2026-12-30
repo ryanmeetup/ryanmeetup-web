@@ -73,7 +73,7 @@ for (const width of [390, 768, 1280]) {
   test(`comments on one attachment and finds it again from the task at ${width}px`, async ({
     page,
     baseURL,
-  }, testInfo) => {
+  }) => {
     await page.setViewportSize({ width, height: 844 });
     await openTask(page, baseURL);
     await openComments(page, "Photo 2");
@@ -91,7 +91,6 @@ for (const width of [390, 768, 1280]) {
       .getByRole("button", { name: "Reply", exact: true })
       .click();
     await expect(comments(page, "Photo 2").getByText("Will do")).toBeVisible();
-    await page.screenshot({ path: testInfo.outputPath("comments.png") });
     const bounds = (await comments(page, "Photo 2").boundingBox())!;
     expect(bounds.x).toBeGreaterThanOrEqual(0);
     expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
@@ -113,10 +112,6 @@ for (const width of [390, 768, 1280]) {
       .getByRole("article")
       .filter({ hasText: "Crop this tighter" });
     await expect(thread).toBeVisible();
-    await page.screenshot({
-      path: testInfo.outputPath("task-thread.png"),
-      fullPage: true,
-    });
     await thread
       .getByRole("button", { name: "Open Photo 2 with its comments" })
       .click();

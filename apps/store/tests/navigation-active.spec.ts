@@ -9,7 +9,7 @@ async function expectCurrent(navigation: Locator, label: string) {
 
 test("desktop headers mark one canonical section for every route family", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.setViewportSize({ width: 1536, height: 900 });
   const navigation = page.getByRole("navigation", {
     name: "Main navigation",
@@ -28,15 +28,6 @@ test("desktop headers mark one canonical section for every route family", async 
   ]) {
     await page.goto(path);
     await expectCurrent(navigation, label);
-  }
-  await page.goto("/collections/all");
-  for (const width of [1280, 1536]) {
-    await page.setViewportSize({ width, height: 900 });
-    await expectCurrent(navigation, "Collections");
-    await page.screenshot({
-      path: testInfo.outputPath(`collection-header-${width}.png`),
-      clip: { x: 0, y: 0, width, height: 260 },
-    });
   }
 });
 
@@ -69,7 +60,7 @@ test("client navigation clears product claims and selects only the destination s
 for (const width of [390, 1024]) {
   test(`mobile navigation gives each page one current link at ${width}px`, async ({
     page,
-  }, testInfo) => {
+  }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/collections/all");
     await page
@@ -92,9 +83,6 @@ for (const width of [390, 1024]) {
       "href",
       "/collections/all",
     );
-    await page.screenshot({
-      path: testInfo.outputPath(`collection-mobile-${width}.png`),
-    });
     await accessories.click();
     await expect(collections).toHaveAttribute("aria-expanded", "false");
     const shortcut = navigation.getByRole("link", { name: /^RY-Ds/ });

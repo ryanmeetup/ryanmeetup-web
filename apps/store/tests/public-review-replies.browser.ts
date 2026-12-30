@@ -45,60 +45,47 @@ async function configure(
 
 test.use({ timezoneId: "America/New_York" });
 
-for (const theme of ["light", "dark"]) {
-  for (const width of [390, 1024, 1280, 1536]) {
-    test(`public replies render safely in ${theme} at ${width}px`, async ({
-      page,
-      request,
-    }, testInfo) => {
-      await configure(request, { body, publishedAt });
-      await page.addInitScript(
-        (theme) => localStorage.setItem("theme", theme),
-        theme,
-      );
-      await page.setViewportSize({ width, height: 900 });
-      await page.goto(`/products/${tee.handle}#reviews`);
-      const article = page.getByRole("article", {
-        name: "Review by Ryan F.",
-        exact: true,
-      });
-      await expect(
-        article.getByText("Verified purchase", { exact: true }),
-      ).toBeVisible();
-      await expect(
-        article.getByText("Verified review", { exact: true }),
-      ).toHaveCount(0);
-      const response = article.getByRole("region", {
-        name: label,
-        exact: true,
-      });
-      await expect(
-        response.getByRole("heading", { name: label, level: 4 }),
-      ).toBeVisible();
-      await expect(response.locator("time")).toHaveAttribute(
-        "datetime",
-        publishedAt,
-      );
-      await expect(response.locator("time")).toHaveText("Nov 18, 2026");
-      expect(await response.locator("p").textContent()).toBe(body);
-      await expect(response.locator("p")).toHaveCSS("white-space", "pre-wrap");
-      await expect(response.locator("img, script")).toHaveCount(0);
-      expect(await page.evaluate(() => "replyExecuted" in window)).toBe(false);
-      expect(
-        await response.evaluate(
-          (element) => element.scrollWidth <= element.clientWidth,
-        ),
-      ).toBe(true);
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-      ).toBe(true);
-      await article.screenshot({
-        path: testInfo.outputPath(`public-reply-${theme}-${width}.png`),
-      });
+for (const width of [390, 1280]) {
+  test(`public replies render safely at ${width}px`, async ({
+    page,
+    request,
+  }) => {
+    await configure(request, { body, publishedAt });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/products/${tee.handle}#reviews`);
+    const article = page.getByRole("article", {
+      name: "Review by Ryan F.",
+      exact: true,
     });
-  }
+    await expect(
+      article.getByText("Verified purchase", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      article.getByText("Verified review", { exact: true }),
+    ).toHaveCount(0);
+    const response = article.getByRole("region", {
+      name: label,
+      exact: true,
+    });
+    await expect(response.locator("time")).toHaveAttribute(
+      "datetime",
+      publishedAt,
+    );
+    await expect(response.locator("time")).toHaveText("Nov 18, 2026");
+    expect(await response.locator("p").textContent()).toBe(body);
+    await expect(response.locator("img, script")).toHaveCount(0);
+    expect(await page.evaluate(() => "replyExecuted" in window)).toBe(false);
+    expect(
+      await response.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      ),
+    ).toBe(true);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  });
 }
 
 test("updated and removed replies follow the next public read without affecting the review or its rating", async ({

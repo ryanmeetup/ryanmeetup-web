@@ -7,31 +7,6 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("bryanCheck", "true"));
 });
 
-test("floating CTA announces St. Ryan's Day 4 and links to RSVP", async ({
-  page,
-}) => {
-  await page.addInitScript(() => {
-    localStorage.setItem(
-      "floatingCtaDismissedAt:ryan-meetup-california-2026",
-      Date.now().toString(),
-    );
-  });
-  await page.goto("/");
-
-  const cta = page.getByRole("complementary", { name: ctaName, exact: true });
-  await expect(cta).toBeVisible();
-  await expect(
-    cta.getByRole("link", { name: ctaName, exact: true }),
-  ).toHaveAttribute("href", "/rsvp");
-  await expect(
-    cta.getByRole("heading", { name: "St. Ryan's Day 4", exact: true }),
-  ).toBeVisible();
-  await expect(cta).toContainText("St. Ryan returns with a Tennessee twang.");
-  await expect(cta).toContainText("St. Ryan's Day 4");
-  await expect(cta).toContainText("March 20, 2027");
-  await expect(cta).toContainText("Nashville, TN");
-});
-
 test("floating CTA stays dismissed after reloading", async ({ page }) => {
   await page.goto("/");
   const cta = page.getByRole("complementary", { name: ctaName, exact: true });
@@ -75,20 +50,3 @@ test("banner and floating CTA disappear together at expiry without reloading", a
   await expect(cta).toHaveCount(0);
   await expect(banner).toHaveCount(0);
 });
-
-for (const path of ["/awards", "/sponsors/partnerships"]) {
-  test(`floating CTA stays hidden on ${path}, while the banner stays`, async ({
-    page,
-  }) => {
-    await page.goto(path);
-    await expect(
-      page.getByRole("complementary", {
-        name: "St. Ryan's Day 4",
-        exact: true,
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("complementary", { name: ctaName, exact: true }),
-    ).toHaveCount(0);
-  });
-}

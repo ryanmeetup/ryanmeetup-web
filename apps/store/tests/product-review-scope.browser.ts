@@ -268,7 +268,7 @@ test("approved review photos use the uncached Store route and an old URL is revo
   page,
   request,
   baseURL,
-}, testInfo) => {
+}) => {
   const image = {
     url: "/api/reviews/media/00000000-0000-4000-8000-000000000001/00000000-0000-4000-8000-000000000002/00000000-0000-4000-8000-000000000003",
     width: 48,
@@ -328,9 +328,6 @@ test("approved review photos use the uncached Store route and an old URL is revo
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     ).toBe(true);
-    await page.screenshot({
-      path: testInfo.outputPath(`public-photo-${width}.png`),
-    });
   }
   await request.post(`${fixture}/__configure`, {
     data: { [numericId(tee)]: { summary: empty, reviews: [] } },

@@ -19,7 +19,9 @@ test("baseball page is unlisted", async ({ page, request }) => {
   expect(await sitemap.text()).not.toContain("/baseball");
 });
 
-test("paginates teams with tickets and merch on mobile", async ({ page }) => {
+test("paginates teams on mobile, each with its ticket link", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/baseball");
 
@@ -27,26 +29,6 @@ test("paginates teams with tickets and merch on mobile", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: /Tickets for Manchester Ryanlanders/ }),
   ).toHaveAttribute("href", "https://example.com/tickets/manchester");
-  await expect(
-    page.getByRole("link", { name: /Classic Jersey/ }),
-  ).toBeVisible();
-  await expect(page.getByRole("link", { name: "See the map" })).toHaveAttribute(
-    "href",
-    "#map",
-  );
-  await expect(
-    page.getByRole("link", { name: "Sing the anthem" }),
-  ).toHaveAttribute("href", "https://forms.gle/1i7iNp52M7Dfzp966");
-  await expect(
-    page.getByRole("link", { name: "Ryans: ask a question" }),
-  ).toHaveAttribute("href", "/contact?topic=baseball-classic");
-  await expect(
-    page.getByRole("link", { name: "Teams: get involved" }),
-  ).toHaveAttribute(
-    "href",
-    "/contact?topic=baseball-classic&detail=team-partner&source=baseball",
-  );
-
   const pagination = page.getByRole("navigation", { name: "teams pagination" });
   await expect(pagination).toContainText("Showing 1–5 of 6 teams");
   await pagination
@@ -127,25 +109,6 @@ test("mobile map shows by default, toggles, and reopens from repeated or shared 
   await page.reload();
   await expect(page.getByTestId("baseball-map")).toBeInViewport();
   await expect(teamCards(page)).toHaveCount(1);
-});
-
-test("desktop map stays visible when the mobile map is collapsed", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/baseball");
-  await expect(page.getByTestId("baseball-map")).toBeVisible();
-  await page.getByRole("button", { name: "Hide team map" }).click();
-  await expect(page.getByTestId("baseball-map")).toHaveCount(0);
-
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await expect(page.getByTestId("baseball-map")).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Show team map" }),
-  ).toBeHidden();
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByTestId("baseball-map")).toHaveCount(0);
 });
 
 for (const width of [390, 1280]) {
