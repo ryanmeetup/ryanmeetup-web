@@ -115,10 +115,14 @@ const SponsorCarousel = (props: SponsorCarousel) => {
                     Monthly Backer
                   </span>
                   <ThemedImage
+                    // The box is black in both themes, so it always needs the
+                    // logo made for dark backgrounds.
                     src={
+                      convertImageUrl(featuredRecurringSponsor.darkModeImage) ??
                       convertImageUrl(
                         featuredRecurringSponsor.lightModeImage,
-                      ) ?? ""
+                      ) ??
+                      ""
                     }
                     darkSrc={convertImageUrl(
                       featuredRecurringSponsor.darkModeImage,
