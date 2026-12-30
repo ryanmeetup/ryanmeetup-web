@@ -28,9 +28,14 @@ const MonthlyBackerOption = ({ currentBackers }: MonthlyBackerOptionProps) => (
         >
           Back the Ryans every month
         </Heading>
-        <p className="text-lg font-semibold text-black dark:text-white">
-          ${monthlyBacker.price}/month
-        </p>
+        <div className="space-y-1">
+          <p className="text-lg font-semibold text-black dark:text-white">
+            ${monthlyBacker.price}/month
+          </p>
+          <Text className="text-sm text-black/70 dark:text-white/70">
+            {monthlyBacker.minimumTerm}
+          </Text>
+        </div>
         <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
           {monthlyBacker.summary}
         </Text>
@@ -67,7 +72,7 @@ const MonthlyBackerOption = ({ currentBackers }: MonthlyBackerOptionProps) => (
           ))}
         </ul>
         <Text className="border-t border-black/10 pt-4 text-xs leading-5 text-black/70 dark:border-white/10 dark:text-white/70">
-          Billed monthly through Stripe.
+          {monthlyBacker.terms}
         </Text>
       </div>
     </Card>

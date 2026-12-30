@@ -7,6 +7,7 @@ Status: Planning approved in principle; business rules below are recommended def
 Where the sections below disagree with this list, this list wins.
 
 - `/sponsors/partnerships` leads with past brand work, logos, and reach, then formats and the intake. One Monthly Backer option at $250/month sits below the intake as a side offer. It replaces the three tiers, and `backerTier` in Contentful is no longer read.
+- Monthly backers commit to three months, long enough for one round of the quarterly perks, then go month to month with 30 days' notice. No refunds; a missed perk is made up or credited. Existing backers keep their current terms.
 - Custom Brand Event joins Event Sponsorship and Custom Brand Collaboration as an intake choice.
 - Newsletter benefits are gone until the newsletter has a schedule.
 - No price is published for events or collaborations. The page says each project is priced once scoped, and does not advertise "no minimum".

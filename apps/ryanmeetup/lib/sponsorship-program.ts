@@ -12,6 +12,11 @@ export const monthlyBacker = {
     "Inclusion in the annual sponsor thank-you recap",
     "A quarterly summary of logo clicks and Stories",
   ],
+  // Three months, so every backer stays long enough for one round of the
+  // quarterly perks.
+  minimumTerm: "Three-month minimum, then month to month.",
+  terms:
+    "Billed monthly through Stripe. After three months, cancel anytime with 30 days' notice by email. Your logo stays up through your last paid month. Payments aren't refundable, but if we can't deliver a perk, we'll make it up or credit you.",
 } as const;
 
 export const collaborationTypes = [
