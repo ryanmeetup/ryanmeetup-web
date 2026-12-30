@@ -49,10 +49,7 @@ import {
   PartnershipSectionNav,
   ReachSnapshot,
 } from "@/components/sponsors";
-import {
-  scopedCollaborationTypes,
-  SPONSORSHIP_INBOX,
-} from "@/lib/sponsorship-program";
+import { scopedCollaborationTypes } from "@/lib/sponsorship-program";
 import type { CollaborationTypeSlug } from "@/lib/sponsorship-program";
 import { fetchReachCounts } from "@/lib/reach";
 import type { Sponsor } from "@/lib/types";
@@ -100,7 +97,7 @@ const inclusions = [
 const nextSteps = [
   {
     title: "Tell us the goal",
-    body: "Send the form below. Ryan replies within about a week.",
+    body: "Send the form below. We'll reply within about a week.",
   },
   {
     title: "Scope the fit",
@@ -223,7 +220,7 @@ const PartnershipsPage = async () => {
       <div className="xl:flex xl:gap-10">
         <aside
           // Repeats links from the main column, so phones go straight to it.
-          className="hidden xl:block xl:w-72 xl:shrink-0"
+          className="hidden xl:block xl:w-69 xl:shrink-0"
           aria-label="Page menu"
         >
           <div className="space-y-4 xl:sticky xl:top-24 xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto">
@@ -245,15 +242,8 @@ const PartnershipsPage = async () => {
                   Start a partnership
                 </Button.Link>
                 <Text className="text-sm text-black/70 dark:text-white/70">
-                  Ryan replies within about a week.
-                  <br />
-                  Or email{" "}
-                  <a
-                    className="underline underline-offset-4"
-                    href={`mailto:${SPONSORSHIP_INBOX}`}
-                  >
-                    {SPONSORSHIP_INBOX}
-                  </a>
+                  Tell us a bit about your idea. We&apos;ll reply within about a
+                  week.
                 </Text>
               </div>
             </Card>
@@ -546,14 +536,7 @@ const PartnershipsPage = async () => {
                 <Text className="text-base text-black/70 dark:text-white/70">
                   Brands and agencies both welcome. If your client is
                   confidential, just say so. We price each project once we know
-                  its scope. Prefer email? Write to{" "}
-                  <a
-                    className="underline underline-offset-4"
-                    href={`mailto:${SPONSORSHIP_INBOX}`}
-                  >
-                    {SPONSORSHIP_INBOX}
-                  </a>
-                  .
+                  its scope.
                 </Text>
               </div>
 
