@@ -30,7 +30,7 @@ test.describe("sponsorship program", () => {
     await page.goto("/sponsors/partnerships");
     const pastWork = page.locator("#past-work");
     await expect(
-      pastWork.getByRole("heading", { name: /Mall of America/ }),
+      pastWork.getByText("Mall of America", { exact: true }),
     ).toBeVisible();
     await expect(
       pastWork.getByRole("link", { name: /every brand/ }),

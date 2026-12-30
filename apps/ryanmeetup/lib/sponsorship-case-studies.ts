@@ -7,17 +7,22 @@
  */
 export type SponsorshipCaseStudy = {
   slug: string;
-  /** Reads after "with", so include "the" where it belongs. */
+  /** Matches the sponsor's name in Contentful, which supplies the logo. */
   brand: string;
   title: string;
-  where: string;
+  location: string;
+  date: string;
   /** The headline turnout, short enough to read at a glance. */
   turnout: string;
   /** One short paragraph: what happened and what the brand and Ryans did. */
   summary: string;
   image: { src: string; alt: string };
   /** Coverage, or the event's photos when there is none. */
-  links: { label: string; href: string }[];
+  links: {
+    kind: "press" | "video" | "photos";
+    label: string;
+    href: string;
+  }[];
 };
 
 export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
@@ -25,24 +30,28 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     slug: "mall-of-america",
     brand: "Mall of America",
     title: "Ryde the Ryan Coaster",
-    where: "Bloomington, MN, July 2026",
+    location: "Bloomington, MN",
+    date: "July 2026",
     turnout: "1,000 Ryans",
     summary:
-      "Ryans filled the rotunda, renamed the “Rytunda,” then rode the Ryan Coaster together, free, for a self-proclaimed world record.",
+      "Ryans filled the Mall of America rotunda, renamed the “Rytunda,” then rode the Ryan Coaster together, free, for a self-proclaimed world record.",
     image: {
       src: "/group-photos/ryancoaster.jpeg",
       alt: "Hundreds of Ryans cheering in the Mall of America rotunda",
     },
     links: [
       {
+        kind: "press",
         label: "FOX 9",
         href: "https://www.fox9.com/news/mall-america-hosts-1000-ryans-self-proclaimed-roller-coaster-world-record",
       },
       {
+        kind: "press",
         label: "USA Today",
         href: "https://www.usatoday.com/story/news/nation/2026/06/03/ryan-mall-of-america-record-attempt/90386761007/",
       },
       {
+        kind: "press",
         label: "Star Tribune",
         href: "https://www.startribune.com/look-out-minnesota-the-ryans-are-here/601871868",
       },
@@ -52,7 +61,8 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     slug: "fanatics",
     brand: "Fanatics",
     title: "Copa del Ryan",
-    where: "Brooklyn, NY, June 2026",
+    location: "Brooklyn, NY",
+    date: "June 2026",
     turnout: "About 250 Ryans",
     summary:
       "Lamine Yamal went viral for telling a fan his name was “Ryan,” so we partnered with Fanatics on an all-Ryan World Cup watch party, with matching No. 19 Spain jerseys and content from the whole night.",
@@ -62,6 +72,7 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     },
     links: [
       {
+        kind: "photos",
         label: "Event photos",
         href: "https://photos.app.goo.gl/coKe8fXdo2Ect7i29",
       },
@@ -71,7 +82,8 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     slug: "mint-mobile",
     brand: "Mint Mobile",
     title: "Happy Ryday to You",
-    where: "New York, NY, October 2024",
+    location: "New York, NY",
+    date: "October 2024",
     turnout: "About 100 Ryans",
     summary:
       "We partnered with Mint Mobile to wish “Ryan” a happy birthday. Nobody told us they meant Ryan Reynolds, so on very short notice we threw a party for every Ryan we could find with the same birthday.",
@@ -81,6 +93,7 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     },
     links: [
       {
+        kind: "video",
         label: "Mint Mobile's TikTok",
         href: "https://www.tiktok.com/@mintmobile/video/7429008647381912875",
       },
@@ -88,9 +101,10 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
   },
   {
     slug: "colorado-rockies",
-    brand: "the Colorado Rockies",
+    brand: "Colorado Rockies",
     title: "Ryans @ Rockies",
-    where: "Denver, CO, June 2025",
+    location: "Denver, CO",
+    date: "June 2025",
     turnout: "About 600 Ryans",
     summary:
       "The Rockies gave the Ryans a ceremonial first pitch and a spot on the scoreboard. Their own Ryan McMahon gave them a home run.",
@@ -100,14 +114,17 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     },
     links: [
       {
+        kind: "press",
         label: "ESPN",
         href: "https://www.espn.com/mlb/story/_/id/45587300/colorado-rockies-ryan-record-meetup-coors-field",
       },
       {
+        kind: "press",
         label: "OutKick",
         href: "https://www.outkick.com/sports/rockies-players-named-ryan-shine-front-600-other-ryans-ryan-night-coors-field",
       },
       {
+        kind: "video",
         label: "SportsCenter",
         href: "https://www.youtube.com/watch?v=rIf6rpq8Ob4",
       },
@@ -115,9 +132,10 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
   },
   {
     slug: "minnesota-twins",
-    brand: "the Minnesota Twins",
+    brand: "Minnesota Twins",
     title: "Ryan Baseball Classic",
-    where: "Minneapolis, MN, July 2026",
+    location: "Minneapolis, MN",
+    date: "July 2026",
     turnout: "Hundreds of Ryans",
     summary:
       "Ryans took over Target Field for a Ryan Baseball Classic game day, with a pregame party and an on-field Ryan parade.",
@@ -127,6 +145,7 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     },
     links: [
       {
+        kind: "press",
         label: "KVRR News",
         href: "https://www.kvrr.com/sports/hundreds-of-ryans-take-over-target-field-for-twins-ryan-baseball-classic/article_caf37a49-9022-4dc3-b9e4-3016335bcde8.html",
       },

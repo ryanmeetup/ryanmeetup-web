@@ -314,7 +314,7 @@ const PartnershipsPage = async () => {
 
             <Divider margins="sm" />
 
-            <CaseStudies />
+            <CaseStudies sponsors={sponsors} />
 
             <Divider margins="sm" />
 
