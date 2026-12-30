@@ -5,6 +5,14 @@ import { SponsorSection } from "@/components/sponsors";
 import { PartnershipPerks } from "@ryanmeetup/sponsors";
 import type { PartnershipPerk } from "@ryanmeetup/sponsors";
 import { BiMailSend as Send } from "react-icons/bi";
+import {
+  FaBullhorn as Megaphone,
+  FaCalendarAlt as Calendar,
+  FaHandHoldingHeart as Backing,
+  FaNewspaper as Press,
+  FaRegLightbulb as Idea,
+  FaVideo as Video,
+} from "react-icons/fa";
 import { GoSponsorTiers as SponsorDetails } from "react-icons/go";
 
 // Types
@@ -15,26 +23,32 @@ import { buildPageMetadata } from "@/utils/metadata";
 const partnershipPerks: PartnershipPerk[] = [
   {
     label: "Event sponsorship",
+    icon: <Calendar className="h-4 w-4" />,
     text: "Signage, giveaways, or a product moment at a national event or a local chapter meetup.",
   },
   {
     label: "Custom brand activations",
+    icon: <Megaphone className="h-4 w-4" />,
     text: "A party, pop-up, or stunt designed around your launch, venue, or season, and filled with Ryans.",
   },
   {
     label: "Brand collaborations",
+    icon: <Idea className="h-4 w-4" />,
     text: "Campaigns, content, and products built with your team or your agency.",
   },
   {
     label: "Social and recap content",
+    icon: <Video className="h-4 w-4" />,
     text: "A place in the photos, video, and Instagram or TikTok coverage that come out of the work.",
   },
   {
     label: "Press",
+    icon: <Press className="h-4 w-4" />,
     text: "Media-story support when the idea has a strong public angle.",
   },
   {
     label: "Monthly backing",
+    icon: <Backing className="h-4 w-4" />,
     text: `Year-round recognition for businesses that want to support the community, for $${monthlyBacker.price} a month.`,
   },
 ];

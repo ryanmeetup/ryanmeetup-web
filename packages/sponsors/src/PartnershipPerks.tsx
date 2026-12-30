@@ -1,9 +1,11 @@
-import { Button, Card, Kicker, Text } from "@ryanmeetup/ui";
+import { Button, Card, IconBadge, Kicker, Text } from "@ryanmeetup/ui";
 import type { ReactNode } from "react";
 
 export type PartnershipPerk = {
   /** Short name for the perk. Omit it when the sentence stands on its own. */
   label?: string;
+  /** Decorative glyph shown beside the label. */
+  icon?: ReactNode;
   text: string;
 };
 
@@ -33,11 +35,18 @@ const PerkList = ({
   <ul className={className}>
     {perks.map((perk) => (
       <li key={perk.label ?? perk.text}>
-        <Card variant="solid" size="sm" className="h-full space-y-1">
+        <Card
+          variant="solid"
+          size="sm"
+          className={`h-full ${perk.icon ? "space-y-2" : "space-y-1"}`}
+        >
           {perk.label && (
-            <p className="text-sm font-semibold text-black dark:text-white">
-              {perk.label}
-            </p>
+            <div className="flex items-center gap-3">
+              {perk.icon && <IconBadge>{perk.icon}</IconBadge>}
+              <p className="text-sm font-semibold text-black dark:text-white">
+                {perk.label}
+              </p>
+            </div>
           )}
           <Text className="text-sm text-black/70 dark:text-white/70">
             {perk.text}
