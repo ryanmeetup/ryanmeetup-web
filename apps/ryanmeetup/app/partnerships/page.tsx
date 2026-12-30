@@ -37,10 +37,7 @@ import {
   ReachSnapshot,
 } from "@/components/sponsors";
 import { fetchReachCounts } from "@/lib/reach";
-import {
-  MONTHLY_BACKERS_ANCHOR,
-  monthlyBacker,
-} from "@/lib/sponsorship-program";
+import { MONTHLY_BACKERS_ANCHOR } from "@/lib/sponsorship-program";
 import { buildPageMetadata } from "@/utils/metadata";
 
 export const partnershipMetadata = buildPageMetadata({
@@ -452,12 +449,13 @@ const PartnershipsPage = async () => {
                 id="monthly-backers"
                 className="scroll-mt-28 text-sm text-black/70 dark:text-white/70"
               >
-                Not planning a campaign?{" "}
+                Not planning a campaign? Local and Ryan-owned businesses can
+                support the community year-round.{" "}
                 <NextLink
                   className="underline underline-offset-4"
                   href={MONTHLY_BACKERS_ANCHOR}
                 >
-                  Back the Ryans for ${monthlyBacker.price} a month
+                  Learn how monthly backing works
                 </NextLink>
                 .
               </p>

@@ -75,7 +75,7 @@ test.describe("sponsorship program", () => {
     page,
   }) => {
     await page.goto("/sponsors/partnerships");
-    await page.getByRole("link", { name: /Back the Ryans for/ }).click();
+    await page.getByRole("link", { name: /monthly backing/ }).click();
     await expect(page).toHaveURL(/\/sponsors#monthly-backers$/);
     await page
       .locator("#monthly-backers")
