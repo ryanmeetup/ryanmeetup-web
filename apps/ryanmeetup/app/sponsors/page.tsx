@@ -1,6 +1,6 @@
 // Components
 import { Layout } from "@/components/navigation";
-import { Blurb, Button, Divider, Heading, Text } from "@ryanmeetup/ui";
+import { Blurb, Divider, Heading, Text } from "@ryanmeetup/ui";
 import { ReachSnapshot, SponsorSection } from "@/components/sponsors";
 import { PartnershipPerks } from "@ryanmeetup/sponsors";
 import type { PartnershipPerk } from "@ryanmeetup/sponsors";
@@ -10,10 +10,7 @@ import { GoSponsorTiers as SponsorDetails } from "react-icons/go";
 // Types
 import { Sponsor } from "@/lib/types";
 import { fetchReachCounts } from "@/lib/reach";
-import {
-  monthlyBacker,
-  MONTHLY_BACKERS_ANCHOR,
-} from "@/lib/sponsorship-program";
+import { monthlyBacker } from "@/lib/sponsorship-program";
 import { buildPageMetadata } from "@/utils/metadata";
 
 const partnershipPerks: PartnershipPerk[] = [
@@ -165,19 +162,8 @@ const SponsorsPage = async () => {
         description="The businesses providing ongoing support for Ryan Meetup operations, events, and community growth."
         sponsors={recurringSponsors}
         kicker={false}
-        emptyMessage="Monthly Backer spots are open."
+        showOpenSpot
       />
-      <div>
-        <Button.Link
-          href={MONTHLY_BACKERS_ANCHOR}
-          variant="secondary"
-          size="md"
-          newTab={false}
-          className="w-full sm:w-auto"
-        >
-          Become a Monthly Backer
-        </Button.Link>
-      </div>
 
       <Divider margins="xl" />
 

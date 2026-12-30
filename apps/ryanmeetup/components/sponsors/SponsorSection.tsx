@@ -1,9 +1,15 @@
 // Components
+import NextLink from "next/link";
 import { Sponsor } from "@/components/sponsors";
 import { SponsorSection as SharedSponsorSection } from "@ryanmeetup/sponsors";
+import { Card, Heading, Text } from "@ryanmeetup/ui";
 
 // Types
 import type { Sponsor as SponsorType } from "@/lib/types";
+import {
+  MONTHLY_BACKERS_ANCHOR,
+  monthlyBacker,
+} from "@/lib/sponsorship-program";
 
 type SponsorSectionProps = {
   id: string;
@@ -13,6 +19,8 @@ type SponsorSectionProps = {
   kicker?: string | false;
   emptyMessage?: string;
   sponsorSize?: "default" | "featured" | "compact";
+  /** Ends the grid with an open spot, so it never looks full. */
+  showOpenSpot?: boolean;
 };
 
 const SponsorSection = (props: SponsorSectionProps) => {
@@ -24,6 +32,7 @@ const SponsorSection = (props: SponsorSectionProps) => {
     kicker,
     emptyMessage,
     sponsorSize = "default",
+    showOpenSpot = false,
   } = props;
   const isDefaultSponsorGrid = sponsorSize === "default";
   const isRecurringSponsorSection =
@@ -45,7 +54,7 @@ const SponsorSection = (props: SponsorSectionProps) => {
       description={description}
       meta={kicker}
       emptyMessage={emptyMessage}
-      count={sorted.length}
+      count={sorted.length + (showOpenSpot ? 1 : 0)}
       headerAlign="left"
       headingClassName="text-3xl title sm:text-4xl lg:text-5xl"
       gridClassName={
@@ -75,6 +84,28 @@ const SponsorSection = (props: SponsorSectionProps) => {
           placement={id}
         />
       ))}
+      {showOpenSpot && (
+        <NextLink
+          href={MONTHLY_BACKERS_ANCHOR}
+          className="group flex w-full rounded-2xl focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:focus-visible:ring-white/40"
+        >
+          <Card
+            variant="outline"
+            size="lg"
+            hover
+            className="flex min-h-[240px] w-full items-center justify-center border-dashed text-center"
+          >
+            <div className="space-y-3">
+              <Heading className="title text-3xl" size="h3">
+                Your brand here
+              </Heading>
+              <Text className="text-sm text-black/70 dark:text-white/70">
+                Become a Monthly Backer for ${monthlyBacker.price} a month.
+              </Text>
+            </div>
+          </Card>
+        </NextLink>
+      )}
     </SharedSponsorSection>
   );
 };
