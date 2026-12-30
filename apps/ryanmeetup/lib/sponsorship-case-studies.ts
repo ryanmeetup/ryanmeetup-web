@@ -2,8 +2,6 @@
  * Past brand work shown on the Partnerships page. Every number here has to
  * match the linked coverage: use the count the outlet reported, and call a
  * record self-proclaimed unless Guinness World Records verified it.
- * We found no coverage of Copa del Ryan or Happy Ryday to You, so their
- * turnout is Ryan Meetup's own count.
  */
 export type SponsorshipCaseStudy = {
   slug: string;
@@ -16,8 +14,6 @@ export type SponsorshipCaseStudy = {
   title: string;
   location: string;
   date: string;
-  /** The headline turnout, short enough to read at a glance. */
-  turnout: string;
   /** One short paragraph: what happened and what the brand and Ryans did. */
   summary: string;
   image: { src: string; alt: string };
@@ -41,7 +37,6 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     title: "Ryde the Ryan Coaster",
     location: "Bloomington, MN",
     date: "July 2026",
-    turnout: "1,000 Ryans",
     summary:
       "Ryans filled the Mall of America rotunda, renamed the “Rytunda,” then rode the Ryan Coaster together, free, for a self-proclaimed world record.",
     image: {
@@ -77,7 +72,6 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     title: "Copa del Ryan",
     location: "Brooklyn, NY",
     date: "June 2026",
-    turnout: "About 250 Ryans",
     summary:
       "Lamine Yamal went viral for telling a fan his name was “Ryan,” so we partnered with Fanatics on an all-Ryan World Cup watch party, with matching No. 19 Spain jerseys and content from the whole night.",
     image: {
@@ -103,7 +97,6 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     title: "Happy Ryday to You",
     location: "New York, NY",
     date: "October 2024",
-    turnout: "About 100 Ryans",
     summary:
       "We partnered with Mint Mobile to wish “Ryan” a happy birthday. Nobody told us they meant Ryan Reynolds, so on very short notice we threw a party for every Ryan we could find with the same birthday.",
     image: {
@@ -129,7 +122,6 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     title: "Ryans @ Rockies",
     location: "Denver, CO",
     date: "June 2025",
-    turnout: "About 600 Ryans",
     summary:
       "The Rockies gave the Ryans a ceremonial first pitch and a spot on the scoreboard. Their own Ryan McMahon gave them a home run.",
     image: {
@@ -165,7 +157,6 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     title: "Ryan Baseball Classic",
     location: "Minneapolis, MN",
     date: "July 2026",
-    turnout: "Hundreds of Ryans",
     summary:
       "Ryans took over Target Field for a Ryan Baseball Classic game day, with a pregame party and an on-field Ryan parade.",
     image: {

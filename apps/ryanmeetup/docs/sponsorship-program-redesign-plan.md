@@ -14,7 +14,7 @@ Where the sections below disagree with this list, this list wins.
 - The page describes the calendar in general terms and links to `/events`. Unannounced events are never listed there.
 - The intake drops the website field, makes timing optional, and asks for a budget range (required, with "Not sure yet") and how the brand heard about us (optional).
 - Every partnership is promised a recap report: attendance, views and reach, photos and video, and feedback.
-- Case studies live in `lib/sponsorship-case-studies.ts`. Turnout figures must match the linked coverage.
+- Case studies live in `lib/sponsorship-case-studies.ts`. The photos show the turnout, so the cards leave the headcount out. Any number in a summary must match the linked coverage.
 - Chapter, event, and press counts come from Contentful. The social and site-traffic figures in `ReachSnapshot` are typed by hand and need rechecking.
 - Sponsor pages, and the contact form opened from them, skip the Bryan check.
 

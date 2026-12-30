@@ -1,7 +1,6 @@
 import Image from "next/image";
-import NextLink from "next/link";
 
-import { Card, Heading, Text } from "@ryanmeetup/ui";
+import { Button, Card, Heading, Text } from "@ryanmeetup/ui";
 import {
   FaCalendarAlt as DateIcon,
   FaCamera as Photos,
@@ -17,29 +16,24 @@ import type { SponsorshipCaseStudy } from "@/lib/sponsorship-case-studies";
 const linkIcons = { press: Press, video: Video, photos: Photos };
 
 /**
- * The turnout and the brand's logo, side by side over a fade at the bottom of
- * the photo. Logos share one area rather than one height, so a wide wordmark
- * and a round badge look equal, and they shrink before the turnout wraps.
+ * The brand's logo over a fade in the bottom corner of its photo. Logos share
+ * one area rather than one height, so a wide wordmark and a round badge look
+ * equal.
  */
-const PhotoCaption = ({
+const BrandLogo = ({
   brand,
   logo,
-  turnout,
-}: Pick<SponsorshipCaseStudy, "brand" | "logo" | "turnout">) => {
+}: Pick<SponsorshipCaseStudy, "brand" | "logo">) => {
   const ratio = logo.width / logo.height;
-  const height = Math.min(44, Math.sqrt(2600 / ratio), 104 / ratio);
+  const height = Math.min(76, Math.sqrt(7500 / ratio));
 
   return (
-    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-black/90 via-black/60 to-transparent px-5 pt-16 pb-4">
-      <p className="shrink-0 font-cooper text-xl leading-none tracking-wider text-white">
-        {turnout}
-      </p>
+    <div className="absolute inset-x-0 bottom-0 flex justify-end bg-linear-to-t from-black/90 via-black/50 to-transparent px-5 pt-16 pb-4">
       <Image
         src={logo.src}
         alt={brand}
         width={Math.round(height * ratio)}
         height={Math.round(height)}
-        className="h-auto min-w-0"
       />
     </div>
   );
@@ -81,11 +75,7 @@ const CaseStudies = () => (
               className="object-cover"
               sizes="(min-width: 1280px) 450px, (min-width: 640px) 50vw, 100vw"
             />
-            <PhotoCaption
-              brand={study.brand}
-              logo={study.logo}
-              turnout={study.turnout}
-            />
+            <BrandLogo brand={study.brand} logo={study.logo} />
           </div>
 
           <div className="flex grow flex-col gap-3 p-5">
@@ -158,13 +148,15 @@ const CaseStudies = () => (
       </a>
     </div>
 
-    <Text className="text-sm text-black/70 dark:text-white/70">
-      See{" "}
-      <NextLink className="underline underline-offset-4" href="/sponsors">
-        every brand we&apos;ve worked with
-      </NextLink>
-      .
-    </Text>
+    <Button.Link
+      href="/sponsors"
+      variant="secondary"
+      size="md"
+      fullWidth
+      newTab={false}
+    >
+      See every brand we&apos;ve worked with
+    </Button.Link>
   </section>
 );
 
