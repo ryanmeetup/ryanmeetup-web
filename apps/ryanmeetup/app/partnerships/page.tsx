@@ -223,7 +223,7 @@ const PartnershipsPage = async () => {
       <div className="xl:flex xl:gap-10">
         <aside
           // Repeats links from the main column, so phones go straight to it.
-          className="hidden xl:block xl:w-69 xl:shrink-0"
+          className="hidden xl:block xl:w-72 xl:shrink-0"
           aria-label="Page menu"
         >
           <div className="space-y-4 xl:sticky xl:top-24 xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto">
@@ -245,14 +245,15 @@ const PartnershipsPage = async () => {
                   Start a partnership
                 </Button.Link>
                 <Text className="text-sm text-black/70 dark:text-white/70">
-                  Ryan replies within about a week. Prefer email? Write to{" "}
+                  Ryan replies within about a week.
+                  <br />
+                  Or email{" "}
                   <a
                     className="underline underline-offset-4"
                     href={`mailto:${SPONSORSHIP_INBOX}`}
                   >
                     {SPONSORSHIP_INBOX}
                   </a>
-                  .
                 </Text>
               </div>
             </Card>
