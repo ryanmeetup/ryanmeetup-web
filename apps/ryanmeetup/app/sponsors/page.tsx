@@ -18,8 +18,8 @@ const partnershipPerks: PartnershipPerk[] = [
     text: "Signage, giveaways, or a product moment at a national event or a local chapter meetup.",
   },
   {
-    label: "Custom brand events",
-    text: "An event designed around your launch, venue, or season, and filled with Ryans.",
+    label: "Custom brand activations",
+    text: "A party, pop-up, or stunt designed around your launch, venue, or season, and filled with Ryans.",
   },
   {
     label: "Brand collaborations",

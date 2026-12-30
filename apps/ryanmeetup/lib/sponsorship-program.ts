@@ -37,11 +37,11 @@ export const collaborationTypes = [
   },
   {
     slug: "custom-event",
-    name: "Custom Brand Event",
-    shortName: "Custom event",
+    name: "Custom Brand Activation",
+    shortName: "Custom activation",
     focus: "Made for you",
     description:
-      "An in-person event we design with you around your launch, venue, or season, then fill with Ryans.",
+      "A party, pop-up, or stunt we design with you around your launch, venue, or season, then fill with Ryans.",
     bestFor: "Brands and agencies that want their own moment",
     typicallyIncludes: [
       "A concept and name written for your brand",
