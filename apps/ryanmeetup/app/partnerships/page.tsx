@@ -101,7 +101,7 @@ const partnershipBoundaries = [
   {
     icon: <Privacy className="h-4 w-4" />,
     title: "No paid access to Ryans",
-    body: "Member lists, contact details, and Discord are off the table.",
+    body: "Member lists and contact details are never for sale.",
   },
   {
     icon: <Pitch className="h-4 w-4" />,

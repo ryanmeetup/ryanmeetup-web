@@ -34,11 +34,11 @@ const siteTraffic = [
 ];
 
 // Meta Business Suite follower demographics, read December 30, 2026. Exact
-// shares: 25-34 38.3% and 35-44 25.1%; men 85.1%; US 73.5%; UK 7.9% and
-// Canada 6.7%. Rounded down.
+// shares: 18-24 21.9%; 25-34 38.3% and 35-44 25.1%; US 73.5%; UK 7.9% and
+// Canada 6.7%. Rounded down, except 21.9% to 22%.
 const followerProfile = [
+  { percent: 22, label: "Aged 18 to 24" },
   { percent: 63, label: "Aged 25 to 44" },
-  { percent: 85, label: "Men" },
   { percent: 73, label: "In the US" },
   { percent: 14, label: "In the UK and Canada" },
 ];
@@ -46,7 +46,8 @@ const followerProfile = [
 const instagramUrl = "https://www.instagram.com/ryanmeetup/";
 
 // Instagram figures come from @ryanmeetup's own insights, read December 30,
-// 2026: 119,276 followers; 4,340,984 views in 90 days, 51.4% non-followers.
+// 2026: 119,276 followers; 4,340,984 views in 90 days, 51.4% non-followers;
+// 771,231 interactions in 90 days, from followers and non-followers alike.
 const headlineStats = [
   {
     value: "4.3M+",
@@ -56,7 +57,7 @@ const headlineStats = [
   {
     value: "119k+",
     label: "Instagram followers",
-    detail: "Top US cities: New York, Los Angeles, and Chicago.",
+    detail: "Our posts got 771k+ interactions in 90 days.",
   },
 ];
 
