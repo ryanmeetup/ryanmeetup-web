@@ -95,7 +95,15 @@ const Layout = (props: LayoutProps) => {
           },
         ]}
         ariaLabel={`RSVP to ${stRyansDayBanner.ariaLabel}`}
-        hiddenRoutes={["/rsvp", "/srd", "/awards", "/baseball", "/name-change"]}
+        hiddenRoutes={[
+          "/rsvp",
+          "/srd",
+          "/awards",
+          "/baseball",
+          "/name-change",
+          // On phones it covers the button that starts a partnership.
+          "/sponsors/partnerships",
+        ]}
         theme={{
           panel: "bg-[#063426]",
           border: "border-[#b9934a] hover:border-[#d4b66e]",

@@ -76,14 +76,19 @@ test("banner and floating CTA disappear together at expiry without reloading", a
   await expect(banner).toHaveCount(0);
 });
 
-test("floating CTA stays hidden on pages with their own floating controls", async ({
-  page,
-}) => {
-  await page.goto("/awards");
-  await expect(
-    page.getByRole("complementary", { name: "St. Ryan's Day 4", exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("complementary", { name: ctaName, exact: true }),
-  ).toHaveCount(0);
-});
+for (const path of ["/awards", "/sponsors/partnerships"]) {
+  test(`floating CTA stays hidden on ${path}, while the banner stays`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(
+      page.getByRole("complementary", {
+        name: "St. Ryan's Day 4",
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("complementary", { name: ctaName, exact: true }),
+    ).toHaveCount(0);
+  });
+}
