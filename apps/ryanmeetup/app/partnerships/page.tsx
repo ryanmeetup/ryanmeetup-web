@@ -223,7 +223,7 @@ const PartnershipsPage = async () => {
       <div className="xl:flex xl:gap-10">
         <aside
           // Repeats links from the main column, so phones go straight to it.
-          className="hidden xl:block xl:w-60 xl:shrink-0"
+          className="hidden xl:block xl:w-69 xl:shrink-0"
           aria-label="Page menu"
         >
           <div className="space-y-4 xl:sticky xl:top-24 xl:max-h-[calc(100vh-7rem)] xl:overflow-y-auto">
@@ -374,14 +374,18 @@ const PartnershipsPage = async () => {
               <ul className="grid gap-4 @3xl:grid-cols-3">
                 {scopedCollaborationTypes.map((type) => (
                   <li key={type.slug}>
-                    <Card variant="soft" size="md" className="h-full space-y-3">
-                      <div className="flex items-center gap-3">
+                    <Card
+                      variant="soft"
+                      size="md"
+                      className="flex h-full flex-col gap-3"
+                    >
+                      <div className="flex items-center gap-3 @3xl:flex-col @3xl:items-start">
                         <IconBadge>{collaborationIcons[type.slug]}</IconBadge>
                         <Heading className="title text-xl" size="h3">
                           {type.name}
                         </Heading>
                       </div>
-                      <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
+                      <Text className="grow text-sm leading-6 text-black/70 dark:text-white/70">
                         {type.description}
                       </Text>
                       <DisclosureCard
