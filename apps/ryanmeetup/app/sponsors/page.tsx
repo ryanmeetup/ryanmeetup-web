@@ -1,7 +1,7 @@
 // Components
 import { Layout } from "@/components/navigation";
 import { Blurb, Divider, Text } from "@ryanmeetup/ui";
-import { SponsorSection } from "@/components/sponsors";
+import { MonthlyBackerOption, SponsorSection } from "@/components/sponsors";
 import { PartnershipPerks } from "@ryanmeetup/sponsors";
 import type { PartnershipPerk } from "@ryanmeetup/sponsors";
 import { BiMailSend as Send } from "react-icons/bi";
@@ -160,6 +160,8 @@ const SponsorsPage = async () => {
         kicker={false}
         showOpenSpot
       />
+
+      <MonthlyBackerOption />
 
       <Divider margins="sm" />
 

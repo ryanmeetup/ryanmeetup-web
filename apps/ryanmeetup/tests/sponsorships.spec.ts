@@ -71,11 +71,16 @@ test.describe("sponsorship program", () => {
     await expect(link).not.toHaveAttribute("aria-current", "location");
   });
 
-  test("the Monthly Backer link opens a prefilled contact form", async ({
+  test("the monthly offer leads to a prefilled contact form", async ({
     page,
   }) => {
     await page.goto("/sponsors/partnerships");
-    await page.getByRole("link", { name: "Become a Monthly Backer" }).click();
+    await page.getByRole("link", { name: /Back the Ryans for/ }).click();
+    await expect(page).toHaveURL(/\/sponsors#monthly-backers$/);
+    await page
+      .locator("#monthly-backers")
+      .getByRole("link", { name: "Become a Monthly Backer", exact: true })
+      .click();
 
     await expect(page).toHaveURL(/detail=monthly-backer/);
     await expect(page.getByLabel("Subject")).toHaveValue(

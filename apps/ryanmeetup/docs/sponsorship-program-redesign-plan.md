@@ -6,7 +6,7 @@ Status: Planning approved in principle; business rules below are recommended def
 
 Where the sections below disagree with this list, this list wins.
 
-- `/sponsors/partnerships` leads with past brand work and reach, then formats, process, guardrails, and the intake. Brand logos live only on `/sponsors`. Desktop keeps a sticky page menu. One Monthly Backer option at $250/month sits below the intake as a side offer. It replaces the three tiers, and `backerTier` in Contentful is no longer read.
+- `/sponsors/partnerships` leads with past brand work and reach, then formats, process, guardrails, and the intake. Brand logos live only on `/sponsors`. Desktop keeps a sticky page menu. The one Monthly Backer option, at $250/month, lives on `/sponsors` under Current Monthly Backers, and the intake links to it. It replaces the three tiers, and `backerTier` in Contentful is no longer read.
 - Monthly backers commit to three months, long enough for one round of the quarterly perks, then go month to month with 30 days' notice. No refunds; a missed perk is made up or credited. Existing backers keep their current terms.
 - Brand Activation (slug `custom-event`) joins Event Sponsorship and Brand Collaboration as an intake choice.
 - Newsletter benefits are gone until the newsletter has a schedule.
@@ -81,7 +81,7 @@ The topic/detail selection, seeded subject, message prompt, and destination inbo
 
 Brand collaborations do not gate on budget, so the intake never turns a brand away for being too small. Monthly Backers stays visible as the low-friction alternative for anyone who simply wants to support Ryan Meetup:
 
-1. Keep a standing link from the intake section to `/partnerships#monthly-backers`.
+1. Keep a standing link from the intake section to `/sponsors#monthly-backers`.
 2. Keep the pre-seeded contact link for `detail=monthly-backer` available from the Monthly Backer presentation.
 3. Say plainly in the intake copy that Monthly Backers is the simpler path when a brand does not have a specific idea to build.
 
@@ -194,7 +194,7 @@ Continue passing the existing sponsor category and placement through outbound sp
 - Update both routes’ metadata to use Monthly Backer and Brand Collaboration terminology.
 - Add `/partnerships` to the sitemap.
 - Preserve the existing canonical URLs.
-- Use `/partnerships#monthly-backers` as the stable destination for the recurring path.
+- Use `/sponsors#monthly-backers` as the stable destination for the recurring path.
 - Keep internal navigation in `next/link`/`Button.Link`; use `mailto:` only where the design explicitly offers direct email.
 
 ## Tests and Verification

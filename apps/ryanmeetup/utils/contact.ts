@@ -291,10 +291,6 @@ const contactHrefs = {
     detail: "monthly-backer",
     source: "sponsors",
   }),
-  partnershipsMonthlyBacker: buildContactHref("sponsorship", {
-    detail: "monthly-backer",
-    source: "partnerships",
-  }),
   eventSponsorship: buildContactHref("sponsorship", {
     detail: "event-sponsorship",
     source: "partnerships",

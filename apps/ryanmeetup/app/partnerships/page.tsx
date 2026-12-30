@@ -16,7 +16,6 @@ import {
   FaChartLine as Reach,
   FaComments as Feedback,
   FaEnvelope as Inbox,
-  FaHandHoldingHeart as Backing,
   FaHandshake as Partner,
   FaHeart as Community,
   FaInfoCircle as Details,
@@ -29,18 +28,19 @@ import {
 } from "react-icons/fa";
 import { GoSponsorTiers as SponsorsIcon } from "react-icons/go";
 
-import { fetchSponsors } from "@/actions/fetchContent";
 import { Layout } from "@/components/navigation";
 import {
   CaseStudies,
   CollaborationFormats,
-  MonthlyBackerOption,
   PartnershipInquiryForm,
   PartnershipSectionNav,
   ReachSnapshot,
 } from "@/components/sponsors";
 import { fetchReachCounts } from "@/lib/reach";
-import type { Sponsor } from "@/lib/types";
+import {
+  MONTHLY_BACKERS_ANCHOR,
+  monthlyBacker,
+} from "@/lib/sponsorship-program";
 import { buildPageMetadata } from "@/utils/metadata";
 
 export const partnershipMetadata = buildPageMetadata({
@@ -146,25 +146,10 @@ const pageSections = [
     label: "Inquiry form",
     icon: <Send className="h-4 w-4" />,
   },
-  {
-    id: "monthly-backers",
-    label: "Monthly backing",
-    icon: <Backing className="h-4 w-4" />,
-  },
 ];
 
 const PartnershipsPage = async () => {
-  const [allSponsors, reach] = await Promise.all([
-    fetchSponsors(),
-    fetchReachCounts(),
-  ]);
-  const sponsors = allSponsors as unknown as Sponsor[];
-  const currentBackers = sponsors
-    .filter(
-      (sponsor) =>
-        sponsor.partnershipType === "Recurring Sponsor" && sponsor.active,
-    )
-    .map((sponsor) => sponsor.name);
+  const reach = await fetchReachCounts();
 
   return (
     <Layout className="space-y-12">
@@ -461,11 +446,22 @@ const PartnershipsPage = async () => {
               <Card variant="solid" size="lg">
                 <PartnershipInquiryForm />
               </Card>
+
+              {/* Older links to the monthly offer still land here. */}
+              <p
+                id="monthly-backers"
+                className="scroll-mt-28 text-sm text-black/70 dark:text-white/70"
+              >
+                Not planning a campaign?{" "}
+                <NextLink
+                  className="underline underline-offset-4"
+                  href={MONTHLY_BACKERS_ANCHOR}
+                >
+                  Back the Ryans for ${monthlyBacker.price} a month
+                </NextLink>
+                .
+              </p>
             </section>
-
-            <Divider margins="sm" />
-
-            <MonthlyBackerOption currentBackers={currentBackers} />
           </div>
         </div>
       </div>

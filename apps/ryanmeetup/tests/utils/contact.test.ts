@@ -60,9 +60,6 @@ test.describe("contact topics", () => {
     expect(contactHrefs.monthlyBacker).toBe(
       "/contact?topic=sponsorship&detail=monthly-backer&source=sponsors",
     );
-    expect(contactHrefs.partnershipsMonthlyBacker).toBe(
-      "/contact?topic=sponsorship&detail=monthly-backer&source=partnerships",
-    );
     expect(contactHrefs.eventSponsorship).toBe(
       "/contact?topic=sponsorship&detail=event-sponsorship&source=partnerships",
     );

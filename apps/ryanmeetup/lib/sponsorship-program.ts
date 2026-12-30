@@ -3,7 +3,7 @@ export const monthlyBacker = {
   name: "Monthly Backer",
   price: 250,
   summary:
-    "Not planning a campaign? Local and Ryan-owned businesses can keep Ryan Meetup running and get steady visibility in return.",
+    "Local and Ryan-owned businesses can keep Ryan Meetup running and get steady visibility in return.",
   deliverables: [
     "Your logo and a short description on our Sponsors page, linked to your website",
     "One grouped Instagram Stories recognition per quarter",
@@ -103,4 +103,4 @@ export const budgetRanges = [
 ] as const;
 
 export const SPONSORSHIP_INBOX = "ryan@ryanmeetup.com";
-export const MONTHLY_BACKERS_ANCHOR = "/sponsors/partnerships#monthly-backers";
+export const MONTHLY_BACKERS_ANCHOR = "/sponsors#monthly-backers";
