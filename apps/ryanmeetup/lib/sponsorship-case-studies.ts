@@ -7,8 +7,12 @@
  */
 export type SponsorshipCaseStudy = {
   slug: string;
-  /** Matches the sponsor's name in Contentful, which supplies the logo. */
   brand: string;
+  /**
+   * The brand's dark-background logo with its blank margins trimmed off, so
+   * every logo lines up in its photo. Sizes are the file's own.
+   */
+  logo: { src: string; width: number; height: number };
   title: string;
   location: string;
   date: string;
@@ -29,6 +33,11 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
   {
     slug: "mall-of-america",
     brand: "Mall of America",
+    logo: {
+      src: "/logos/case-studies/mall-of-america.png",
+      width: 400,
+      height: 226,
+    },
     title: "Ryde the Ryan Coaster",
     location: "Bloomington, MN",
     date: "July 2026",
@@ -60,6 +69,11 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
   {
     slug: "fanatics",
     brand: "Fanatics",
+    logo: {
+      src: "/logos/case-studies/fanatics.png",
+      width: 518,
+      height: 111,
+    },
     title: "Copa del Ryan",
     location: "Brooklyn, NY",
     date: "June 2026",
@@ -81,6 +95,11 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
   {
     slug: "mint-mobile",
     brand: "Mint Mobile",
+    logo: {
+      src: "/logos/case-studies/mint-mobile.png",
+      width: 507,
+      height: 95,
+    },
     title: "Happy Ryday to You",
     location: "New York, NY",
     date: "October 2024",
@@ -102,6 +121,11 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
   {
     slug: "colorado-rockies",
     brand: "Colorado Rockies",
+    logo: {
+      src: "/logos/case-studies/colorado-rockies.png",
+      width: 398,
+      height: 281,
+    },
     title: "Ryans @ Rockies",
     location: "Denver, CO",
     date: "June 2025",
@@ -133,6 +157,11 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
   {
     slug: "minnesota-twins",
     brand: "Minnesota Twins",
+    logo: {
+      src: "/logos/case-studies/minnesota-twins.png",
+      width: 237,
+      height: 237,
+    },
     title: "Ryan Baseball Classic",
     location: "Minneapolis, MN",
     date: "July 2026",

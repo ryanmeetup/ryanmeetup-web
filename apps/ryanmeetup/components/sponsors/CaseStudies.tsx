@@ -1,8 +1,7 @@
 import Image from "next/image";
 import NextLink from "next/link";
 
-import { Card, Heading, Pill, Text } from "@ryanmeetup/ui";
-import { convertImageUrl } from "@ryanmeetup/utils";
+import { Card, Heading, Text } from "@ryanmeetup/ui";
 import {
   FaCalendarAlt as DateIcon,
   FaCamera as Photos,
@@ -13,35 +12,40 @@ import {
 import { GoArrowUpRight as ArrowUpRight } from "react-icons/go";
 
 import { sponsorshipCaseStudies } from "@/lib/sponsorship-case-studies";
-import type { Sponsor } from "@/lib/types";
+import type { SponsorshipCaseStudy } from "@/lib/sponsorship-case-studies";
 
 const linkIcons = { press: Press, video: Video, photos: Photos };
 
-/** The brand on its photo: its logo, or its name when there is no logo. */
-const BrandBadge = ({ brand, logo }: { brand: string; logo?: string }) => (
-  <div className="absolute top-3 right-3 flex h-16 w-32 items-center justify-center rounded-xl bg-white p-0.5 shadow-lg">
-    {logo ? (
-      <Image
-        src={logo}
-        alt={brand}
-        width={224}
-        height={117}
-        className="h-full w-full object-contain"
-      />
-    ) : (
-      <span className="text-center text-sm font-semibold text-black">
-        {brand}
-      </span>
-    )}
-  </div>
-);
+/**
+ * The turnout and the brand's logo, side by side over a fade at the bottom of
+ * the photo. Logos share one area rather than one height, so a wide wordmark
+ * and a round badge look equal, and they shrink before the turnout wraps.
+ */
+const PhotoCaption = ({
+  brand,
+  logo,
+  turnout,
+}: Pick<SponsorshipCaseStudy, "brand" | "logo" | "turnout">) => {
+  const ratio = logo.width / logo.height;
+  const height = Math.min(44, Math.sqrt(2600 / ratio), 104 / ratio);
 
-type CaseStudiesProps = {
-  /** Contentful sponsors, for their logos. */
-  sponsors: Sponsor[];
+  return (
+    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-black/90 via-black/60 to-transparent px-5 pt-16 pb-4">
+      <p className="shrink-0 font-cooper text-xl leading-none tracking-wider text-white">
+        {turnout}
+      </p>
+      <Image
+        src={logo.src}
+        alt={brand}
+        width={Math.round(height * ratio)}
+        height={Math.round(height)}
+        className="h-auto min-w-0"
+      />
+    </div>
+  );
 };
 
-const CaseStudies = ({ sponsors }: CaseStudiesProps) => (
+const CaseStudies = () => (
   <section
     id="past-work"
     className="@container scroll-mt-28 space-y-6"
@@ -61,7 +65,7 @@ const CaseStudies = ({ sponsors }: CaseStudiesProps) => (
       </Text>
     </div>
 
-    <div className="grid gap-4 @xl:grid-cols-2">
+    <div className="grid gap-4 @2xl:grid-cols-2">
       {sponsorshipCaseStudies.map((study) => (
         <Card
           key={study.slug}
@@ -77,20 +81,11 @@ const CaseStudies = ({ sponsors }: CaseStudiesProps) => (
               className="object-cover"
               sizes="(min-width: 1280px) 450px, (min-width: 640px) 50vw, 100vw"
             />
-            <BrandBadge
+            <PhotoCaption
               brand={study.brand}
-              logo={convertImageUrl(
-                sponsors.find((sponsor) => sponsor.name === study.brand)
-                  ?.lightModeImage,
-              )}
+              logo={study.logo}
+              turnout={study.turnout}
             />
-            <Pill
-              variant="overlay"
-              size="md"
-              className="absolute bottom-3 left-3"
-            >
-              {study.turnout}
-            </Pill>
           </div>
 
           <div className="flex grow flex-col gap-3 p-5">
