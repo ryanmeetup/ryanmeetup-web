@@ -10,8 +10,8 @@ export type SponsorshipCaseStudy = {
   brand: string;
   title: string;
   where: string;
-  /** The headline turnout, short enough to read at a glance. */
-  turnout: string;
+  /** The headline turnout, short enough to read at a glance. Omit if unknown. */
+  turnout?: string;
   summary: string;
   brandRole: string;
   image: { src: string; alt: string };
@@ -67,6 +67,26 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
       {
         label: "Event photos",
         href: "https://photos.app.goo.gl/coKe8fXdo2Ect7i29",
+      },
+    ],
+  },
+  {
+    slug: "mint-mobile",
+    brand: "Mint Mobile",
+    title: "Happy Ryday to You",
+    where: "New York, NY, October 2024",
+    summary:
+      "Mint Mobile and Ryan Meetup set out to wish “Ryan” a happy birthday on October 23. Nobody told us they meant Ryan Reynolds, so we threw a party for every Ryan we could find with the same birthday.",
+    brandRole:
+      "Together we filled a Ryan-named bar with co-branded shirts, cake, gifts and a cardboard Reynolds, then turned the night into a video for Mint Mobile's TikTok.",
+    image: {
+      src: "/group-photos/mintmobile.jpeg",
+      alt: "Ryans in party hats and “Happy Ryday to You” shirts under a banner reading “Happy Birthday Ryan, from the Ryans”",
+    },
+    links: [
+      {
+        label: "Mint Mobile's TikTok",
+        href: "https://www.tiktok.com/@mintmobile/video/7429008647381912875",
       },
     ],
   },
