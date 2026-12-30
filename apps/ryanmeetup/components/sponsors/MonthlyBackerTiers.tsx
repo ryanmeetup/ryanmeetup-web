@@ -95,15 +95,15 @@ const MonthlyBackerTiers = () => (
             </Heading>
             <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
               Pick a tier above and the contact form arrives with it filled in.
-              A Ryan will confirm placement, billing, and start date. No
-              application, no scoping call required.
+              One of our Ryans will confirm placement, billing, and start date.
+              No application, no scoping call required.
             </Text>
           </div>
         </div>
 
         <div className="space-y-3 border-black/10 @3xl:border-l @3xl:pl-8 dark:border-white/10">
           <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
-            Not sure which tier fits? A Ryan will help you choose.
+            Not sure which tier fits? One of our Ryans will help you choose.
           </Text>
           <Button.Link
             href={contactHrefs.partnershipsMonthlyBacker}
@@ -113,7 +113,7 @@ const MonthlyBackerTiers = () => (
             fullWidth
             newTab={false}
           >
-            Ask a Ryan
+            Ask the Ryans
           </Button.Link>
         </div>
       </div>

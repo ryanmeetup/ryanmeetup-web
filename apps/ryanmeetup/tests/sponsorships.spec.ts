@@ -43,7 +43,7 @@ test.describe("sponsorship program", () => {
     await page.goto("/sponsors/partnerships");
     await certifyNotABryan(page);
 
-    const cta = page.getByRole("link", { name: "Ask a Ryan" });
+    const cta = page.getByRole("link", { name: "Ask the Ryans" });
     await expect(cta).toHaveAttribute(
       "href",
       "/contact?topic=sponsorship&detail=monthly-backer&source=partnerships",

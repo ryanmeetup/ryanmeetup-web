@@ -101,8 +101,8 @@ const PartnershipInquiryForm = () => {
         <SuccessCallout className="!bg-emerald-50 shadow-xl dark:!bg-emerald-950">
           <strong className="block">Inquiry sent!</strong>
           <span className="block font-normal">
-            Thanks for reaching out. A Ryan will review the fit and follow up
-            soon.
+            Thanks for reaching out. One of our Ryans will review the fit and
+            follow up soon.
           </span>
         </SuccessCallout>
       ));

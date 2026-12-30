@@ -119,7 +119,7 @@ const renderDigestEmail = (digest: ChapterDigest, siteUrl: string) => {
   const { chapter, local, national } = digest;
   const chapterUrl = `${siteUrl}/chapters/${chapter.slug}`;
   const html = [
-    `<p>New on the calendar since last week. Grab a Ryan and come along.</p>`,
+    `<p>New on the calendar since last week. Grab your Ryans and come along.</p>`,
     local.length
       ? `<h2>Ryan Meetup ${escapeHtml(chapter.city)}</h2>${local.map(renderEvent).join("")}`
       : "",

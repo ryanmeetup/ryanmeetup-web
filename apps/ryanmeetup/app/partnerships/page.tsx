@@ -117,7 +117,7 @@ const nextSteps = [
   },
   {
     title: "Scope the fit",
-    body: "A Ryan reviews the brief and, when the fit is strong, works with your team on the activation, the deliverables, and what it should cost.",
+    body: "One of our Ryans reviews the brief and, when the fit is strong, works with your team on the activation, the deliverables, and what it should cost.",
   },
   {
     title: "Confirm the partnership",
@@ -234,9 +234,9 @@ const PartnershipsPage = () => (
                 Ready to talk?
               </Heading>
               <Text className="text-sm text-black/70 dark:text-white/70">
-                Tell us the brand, the idea, and your timing. A Ryan reads every
-                brief and we scope the fit from there—no budget gate, no rate
-                card to squeeze into.
+                Tell us the brand, the idea, and your timing. Our Ryans read
+                every brief and we scope the fit from there—no budget gate, no
+                rate card to squeeze into.
               </Text>
               <Button.Link
                 href="#partnership-intake"

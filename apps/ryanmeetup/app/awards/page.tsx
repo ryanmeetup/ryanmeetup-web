@@ -139,8 +139,8 @@ const AwardsPage = async () => {
                 *
               </span>
               Ryans must attend at least {MIN_EVENTS_TO_QUALIFY} Ryan Meetups to
-              qualify. Longest streak is a Ryan&apos;s best run of consecutive
-              Ryan Meetups, not their current one. Tap a column heading to sort.
+              qualify. Longest streak is the best run of consecutive Ryan
+              Meetups, not their current one. Tap a column heading to sort.
             </Text>
           }
         >
