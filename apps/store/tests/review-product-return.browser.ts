@@ -137,7 +137,8 @@ test("removed-item reviews lead to a prefilled request and support delivery can 
   ).toBeVisible();
   expect(deliveries).toHaveLength(2);
   expect(deliveries[1]).toMatchObject({
-    routeTo: "ryan@ryanmeetup.com",
+    routeTo: "cassidy@ryanmeetup.com",
+    ccTo: "ryan@ryanmeetup.com",
     topicValue: "product-return",
     source: "store-product-return",
     email: "ryan@example.com",

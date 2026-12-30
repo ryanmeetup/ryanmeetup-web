@@ -195,7 +195,7 @@ const contactTopics: ContactTopic[] = [
     value: "name-change",
     label: "Name Change Paperwork",
     subject: "Name Change Paperwork Request",
-    description: "Help with legally becoming a Ryan.",
+    description: "Help with legally becoming Ryan.",
     message: `${greeting}I'm looking for help with name change paperwork and would like more information.\n`,
     routeTo: DEFAULT_INBOX,
   },
@@ -247,7 +247,7 @@ const contactTopics: ContactTopic[] = [
           subject: "Add a Ryan business",
           message: `${greeting}I'd like a Ryan business added to the Ryan map.\n`,
           messagePlaceholder:
-            "Is it owned by a Ryan, named after one, or both?",
+            "Is it owned by someone named Ryan, named after one, or both?",
           followUp: {
             label: "Business name and address",
             placeholder: "Business name, street, city, state",

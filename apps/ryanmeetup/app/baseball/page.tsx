@@ -194,7 +194,7 @@ const BaseballPage = async () => {
           <SectionHeader
             align="center"
             title="Got a question?"
-            description="Tickets, outings for a group of Ryans, or partnering as a baseball team: send it our way and a Ryan will get back to you."
+            description="Tickets, outings for a group of Ryans, or partnering as a baseball team: send it our way and one of our Ryans will get back to you."
           />
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Button.Link

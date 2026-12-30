@@ -15,6 +15,8 @@ export type ContactMessage = {
   detailNote?: string;
   /** Inbox this topic should land in. Never empty. */
   routeTo: string;
+  /** Inbox to copy, used by the EmailJS template's Cc field as `ccTo`. */
+  ccTo?: string;
   /** Page the visitor clicked through from, empty when they came in cold. */
   source: string;
   subject: string;

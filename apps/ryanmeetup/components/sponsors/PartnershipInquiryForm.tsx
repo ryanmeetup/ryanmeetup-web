@@ -207,7 +207,7 @@ const PartnershipInquiryForm = () => {
           />
           <Input
             label="How did you hear about us?"
-            placeholder="A Ryan, the news, Instagram"
+            placeholder="The news, Instagram, a friend"
             {...register("referral")}
           />
         </div>

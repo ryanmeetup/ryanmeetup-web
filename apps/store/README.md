@@ -33,11 +33,12 @@ EmailJS service and template. Set `NEXT_PUBLIC_EMAIL_SERVICE_ID`,
 and in the Vercel **store** project's Production, Preview, and Development
 environments. `NEXT_PUBLIC_EMAIL_USER_ID` is EmailJS's public key.
 
-The shared template must honor `routeTo`; the store sets it to
-`ryan@ryanmeetup.com`, with the topic, order reference, and preferred resolution
+The shared template must use `{{routeTo}}` in its **To Email** field and
+`{{ccTo}}` in its **Cc** field. The store sends to `cassidy@ryanmeetup.com` and
+copies `ryan@ryanmeetup.com` (both set in `lib/support.ts`), with the topic, order reference, and preferred resolution
 included in the message. After changing these build-time settings, deploy a
 fresh build from `main`. Verify with a clearly labeled test from `/contact`
-and confirm it reaches the support inbox; the success message confirms only
+and confirm it reaches both inboxes; the success message confirms only
 that EmailJS accepted the request.
 
 ## Shopify setup

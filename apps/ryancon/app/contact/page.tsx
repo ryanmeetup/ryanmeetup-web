@@ -83,7 +83,7 @@ const ContactPage = async ({ searchParams }: ContactPageProps) => {
               Send a message
             </Heading>
             <Text className="mt-2 max-w-xl text-sm text-black/70 xl:text-base dark:text-white/70">
-              We read every note, even if a Ryan takes a moment to reply.
+              We read every note, even if our Ryans take a moment to reply.
             </Text>
             <div className="mt-6 xl:border-t xl:border-black/10 xl:pt-6 dark:xl:border-white/10">
               <Suspense fallback={null}>
