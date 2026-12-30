@@ -26,6 +26,16 @@ const siteTraffic = [
   { value: "76%", label: "Of visitors on a phone" },
 ];
 
+// Meta Business Suite follower demographics, read December 30, 2026. Exact
+// shares: 25-34 38.3% and 35-44 25.1%; men 85.1%; US 73.5%; UK 7.9% and
+// Canada 6.7%. Rounded down.
+const followerProfile = [
+  { value: "63%", label: "Aged 25 to 44" },
+  { value: "85%", label: "Men" },
+  { value: "73%", label: "In the US" },
+  { value: "14%", label: "In the UK and Canada" },
+];
+
 // Instagram figures come from @ryanmeetup's own insights, read December 30,
 // 2026: 119,276 followers; 4,340,984 views in 90 days, 51.4% non-followers.
 const buildReachSnapshot = ({
@@ -151,6 +161,30 @@ const ReachSnapshot = (props: ReachSnapshotProps) => {
           })}
         </div>
 
+        <div className="space-y-4 border-t border-black/10 pt-6 dark:border-white/10">
+          <Heading className="title text-2xl" size="h3">
+            Who follows us on Instagram
+          </Heading>
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
+            {followerProfile.map((item) => (
+              <div
+                key={item.label}
+                className="flex flex-col-reverse justify-end gap-1"
+              >
+                <dt className="text-sm text-black/70 dark:text-white/70">
+                  {item.label}
+                </dt>
+                <dd className="font-cooper text-3xl tracking-wider text-black dark:text-white">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <Text className="text-sm text-black/70 dark:text-white/70">
+            Top US cities: New York, Los Angeles, and Chicago.
+          </Text>
+        </div>
+
         <Text className="text-xs text-black/70 dark:text-white/70">
           Instagram and site figures as of December 30, 2026.
         </Text>
@@ -174,7 +208,7 @@ const ReachSnapshot = (props: ReachSnapshotProps) => {
               <dt className="text-sm text-black/70 dark:text-white/70">
                 {item.label}
               </dt>
-              <dd className="title text-3xl text-black dark:text-white">
+              <dd className="font-cooper text-3xl tracking-wider text-black dark:text-white">
                 {item.value}
               </dd>
             </Card>
