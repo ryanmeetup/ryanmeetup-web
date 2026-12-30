@@ -10,6 +10,8 @@ import type { BannerPalette, SiteBanner } from "@/lib/banners";
 
 export type BannerProps = {
   banners: readonly SiteBanner[];
+  /** The banner live when the server rendered the page. */
+  initialBanner?: SiteBanner;
   className?: string;
 };
 
@@ -59,8 +61,12 @@ const palettes: Record<
  * Site-wide announcement above the header. Shows the first banner in
  * `lib/banners.ts` whose schedule is live, and hides it on the page it links to.
  */
-export function Banner({ banners, className = "" }: BannerProps) {
-  const banner = useActiveCampaign(banners);
+export function Banner({
+  banners,
+  initialBanner,
+  className = "",
+}: BannerProps) {
+  const banner = useActiveCampaign(banners, initialBanner);
   const pathname = usePathname();
 
   if (!banner || pathname === banner.href) return null;

@@ -5,6 +5,7 @@ import {
 } from "react-icons/fa6";
 
 import type { ReactNode } from "react";
+import { getActiveCampaign } from "@/utils/campaign";
 import type { CampaignWindow } from "@/utils/campaign";
 
 export type BannerPalette = "sunset" | "ink" | "shamrock";
@@ -68,3 +69,6 @@ export const siteBanners: SiteBanner[] = [
     expiresAt: "2026-11-09T00:00:00-05:00",
   },
 ];
+
+/** The banner to show right now, if any. */
+export const getLiveBanner = () => getActiveCampaign(siteBanners, Date.now());

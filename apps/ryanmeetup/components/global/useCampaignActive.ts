@@ -13,13 +13,18 @@ import type { CampaignWindow } from "@/utils/campaign";
 /**
  * The first campaign that is live right now, re-checked whenever any of them
  * starts or expires. Undated campaigns render on the server; dated ones wait
- * for the client clock.
+ * for the client clock unless the server passes the one live at render time as
+ * `initialCampaign`. Pass it for anything in the page's flow, so the content
+ * below does not jump, and swallow clicks, once the page loads.
  */
 const useActiveCampaign = <T extends CampaignWindow>(
   campaigns: readonly T[],
+  initialCampaign?: T,
 ) => {
-  const [activeCampaign, setActiveCampaign] = useState<T | undefined>(() =>
-    campaigns.find((campaign) => !campaign.startsAt && !campaign.expiresAt),
+  const [activeCampaign, setActiveCampaign] = useState<T | undefined>(
+    () =>
+      initialCampaign ??
+      campaigns.find((campaign) => !campaign.startsAt && !campaign.expiresAt),
   );
 
   useEffect(() => {
