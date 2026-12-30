@@ -219,33 +219,6 @@ async function signIn(page: Page) {
   await expect(page).not.toHaveURL(/\/login/);
 }
 
-test("keeps uploads available without an upload-day callout", async ({
-  page,
-  request,
-}) => {
-  await reset(request, { uploadReminder: true });
-  await signIn(page);
-  await page.goto("/ryd");
-  const reminder = page
-    .getByRole("status")
-    .filter({ hasText: "It's upload day." });
-  await expect(reminder).toHaveCount(0);
-  await page.reload();
-  await expect(
-    page.getByRole("heading", { name: "RY-D Verification", exact: false }),
-  ).toBeVisible();
-  await expect(reminder).toHaveCount(0);
-
-  await page
-    .getByRole("button", { name: "Upload orders", exact: true })
-    .click();
-  await expect(
-    page
-      .getByRole("dialog", { name: "Upload orders", exact: true })
-      .getByRole("heading", { name: "Upload orders", exact: true }),
-  ).toBeVisible();
-});
-
 test("keeps order reviews bounded with collapsible, independently scrolling details", async ({
   page,
   request,

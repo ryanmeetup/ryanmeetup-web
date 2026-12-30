@@ -255,7 +255,7 @@ for (const width of [390, 1024, 1280, 1536]) {
   test(`names each uploaded file before attaching at ${width}px`, async ({
     page,
     baseURL,
-  }, testInfo) => {
+  }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.addInitScript(
       (theme) => localStorage.setItem("theme", theme),
@@ -292,9 +292,6 @@ for (const width of [390, 1024, 1280, 1536]) {
     ).toBeDisabled();
     await naming.getByLabel("Attachment 1 title").fill("Venue entrance");
     await naming.getByLabel("Attachment 2 title").fill("Seating plan");
-    await page.screenshot({
-      path: testInfo.outputPath("attachment-names.png"),
-    });
     await naming
       .getByRole("button", { name: "Attach files", exact: true })
       .click();
