@@ -1,15 +1,8 @@
 import { expect, test } from "@playwright/test";
-import type { Page } from "@playwright/test";
-
-const certifyNotABryan = async (page: Page) => {
-  await page.getByText("I certify my name is not Bryan or Brian.").click();
-  await page.getByRole("button", { name: "Continue" }).click();
-};
 
 test.describe("sponsorship program", () => {
   test("sponsors hands prospects to partnerships", async ({ page }) => {
     await page.goto("/sponsors");
-    await certifyNotABryan(page);
 
     await expect(
       page.getByRole("link", { name: "View partnership details" }),
@@ -20,7 +13,6 @@ test.describe("sponsorship program", () => {
     page,
   }) => {
     await page.goto("/sponsors/partnerships");
-    await certifyNotABryan(page);
 
     const cta = page.getByRole("link", {
       name: "Back the Operations Partner tier",
@@ -41,7 +33,6 @@ test.describe("sponsorship program", () => {
     page,
   }) => {
     await page.goto("/sponsors/partnerships");
-    await certifyNotABryan(page);
 
     const cta = page.getByRole("link", { name: "Ask a Ryan" });
     await expect(cta).toHaveAttribute(
@@ -60,7 +51,6 @@ test.describe("sponsorship program", () => {
 
   test("the intake requires a work email and an idea", async ({ page }) => {
     await page.goto("/sponsors/partnerships#partnership-intake");
-    await certifyNotABryan(page);
 
     await expect(page.getByLabel("Work email")).toHaveAttribute("required", "");
     await expect(page.getByLabel("What do you want to build?")).toHaveAttribute(
@@ -71,7 +61,6 @@ test.describe("sponsorship program", () => {
 
   test("collaboration inquiries can be submitted", async ({ page }) => {
     await page.goto("/sponsors/partnerships#partnership-intake");
-    await certifyNotABryan(page);
 
     await page.getByRole("button", { name: /Desired integration/ }).click();
     await page.getByRole("option", { name: "Event Sponsorship" }).click();
