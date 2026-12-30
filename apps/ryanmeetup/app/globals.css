@@ -75,3 +75,10 @@ body {
   border-top-color: #ffffff;
   border-bottom-color: #ffffff;
 }
+
+/* Pages that opt in glide to their own #anchors instead of jumping. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-smooth-anchors]) {
+    scroll-behavior: smooth;
+  }
+}

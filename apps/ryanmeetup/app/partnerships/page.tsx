@@ -190,7 +190,7 @@ const PartnershipsPage = async () => {
 
   return (
     <Layout className="space-y-12">
-      <div className="xl:flex xl:gap-10">
+      <div data-smooth-anchors className="xl:flex xl:gap-10">
         <aside
           // Repeats links from the main column, so phones go straight to it.
           className="hidden xl:block xl:w-69 xl:shrink-0"
