@@ -8,7 +8,7 @@ Where the sections below disagree with this list, this list wins.
 
 - `/sponsors/partnerships` leads with past brand work and reach, then formats, process, guardrails, and the intake. Brand logos live only on `/sponsors`. Desktop keeps a sticky page menu. One Monthly Backer option at $250/month sits below the intake as a side offer. It replaces the three tiers, and `backerTier` in Contentful is no longer read.
 - Monthly backers commit to three months, long enough for one round of the quarterly perks, then go month to month with 30 days' notice. No refunds; a missed perk is made up or credited. Existing backers keep their current terms.
-- Custom Brand Activation (slug `custom-event`) joins Event Sponsorship and Custom Brand Collaboration as an intake choice.
+- Brand Activation (slug `custom-event`) joins Event Sponsorship and Brand Collaboration as an intake choice.
 - Newsletter benefits are gone until the newsletter has a schedule.
 - No price is published for events or collaborations. The page says each project is priced once scoped, and does not advertise "no minimum".
 - The page describes the calendar in general terms and links to `/events`. Unannounced events are never listed there.
@@ -54,7 +54,7 @@ Current newsletter sponsorship benchmarks are broad and depend on delivered audi
 **Brand Collaborations** is the umbrella track, not a competing event type. The custom intake choices should be:
 
 - Event Sponsorship — sponsor a Ryan Meetup event
-- Custom Brand Collaboration — a non-event or not-yet-defined campaign
+- Brand Collaboration — a non-event or not-yet-defined campaign
 - Not Sure Yet
 
 Sponsor-facing copy stays generalized around events. The internal Main Event
@@ -69,11 +69,11 @@ All sponsorship inquiries route to `ryan@ryanmeetup.com`.
 
 The generic contact route must continue to support shareable query parameters. Sponsorship CTAs should use stable combinations such as:
 
-| Intent                     | Query parameters                                                   |
-| -------------------------- | ------------------------------------------------------------------ |
-| Monthly Backer             | `topic=sponsorship&detail=monthly-backer&source=partnerships`      |
-| Event Sponsorship          | `topic=sponsorship&detail=event-sponsorship&source=partnerships`   |
-| Custom Brand Collaboration | `topic=sponsorship&detail=brand-collaboration&source=partnerships` |
+| Intent              | Query parameters                                                   |
+| ------------------- | ------------------------------------------------------------------ |
+| Monthly Backer      | `topic=sponsorship&detail=monthly-backer&source=partnerships`      |
+| Event Sponsorship   | `topic=sponsorship&detail=event-sponsorship&source=partnerships`   |
+| Brand Collaboration | `topic=sponsorship&detail=brand-collaboration&source=partnerships` |
 
 The topic/detail selection, seeded subject, message prompt, and destination inbox must agree when someone opens one of these URLs. Existing or old sponsorship query values should remain accepted when practical.
 
@@ -116,9 +116,9 @@ event sponsorship conversations in one dedicated sales funnel.
 Required page order:
 
 1. Dual-track overview covering Monthly Backers and custom collaborations.
-2. Custom Brand Collaborations overview, scoped and priced with the brand.
+2. Brand Collaborations overview, scoped and priced with the brand.
 3. Event Sponsorship overview covering national events and chapter meetups.
-4. Custom Brand Collaboration option for ideas that do not fit an event format.
+4. Brand Collaboration option for ideas that do not fit an event format.
 5. Relevant opportunity areas and deliverable examples.
 6. Verified reach and proof points.
 7. Real case studies when approved content exists; hide the section when empty.

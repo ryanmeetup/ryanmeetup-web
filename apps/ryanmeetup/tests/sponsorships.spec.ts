@@ -37,6 +37,24 @@ test.describe("sponsorship program", () => {
     ).toHaveAttribute("href", "/sponsors");
   });
 
+  test("each way to partner links to a past example on the page", async ({
+    page,
+  }) => {
+    await page.goto("/sponsors/partnerships");
+    for (const [brand, slug] of [
+      ["Colorado Rockies", "colorado-rockies"],
+      ["Fanatics", "fanatics"],
+      ["Mint Mobile", "mint-mobile"],
+    ]) {
+      await page
+        .locator("#collaboration-formats")
+        .getByRole("link", { name: new RegExp(brand) })
+        .click();
+      await expect(page).toHaveURL(new RegExp(`#case-study-${slug}$`));
+      await expect(page.locator(`#case-study-${slug}`)).toBeInViewport();
+    }
+  });
+
   test("the page menu jumps to a section and marks where you are", async ({
     page,
   }) => {

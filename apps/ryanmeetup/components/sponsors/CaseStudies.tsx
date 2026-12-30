@@ -61,72 +61,77 @@ const CaseStudies = () => (
 
     <div className="grid gap-4 @2xl:grid-cols-2">
       {sponsorshipCaseStudies.map((study) => (
-        <Card
+        <div
           key={study.slug}
-          variant="soft"
-          size="none"
-          className="flex flex-col overflow-hidden"
+          id={`case-study-${study.slug}`}
+          className="scroll-mt-28"
         >
-          <div className="relative aspect-[3/2]">
-            <Image
-              src={study.image.src}
-              alt={study.image.alt}
-              fill
-              className="object-cover"
-              sizes="(min-width: 1280px) 450px, (min-width: 640px) 50vw, 100vw"
-            />
-            <BrandLogo brand={study.brand} logo={study.logo} />
-          </div>
+          <Card
+            variant="soft"
+            size="none"
+            className="flex h-full flex-col overflow-hidden"
+          >
+            <div className="relative aspect-[3/2]">
+              <Image
+                src={study.image.src}
+                alt={study.image.alt}
+                fill
+                className="object-cover"
+                sizes="(min-width: 1280px) 450px, (min-width: 640px) 50vw, 100vw"
+              />
+              <BrandLogo brand={study.brand} logo={study.logo} />
+            </div>
 
-          <div className="flex grow flex-col gap-3 p-5">
-            <div className="space-y-2">
-              <Heading className="title text-xl" size="h3">
-                {study.title}
-              </Heading>
-              <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-black/70 dark:text-white/70">
-                <li className="flex items-center gap-1.5">
-                  <Pin aria-hidden className="h-3 w-3 shrink-0" />
-                  {study.location}
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <DateIcon aria-hidden className="h-3 w-3 shrink-0" />
-                  {study.date}
-                </li>
+            <div className="flex grow flex-col gap-3 p-5">
+              <div className="space-y-2">
+                <Heading className="title text-xl" size="h3">
+                  {study.title}
+                </Heading>
+                <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-black/70 dark:text-white/70">
+                  <li className="flex items-center gap-1.5">
+                    <Pin aria-hidden className="h-3 w-3 shrink-0" />
+                    {study.location}
+                  </li>
+                  <li className="flex items-center gap-1.5">
+                    <DateIcon aria-hidden className="h-3 w-3 shrink-0" />
+                    {study.date}
+                  </li>
+                </ul>
+              </div>
+              <Text className="grow text-sm leading-6 text-black/70 dark:text-white/70">
+                {study.summary}
+              </Text>
+              <ul
+                className="flex flex-wrap gap-2 border-t border-black/10 pt-4 dark:border-white/10"
+                aria-label={`More about ${study.title}`}
+              >
+                {study.links.map((item) => {
+                  const LinkIcon = linkIcons[item.kind];
+                  return (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex items-center gap-2 rounded-lg border border-black/10 bg-black/5 px-3 py-1.5 text-sm font-semibold text-black transition hover:border-black/30 focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:border-white/10 dark:bg-white/10 dark:text-white dark:hover:border-white/40 dark:focus-visible:ring-white/40"
+                      >
+                        <LinkIcon
+                          aria-hidden
+                          className="h-3 w-3 shrink-0 text-black/70 dark:text-white/70"
+                        />
+                        {item.label}
+                        <ArrowUpRight
+                          aria-hidden
+                          className="h-3.5 w-3.5 shrink-0 text-black/50 transition group-hover:text-black dark:text-white/50 dark:group-hover:text-white"
+                        />
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
-            <Text className="grow text-sm leading-6 text-black/70 dark:text-white/70">
-              {study.summary}
-            </Text>
-            <ul
-              className="flex flex-wrap gap-2 border-t border-black/10 pt-4 dark:border-white/10"
-              aria-label={`More about ${study.title}`}
-            >
-              {study.links.map((item) => {
-                const LinkIcon = linkIcons[item.kind];
-                return (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group inline-flex items-center gap-2 rounded-lg border border-black/10 bg-black/5 px-3 py-1.5 text-sm font-semibold text-black transition hover:border-black/30 focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:border-white/10 dark:bg-white/10 dark:text-white dark:hover:border-white/40 dark:focus-visible:ring-white/40"
-                    >
-                      <LinkIcon
-                        aria-hidden
-                        className="h-3 w-3 shrink-0 text-black/70 dark:text-white/70"
-                      />
-                      {item.label}
-                      <ArrowUpRight
-                        aria-hidden
-                        className="h-3.5 w-3.5 shrink-0 text-black/50 transition group-hover:text-black dark:text-white/50 dark:group-hover:text-white"
-                      />
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </Card>
+          </Card>
+        </div>
       ))}
       <a
         href="#partnership-intake"

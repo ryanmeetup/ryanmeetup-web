@@ -28,36 +28,40 @@ export const collaborationTypes = [
     description:
       "Anchor a Ryan Meetup event with boots-on-the-ground engagement, physical visibility, and the content that comes out of it.",
     bestFor: "Brands that want to show up where Ryans gather",
+    /** The case study on the Partnerships page that shows this format. */
+    exampleSlug: "colorado-rockies",
     typicallyIncludes: [
       "A named presence at a national event or a local chapter meetup",
       "On-site signage, giveaways, or a product moment built into the night",
-      "Inclusion in the recap photos, video, and social coverage",
+      "A place in the recap photos, video, social posts, and RyanMeetup.com event page",
       "A verbal thank-you to the room from the Ryan running the event",
     ],
   },
   {
     slug: "custom-event",
-    name: "Custom Brand Activation",
-    shortName: "Custom activation",
+    name: "Brand Activation",
+    shortName: "Brand activation",
     focus: "Made for you",
     description:
       "A party, pop-up, or stunt we design with you around your launch, venue, or season, then fill with Ryans.",
     bestFor: "Brands and agencies that want their own moment",
+    exampleSlug: "fanatics",
     typicallyIncludes: [
       "A concept and name written for your brand",
       "Ryan recruitment through our social channels and local chapters",
       "Run of show planned with your team, venue, and production partners",
-      "A story built for press and social before the doors open",
+      "A story built for press, social, and RyanMeetup.com before the doors open",
     ],
   },
   {
     slug: "brand-collaboration",
-    name: "Custom Brand Collaboration",
-    shortName: "Custom collaboration",
+    name: "Brand Collaboration",
+    shortName: "Brand collaboration",
     focus: "Built together",
     description:
       "A campaign, video, or product that uses the Ryans without needing an event. Bring a brief or a blank page.",
     bestFor: "Campaigns, content, and product tie-ins",
+    exampleSlug: "mint-mobile",
     typicallyIncludes: [
       "A format invented for the campaign—a challenge, a series, a one-off spectacle",
       "Creative scoped with your team before anything gets priced",

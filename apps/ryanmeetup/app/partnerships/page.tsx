@@ -2,7 +2,6 @@ import {
   Breadcrumbs,
   Button,
   Card,
-  DisclosureCard,
   Divider,
   Heading,
   IconBadge,
@@ -14,29 +13,20 @@ import { permanentRedirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { BiMailSend as Send } from "react-icons/bi";
 import {
-  FaBullhorn as Megaphone,
-  FaCalendarAlt as Calendar,
   FaCamera as Photos,
   FaChartLine as Reach,
   FaComments as Feedback,
   FaEnvelope as Inbox,
-  FaGlobeAmericas as Website,
   FaHandHoldingHeart as Backing,
   FaHandshake as Partner,
   FaHeart as Community,
   FaInfoCircle as Details,
-  FaInstagram as Instagram,
   FaListOl as Steps,
   FaLock as Privacy,
-  FaMapMarkedAlt as Local,
   FaMicrophoneSlash as Pitch,
-  FaNewspaper as Press,
-  FaRegLightbulb as Idea,
   FaStar as Praise,
   FaTrophy as PastWork,
-  FaTshirt as Signage,
   FaUsers as Attendance,
-  FaVideo as Video,
 } from "react-icons/fa";
 import { GoSponsorTiers as SponsorsIcon } from "react-icons/go";
 
@@ -44,13 +34,12 @@ import { fetchSponsors } from "@/actions/fetchContent";
 import { Layout } from "@/components/navigation";
 import {
   CaseStudies,
+  CollaborationFormats,
   MonthlyBackerOption,
   PartnershipInquiryForm,
   PartnershipSectionNav,
   ReachSnapshot,
 } from "@/components/sponsors";
-import { scopedCollaborationTypes } from "@/lib/sponsorship-program";
-import type { CollaborationTypeSlug } from "@/lib/sponsorship-program";
 import { fetchReachCounts } from "@/lib/reach";
 import type { Sponsor } from "@/lib/types";
 import { buildPageMetadata } from "@/utils/metadata";
@@ -77,22 +66,6 @@ export const partnershipMetadata = buildPageMetadata({
 });
 
 const breadcrumbIconStyle = "mr-2 fill-black h-4 w-4 shrink-0 dark:fill-white";
-
-const collaborationIcons: Record<CollaborationTypeSlug, ReactNode> = {
-  "event-sponsorship": <Calendar className="h-4 w-4" />,
-  "custom-event": <Megaphone className="h-4 w-4" />,
-  "brand-collaboration": <Idea className="h-4 w-4" />,
-  "not-sure": <Details className="h-4 w-4" />,
-};
-
-const inclusions = [
-  { icon: <Signage className="h-4 w-4" />, label: "Signage and giveaways" },
-  { icon: <Local className="h-4 w-4" />, label: "Local chapter tie-ins" },
-  { icon: <Video className="h-4 w-4" />, label: "Recap video and photos" },
-  { icon: <Instagram className="h-4 w-4" />, label: "Instagram and TikTok" },
-  { icon: <Press className="h-4 w-4" />, label: "Press outreach" },
-  { icon: <Website className="h-4 w-4" />, label: "RyanMeetup.com feature" },
-] as const;
 
 const nextSteps = [
   {
@@ -363,59 +336,7 @@ const PartnershipsPage = async () => {
                 </Text>
               </div>
 
-              <ul className="grid gap-4 @3xl:grid-cols-3">
-                {scopedCollaborationTypes.map((type) => (
-                  <li key={type.slug}>
-                    <Card
-                      variant="soft"
-                      size="md"
-                      className="flex h-full flex-col gap-3"
-                    >
-                      <div className="flex items-center gap-3 @3xl:flex-col @3xl:items-start">
-                        <IconBadge>{collaborationIcons[type.slug]}</IconBadge>
-                        <Heading className="title text-xl" size="h3">
-                          {type.name}
-                        </Heading>
-                      </div>
-                      <Text className="grow text-sm leading-6 text-black/70 dark:text-white/70">
-                        {type.description}
-                      </Text>
-                      <DisclosureCard
-                        className="border-t border-black/10 pt-3 dark:border-white/10"
-                        buttonClassName="flex w-full items-center justify-between gap-4 rounded text-left text-sm font-semibold text-black focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:text-white dark:focus-visible:ring-white/40"
-                        panelClassName="pt-3"
-                        iconClassName="h-3 w-3"
-                        summary="What it typically includes"
-                      >
-                        <ul className="space-y-2">
-                          {type.typicallyIncludes.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-start gap-3 text-sm leading-6 text-black/70 dark:text-white/70"
-                            >
-                              <span
-                                aria-hidden
-                                className="mt-2 h-2 w-2 shrink-0 rounded-full bg-black/65 dark:bg-white/65"
-                              />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </DisclosureCard>
-                    </Card>
-                  </li>
-                ))}
-              </ul>
-
-              <Card variant="solid" size="lg" className="space-y-5">
-                <Heading className="title text-2xl" size="h3">
-                  Mix in what fits
-                </Heading>
-                <IconList
-                  items={inclusions}
-                  className="@lg:grid-cols-2 @2xl:grid-cols-3"
-                />
-              </Card>
+              <CollaborationFormats />
 
               <Text className="text-sm text-black/70 dark:text-white/70">
                 Not sure which one fits? Pick &ldquo;Not sure yet&rdquo; in the{" "}
