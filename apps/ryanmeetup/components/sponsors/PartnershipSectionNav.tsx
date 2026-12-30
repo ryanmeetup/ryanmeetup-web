@@ -55,7 +55,7 @@ const PartnershipSectionNav = ({
               <a
                 href={`#${id}`}
                 aria-current={active ? "location" : undefined}
-                className={`flex items-center gap-3 rounded-xl border-l-2 px-3 py-2.5 text-sm transition focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:focus-visible:ring-white/40 ${
+                className={`flex items-center gap-3 rounded-r-lg border-l-2 px-3 py-2.5 text-sm transition focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:focus-visible:ring-white/40 ${
                   active
                     ? "border-black bg-black/5 font-semibold text-black dark:border-white dark:bg-white/10 dark:text-white"
                     : "border-transparent text-black/70 hover:bg-black/5 hover:text-black dark:text-white/70 dark:hover:bg-white/5 dark:hover:text-white"
