@@ -138,9 +138,9 @@ const PartnershipInquiryForm = () => {
       <form
         onFocus={noteStarted}
         onSubmit={handleSubmit(send)}
-        className="space-y-6"
+        className="@container space-y-6"
       >
-        <div className="grid gap-6 2xl:grid-cols-2">
+        <div className="grid gap-6 @xl:grid-cols-2">
           <div>
             <Controller
               control={control}
@@ -213,19 +213,7 @@ const PartnershipInquiryForm = () => {
         </div>
 
         <div className="space-y-6 border-t border-black/10 pt-6 dark:border-white/10">
-          <div className="grid gap-6 2xl:grid-cols-2">
-            <div className="2xl:col-span-2">
-              <Input
-                label="Brand or agency"
-                placeholder="Ryan & Sons"
-                required
-                error={Boolean(errors.brandName)}
-                {...register("brandName", {
-                  required: "Enter the brand or agency name",
-                })}
-              />
-              <FieldError>{errors.brandName?.message}</FieldError>
-            </div>
+          <div className="grid gap-6 @xl:grid-cols-2">
             <div>
               <Input
                 label="First name"
@@ -246,7 +234,19 @@ const PartnershipInquiryForm = () => {
               />
               <FieldError>{errors.lastName?.message}</FieldError>
             </div>
-            <div className="2xl:col-span-2">
+            <div>
+              <Input
+                label="Brand or agency"
+                placeholder="Ryan & Sons"
+                required
+                error={Boolean(errors.brandName)}
+                {...register("brandName", {
+                  required: "Enter the brand or agency name",
+                })}
+              />
+              <FieldError>{errors.brandName?.message}</FieldError>
+            </div>
+            <div>
               <Input
                 label="Work email"
                 placeholder="ryan@example.com"
@@ -268,7 +268,7 @@ const PartnershipInquiryForm = () => {
               id="sponsorship-goals"
               label="What do you want to accomplish?"
               placeholder="The goal, the audience or city you care about, and anything already planned. A rough idea is plenty."
-              rows={7}
+              rows={5}
               required
               aria-invalid={Boolean(errors.goals) || undefined}
               {...register("goals", {
