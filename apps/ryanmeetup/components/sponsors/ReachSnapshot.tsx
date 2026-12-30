@@ -34,13 +34,19 @@ const siteTraffic = [
 ];
 
 // Meta Business Suite follower demographics, read December 30, 2026. Exact
-// shares: 18-24 21.9%; 25-34 38.3% and 35-44 25.1%; US 73.5%; UK 7.9% and
-// Canada 6.7%. Rounded down, except 21.9% to 22%.
+// shares: 18-24 21.9%, 25-34 38.3%, and 35-44 25.1%; US 73.5%, UK 7.9%, and
+// Canada 6.7%. Totals are rounded down.
 const followerProfile = [
-  { percent: 22, label: "Aged 18 to 24" },
-  { percent: 63, label: "Aged 25 to 44" },
-  { percent: 73, label: "In the US" },
-  { percent: 14, label: "In the UK and Canada" },
+  {
+    value: "85%",
+    label: "are 18 to 44",
+    detail: "The biggest group is 25 to 34.",
+  },
+  {
+    value: "88%",
+    label: "are in the US, UK, or Canada",
+    detail: "Nearly three in four are in the US.",
+  },
 ];
 
 const instagramUrl = "https://www.instagram.com/ryanmeetup/";
@@ -182,30 +188,21 @@ const ReachSnapshot = ({
           <Heading className="title text-2xl" size="h3">
             Who follows us on Instagram
           </Heading>
-          <dl className="grid gap-x-8 gap-y-4 @lg:grid-cols-2">
+          <ul className="grid gap-6 @lg:grid-cols-2">
             {followerProfile.map((item) => (
-              <div
-                key={item.label}
-                className="grid grid-cols-[1fr_auto] items-end gap-y-2 text-sm"
-              >
-                <dt className="text-black/70 dark:text-white/70">
-                  {item.label}
-                </dt>
-                <dd className="font-semibold text-black dark:text-white">
-                  {item.percent}%
-                </dd>
-                <div
-                  aria-hidden
-                  className="col-span-2 h-2 overflow-hidden rounded-full bg-black/10 dark:bg-white/10"
-                >
-                  <div
-                    className="h-full rounded-full bg-black dark:bg-white"
-                    style={{ width: `${item.percent}%` }}
-                  />
-                </div>
-              </div>
+              <li key={item.label}>
+                <p className="text-black dark:text-white">
+                  <span className="font-cooper text-3xl leading-none tracking-wider">
+                    {item.value}
+                  </span>{" "}
+                  <span className="font-semibold">{item.label}</span>
+                </p>
+                <Text className="mt-1 text-sm leading-6 text-black/70 dark:text-white/70">
+                  {item.detail}
+                </Text>
+              </li>
             ))}
-          </dl>
+          </ul>
           <Text className="text-xs text-black/70 dark:text-white/70">
             Instagram and site figures as of December 30, 2026.
           </Text>
