@@ -2,6 +2,7 @@
  * Past brand work shown on the Partnerships page. Every number here has to
  * match the linked coverage: use the count the outlet reported, and call a
  * record self-proclaimed unless Guinness World Records verified it.
+ * We found no coverage of Copa del Ryan, so its turnout is Ryan Meetup's own count.
  */
 export type SponsorshipCaseStudy = {
   slug: string;
@@ -14,7 +15,8 @@ export type SponsorshipCaseStudy = {
   summary: string;
   brandRole: string;
   image: { src: string; alt: string };
-  press: { outlet: string; href: string }[];
+  /** Coverage, or the event's photos when there is none. */
+  links: { label: string; href: string }[];
 };
 
 export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
@@ -32,18 +34,39 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
       src: "/group-photos/ryancoaster.jpeg",
       alt: "Hundreds of Ryans cheering in the Mall of America rotunda",
     },
-    press: [
+    links: [
       {
-        outlet: "FOX 9",
+        label: "FOX 9",
         href: "https://www.fox9.com/news/mall-america-hosts-1000-ryans-self-proclaimed-roller-coaster-world-record",
       },
       {
-        outlet: "USA Today",
+        label: "USA Today",
         href: "https://www.usatoday.com/story/news/nation/2026/06/03/ryan-mall-of-america-record-attempt/90386761007/",
       },
       {
-        outlet: "Star Tribune",
+        label: "Star Tribune",
         href: "https://www.startribune.com/look-out-minnesota-the-ryans-are-here/601871868",
+      },
+    ],
+  },
+  {
+    slug: "fanatics",
+    brand: "Fanatics",
+    title: "Copa del Ryan",
+    where: "Brooklyn, NY, June 2026",
+    turnout: "About 250 Ryans",
+    summary:
+      "When soccer star Lamine Yamal went viral for telling a fan his name was “Ryan,” we turned the joke into an all-Ryan World Cup watch party.",
+    brandRole:
+      "We partnered with Fanatics to throw the party, put Ryans in matching No. 19 Spain jerseys and make content around the whole night.",
+    image: {
+      src: "/group-photos/copadelryan.jpeg",
+      alt: "A Brooklyn bar packed with Ryans in matching orange Spain jerseys, one with RYAN on the back",
+    },
+    links: [
+      {
+        label: "Event photos",
+        href: "https://photos.app.goo.gl/coKe8fXdo2Ect7i29",
       },
     ],
   },
@@ -61,17 +84,17 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
       src: "/group-photos/rockies.jpg",
       alt: "Ryans in the Coors Field stands, four with R-Y-A-N painted across their chests",
     },
-    press: [
+    links: [
       {
-        outlet: "ESPN",
+        label: "ESPN",
         href: "https://www.espn.com/mlb/story/_/id/45587300/colorado-rockies-ryan-record-meetup-coors-field",
       },
       {
-        outlet: "OutKick",
+        label: "OutKick",
         href: "https://www.outkick.com/sports/rockies-players-named-ryan-shine-front-600-other-ryans-ryan-night-coors-field",
       },
       {
-        outlet: "SportsCenter",
+        label: "SportsCenter",
         href: "https://www.youtube.com/watch?v=rIf6rpq8Ob4",
       },
     ],
@@ -90,9 +113,9 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
       src: "/group-photos/rbc.jpeg",
       alt: "Ryans in the Target Field stands holding Let's Go Ryan signs",
     },
-    press: [
+    links: [
       {
-        outlet: "KVRR News",
+        label: "KVRR News",
         href: "https://www.kvrr.com/sports/hundreds-of-ryans-take-over-target-field-for-twins-ryan-baseball-classic/article_caf37a49-9022-4dc3-b9e4-3016335bcde8.html",
       },
     ],

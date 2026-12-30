@@ -61,9 +61,9 @@ const CaseStudies = () => (
             </Text>
             <ul
               className="flex flex-wrap gap-x-4 gap-y-2 border-t border-black/10 pt-4 dark:border-white/10"
-              aria-label={`Coverage of ${study.title}`}
+              aria-label={`More about ${study.title}`}
             >
-              {study.press.map((item) => (
+              {study.links.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
@@ -71,7 +71,7 @@ const CaseStudies = () => (
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 rounded text-sm font-semibold text-black underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:text-white dark:focus-visible:ring-white/40"
                   >
-                    {item.outlet}
+                    {item.label}
                     <ArrowUpRight aria-hidden className="h-4 w-4" />
                   </a>
                 </li>
