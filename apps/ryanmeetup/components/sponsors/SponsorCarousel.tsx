@@ -154,7 +154,7 @@ const SponsorCarousel = (props: SponsorCarousel) => {
                         find their people.
                       </Text>
                       <span className="inline-block text-sm font-bold text-black underline decoration-black/25 underline-offset-4 group-hover:decoration-black dark:text-white dark:decoration-white/30 dark:group-hover:decoration-white">
-                        Reach out to a Ryan
+                        Get in touch
                       </span>
                     </div>
                   </Card>
