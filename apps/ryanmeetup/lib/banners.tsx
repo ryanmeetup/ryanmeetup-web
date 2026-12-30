@@ -1,14 +1,20 @@
 import { FaAddressCard as MembershipCard } from "react-icons/fa";
+import {
+  FaCalendarCheck as CalendarCheck,
+  FaClover as Clover,
+} from "react-icons/fa6";
 
 import type { ReactNode } from "react";
 import type { CampaignWindow } from "@/utils/campaign";
 
-export type BannerPalette = "sunset" | "ink";
+export type BannerPalette = "sunset" | "ink" | "shamrock";
 
 export type SiteBanner = CampaignWindow & {
   /** Stable identifier, used as the React key. */
   id: string;
   message: string;
+  description?: string;
+  icon?: ReactNode;
   href: string;
   actionLabel: string;
   /** Shown before the action label. */
@@ -23,12 +29,33 @@ export type SiteBanner = CampaignWindow & {
   expiresAt: string;
 };
 
+export const stRyansDayEvent = {
+  name: "St. Ryan's Day 4",
+  date: "March 20, 2027",
+  location: "Nashville, TN",
+  endsAt: "2027-03-20T22:00:00.000Z",
+};
+
+export const stRyansDayBanner: SiteBanner = {
+  id: "st-ryans-day-4-2027",
+  message: "Feeling lucky, Ryan? St. Ryan's Day returns!",
+  description: `Join us on ${stRyansDayEvent.date} in ${stRyansDayEvent.location}, for our fourth annual celebration of having the best name in the world. `,
+  icon: <Clover className="h-8 w-8" aria-hidden />,
+  href: "/rsvp",
+  actionLabel: "Count me in",
+  actionIcon: <CalendarCheck className="h-4 w-4" aria-hidden />,
+  ariaLabel: stRyansDayEvent.name,
+  palette: "shamrock",
+  expiresAt: stRyansDayEvent.endsAt,
+};
+
 /**
  * Site-wide announcements shown above the header. The first entry whose
  * `startsAt`/`expiresAt` window contains the current time is shown, so order
  * by priority. Expired entries hide themselves and can be pruned at leisure.
  */
 export const siteBanners: SiteBanner[] = [
+  stRyansDayBanner,
   {
     id: "ryd-sales-2026",
     message:

@@ -50,18 +50,23 @@ test("the mobile menu marks only the page you are on", async ({ page }) => {
   ).not.toHaveAttribute("aria-current", "page");
 });
 
-test("the header marks the menu a sub-page belongs to", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
-  for (const [path, current, other] of [
-    ["/sponsors/partnerships", "Get Involved", "Community"],
-    ["/events/all", "Community", "Get Involved"],
-  ]) {
+for (const { path, section } of [
+  { path: "/about", section: "Community" },
+  { path: "/events/all", section: "Community" },
+  { path: "/events/upcoming", section: "Community" },
+  { path: "/chapters/new-york", section: "Community" },
+  { path: "/sponsors", section: "Get Involved" },
+  { path: "/sponsors/partnerships", section: "Get Involved" },
+  { path: "/map", section: "Map" },
+]) {
+  test(`the header marks ${section} as current on ${path}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
-    await expect(
-      page.getByRole("button", { name: current, exact: true }),
-    ).toHaveAttribute("aria-current", "true");
-    await expect(
-      page.getByRole("button", { name: other, exact: true }),
-    ).not.toHaveAttribute("aria-current", "true");
-  }
-});
+
+    const current = page.locator("header nav [aria-current]");
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveText(section);
+  });
+}
