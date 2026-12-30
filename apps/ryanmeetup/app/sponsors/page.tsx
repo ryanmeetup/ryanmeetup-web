@@ -93,7 +93,7 @@ const SponsorsPage = async () => {
   );
 
   return (
-    <Layout className="space-y-12">
+    <Layout className="grid grid-cols-1 gap-10 pb-10">
       <Blurb
         fullHeadline="Partner with Ryan Meetup"
         smallHeadline="Partner with Ryan Meetup"
@@ -125,7 +125,7 @@ const SponsorsPage = async () => {
         </div>
       </Blurb>
 
-      <Divider margins="xl" />
+      <Divider margins="sm" />
 
       <SponsorSection
         id="major-brand-collaborations"
@@ -136,7 +136,7 @@ const SponsorsPage = async () => {
         emptyMessage="Major brand collaborations will appear here as sponsor entries are updated in Contentful."
       />
 
-      <Divider margins="xl" />
+      <Divider margins="sm" />
 
       <SponsorSection
         id="current-monthly-backers"
@@ -147,7 +147,7 @@ const SponsorsPage = async () => {
         showOpenSpot
       />
 
-      <Divider margins="xl" />
+      <Divider margins="sm" />
 
       <SponsorSection
         id="community-event-supporters"
@@ -157,8 +157,6 @@ const SponsorsPage = async () => {
         sponsorSize="compact"
         emptyMessage="Community supporters will appear here as sponsor entries are updated in Contentful."
       />
-
-      <Divider margins="xl" />
     </Layout>
   );
 };
