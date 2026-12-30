@@ -10,7 +10,6 @@ import {
 } from "@ryanmeetup/ui";
 import NextLink from "next/link";
 import { permanentRedirect } from "next/navigation";
-import type { ReactNode } from "react";
 import { BiMailSend as Send } from "react-icons/bi";
 import {
   FaCamera as Photos,
@@ -153,27 +152,6 @@ const pageSections = [
     icon: <Backing className="h-4 w-4" />,
   },
 ];
-
-/** Icon-and-label pairs for lists that need no explaining. */
-const IconList = ({
-  items,
-  className,
-}: {
-  items: readonly { icon: ReactNode; label: string }[];
-  className: string;
-}) => (
-  <ul className={`grid gap-x-4 gap-y-4 ${className}`}>
-    {items.map((item) => (
-      <li
-        key={item.label}
-        className="flex items-center gap-3 text-sm font-semibold text-black dark:text-white"
-      >
-        <IconBadge>{item.icon}</IconBadge>
-        {item.label}
-      </li>
-    ))}
-  </ul>
-);
 
 const PartnershipsPage = async () => {
   const [allSponsors, reach] = await Promise.all([
@@ -364,29 +342,31 @@ const PartnershipsPage = async () => {
               >
                 How it works
               </Heading>
-              <ol className="grid gap-4 @lg:grid-cols-2">
+              {/* One path: down the side on phones, across once four fit. */}
+              <ol className="@min-[40rem]:grid @min-[40rem]:grid-cols-4">
                 {nextSteps.map((step, index) => (
-                  <li key={step.title}>
-                    <Card
-                      variant="soft"
-                      size="md"
-                      className="flex h-full items-start gap-4"
-                    >
-                      <IconBadge aria-hidden>{index + 1}</IconBadge>
-                      <div className="space-y-1">
-                        <Heading className="title text-xl" size="h3">
-                          {step.title}
-                        </Heading>
-                        <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
-                          {step.body}
-                        </Text>
-                      </div>
-                    </Card>
+                  <li
+                    key={step.title}
+                    className="group relative flex gap-4 pb-6 last:pb-0 @min-[40rem]:block @min-[40rem]:pr-5 @min-[40rem]:pb-0 @min-[40rem]:last:pr-0"
+                  >
+                    <span
+                      aria-hidden
+                      className="absolute top-10 bottom-0 left-5 w-px bg-black/20 group-last:hidden @min-[40rem]:top-5 @min-[40rem]:right-0 @min-[40rem]:bottom-auto @min-[40rem]:left-10 @min-[40rem]:h-px @min-[40rem]:w-auto dark:bg-white/20"
+                    />
+                    <IconBadge aria-hidden>{index + 1}</IconBadge>
+                    <div className="space-y-1 pt-1.5 @min-[40rem]:pt-4">
+                      <Heading className="title text-lg" size="h3">
+                        {step.title}
+                      </Heading>
+                      <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
+                        {step.body}
+                      </Text>
+                    </div>
                   </li>
                 ))}
               </ol>
 
-              <Card variant="solid" size="lg" className="space-y-5">
+              <Card variant="solid" size="lg" className="space-y-4">
                 <div className="space-y-1">
                   <Heading className="title text-2xl" size="h3">
                     You always get a recap report
@@ -395,10 +375,22 @@ const PartnershipsPage = async () => {
                     Ready to forward to your team or client.
                   </Text>
                 </div>
-                <IconList
-                  items={recapReport}
-                  className="@lg:grid-cols-2 @3xl:grid-cols-4"
-                />
+                <ul className="flex flex-wrap gap-x-6 gap-y-3">
+                  {recapReport.map((item) => (
+                    <li
+                      key={item.label}
+                      className="flex items-center gap-2 text-sm font-semibold text-black dark:text-white"
+                    >
+                      <span
+                        aria-hidden
+                        className="shrink-0 text-black/70 dark:text-white/70"
+                      >
+                        {item.icon}
+                      </span>
+                      {item.label}
+                    </li>
+                  ))}
+                </ul>
               </Card>
             </section>
 
@@ -425,9 +417,14 @@ const PartnershipsPage = async () => {
               <ul className="grid gap-x-6 gap-y-5 @lg:grid-cols-2">
                 {partnershipBoundaries.map((boundary) => (
                   <li key={boundary.title} className="flex items-start gap-3">
-                    <IconBadge>{boundary.icon}</IconBadge>
+                    <span
+                      aria-hidden
+                      className="mt-1 shrink-0 text-black/70 dark:text-white/70"
+                    >
+                      {boundary.icon}
+                    </span>
                     <div>
-                      <p className="font-semibold text-black dark:text-white">
+                      <p className="text-sm leading-6 font-semibold text-black dark:text-white">
                         {boundary.title}
                       </p>
                       <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
