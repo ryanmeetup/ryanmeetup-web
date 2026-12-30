@@ -228,12 +228,12 @@ export default async function AboutPage() {
             <div className="grid gap-8 2xl:gap-12">
               <section id="for" className={sectionClassName}>
                 <SectionTitle id="for">
-                  You don’t have to be a Ryan.
+                  You don’t have to be named Ryan.
                 </SectionTitle>
                 <Text className="max-w-3xl">
                   Ryans, Ryan’s dads, friends of Ryans, and admirers from afar
                   are all welcome here. Some designs are made specifically for
-                  the people who love a Ryan.
+                  the people who love their Ryans.
                 </Text>
               </section>
 

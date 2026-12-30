@@ -375,10 +375,10 @@ export function StoreContactForm({
       {status === "success" && (
         <SuccessCallout>
           {isBugReport
-            ? "Bug report sent. Nice catch! If we can confirm it, a Ryan will email you a thank-you coupon."
+            ? "Bug report sent. Nice catch! If we can confirm it, one of our Ryans will email you a thank-you coupon."
             : isProductReturn
               ? "Request sent. Thanks for letting us know what you’d like back!"
-              : "Message sent. A Ryan will follow up by email."}
+              : "Message sent. One of our Ryans will follow up by email."}
         </SuccessCallout>
       )}
       {status === "error" && <ErrorCallout>{errorMessage}</ErrorCallout>}

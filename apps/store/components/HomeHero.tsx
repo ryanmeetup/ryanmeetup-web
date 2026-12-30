@@ -35,27 +35,27 @@ const WALL: WallTile[] = [
     photos: [
       {
         src: "/hero/ryan-name-tag-tee.jpg",
-        alt: "A Ryan in sunglasses and a Ryans beanie, wearing a white tee with a Hello my name is Ryan name tag",
+        alt: "Ryan in sunglasses and a Ryans beanie, wearing a white tee with a Hello my name is Ryan name tag",
         objectPosition: "50% 40%",
       },
       {
         src: "/hero/ryan-super-tee.jpg",
-        alt: "A Ryan tearing open a dress shirt to reveal a superhero-style R logo tee",
+        alt: "Ryan tearing open a dress shirt to reveal a superhero-style R logo tee",
         objectPosition: "50% 40%",
       },
       {
         src: "/hero/ryan-meetup-hoodie.jpg",
-        alt: "A Ryan in sunglasses under telephone wires, wearing a black Ryan Meetup hoodie",
+        alt: "Ryan in sunglasses under telephone wires, wearing a black Ryan Meetup hoodie",
         objectPosition: "50% 35%",
       },
       {
         src: "/hero/ryan-ryan-ryan-cap.jpg",
-        alt: "A Ryan pulling down a black cap embroidered with Ryan three times in red, yellow, and blue",
+        alt: "Ryan pulling down a black cap embroidered with Ryan three times in red, yellow, and blue",
         objectPosition: "50% 30%",
       },
       {
         src: "/hero/ryans-not-a-cult-beanie.jpg",
-        alt: "A Ryan with a skateboard on one shoulder, wearing a black beanie stitched with Ryans and Not a cult",
+        alt: "Ryan with a skateboard on one shoulder, wearing a black beanie stitched with Ryans and Not a cult",
         objectPosition: "50% 40%",
       },
       {
@@ -71,7 +71,7 @@ const WALL: WallTile[] = [
     photos: [
       {
         src: "/hero/ryan-hammock-crewneck.jpg",
-        alt: "A Ryan in red heart sunglasses lounging in a hammock in a Ryan Meetup crewneck, phone in one hand and cash in the other",
+        alt: "Ryan in red heart sunglasses lounging in a hammock in a Ryan Meetup crewneck, phone in one hand and cash in the other",
         objectPosition: "65% 50%",
       },
     ],
@@ -82,7 +82,7 @@ const WALL: WallTile[] = [
     photos: [
       {
         src: "/hero/ryan-philadelphia-tee.jpg",
-        alt: "A Ryan in mirrored sunglasses showing off an It’s Always Ryan in Philadelphia tee",
+        alt: "Ryan in mirrored sunglasses showing off an It’s Always Ryan in Philadelphia tee",
       },
       {
         src: "/hero/ryan-merch-table.jpg",
