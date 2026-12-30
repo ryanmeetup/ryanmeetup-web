@@ -26,23 +26,25 @@ const siteTraffic = [
   { value: "76%", label: "Of visitors on a phone" },
 ];
 
+// Instagram figures come from @ryanmeetup's own insights, read December 30,
+// 2026: 119,276 followers; 4,340,984 views in 90 days, 51.4% non-followers.
 const buildReachSnapshot = ({
   activeChapters,
   eventsPastYear,
   pressFeatures,
 }: ReachSnapshotProps) => [
   {
-    value: "112k+",
+    value: "119k+",
     label: "Followers on Instagram",
     href: "https://www.instagram.com/ryanmeetup/",
     cta: "Instagram",
     external: true,
   },
   {
-    value: "3M+",
-    label: "Monthly views across Instagram and TikTok",
-    href: "https://www.tiktok.com/@ryanmeetup/",
-    cta: "TikTok",
+    value: "4.3M+",
+    label: "Instagram views in 90 days, over half from non-followers",
+    href: "https://www.instagram.com/ryanmeetup/",
+    cta: "See the posts",
     external: true,
   },
   {
@@ -148,6 +150,10 @@ const ReachSnapshot = (props: ReachSnapshotProps) => {
             );
           })}
         </div>
+
+        <Text className="text-xs text-black/70 dark:text-white/70">
+          Instagram and site figures as of December 30, 2026.
+        </Text>
       </Card>
 
       <Modal
