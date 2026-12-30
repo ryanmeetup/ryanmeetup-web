@@ -83,9 +83,10 @@ test.describe("sponsorship program", () => {
     page,
   }) => {
     await page.goto("/contact?topic=sponsorship");
-    await page.getByRole("link", { name: "Use our partnership form" }).click();
-    await expect(page).toHaveURL(
-      /\/sponsors\/partnerships#partnership-intake$/,
+    await clickUntil(
+      page.getByRole("link", { name: "Use our partnership form" }),
+      () =>
+        expect(page).toHaveURL(/\/sponsors\/partnerships#partnership-intake$/),
     );
     await expect(page.getByLabel("Brand or agency")).toBeVisible();
   });

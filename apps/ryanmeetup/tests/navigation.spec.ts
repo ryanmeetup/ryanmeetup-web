@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
+import { clickUntil } from "./support/click-until";
 
 // Skip the Bryan check, which would otherwise cover the page.
 test.beforeEach(async ({ page }) => {
@@ -10,13 +11,9 @@ test.beforeEach(async ({ page }) => {
 const openMenuSection = async (page: Page, name: RegExp) => {
   const drawer = page.getByRole("dialog");
   const section = drawer.getByRole("button", { name });
-  // A tap before the page is interactive does nothing, so tap until it opens.
-  await expect(async () => {
-    await page
-      .getByRole("button", { name: "Open menu" })
-      .click({ timeout: 1_000 });
-    await expect(section).toBeVisible({ timeout: 1_000 });
-  }).toPass();
+  await clickUntil(page.getByRole("button", { name: "Open menu" }), () =>
+    expect(section).toBeVisible(),
+  );
   await section.click();
   return drawer;
 };
