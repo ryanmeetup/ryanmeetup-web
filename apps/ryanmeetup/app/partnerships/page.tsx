@@ -298,25 +298,26 @@ const PartnershipsPage = async () => {
                   in your next campaign.
                 </Text>
               </div>
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Button.Link
+                  href="#past-work"
+                  leftIcon={<PastWork className="h-4 w-4" />}
+                  variant="secondary"
+                  size="md"
+                  fullWidth
+                  newTab={false}
+                >
+                  See past work
+                </Button.Link>
                 <Button.Link
                   href="#partnership-intake"
                   leftIcon={<Send className="h-4 w-4" />}
                   variant="primary"
                   size="md"
+                  fullWidth
                   newTab={false}
-                  className="w-full sm:w-auto"
                 >
                   Start a partnership
-                </Button.Link>
-                <Button.Link
-                  href="#past-work"
-                  variant="secondary"
-                  size="md"
-                  newTab={false}
-                  className="w-full sm:w-auto"
-                >
-                  See past work
                 </Button.Link>
               </div>
             </section>
