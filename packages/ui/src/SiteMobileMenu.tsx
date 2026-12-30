@@ -17,7 +17,7 @@ import { MdClose as Close } from "react-icons/md";
 import { AnimatedDisclosurePanel } from "./AnimatedDisclosurePanel";
 import { IconButton } from "./IconButton";
 import type { NavRoute } from "./NavControls";
-import { isRouteActive } from "./siteLayout";
+import { activeRouteHref, isRouteActive } from "./siteLayout";
 
 export type SiteRoute = NavRoute & { subroutes?: NavRoute[] };
 
@@ -154,9 +154,9 @@ export function SiteMobileMenu({ routes, cta }: SiteMobileMenuProps) {
                             // links unfold inside it rather than in a second frame.
                             <div
                               className={`rounded-xl border shadow-sm transition ${cardStyles(
-                                route.subroutes?.some((subroute) =>
-                                  isRouteActive(pathname, subroute.href),
-                                ) ?? false,
+                                Boolean(
+                                  activeRouteHref(pathname, route.subroutes),
+                                ),
                               )}`}
                             >
                               <DisclosureButton
@@ -178,11 +178,12 @@ export function SiteMobileMenu({ routes, cta }: SiteMobileMenuProps) {
                                     href={subroute.href}
                                     onClick={close}
                                     aria-current={
-                                      isRouteActive(pathname, subroute.href)
+                                      subroute.href ===
+                                      activeRouteHref(pathname, route.subroutes)
                                         ? "page"
                                         : undefined
                                     }
-                                    className={`group inline-flex items-center gap-3 rounded-full border px-3 py-2 text-xs font-semibold tracking-wide shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] motion-reduce:transform-none ${rowStyles(isRouteActive(pathname, subroute.href))}`}
+                                    className={`group inline-flex items-center gap-3 rounded-full border px-3 py-2 text-xs font-semibold tracking-wide shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] motion-reduce:transform-none ${rowStyles(subroute.href === activeRouteHref(pathname, route.subroutes))}`}
                                   >
                                     <span className="flex items-center gap-2">
                                       {subroute.icon} {subroute.text}

@@ -11,3 +11,18 @@ export function isRouteActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
+
+/**
+ * The one link in a menu to mark as current. When a page and its sub-page are
+ * both listed, the longer match wins.
+ */
+export function activeRouteHref(
+  pathname: string,
+  routes: { href: string }[] = [],
+) {
+  return routes
+    .map((route) => route.href)
+    .filter((href) => isRouteActive(pathname, href))
+    .sort((a, b) => b.length - a.length)
+    .at(0);
+}
