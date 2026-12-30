@@ -19,8 +19,8 @@ export function rydBuyerEmail({
   hasSubmission: boolean;
 }): RydDraft {
   const ask = hasSubmission
-    ? "Thanks for sending your ry-dentification. We couldn't quite confirm it from what came through, so could you add a little more? A social profile with your name and photo, a work or school page, or anything else that shows you're a Ryan works. No government ID needed, ever."
-    : "Thanks for ordering a RY-D! Before we can start making it, we need to confirm you're a Ryan. It takes a minute: share a social profile, a work or school page, or anything else that shows your name. No government ID needed, ever.";
+    ? "Thanks for sending your ry-dentification. We couldn't quite confirm it from what came through, so could you add a little more? A social profile with your name and photo, a work or school page, or anything else that shows your name is Ryan works. No government ID needed, ever."
+    : "Thanks for ordering a RY-D! Before we can start making it, we need to confirm your name is Ryan. It takes a minute: share a social profile, a work or school page, or anything else that shows your name. No government ID needed, ever.";
   return {
     subject: hasSubmission
       ? "Your RY-D needs a little more ry-dentification"
@@ -131,7 +131,7 @@ export function rydCancellationRequestEmail(
     subject: `RY-D order${one ? "" : "s"} to cancel and refund: ${orders.length}`,
     body: [
       "Hi,",
-      `Please cancel and refund ${one ? "the RY-D order below" : `these ${orders.length} RY-D orders`}. ${one ? "The buyer" : "The buyers"} couldn't be verified as ${one ? "a Ryan" : "Ryans"}, so ${one ? "it won't" : "they won't"} go into production.`,
+      `Please cancel and refund ${one ? "the RY-D order below" : `these ${orders.length} RY-D orders`}. ${one ? "The buyer" : "The buyers"} couldn't be verified as ${one ? "being named Ryan" : "Ryans"}, so ${one ? "it won't" : "they won't"} go into production.`,
       `Cancel and refund:\n${lines.join("\n")}`,
       "Please reply once the refunds have gone through so we can let the buyers know.",
       "Thanks,\nRyan Meetup",
@@ -148,8 +148,8 @@ export function rydCancelledBuyerEmail({
   hasSubmission: boolean;
 }): RydDraft {
   const why = hasSubmission
-    ? "We looked over the ry-dentification you sent, but couldn't confirm from it that you're a Ryan."
-    : "We never received ry-dentification for your order, so we couldn't confirm you're a Ryan.";
+    ? "We looked over the ry-dentification you sent, but couldn't confirm from it that your name is Ryan."
+    : "We never received ry-dentification for your order, so we couldn't confirm your name is Ryan.";
   return {
     subject: "Your RY-D order has been cancelled and refunded",
     body: [

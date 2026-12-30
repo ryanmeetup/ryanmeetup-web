@@ -65,7 +65,9 @@ describe("RY-D cancellation emails", () => {
   it("speaks to one order in the singular", () => {
     const draft = rydCancellationRequestEmail([order()]);
     expect(draft.subject).toBe("RY-D order to cancel and refund: 1");
-    expect(draft.body).toContain("couldn't be verified as a Ryan, so it won't");
+    expect(draft.body).toContain(
+      "couldn't be verified as being named Ryan, so it won't",
+    );
   });
 
   it("tells the buyer they were refunded and gives the reason that applies", () => {
@@ -77,7 +79,7 @@ describe("RY-D cancellation emails", () => {
     expect(silent.body).toContain("cancelled your RY-D order and refunded it");
     expect(silent.body).toContain("We never received ry-dentification");
     expect(rydCancelledBuyerEmail({ hasSubmission: true }).body).toContain(
-      "couldn't confirm from it that you're a Ryan",
+      "couldn't confirm from it that your name is Ryan",
     );
   });
 });
