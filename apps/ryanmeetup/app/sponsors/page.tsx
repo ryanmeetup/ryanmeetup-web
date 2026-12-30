@@ -87,16 +87,19 @@ const SponsorsPage = async () => {
   return (
     <Layout className="space-y-12">
       <Blurb
-        fullHeadline="Help Power Ryan Meetup"
-        smallHeadline="Help Power Ryan Meetup"
+        fullHeadline="Partner with Ryan Meetup"
+        smallHeadline="Partner with Ryan Meetup"
         fullHeadlineNode={
           <span className="mx-auto block leading-[0.95]">
-            <span className="block">Help Power Ryan Meetup</span>
+            <span className="block">
+              Partner with{" "}
+              <span className="whitespace-nowrap">Ryan Meetup</span>
+            </span>
           </span>
         }
         smallHeadlineNode={
           <span className="mx-auto block max-w-[13ch] leading-[0.95]">
-            <span className="block">Help Power</span>
+            <span className="block">Partner with</span>
             <span className="block">Ryan Meetup</span>
           </span>
         }
