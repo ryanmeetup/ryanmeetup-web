@@ -1,6 +1,7 @@
 import Image from "next/image";
+import NextLink from "next/link";
 
-import { Card, Heading, MetaLabel, Text } from "@ryanmeetup/ui";
+import { Card, Heading, MetaLabel, Pill, Text } from "@ryanmeetup/ui";
 import { GoArrowUpRight as ArrowUpRight } from "react-icons/go";
 
 import { sponsorshipCaseStudies } from "@/lib/sponsorship-case-studies";
@@ -25,42 +26,50 @@ const CaseStudies = () => (
       </Text>
     </div>
 
-    <div className="space-y-4">
-      {sponsorshipCaseStudies.map((study) => (
+    <div className="grid gap-4 @xl:grid-cols-2">
+      {sponsorshipCaseStudies.map((study, index) => (
         <Card
           key={study.slug}
           variant="soft"
-          size="lg"
-          className="grid gap-6 @xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
+          size="none"
+          // The first story runs full width, so an odd count fills the grid.
+          className={`flex flex-col overflow-hidden ${index === 0 ? "@xl:col-span-2" : ""}`}
         >
-          <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-black/10 @xl:self-center dark:border-white/10">
+          <div
+            className={`relative aspect-[3/2] ${index === 0 ? "@xl:aspect-[2/1]" : ""}`}
+          >
             <Image
               src={study.image.src}
               alt={study.image.alt}
               fill
               className="object-cover"
-              sizes="(min-width: 1280px) 400px, 100vw"
+              sizes={
+                index === 0
+                  ? "(min-width: 1280px) 900px, 100vw"
+                  : "(min-width: 1280px) 450px, (min-width: 640px) 50vw, 100vw"
+              }
             />
+            <Pill
+              variant="overlay"
+              size="md"
+              className="absolute bottom-3 left-3"
+            >
+              {study.turnout}
+            </Pill>
           </div>
 
-          <div className="space-y-4">
-            <div className="space-y-2">
+          <div className="flex grow flex-col gap-3 p-5">
+            <div className="space-y-1">
               <MetaLabel as="p">{study.where}</MetaLabel>
-              <Heading className="title text-2xl" size="h3">
+              <Heading className="title text-xl" size="h3">
                 {study.title} with {study.brand}
               </Heading>
-              <p className="text-lg font-semibold text-black dark:text-white">
-                {study.turnout}
-              </p>
             </div>
-            <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
+            <Text className="grow text-sm leading-6 text-black/70 dark:text-white/70">
               {study.summary}
             </Text>
-            <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
-              {study.brandRole}
-            </Text>
             <ul
-              className="flex flex-wrap gap-x-4 gap-y-2 border-t border-black/10 pt-4 dark:border-white/10"
+              className="flex flex-wrap gap-x-4 gap-y-2"
               aria-label={`More about ${study.title}`}
             >
               {study.links.map((item) => (
@@ -81,6 +90,14 @@ const CaseStudies = () => (
         </Card>
       ))}
     </div>
+
+    <Text className="text-sm text-black/70 dark:text-white/70">
+      See{" "}
+      <NextLink className="underline underline-offset-4" href="/sponsors">
+        every brand we&apos;ve worked with
+      </NextLink>
+      .
+    </Text>
   </section>
 );
 

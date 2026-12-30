@@ -18,7 +18,7 @@ const MonthlyBackerOption = ({ currentBackers }: MonthlyBackerOptionProps) => (
     <Card
       variant="soft"
       size="lg"
-      className="grid gap-6 @2xl:grid-cols-2 @2xl:gap-8"
+      className="grid gap-6 @xl:grid-cols-2 @xl:gap-8"
     >
       <div className="space-y-4">
         <Heading

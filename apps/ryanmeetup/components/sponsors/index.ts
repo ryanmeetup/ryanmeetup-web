@@ -5,3 +5,4 @@ export * from "./MonthlyBackerOption";
 export * from "./PartnershipInquiryForm";
 export * from "./ReachSnapshot";
 export * from "./CaseStudies";
+export * from "./PartnershipSectionNav";

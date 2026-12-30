@@ -13,8 +13,8 @@ export type SponsorshipCaseStudy = {
   where: string;
   /** The headline turnout, short enough to read at a glance. */
   turnout: string;
+  /** One short paragraph: what happened and what the brand and Ryans did. */
   summary: string;
-  brandRole: string;
   image: { src: string; alt: string };
   /** Coverage, or the event's photos when there is none. */
   links: { label: string; href: string }[];
@@ -28,9 +28,7 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     where: "Bloomington, MN, July 2026",
     turnout: "1,000 Ryans",
     summary:
-      "Ryans filled the Mall of America rotunda, then rode a roller coaster together for a self-proclaimed world record.",
-    brandRole:
-      "The rotunda became the “Rytunda,” the Pepsi Orange Streak became the Ryan Coaster, and every Ryan rode free.",
+      "Ryans filled the rotunda, renamed the “Rytunda,” then rode the Ryan Coaster together, free, for a self-proclaimed world record.",
     image: {
       src: "/group-photos/ryancoaster.jpeg",
       alt: "Hundreds of Ryans cheering in the Mall of America rotunda",
@@ -57,9 +55,7 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     where: "Brooklyn, NY, June 2026",
     turnout: "About 250 Ryans",
     summary:
-      "When soccer star Lamine Yamal went viral for telling a fan his name was “Ryan,” we turned the joke into an all-Ryan World Cup watch party.",
-    brandRole:
-      "We partnered with Fanatics to throw the party, put Ryans in matching No. 19 Spain jerseys and make content around the whole night.",
+      "Lamine Yamal went viral for telling a fan his name was “Ryan,” so we partnered with Fanatics on an all-Ryan World Cup watch party, with matching No. 19 Spain jerseys and content from the whole night.",
     image: {
       src: "/group-photos/copadelryan.jpeg",
       alt: "A Brooklyn bar packed with Ryans in matching orange Spain jerseys, one with RYAN on the back",
@@ -78,9 +74,7 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     where: "New York, NY, October 2024",
     turnout: "About 100 Ryans",
     summary:
-      "Mint Mobile and Ryan Meetup set out to wish “Ryan” a happy birthday on October 23. Nobody told us they meant Ryan Reynolds, so we threw a party for every Ryan we could find with the same birthday.",
-    brandRole:
-      "On very short notice, we filled a Ryan-named bar together, with co-branded shirts, cake, gifts and a cardboard Reynolds, then turned the night into a video for Mint Mobile's TikTok.",
+      "We partnered with Mint Mobile to wish “Ryan” a happy birthday. Nobody told us they meant Ryan Reynolds, so on very short notice we threw a party for every Ryan we could find with the same birthday.",
     image: {
       src: "/group-photos/mintmobile.jpeg",
       alt: "Ryans in party hats and “Happy Ryday to You” shirts under a banner reading “Happy Birthday Ryan, from the Ryans”",
@@ -99,9 +93,7 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     where: "Denver, CO, June 2025",
     turnout: "About 600 Ryans",
     summary:
-      "Ryans met at a Denver bar, walked to Coors Field together and watched the Rockies' own Ryan McMahon hit a home run.",
-    brandRole:
-      "The Rockies invited the group, gave it a ceremonial first pitch and put the Ryans on the scoreboard.",
+      "The Rockies gave the Ryans a ceremonial first pitch and a spot on the scoreboard. Their own Ryan McMahon gave them a home run.",
     image: {
       src: "/group-photos/rockies.jpg",
       alt: "Ryans in the Coors Field stands, four with R-Y-A-N painted across their chests",
@@ -128,9 +120,7 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     where: "Minneapolis, MN, July 2026",
     turnout: "Hundreds of Ryans",
     summary:
-      "The day after the Ryan Coaster, Ryans took over Target Field, starting with a pregame party at Cowboy Jack's.",
-    brandRole:
-      "The Twins hosted a Ryan Baseball Classic game day with an on-field Ryan parade.",
+      "Ryans took over Target Field for a Ryan Baseball Classic game day, with a pregame party and an on-field Ryan parade.",
     image: {
       src: "/group-photos/rbc.jpeg",
       alt: "Ryans in the Target Field stands holding Let's Go Ryan signs",

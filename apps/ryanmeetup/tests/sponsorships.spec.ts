@@ -24,14 +24,33 @@ test.describe("sponsorship program", () => {
     await expect(check).toBeVisible();
   });
 
-  test("partnerships shows past brand partners", async ({ page }) => {
+  test("partnerships shows past brand work and links to the full brand list", async ({
+    page,
+  }) => {
     await page.goto("/sponsors/partnerships");
+    const pastWork = page.locator("#past-work");
     await expect(
-      page
-        .locator("#brand-partners")
-        .getByRole("img", { name: "Retired Fixture Brand" })
-        .first(),
-    ).toBeAttached();
+      pastWork.getByRole("heading", { name: /Mall of America/ }),
+    ).toBeVisible();
+    await expect(
+      pastWork.getByRole("link", { name: /every brand/ }),
+    ).toHaveAttribute("href", "/sponsors");
+  });
+
+  test("the page menu jumps to a section and marks where you are", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/sponsors/partnerships");
+    const link = page
+      .getByRole("navigation", { name: "On this page" })
+      .getByRole("link", { name: "How it works" });
+    await link.click();
+    await expect(page).toHaveURL(/#how-it-works$/);
+    await expect(link).toHaveAttribute("aria-current", "location");
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(link).not.toHaveAttribute("aria-current", "location");
   });
 
   test("the Monthly Backer link opens a prefilled contact form", async ({
