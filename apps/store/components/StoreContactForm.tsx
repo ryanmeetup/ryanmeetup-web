@@ -17,6 +17,8 @@ import {
   getAdminOrderSearchUrl,
   PRODUCT_RETURN_TOPIC,
   SITE_BUG_TOPIC,
+  SUPPORT_CC_INBOX,
+  SUPPORT_INBOX,
   type SupportPrefill,
 } from "@/lib/support";
 
@@ -131,7 +133,8 @@ export function StoreContactForm({
           topicValue: PRODUCT_RETURN_TOPIC,
           detail: "Bring back an item",
           detailValue: PRODUCT_RETURN_TOPIC,
-          routeTo: "ryan@ryanmeetup.com",
+          routeTo: SUPPORT_INBOX,
+          ccTo: SUPPORT_CC_INBOX,
           source: "store-product-return",
           subject: `[Store: Bring back an item] ${fields.product.trim()}`,
           message: [
@@ -164,7 +167,8 @@ export function StoreContactForm({
         topicValue: fields.topic,
         detail: resolution,
         detailValue: fields.resolution,
-        routeTo: "ryan@ryanmeetup.com",
+        routeTo: SUPPORT_INBOX,
+        ccTo: SUPPORT_CC_INBOX,
         source: "store-contact",
         subject: `[Store: ${topic}] ${fields.orderNumber.trim() || `${fields.firstName} ${fields.lastName}`}`,
         message: [
@@ -199,7 +203,8 @@ export function StoreContactForm({
       topicValue: SITE_BUG_TOPIC,
       detail: "Thank-you coupon if confirmed",
       detailValue: "coupon-if-confirmed",
-      routeTo: "ryan@ryanmeetup.com",
+      routeTo: SUPPORT_INBOX,
+      ccTo: SUPPORT_CC_INBOX,
       source: "store-bug-report",
       subject: `[Store: Site bug] ${page || `${fields.firstName} ${fields.lastName}`}`,
       message: [

@@ -6,6 +6,10 @@ import { validateEmail } from "@ryanmeetup/utils";
 export const SITE_BUG_TOPIC = "site-bug";
 export const PRODUCT_RETURN_TOPIC = "product-return";
 
+/** Who answers every contact-form message, and who is copied on it. */
+export const SUPPORT_INBOX = "cassidy@ryanmeetup.com";
+export const SUPPORT_CC_INBOX = "ryan@ryanmeetup.com";
+
 export type SupportPrefill = {
   order: string;
   email: string;
