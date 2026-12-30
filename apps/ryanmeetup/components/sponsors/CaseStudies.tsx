@@ -49,11 +49,9 @@ const CaseStudies = () => (
               <Heading className="title text-2xl" size="h3">
                 {study.title} with {study.brand}
               </Heading>
-              {study.turnout && (
-                <p className="text-lg font-semibold text-black dark:text-white">
-                  {study.turnout}
-                </p>
-              )}
+              <p className="text-lg font-semibold text-black dark:text-white">
+                {study.turnout}
+              </p>
             </div>
             <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
               {study.summary}

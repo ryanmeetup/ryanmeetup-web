@@ -2,7 +2,8 @@
  * Past brand work shown on the Partnerships page. Every number here has to
  * match the linked coverage: use the count the outlet reported, and call a
  * record self-proclaimed unless Guinness World Records verified it.
- * We found no coverage of Copa del Ryan, so its turnout is Ryan Meetup's own count.
+ * We found no coverage of Copa del Ryan or Happy Ryday to You, so their
+ * turnout is Ryan Meetup's own count.
  */
 export type SponsorshipCaseStudy = {
   slug: string;
@@ -10,8 +11,8 @@ export type SponsorshipCaseStudy = {
   brand: string;
   title: string;
   where: string;
-  /** The headline turnout, short enough to read at a glance. Omit if unknown. */
-  turnout?: string;
+  /** The headline turnout, short enough to read at a glance. */
+  turnout: string;
   summary: string;
   brandRole: string;
   image: { src: string; alt: string };
@@ -75,10 +76,11 @@ export const sponsorshipCaseStudies: SponsorshipCaseStudy[] = [
     brand: "Mint Mobile",
     title: "Happy Ryday to You",
     where: "New York, NY, October 2024",
+    turnout: "About 100 Ryans",
     summary:
       "Mint Mobile and Ryan Meetup set out to wish “Ryan” a happy birthday on October 23. Nobody told us they meant Ryan Reynolds, so we threw a party for every Ryan we could find with the same birthday.",
     brandRole:
-      "Together we filled a Ryan-named bar with co-branded shirts, cake, gifts and a cardboard Reynolds, then turned the night into a video for Mint Mobile's TikTok.",
+      "On very short notice, we filled a Ryan-named bar together, with co-branded shirts, cake, gifts and a cardboard Reynolds, then turned the night into a video for Mint Mobile's TikTok.",
     image: {
       src: "/group-photos/mintmobile.jpeg",
       alt: "Ryans in party hats and “Happy Ryday to You” shirts under a banner reading “Happy Birthday Ryan, from the Ryans”",
