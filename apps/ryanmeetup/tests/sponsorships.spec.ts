@@ -100,6 +100,41 @@ test.describe("sponsorship program", () => {
     await expect(page.getByLabel("Brand or agency")).toBeVisible();
   });
 
+  test("the inquiry form can be cleared", async ({ page }) => {
+    await page.goto("/sponsors/partnerships#partnership-intake");
+    const brand = page.getByLabel("Brand or agency");
+    await brand.fill("Ryan & Sons");
+    await page.getByRole("button", { name: /Budget range/ }).click();
+    await page.getByRole("option", { name: "$50k to $100k" }).click();
+
+    await page.getByRole("button", { name: "Clear form" }).click();
+    await expect(brand).toHaveValue("");
+    await expect(
+      page.getByRole("button", { name: /Budget range/ }),
+    ).not.toContainText("$50k to $100k");
+  });
+
+  test("clearing the contact form also empties what a link filled in", async ({
+    page,
+  }) => {
+    await page.goto("/contact?topic=sponsorship&detail=monthly-backer");
+    const subject = page.getByLabel("Subject");
+    await expect(subject).toHaveValue(/Monthly Backer/);
+    await page.getByLabel("First Name").focus();
+
+    await page.getByRole("button", { name: "Clear form" }).click();
+    await expect(subject).toHaveValue("");
+    await expect(page.getByLabel("Message")).toHaveValue("");
+    await expect(
+      page.getByRole("button", { name: /What kind of partnership/ }),
+    ).toHaveCount(0);
+
+    // Picking a reason again still fills the subject in.
+    await page.getByRole("button", { name: /What can we help with/ }).click();
+    await page.getByRole("option", { name: "Press & Media" }).click();
+    await expect(subject).toHaveValue("Press Inquiry");
+  });
+
   test("the intake requires a work email and a goal", async ({ page }) => {
     await page.goto("/sponsors/partnerships#partnership-intake");
 

@@ -278,26 +278,38 @@ const PartnershipInquiryForm = () => {
             <FieldError>{errors.goals?.message}</FieldError>
           </div>
 
-          <FormActions>
-            <RequiredFieldsNote>* Required</RequiredFieldsNote>
-            <Button
-              type="submit"
-              size="md"
-              className="w-full sm:w-auto sm:min-w-[220px]"
-              aria-label="Send collaboration inquiry"
-              leftIcon={<Send />}
-              disabled={loading}
-              loading={loading}
-              loadingText="Sending inquiry..."
-            >
-              <span aria-hidden className="sm:hidden">
-                Send inquiry
-              </span>
-              <span aria-hidden className="hidden sm:inline">
-                Send collaboration inquiry
-              </span>
-            </Button>
-          </FormActions>
+          <div className="space-y-3">
+            <RequiredFieldsNote>Required</RequiredFieldsNote>
+            <FormActions>
+              <Button
+                type="button"
+                variant="secondary"
+                size="md"
+                className="w-full max-sm:order-last sm:mr-auto sm:w-auto"
+                disabled={loading}
+                onClick={() => reset(defaultValues)}
+              >
+                Clear form
+              </Button>
+              <Button
+                type="submit"
+                size="md"
+                className="w-full sm:w-auto sm:min-w-[220px]"
+                aria-label="Send collaboration inquiry"
+                leftIcon={<Send />}
+                disabled={loading}
+                loading={loading}
+                loadingText="Sending inquiry..."
+              >
+                <span aria-hidden className="sm:hidden">
+                  Send inquiry
+                </span>
+                <span aria-hidden className="hidden sm:inline">
+                  Send collaboration inquiry
+                </span>
+              </Button>
+            </FormActions>
+          </div>
         </div>
       </form>
     </>

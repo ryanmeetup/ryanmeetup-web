@@ -29,11 +29,16 @@ const FormStatus = ({ title, children, icon, className }: FormStatusProps) => (
   </div>
 );
 
+/** Explains the red asterisk on required fields, so it shows the same one. */
 const RequiredFieldsNote = ({
   children = "All fields required",
 }: {
   children?: ReactNode;
-}) => <Kicker>{children}</Kicker>;
+}) => (
+  <Kicker>
+    <span className="text-red-500">*</span> {children}
+  </Kicker>
+);
 const FormActions = ({
   children,
   className,

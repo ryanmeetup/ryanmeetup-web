@@ -56,6 +56,17 @@ export type ContactFormProps = {
   placeholderLabel?: string;
 };
 
+const emptyFields: ContactFormFields = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  topic: "",
+  detail: "",
+  detailNote: "",
+  subject: "",
+  message: "",
+};
+
 const requiredMessages: Partial<Record<keyof ContactFormFields, string>> = {
   firstName: "Error: must provide a first name",
   lastName: "Error: must provide a last name",
@@ -149,6 +160,12 @@ const ContactForm = ({
   const resetDetailNote = () => {
     setValue("detailNote", "");
     clearErrors("detailNote");
+  };
+
+  // Empties everything, including what the link that led here filled in.
+  const clearForm = () => {
+    reset(emptyFields);
+    seeded.current = { subject: "", message: "" };
   };
 
   const required = (name: keyof ContactFormFields) => ({
@@ -416,20 +433,35 @@ const ContactForm = ({
           />
           <FieldError>{errors.message?.message}</FieldError>
         </div>
-        <FormActions className={fullClass}>
+        <div className={`space-y-3 ${fullClass}`}>
           <RequiredFieldsNote />
-          <Button
-            type="submit"
-            size="md"
-            className="w-full sm:w-auto sm:min-w-[180px]"
-            leftIcon={<Send />}
-            disabled={loading || Object.keys(errors).length !== 0}
-            loading={loading}
-            loadingText="Sending..."
-          >
-            Send
-          </Button>
-        </FormActions>
+          <FormActions>
+            <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              className="w-full max-sm:order-last sm:mr-auto sm:w-auto"
+              disabled={loading}
+              // Leaving a field empty shows its error, which would push this
+              // button out from under the pointer before the click lands.
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={clearForm}
+            >
+              Clear form
+            </Button>
+            <Button
+              type="submit"
+              size="md"
+              className="w-full sm:w-auto sm:min-w-[180px]"
+              leftIcon={<Send />}
+              disabled={loading || Object.keys(errors).length !== 0}
+              loading={loading}
+              loadingText="Sending..."
+            >
+              Send
+            </Button>
+          </FormActions>
+        </div>
       </form>
     </>
   );
