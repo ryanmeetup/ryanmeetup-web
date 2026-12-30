@@ -10,6 +10,7 @@ import Link from "next/link";
 import { FaChevronDown as ChevronDown } from "react-icons/fa6";
 import { useCallback, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { isRouteActive } from "./siteLayout";
 
 export type NavRoute = {
   icon?: ReactNode;
@@ -48,7 +49,8 @@ const NavMenu = ({
   active: selected,
   className,
 }: NavMenuProps) => {
-  const active = selected ?? routes.some((route) => route.href === pathname);
+  const active =
+    selected ?? routes.some((route) => isRouteActive(pathname, route.href));
   const hasDescriptions = routes.some((route) => route.description);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const caretCleanupRef = useRef<(() => void) | null>(null);
