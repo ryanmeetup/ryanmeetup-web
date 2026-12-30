@@ -119,7 +119,17 @@ const sortEventsByDate = (events: RyanEvent[], order: "asc" | "desc" = "asc") =>
       : toEndOfDayTime(b.date) - toEndOfDayTime(a.date),
   );
 
+/** Events that already happened within the 12 months before `now`. */
+const countEventsInPastYear = (events: RyanEvent[], now = Date.now()) => {
+  const yearAgo = new Date(now);
+  yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+  return splitEventsByTime(events, now).past.filter(
+    (event) => toEndOfDayTime(event.date) >= yearAgo.getTime(),
+  ).length;
+};
+
 export {
+  countEventsInPastYear,
   formatEventCount,
   formatEventDate,
   formatEventDisplayDate,

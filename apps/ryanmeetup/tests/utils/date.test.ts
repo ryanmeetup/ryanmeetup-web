@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import {
+  countEventsInPastYear,
   formatEventCount,
   sortEventsByDate,
   splitEventsByTime,
@@ -42,4 +43,20 @@ test.describe("date utils", () => {
     expect(asc).toEqual(["2024-06-01", "2024-06-10", "2024-06-20"]);
     expect(desc).toEqual(["2024-06-20", "2024-06-10", "2024-06-01"]);
   });
+});
+
+test("counts only events from the 12 months before now", () => {
+  const now = new Date(2026, 11, 30, 12).getTime();
+
+  expect(
+    countEventsInPastYear(
+      [
+        createEvent("2027-03-20"), // upcoming
+        createEvent("2026-10-24"),
+        createEvent("2026-01-31"),
+        createEvent("2025-12-13"), // more than a year ago
+      ],
+      now,
+    ),
+  ).toBe(2);
 });
