@@ -25,9 +25,9 @@ test("the home page shows home FAQs, testimonies, and stats from the CMS", async
   ).toBeAttached();
   // $1,250 and $500 raised.
   await expect(main.getByText("$1k+", { exact: true })).toBeVisible();
-  // The recurring sponsor's Contentful backerTier names its spotlight.
+  // The one active recurring sponsor gets the spotlight.
   await expect(
-    main.getByText("Operations Partner", { exact: true }),
+    main.getByText("Fixture Sponsor Co. keeps Ryan Meetup moving"),
   ).toBeVisible();
 });
 

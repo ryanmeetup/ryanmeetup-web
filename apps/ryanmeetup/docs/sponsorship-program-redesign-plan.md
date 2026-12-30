@@ -6,12 +6,13 @@ Status: Planning approved in principle; business rules below are recommended def
 
 Where the sections below disagree with this list, this list wins.
 
-- `/sponsors/partnerships` leads with past brand work, logos, and reach, then formats and the intake. Monthly Backers sit below the intake as a side offer at unchanged prices.
+- `/sponsors/partnerships` leads with past brand work, logos, and reach, then formats and the intake. One Monthly Backer option at $250/month sits below the intake as a side offer. It replaces the three tiers, and `backerTier` in Contentful is no longer read.
 - Custom Brand Event joins Event Sponsorship and Custom Brand Collaboration as an intake choice.
-- Newsletter benefits are gone from every tier until the newsletter has a schedule.
+- Newsletter benefits are gone until the newsletter has a schedule.
 - No price is published for events or collaborations. The page says each project is priced once scoped, and does not advertise "no minimum".
 - The page describes the calendar in general terms and links to `/events`. Unannounced events are never listed there.
-- The intake drops the website field, and timing is optional.
+- The intake drops the website field, makes timing optional, and asks for a budget range (required, with "Not sure yet") and how the brand heard about us (optional).
+- Every partnership is promised a recap report: attendance, views and reach, photos and video, and feedback.
 - Case studies live in `lib/sponsorship-case-studies.ts`. Turnout figures must match the linked coverage.
 - Chapter, event, and press counts come from Contentful. The social and site-traffic figures in `ReachSnapshot` are typed by hand and need rechecking.
 - Sponsor pages, and the contact form opened from them, skip the Bryan check.

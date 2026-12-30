@@ -26,16 +26,11 @@ import {
 } from "react-icons/fa";
 import { GoSponsorTiers as SponsorsIcon } from "react-icons/go";
 
-import {
-  fetchArticles,
-  fetchChapters,
-  fetchEvents,
-  fetchSponsors,
-} from "@/actions/fetchContent";
+import { fetchSponsors } from "@/actions/fetchContent";
 import { Layout } from "@/components/navigation";
 import {
   CaseStudies,
-  MonthlyBackerTiers,
+  MonthlyBackerOption,
   PartnershipInquiryForm,
   ReachSnapshot,
   SponsorSection,
@@ -43,10 +38,11 @@ import {
 import {
   scopedCollaborationTypes,
   MONTHLY_BACKERS_ANCHOR,
+  SPONSORSHIP_INBOX,
 } from "@/lib/sponsorship-program";
 import type { CollaborationTypeSlug } from "@/lib/sponsorship-program";
-import type { RyanChapter, RyanEvent, Sponsor } from "@/lib/types";
-import { countEventsInPastYear } from "@/utils/date";
+import { fetchReachCounts } from "@/lib/reach";
+import type { Sponsor } from "@/lib/types";
 import { buildPageMetadata } from "@/utils/metadata";
 
 export const partnershipMetadata = buildPageMetadata({
@@ -129,11 +125,30 @@ const nextSteps = [
   },
   {
     title: "Confirm the partnership",
-    body: "We align on the final scope, agreement, payment schedule, production needs, and measurement plan.",
+    body: "We align on the final scope, agreement, payment schedule, production needs, and what we will measure.",
   },
   {
     title: "Bring it to life",
-    body: "We bring the Ryans and run the plan with your team, then share the photos, video, and coverage that came out of it.",
+    body: "We bring the Ryans and run the plan with your team, then send your recap report.",
+  },
+] as const;
+
+const recapReport = [
+  {
+    title: "Attendance",
+    body: "How many Ryans showed up, when there is an event.",
+  },
+  {
+    title: "Views and reach",
+    body: "How the posts and videos we published for you performed.",
+  },
+  {
+    title: "Photos and video",
+    body: "The finished assets, along with links to any press coverage.",
+  },
+  {
+    title: "Ryan feedback",
+    body: "What the people who took part had to say.",
   },
 ] as const;
 
@@ -157,16 +172,20 @@ const partnershipBoundaries = [
 ] as const;
 
 const PartnershipsPage = async () => {
-  const [sponsors, events, chapters, articles] = await Promise.all([
-    fetchSponsors() as unknown as Promise<Sponsor[]>,
-    fetchEvents() as unknown as Promise<RyanEvent[]>,
-    fetchChapters() as unknown as Promise<RyanChapter[]>,
-    fetchArticles(),
+  const [allSponsors, reach] = await Promise.all([
+    fetchSponsors(),
+    fetchReachCounts(),
   ]);
+  const sponsors = allSponsors as unknown as Sponsor[];
   const brandPartners = sponsors.filter(
     (sponsor) => sponsor.partnershipType === "Featured Brand Partner",
   );
-  const activeChapters = chapters.filter((chapter) => chapter.active).length;
+  const currentBackers = sponsors
+    .filter(
+      (sponsor) =>
+        sponsor.partnershipType === "Recurring Sponsor" && sponsor.active,
+    )
+    .map((sponsor) => sponsor.name);
 
   return (
     <Layout className="space-y-12">
@@ -261,10 +280,15 @@ const PartnershipsPage = async () => {
                   Work with Ryan Meetup
                 </Heading>
                 <Text className="text-lg text-black/70 dark:text-white/70">
-                  We get hundreds of people named Ryan to show up in one place,
-                  and the cameras tend to follow. Sponsor one of our events,
-                  have us build one around your brand, or put the Ryans in your
-                  next campaign.
+                  Ryan Meetup is a community of people named Ryan, with chapters
+                  across the US and Canada. We get hundreds of them to show up
+                  in one place, and the cameras tend to follow. Sponsor an
+                  event, have us build one around your brand, or put the Ryans
+                  in your next campaign.
+                </Text>
+                <Text className="text-sm text-black/70 dark:text-white/70">
+                  “No Bryans allowed” is our running joke. Brand contacts of any
+                  name are welcome.
                 </Text>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
@@ -318,11 +342,7 @@ const PartnershipsPage = async () => {
                   The audience you reach
                 </Heading>
               </div>
-              <ReachSnapshot
-                activeChapters={activeChapters}
-                eventsPastYear={countEventsInPastYear(events)}
-                pressFeatures={articles.length}
-              />
+              <ReachSnapshot {...reach} />
             </section>
 
             <Divider margins="lg" />
@@ -457,6 +477,75 @@ const PartnershipsPage = async () => {
 
             <Divider margins="lg" />
 
+            <Card variant="solid" size="lg" className="space-y-6">
+              <div className="max-w-3xl space-y-3">
+                <Heading className="title text-2xl sm:text-3xl" size="h2">
+                  Community first, even when a brand is involved
+                </Heading>
+                <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
+                  A partnership can help create something memorable. It cannot
+                  buy access to the people who make Ryan Meetup worth showing up
+                  for.
+                </Text>
+              </div>
+
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {partnershipBoundaries.map((boundary) => (
+                  <li
+                    key={boundary.title}
+                    className="space-y-2 rounded-2xl border border-black/10 bg-black/5 p-5 dark:border-white/10 dark:bg-white/[0.03]"
+                  >
+                    <Heading className="title text-lg" size="h3">
+                      {boundary.title}
+                    </Heading>
+                    <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
+                      {boundary.body}
+                    </Text>
+                  </li>
+                ))}
+              </ul>
+
+              <Text className="border-t border-black/10 pt-5 text-sm leading-6 font-semibold dark:border-white/10">
+                Every collaboration has to add to the Ryan experience—not
+                interrupt it, extract from it, or make the community feel like
+                the product.
+              </Text>
+            </Card>
+
+            <Divider margins="lg" />
+
+            <section className="space-y-6" aria-labelledby="measure-heading">
+              <div className="space-y-3">
+                <Heading
+                  id="measure-heading"
+                  className="title text-3xl sm:text-4xl lg:text-5xl"
+                  size="h2"
+                >
+                  How we measure it
+                </Heading>
+                <Text className="text-base text-black/70 dark:text-white/70">
+                  Every partnership ends with a recap report you can forward to
+                  your team or client.
+                </Text>
+              </div>
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {recapReport.map((item) => (
+                  <li key={item.title}>
+                    <Card variant="soft" size="md" className="h-full space-y-2">
+                      <Heading className="title text-xl" size="h3">
+                        {item.title}
+                      </Heading>
+                      <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
+                        {item.body}
+                      </Text>
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <Divider margins="lg" />
+
             <section className="space-y-6" aria-labelledby="next-steps-heading">
               <div className="space-y-3">
                 <Heading
@@ -519,7 +608,14 @@ const PartnershipsPage = async () => {
                 <Text className="text-base text-black/70 dark:text-white/70">
                   Brands and agencies both welcome. If your client is
                   confidential, just say so. We price each project once we know
-                  its scope.
+                  its scope. Prefer email? Write to{" "}
+                  <a
+                    className="underline underline-offset-4"
+                    href={`mailto:${SPONSORSHIP_INBOX}`}
+                  >
+                    {SPONSORSHIP_INBOX}
+                  </a>
+                  .
                 </Text>
               </div>
 
@@ -530,44 +626,7 @@ const PartnershipsPage = async () => {
 
             <Divider margins="lg" />
 
-            <MonthlyBackerTiers />
-
-            <Divider margins="lg" />
-
-            <Card variant="solid" size="lg" className="space-y-6">
-              <div className="max-w-3xl space-y-3">
-                <Heading className="title text-2xl" size="h3">
-                  Community first, even when a brand is involved
-                </Heading>
-                <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
-                  A partnership can help create something memorable. It cannot
-                  buy access to the people who make Ryan Meetup worth showing up
-                  for.
-                </Text>
-              </div>
-
-              <ul className="grid gap-4 sm:grid-cols-2">
-                {partnershipBoundaries.map((boundary) => (
-                  <li
-                    key={boundary.title}
-                    className="space-y-2 rounded-2xl border border-black/10 bg-black/5 p-5 dark:border-white/10 dark:bg-white/[0.03]"
-                  >
-                    <Heading className="title text-lg" size="h4">
-                      {boundary.title}
-                    </Heading>
-                    <Text className="text-sm leading-6 text-black/70 dark:text-white/70">
-                      {boundary.body}
-                    </Text>
-                  </li>
-                ))}
-              </ul>
-
-              <Text className="border-t border-black/10 pt-5 text-sm leading-6 font-semibold dark:border-white/10">
-                Every collaboration has to add to the Ryan experience—not
-                interrupt it, extract from it, or make the community feel like
-                the product.
-              </Text>
-            </Card>
+            <MonthlyBackerOption currentBackers={currentBackers} />
           </div>
         </div>
       </div>

@@ -5,10 +5,7 @@ import {
   type ContactTopic,
 } from "@ryanmeetup/contact/topics";
 
-import {
-  getMonthlyBackerTier,
-  type MonthlyBackerTierSlug,
-} from "@/lib/sponsorship-program";
+import { monthlyBacker } from "@/lib/sponsorship-program";
 
 const DEFAULT_INBOX = "ryan@ryanmeetup.com";
 const CHAPTERS_INBOX = "chapters@ryanmeetup.com";
@@ -83,9 +80,9 @@ const contactTopics: ContactTopic[] = [
         {
           value: "monthly-backer",
           label: "Become a Monthly Backer",
-          message: `${greeting}I'm interested in becoming a Monthly Backer.\n\nBrand/company:\nTier I'm considering ($100 / $250 / $500):\nWebsite:\nWhat we'd like to accomplish:\n`,
+          message: `${greeting}I'm interested in becoming a Monthly Backer ($${monthlyBacker.price}/month).\n\nBrand/company:\nWebsite:\nWhat we'd like to accomplish:\n`,
           messagePlaceholder:
-            "Tell us about your brand, preferred tier, website, and what you would like the sponsorship to accomplish.",
+            "Tell us about your brand, website, and what you would like the sponsorship to accomplish.",
         },
         { value: "event-sponsorship", label: "Sponsor an event" },
         { value: "custom-event", label: "Create a custom brand event" },
@@ -324,29 +321,4 @@ const contactHrefs = {
   mapUpdate: buildContactHref("map", { source: "map" }),
 };
 
-/**
- * Contact link for one Monthly Backer tier, with the tier and its price
- * already written into the subject and message so the visitor only has to
- * fill in the parts we cannot know.
- */
-const buildMonthlyBackerTierHref = (slug: MonthlyBackerTierSlug) => {
-  const tier = getMonthlyBackerTier(slug);
-  if (!tier) return contactHrefs.partnershipsMonthlyBacker;
-
-  const tierLabel = `${tier.name} ($${tier.price}/month)`;
-
-  return buildContactHref("sponsorship", {
-    detail: "monthly-backer",
-    source: `partnerships:${tier.slug}`,
-    subject: `Sponsorship Inquiry: ${tierLabel}`,
-    message: `${greeting}I'm interested in becoming a Monthly Backer at the ${tierLabel} tier.\n\nBrand/company:\nWebsite:\nWhat we'd like to accomplish:\n`,
-  });
-};
-
-export {
-  buildContactHref,
-  buildMonthlyBackerTierHref,
-  contactHrefs,
-  contactTopics,
-  DEFAULT_INBOX,
-};
+export { buildContactHref, contactHrefs, contactTopics, DEFAULT_INBOX };

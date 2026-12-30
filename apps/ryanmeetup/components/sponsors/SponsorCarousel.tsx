@@ -19,7 +19,6 @@ import { buildSponsorTrackingHref } from "@/components/sponsors/SponsorLink";
 
 // Types
 import type { Sponsor } from "@/lib/types";
-import { getMonthlyBackerTier } from "@/lib/sponsorship-program";
 
 // Utilities
 import { usePathname } from "next/navigation";
@@ -113,8 +112,7 @@ const SponsorCarousel = (props: SponsorCarousel) => {
                   className="relative flex min-h-[220px] items-center justify-center rounded-3xl border border-black/10 bg-black p-6 transition hover:-translate-y-1 hover:border-black/20 sm:min-h-[280px] sm:p-8 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/30"
                 >
                   <span className="absolute top-5 left-5 rounded-full border border-black/10 bg-white/90 px-3 py-1 text-2xs font-bold tracking-caps text-black/70 uppercase dark:border-white/15 dark:bg-black/50 dark:text-white/70">
-                    {getMonthlyBackerTier(featuredRecurringSponsor.backerTier)
-                      ?.name ?? "Monthly Backer"}
+                    Monthly Backer
                   </span>
                   <ThemedImage
                     src={

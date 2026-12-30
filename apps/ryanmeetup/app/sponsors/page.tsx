@@ -1,7 +1,7 @@
 // Components
 import { Layout } from "@/components/navigation";
-import { Blurb, Divider, Text } from "@ryanmeetup/ui";
-import { SponsorSection } from "@/components/sponsors";
+import { Blurb, Button, Divider, Heading, Text } from "@ryanmeetup/ui";
+import { ReachSnapshot, SponsorSection } from "@/components/sponsors";
 import { PartnershipPerks } from "@ryanmeetup/sponsors";
 import type { PartnershipPerk } from "@ryanmeetup/sponsors";
 import { BiMailSend as Send } from "react-icons/bi";
@@ -9,6 +9,11 @@ import { GoSponsorTiers as SponsorDetails } from "react-icons/go";
 
 // Types
 import { Sponsor } from "@/lib/types";
+import { fetchReachCounts } from "@/lib/reach";
+import {
+  monthlyBacker,
+  MONTHLY_BACKERS_ANCHOR,
+} from "@/lib/sponsorship-program";
 import { buildPageMetadata } from "@/utils/metadata";
 
 const partnershipPerks: PartnershipPerk[] = [
@@ -34,7 +39,7 @@ const partnershipPerks: PartnershipPerk[] = [
   },
   {
     label: "Monthly backing",
-    text: "Year-round recognition for businesses that want to support the community, from $100 a month.",
+    text: `Year-round recognition for businesses that want to support the community, for $${monthlyBacker.price} a month.`,
   },
 ];
 
@@ -70,8 +75,19 @@ export async function generateMetadata() {
   });
 }
 
+// Breaks before the name, never inside it.
+const headline = (
+  <span className="block leading-[0.95]">
+    Partner with <span className="whitespace-nowrap">Ryan Meetup</span>
+  </span>
+);
+
 const SponsorsPage = async () => {
-  const sponsors = (await fetchSponsors()) as Sponsor[];
+  const [allSponsors, reach] = await Promise.all([
+    fetchSponsors(),
+    fetchReachCounts(),
+  ]);
+  const sponsors = allSponsors as Sponsor[];
 
   const recurringSponsors = sponsors.filter(
     (sponsor) =>
@@ -89,26 +105,16 @@ const SponsorsPage = async () => {
       <Blurb
         fullHeadline="Partner with Ryan Meetup"
         smallHeadline="Partner with Ryan Meetup"
-        fullHeadlineNode={
-          <span className="mx-auto block leading-[0.95]">
-            <span className="block">
-              Partner with{" "}
-              <span className="whitespace-nowrap">Ryan Meetup</span>
-            </span>
-          </span>
-        }
-        smallHeadlineNode={
-          <span className="mx-auto block max-w-[13ch] leading-[0.95]">
-            <span className="block">Partner with</span>
-            <span className="block">Ryan Meetup</span>
-          </span>
-        }
+        fullHeadlineNode={headline}
+        smallHeadlineNode={headline}
       >
         <div className="space-y-6">
           <Text className="mx-0 text-lg text-black/70 lg:mx-32 dark:text-white/70">
-            We fill ballparks, malls, and bars with people named Ryan, and the
-            internet and the news tend to show up too. Brands sponsor our
-            events, build their own with us, or back the community every month.
+            Ryan Meetup is a community of people named Ryan, with chapters
+            across the US and Canada. We fill ballparks, malls, and bars with
+            people named Ryan, and the internet and the news tend to show up
+            too. Brands sponsor our events, build their own with us, or back the
+            community every month.
           </Text>
           <PartnershipPerks
             perks={partnershipPerks}
@@ -126,6 +132,19 @@ const SponsorsPage = async () => {
           />
         </div>
       </Blurb>
+
+      <Divider margins="xl" />
+
+      <section className="space-y-6" aria-labelledby="reach-heading">
+        <Heading
+          id="reach-heading"
+          className="title text-3xl sm:text-4xl lg:text-5xl"
+          size="h2"
+        >
+          The audience you reach
+        </Heading>
+        <ReachSnapshot {...reach} />
+      </section>
 
       <Divider margins="xl" />
 
@@ -148,6 +167,17 @@ const SponsorsPage = async () => {
         kicker={false}
         emptyMessage="Monthly Backer spots are open."
       />
+      <div>
+        <Button.Link
+          href={MONTHLY_BACKERS_ANCHOR}
+          variant="secondary"
+          size="md"
+          newTab={false}
+          className="w-full sm:w-auto"
+        >
+          Become a Monthly Backer
+        </Button.Link>
+      </div>
 
       <Divider margins="xl" />
 

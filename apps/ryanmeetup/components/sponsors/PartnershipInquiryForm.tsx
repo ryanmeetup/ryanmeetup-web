@@ -20,6 +20,7 @@ import { useRef, useState } from "react";
 import { BiMailSend as Send } from "react-icons/bi";
 
 import {
+  budgetRanges,
   collaborationTypes,
   SPONSORSHIP_INBOX,
 } from "@/lib/sponsorship-program";
@@ -32,6 +33,8 @@ type PartnershipInquiryFields = {
   email: string;
   goals: string;
   timing: string;
+  budget: string;
+  referral: string;
 };
 
 const defaultValues: PartnershipInquiryFields = {
@@ -42,6 +45,8 @@ const defaultValues: PartnershipInquiryFields = {
   email: "",
   goals: "",
   timing: "",
+  budget: "",
+  referral: "",
 };
 
 const PartnershipInquiryForm = () => {
@@ -84,6 +89,8 @@ const PartnershipInquiryForm = () => {
           `Brand/company: ${form.brandName}`,
           `Integration: ${integration.name}`,
           `Desired timing: ${form.timing.trim() || "Not given"}`,
+          `Budget range: ${form.budget}`,
+          `Heard about us: ${form.referral.trim() || "Not given"}`,
           "",
           "Campaign goals:",
           form.goals,
@@ -166,10 +173,42 @@ const PartnershipInquiryForm = () => {
             <FieldError>{errors.integration?.message}</FieldError>
           </div>
 
+          <div>
+            <Controller
+              control={control}
+              name="budget"
+              rules={{ required: "Choose a budget range" }}
+              render={({ field }) => (
+                <DropdownSelect
+                  label="Budget range"
+                  variant="field"
+                  required
+                  value={field.value}
+                  options={[
+                    ...(field.value
+                      ? []
+                      : [{ label: "Choose a range", value: "" }]),
+                    ...budgetRanges.map((range) => ({
+                      label: range,
+                      value: range,
+                    })),
+                  ]}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+            <FieldError>{errors.budget?.message}</FieldError>
+          </div>
+
           <Input
             label="Desired timing"
             placeholder="Next quarter, or still flexible"
             {...register("timing")}
+          />
+          <Input
+            label="How did you hear about us?"
+            placeholder="A Ryan, the news, Instagram"
+            {...register("referral")}
           />
         </div>
 
@@ -228,7 +267,7 @@ const PartnershipInquiryForm = () => {
             <Textarea
               id="sponsorship-goals"
               label="What do you want to accomplish?"
-              placeholder="The goal, the audience or city you care about, and a budget range if you have one. A rough idea is plenty."
+              placeholder="The goal, the audience or city you care about, and anything already planned. A rough idea is plenty."
               rows={7}
               required
               aria-invalid={Boolean(errors.goals) || undefined}

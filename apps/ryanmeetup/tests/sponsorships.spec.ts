@@ -34,44 +34,17 @@ test.describe("sponsorship program", () => {
     ).toBeAttached();
   });
 
-  test("each tier CTA opens the contact form prefilled with that tier", async ({
+  test("the Monthly Backer link opens a prefilled contact form", async ({
     page,
   }) => {
     await page.goto("/sponsors/partnerships");
+    await page.getByRole("link", { name: "Become a Monthly Backer" }).click();
 
-    const cta = page.getByRole("link", {
-      name: "Back the Operations Partner tier",
-    });
-    await cta.click();
-
-    await expect(page).toHaveURL(/topic=sponsorship/);
     await expect(page).toHaveURL(/detail=monthly-backer/);
-    await expect(page.getByLabel("Subject")).toHaveValue(
-      "Sponsorship Inquiry: Operations Partner ($250/month)",
-    );
-    await expect(page.getByLabel("Message")).toHaveValue(
-      /Monthly Backer at the Operations Partner \(\$250\/month\) tier\./,
-    );
-  });
-
-  test("visitors who have not picked a tier still get the generic intake", async ({
-    page,
-  }) => {
-    await page.goto("/sponsors/partnerships");
-
-    const cta = page.getByRole("link", { name: "Ask a Ryan" });
-    await expect(cta).toHaveAttribute(
-      "href",
-      "/contact?topic=sponsorship&detail=monthly-backer&source=partnerships",
-    );
-    await cta.click();
-
     await expect(page.getByLabel("Subject")).toHaveValue(
       "Sponsorship Inquiry: Become a Monthly Backer",
     );
-    await expect(page.getByLabel("Message")).toHaveValue(
-      /Tier I'm considering \(\$100 \/ \$250 \/ \$500\):/,
-    );
+    await expect(page.getByLabel("Message")).toHaveValue(/\$250\/month/);
   });
 
   test("the intake requires a work email and a goal", async ({ page }) => {
@@ -90,6 +63,9 @@ test.describe("sponsorship program", () => {
       .getByRole("button", { name: /What are you interested in/ })
       .click();
     await page.getByRole("option", { name: "Event Sponsorship" }).click();
+
+    await page.getByRole("button", { name: /Budget range/ }).click();
+    await page.getByRole("option", { name: "$50k to $100k" }).click();
 
     await page.getByLabel("Brand or agency").fill("Ryan & Sons");
     await page.getByLabel("First name").fill("Ryan");

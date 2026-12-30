@@ -175,6 +175,7 @@ type Sponsor = {
   active: boolean;
   partnershipType?:
     "Recurring Sponsor" | "Featured Brand Partner" | "Community Supporter";
+  /** Left over from the three-tier program; nothing reads it now. */
   backerTier?: "community-backer" | "operations-partner" | "sustaining-partner";
   backerDescription?: string;
   darkModeImage?: ContentfulImage;

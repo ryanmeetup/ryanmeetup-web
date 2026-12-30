@@ -1,55 +1,18 @@
-export const monthlyBackerTiers = [
-  {
-    slug: "community-backer",
-    name: "Community Backer",
-    price: 100,
-    rank: 1,
-    summary:
-      "A low-commitment way for local and Ryan-owned businesses to show their support.",
-    deliverables: [
-      "Standard logo in the Monthly Backers grid, linked to your website",
-      "Short company description beneath your roster logo",
-      "Inclusion in the annual sponsor thank-you recap",
-      "Annual visibility summary with Monthly Backers roster click totals",
-    ],
-  },
-  {
-    slug: "operations-partner",
-    name: "Operations Partner",
-    price: 250,
-    rank: 2,
-    summary:
-      "Consistent multi-channel visibility that helps keep Ryan Meetup running.",
-    deliverables: [
-      "Everything in Community Backer",
-      "Larger logo in the Monthly Backers grid, linked to your website",
-      "One grouped Instagram Stories recognition per quarter",
-      "One rotating sponsor spotlight per quarter in a social roundup",
-      "Logo in applicable event-recap content",
-      "Quarterly visibility summary covering roster clicks and Stories fulfillment",
-    ],
-  },
-  {
-    slug: "sustaining-partner",
-    name: "Sustaining Partner",
-    price: 500,
-    rank: 3,
-    summary:
-      "Our highest recurring visibility level, including an agreed real-world presence.",
-    deliverables: [
-      "Everything in Operations Partner",
-      "Larger linked logo in the first row of the Monthly Backers grid",
-      "Logo on agreed physical signage at one National Event while you are a backer",
-      "Verbal sponsor thank-you at that National Event",
-      "Inclusion in that National Event's recap graphics or video credits",
-      "One agreed on-site activation or product integration at that National Event, subject to venue and production requirements",
-      "Limited category exclusivity while you are a backer, when agreed in writing and available",
-    ],
-  },
-] as const;
-
-export type MonthlyBackerTier = (typeof monthlyBackerTiers)[number];
-export type MonthlyBackerTierSlug = MonthlyBackerTier["slug"];
+/** The one recurring option. Brand work is priced per project instead. */
+export const monthlyBacker = {
+  name: "Monthly Backer",
+  price: 250,
+  summary:
+    "Not planning a campaign? Local and Ryan-owned businesses can keep Ryan Meetup running and get steady visibility in return.",
+  deliverables: [
+    "Your logo and a short description on our Sponsors page, linked to your website",
+    "One grouped Instagram Stories recognition per quarter",
+    "One sponsor spotlight per quarter in a social roundup",
+    "Your logo in applicable event-recap content",
+    "Inclusion in the annual sponsor thank-you recap",
+    "A quarterly summary of logo clicks and Stories",
+  ],
+} as const;
 
 export const collaborationTypes = [
   {
@@ -121,11 +84,14 @@ export const scopedCollaborationTypes = collaborationTypes.filter(
 export type CollaborationType = (typeof collaborationTypes)[number];
 export type CollaborationTypeSlug = CollaborationType["slug"];
 
-export const getMonthlyBackerTier = (slug?: string) =>
-  monthlyBackerTiers.find((tier) => tier.slug === slug);
-
-export const getMonthlyBackerTierRank = (slug?: string) =>
-  getMonthlyBackerTier(slug)?.rank ?? 0;
+/** What the intake offers for budget; "not sure" keeps the field honest. */
+export const budgetRanges = [
+  "Under $25k",
+  "$25k to $50k",
+  "$50k to $100k",
+  "$100k or more",
+  "Not sure yet",
+] as const;
 
 export const SPONSORSHIP_INBOX = "ryan@ryanmeetup.com";
 export const MONTHLY_BACKERS_ANCHOR = "/sponsors/partnerships#monthly-backers";

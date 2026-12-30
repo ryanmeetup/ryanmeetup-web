@@ -1,12 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-import {
-  buildContactHref,
-  buildMonthlyBackerTierHref,
-  contactHrefs,
-  contactTopics,
-} from "@/utils/contact";
-import { monthlyBackerTiers } from "@/lib/sponsorship-program";
+import { buildContactHref, contactHrefs, contactTopics } from "@/utils/contact";
+import { monthlyBacker } from "@/lib/sponsorship-program";
 
 const findTopic = (value: string) =>
   contactTopics.find((topic) => topic.value === value);
@@ -105,34 +100,11 @@ test.describe("contact topics", () => {
     }
   });
 
-  test("Monthly Backer inquiries seed tier-specific form content", () => {
-    const sponsorship = findTopic("sponsorship");
-    const monthlyBacker = sponsorship?.detail?.options.find(
-      (option) => option.value === "monthly-backer",
+  test("Monthly Backer inquiries mention the current price", () => {
+    const option = findTopic("sponsorship")?.detail?.options.find(
+      (candidate) => candidate.value === "monthly-backer",
     );
 
-    expect(monthlyBacker?.message).toContain(
-      "Tier I'm considering ($100 / $250 / $500):",
-    );
-    expect(monthlyBacker?.messagePlaceholder).toContain("preferred tier");
-  });
-
-  test("each tier CTA prefills its own subject, message, and source", () => {
-    for (const tier of monthlyBackerTiers) {
-      const params = new URLSearchParams(
-        buildMonthlyBackerTierHref(tier.slug).split("?")[1],
-      );
-
-      expect(params.get("topic")).toBe("sponsorship");
-      expect(params.get("detail")).toBe("monthly-backer");
-      expect(params.get("source")).toBe(`partnerships:${tier.slug}`);
-      expect(params.get("subject")).toBe(
-        `Sponsorship Inquiry: ${tier.name} ($${tier.price}/month)`,
-      );
-      expect(params.get("message")).toContain(
-        `Monthly Backer at the ${tier.name} ($${tier.price}/month) tier.`,
-      );
-      expect(params.get("message")).toContain("Brand/company:");
-    }
+    expect(option?.message).toContain(`$${monthlyBacker.price}/month`);
   });
 });
