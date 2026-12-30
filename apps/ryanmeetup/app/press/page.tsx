@@ -2,7 +2,11 @@
 import { Layout } from "@/components/navigation";
 import { Blurb, Button, Divider, sitePaddingX } from "@ryanmeetup/ui";
 import { FeaturedIn, PressFeed } from "@/components/press";
-import { FaBookOpen as LearnMore, FaEnvelope as Email } from "react-icons/fa6";
+import {
+  FaBookOpen as LearnMore,
+  FaEnvelope as Email,
+  FaHandshakeSimple as Handshake,
+} from "react-icons/fa6";
 
 // Types
 import type { Article as RyanArticle, Outlet } from "@/lib/types";
@@ -115,6 +119,17 @@ const PressPage = async () => {
             className="sm:min-w-[220px]"
           >
             Learn More
+          </Button.Link>
+          <Button.Link
+            href="/sponsors/partnerships"
+            newTab={false}
+            variant="secondary"
+            size="md"
+            leftIcon={<Handshake className="h-4 w-4" />}
+            fullWidth
+            className="sm:min-w-[220px]"
+          >
+            Partner With Us
           </Button.Link>
           <Button.Link
             href={contactHrefs.press}

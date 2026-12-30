@@ -2,6 +2,7 @@ import { STORE_URL } from "@/lib/store";
 
 // Components
 import {
+  FaBullhorn as Partner,
   FaHandsHelping as Help,
   FaPhotoVideo as Gallery,
   FaTrophy as Trophy,
@@ -123,7 +124,13 @@ export const routes = [
         icon: <Sponsor />,
         text: "Sponsors",
         href: "/sponsors",
-        description: "Partner with us and see current sponsors.",
+        description: "Meet the brands and businesses behind the Ryans.",
+      },
+      {
+        icon: <Partner />,
+        text: "Partner With Us",
+        href: "/sponsors/partnerships",
+        description: "Sponsor an event or build a campaign with us.",
       },
       {
         icon: <Charity />,

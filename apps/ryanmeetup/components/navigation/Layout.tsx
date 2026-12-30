@@ -7,7 +7,7 @@ import {
   sitePaddingX,
   ThemeToggle,
 } from "@ryanmeetup/ui";
-import { FaDollarSign as Dollar } from "react-icons/fa";
+import { FaHandshakeSimple as Handshake } from "react-icons/fa6";
 import { FiSun } from "react-icons/fi";
 import {
   FaCalendarAlt as Calendar,
@@ -48,7 +48,11 @@ const Layout = (props: LayoutProps) => {
       <SiteHeader
         wordmark="RYAN"
         routes={routes}
-        cta={{ href: "/donate", label: "Donate", icon: <Dollar aria-hidden /> }}
+        cta={{
+          href: "/sponsors/partnerships",
+          label: "Partner with us",
+          icon: <Handshake aria-hidden />,
+        }}
         actions={<ThemeToggle />}
       />
       <section

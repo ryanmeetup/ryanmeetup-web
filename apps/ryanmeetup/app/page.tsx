@@ -5,7 +5,7 @@ import { Divider, Heading, sitePaddingX } from "@ryanmeetup/ui";
 import { SponsorCarousel } from "@/components/sponsors";
 import { EventsPreview } from "@/components/events";
 import {
-  FaCommentDollar as Dollar,
+  FaHandshakeSimple as Handshake,
   FaRegNewspaper as Press,
 } from "react-icons/fa6";
 import { BiParty as Party } from "react-icons/bi";
@@ -197,9 +197,9 @@ const HomePage = async () => {
             size="sm"
             className="w-full"
             newTab={false}
-            leftIcon={<Dollar className="h-4 w-4" />}
+            leftIcon={<Handshake className="h-4 w-4" />}
           >
-            Become a sponsor
+            Partner with us
           </Button.Link>
         </div>
 
