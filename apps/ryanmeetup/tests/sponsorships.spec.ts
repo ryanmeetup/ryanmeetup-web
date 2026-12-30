@@ -89,6 +89,17 @@ test.describe("sponsorship program", () => {
     await expect(page.getByLabel("Message")).toHaveValue(/\$250\/month/);
   });
 
+  test("the contact page points brands to the partnership form", async ({
+    page,
+  }) => {
+    await page.goto("/contact?topic=sponsorship");
+    await page.getByRole("link", { name: "Use our partnership form" }).click();
+    await expect(page).toHaveURL(
+      /\/sponsors\/partnerships#partnership-intake$/,
+    );
+    await expect(page.getByLabel("Brand or agency")).toBeVisible();
+  });
+
   test("the intake requires a work email and a goal", async ({ page }) => {
     await page.goto("/sponsors/partnerships#partnership-intake");
 

@@ -28,6 +28,8 @@ export type ContactTopic = {
   subject: string;
   /** Helper copy shown under the topic dropdown. */
   description?: string;
+  /** A better place to go for some visitors, offered under the description. */
+  link?: { prompt: string; label: string; href: string };
   /** Message body seeded when the topic is picked. */
   message?: string;
   /** Placeholder shown in the message box for this topic. */

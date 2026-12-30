@@ -14,6 +14,7 @@ import {
   Textarea,
 } from "@ryanmeetup/ui";
 import { validateEmail } from "@ryanmeetup/utils";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { BiMailSend as Send } from "react-icons/bi";
@@ -271,6 +272,18 @@ const ContactForm = ({
           {selectedTopic?.description && (
             <Text className="mt-2 text-sm text-black/70 dark:text-white/70">
               {selectedTopic.description}
+            </Text>
+          )}
+          {selectedTopic?.link && (
+            <Text className="mt-2 text-sm text-black/70 dark:text-white/70">
+              {selectedTopic.link.prompt}{" "}
+              <Link
+                className="font-semibold text-black underline underline-offset-4 dark:text-white"
+                href={selectedTopic.link.href}
+              >
+                {selectedTopic.link.label}
+              </Link>
+              .
             </Text>
           )}
         </div>

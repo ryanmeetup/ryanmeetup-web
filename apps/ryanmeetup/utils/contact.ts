@@ -70,6 +70,11 @@ const contactTopics: ContactTopic[] = [
     label: "Sponsorships & Partnerships",
     subject: "Sponsorship Inquiry",
     description: "Tell us about your brand and what you have in mind.",
+    link: {
+      prompt: "Planning an event or campaign?",
+      label: "Use our partnership form",
+      href: "/sponsors/partnerships#partnership-intake",
+    },
     message: `${greeting}I'm interested in learning more about sponsorship opportunities and what a partnership with Ryan Meetup could look like for our brand.\n`,
     messagePlaceholder:
       "Who are you with, what are you hoping to do, and what's your timeline?",
