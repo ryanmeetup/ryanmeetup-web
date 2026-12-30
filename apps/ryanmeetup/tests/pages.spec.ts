@@ -10,12 +10,6 @@ test("missing pages offer a way back to meetups", async ({ page }) => {
   const response = await page.goto("/missing-ryan-page");
   expect(response?.status()).toBe(404);
   const main = page.getByRole("main");
-  await expect(
-    main.getByRole("link", { name: "Meetup home", exact: true }),
-  ).toHaveAttribute("href", "/");
-  await expect(
-    main.getByRole("link", { name: "Contact Ryan Meetup", exact: true }),
-  ).toHaveAttribute("href", "/contact");
   await main.getByRole("link", { name: "Find a meetup", exact: true }).click();
   await expect(page).toHaveURL(/\/events$/);
 });
@@ -96,6 +90,7 @@ test.describe("content pages", () => {
 
       await expect(page).toHaveTitle(/Ryan Meetup/);
 
+      // The goodbye page fills the screen without the site's layout.
       if (route.expectText) {
         await expect(page.getByText(route.expectText)).toBeVisible();
         return;

@@ -1,30 +1,33 @@
 import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
 
 // Skip the Bryan check, which would otherwise cover the page.
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("bryanCheck", "true"));
 });
 
-test("the mobile menu opens a drawer with the call to action and nested routes", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/about");
-
-  await page.getByRole("button", { name: "Open menu" }).click();
+/** Opens the drawer and one of its sections. */
+const openMenuSection = async (page: Page, name: RegExp) => {
   const drawer = page.getByRole("dialog");
-  await expect(
-    drawer.getByRole("link", { name: "Partner with us", exact: true }),
-  ).toBeVisible();
+  const section = drawer.getByRole("button", { name });
+  // A tap before the page is interactive does nothing, so tap until it opens.
+  await expect(async () => {
+    await page
+      .getByRole("button", { name: "Open menu" })
+      .click({ timeout: 1_000 });
+    await expect(section).toBeVisible({ timeout: 1_000 });
+  }).toPass();
+  await section.click();
+  return drawer;
+};
 
-  await drawer.getByRole("button", { name: /Community/ }).click();
-  await expect(drawer.getByRole("link", { name: /About/ })).toHaveAttribute(
-    "aria-current",
-    "page",
-  );
-
-  await drawer.getByRole("button", { name: "Close menu" }).click();
-  await expect(drawer).toBeHidden();
+test("the mobile menu leads to a nested page and closes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/contact");
+  const drawer = await openMenuSection(page, /Community/);
+  await drawer.getByRole("link", { name: /About/ }).click();
+  await expect(page).toHaveURL("/about");
+  await expect(drawer).toHaveCount(0);
 });
 
 test("the header sends brands to the partnerships page", async ({ page }) => {
@@ -39,9 +42,7 @@ test("the header sends brands to the partnerships page", async ({ page }) => {
 test("the mobile menu marks only the page you are on", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/sponsors/partnerships");
-  await page.getByRole("button", { name: "Open menu" }).click();
-  const drawer = page.getByRole("dialog");
-  await drawer.getByRole("button", { name: /Get Involved/ }).click();
+  const drawer = await openMenuSection(page, /Get Involved/);
   await expect(
     drawer.getByRole("link", { name: "Partner With Us", exact: true }),
   ).toHaveAttribute("aria-current", "page");

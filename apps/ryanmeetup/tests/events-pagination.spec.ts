@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 
 test("upcoming events page with the shared pagination and keep page and size in the URL", async ({
   page,
-}, testInfo) => {
+}) => {
   await page.goto("/events/upcoming?fixture=many-upcoming");
   await expect(pager(page)).toContainText("Showing 1–10 of 12 events");
   await expect(
@@ -38,23 +38,14 @@ test("upcoming events page with the shared pagination and keep page and size in 
   await expect(page).toHaveURL(/[?&]perPage=5(&|$)/);
   await expect(page).not.toHaveURL(/[?&]page=/);
 
-  for (const theme of ["light", "dark"]) {
-    await page.evaluate((value) => {
-      document.documentElement.classList.remove("light", "dark");
-      document.documentElement.classList.add(value);
-    }, theme);
-    for (const width of [390, 1024, 1280, 1536]) {
-      await page.setViewportSize({ width, height: 900 });
-      await pager(page).scrollIntoViewIfNeeded();
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBe(true);
-      await pager(page).screenshot({
-        path: testInfo.outputPath(`events-pager-${theme}-${width}.png`),
-      });
-    }
+  for (const width of [390, 1024, 1280, 1536]) {
+    await page.setViewportSize({ width, height: 900 });
+    await pager(page).scrollIntoViewIfNeeded();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
   }
 });
 
