@@ -111,7 +111,7 @@ export const routes = [
         text: "Donate",
         href: "/donate",
         description:
-          "Support the Ryan Meetup as we continue to grow our community.",
+          "Support the Ryan Meetup as we grow. Donations are not tax-deductible.",
       },
       {
         icon: <MembershipCard />,
