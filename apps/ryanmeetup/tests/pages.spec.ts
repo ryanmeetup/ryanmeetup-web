@@ -36,7 +36,6 @@ const contentRoutes = [
   { path: "/goodbye", expectText: "Goodbye, Bryan." },
   { path: "/map" },
   { path: "/press" },
-  { path: "/rsvp", expectText: "Ryan Meetup returns to California" },
   { path: "/sponsors" },
   { path: "/sponsors/partnerships" },
 ];
@@ -65,6 +64,10 @@ const redirectRoutes = [
   { path: "/join", location: "https://partiful.com/u/sJG4HpH0wS3ZA3YkzaL5" },
   { path: "/merch", location: "https://store.ryanmeetup.com/" },
   { path: "/newsletter", location: "https://ryanmeetup.kit.com/49a74eff6b" },
+  {
+    path: "/rsvp",
+    location: "https://partiful.com/e/TUGe50sNhsnpu0BHpu8P?c=322xezRr",
+  },
   {
     path: "/ryanday",
     location: "https://partiful.com/e/52AEebHoL4MkLoQbPKaE?c=oV8JR0Ko",
