@@ -73,7 +73,7 @@ const buildReachSnapshot = ({
   {
     icon: <Views className="h-4 w-4" />,
     value: "4.3M+",
-    label: "Instagram views in 90 days",
+    label: "90-day Instagram views",
     href: "https://www.instagram.com/ryanmeetup/",
     external: true,
   },
@@ -113,26 +113,31 @@ const ReachSnapshot = (props: ReachSnapshotProps) => {
   return (
     <>
       <Card variant="solid" size="lg" className="@container space-y-6">
-        <ul className="grid grid-cols-2 gap-3 @lg:grid-cols-3">
+        <ul className="grid gap-3 @md:grid-cols-2 @min-[40rem]:grid-cols-3">
           {reachSnapshot.map((item) => {
             const Arrow = item.external ? ArrowUpRight : ArrowRight;
             const content = (
-              <Card variant="soft" size="sm" hover className="h-full space-y-3">
-                <div className="flex items-start justify-between">
-                  <IconBadge>{item.icon}</IconBadge>
-                  <Arrow
-                    aria-hidden
-                    className="h-4 w-4 text-black/50 transition group-hover:text-black dark:text-white/50 dark:group-hover:text-white"
-                  />
-                </div>
-                <div>
-                  <p className="font-cooper text-3xl tracking-wider text-black dark:text-white">
-                    {item.value}
-                  </p>
-                  <Text className="text-sm text-black/70 dark:text-white/70">
-                    {item.label}
-                  </Text>
-                </div>
+              <Card
+                variant="soft"
+                size="sm"
+                hover
+                // Phones stack the label beside the icon, so six cards stay
+                // short; wider cards run it under the icon and number.
+                className="grid h-full grid-cols-[auto_1fr_auto] content-start items-center gap-x-2.5 @md:gap-y-2"
+              >
+                <IconBadge className="row-span-2 @md:row-span-1">
+                  {item.icon}
+                </IconBadge>
+                <p className="font-cooper text-3xl leading-none tracking-wider text-black dark:text-white">
+                  {item.value}
+                </p>
+                <Arrow
+                  aria-hidden
+                  className="row-span-2 h-4 w-4 text-black/50 transition group-hover:text-black @md:row-span-1 dark:text-white/50 dark:group-hover:text-white"
+                />
+                <Text className="col-start-2 text-sm text-black/70 @md:col-span-full @md:col-start-1 dark:text-white/70">
+                  {item.label}
+                </Text>
               </Card>
             );
 
@@ -171,21 +176,22 @@ const ReachSnapshot = (props: ReachSnapshotProps) => {
           </Heading>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-5 @lg:grid-cols-4">
             {followerProfile.map((item) => (
-              <div key={item.label} className="flex items-start gap-3">
-                <span
-                  aria-hidden
-                  className="mt-1.5 shrink-0 text-black/70 dark:text-white/70"
-                >
-                  {item.icon}
-                </span>
-                <div className="flex flex-col-reverse justify-end">
-                  <dt className="text-sm text-black/70 dark:text-white/70">
-                    {item.label}
-                  </dt>
-                  <dd className="font-cooper text-2xl tracking-wider text-black dark:text-white">
-                    {item.value}
-                  </dd>
-                </div>
+              <div
+                key={item.label}
+                className="flex flex-col-reverse justify-end gap-1"
+              >
+                <dt className="text-sm text-black/70 dark:text-white/70">
+                  {item.label}
+                </dt>
+                <dd className="flex items-center gap-2 font-cooper text-2xl leading-none tracking-wider text-black dark:text-white">
+                  <span
+                    aria-hidden
+                    className="shrink-0 text-black/70 dark:text-white/70"
+                  >
+                    {item.icon}
+                  </span>
+                  {item.value}
+                </dd>
               </div>
             ))}
           </dl>
