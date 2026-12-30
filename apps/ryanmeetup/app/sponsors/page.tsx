@@ -1,7 +1,7 @@
 // Components
 import { Layout } from "@/components/navigation";
-import { Blurb, Divider, Heading, Text } from "@ryanmeetup/ui";
-import { ReachSnapshot, SponsorSection } from "@/components/sponsors";
+import { Blurb, Divider, Text } from "@ryanmeetup/ui";
+import { SponsorSection } from "@/components/sponsors";
 import { PartnershipPerks } from "@ryanmeetup/sponsors";
 import type { PartnershipPerk } from "@ryanmeetup/sponsors";
 import { BiMailSend as Send } from "react-icons/bi";
@@ -9,7 +9,6 @@ import { GoSponsorTiers as SponsorDetails } from "react-icons/go";
 
 // Types
 import { Sponsor } from "@/lib/types";
-import { fetchReachCounts } from "@/lib/reach";
 import { monthlyBacker } from "@/lib/sponsorship-program";
 import { buildPageMetadata } from "@/utils/metadata";
 
@@ -80,11 +79,7 @@ const headline = (
 );
 
 const SponsorsPage = async () => {
-  const [allSponsors, reach] = await Promise.all([
-    fetchSponsors(),
-    fetchReachCounts(),
-  ]);
-  const sponsors = allSponsors as Sponsor[];
+  const sponsors = (await fetchSponsors()) as Sponsor[];
 
   const recurringSponsors = sponsors.filter(
     (sponsor) =>
@@ -118,7 +113,7 @@ const SponsorsPage = async () => {
             intro="Ways to work with us"
             details={{
               href: "/sponsors/partnerships",
-              label: "See past work and formats",
+              label: "See past work and our reach",
               icon: <SponsorDetails className="h-4 w-4" />,
             }}
             contact={{
@@ -129,19 +124,6 @@ const SponsorsPage = async () => {
           />
         </div>
       </Blurb>
-
-      <Divider margins="xl" />
-
-      <section className="space-y-6" aria-labelledby="reach-heading">
-        <Heading
-          id="reach-heading"
-          className="title text-3xl sm:text-4xl lg:text-5xl"
-          size="h2"
-        >
-          The audience you reach
-        </Heading>
-        <ReachSnapshot {...reach} />
-      </section>
 
       <Divider margins="xl" />
 

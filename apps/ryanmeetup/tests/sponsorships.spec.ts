@@ -5,7 +5,7 @@ test.describe("sponsorship program", () => {
     await page.goto("/sponsors");
 
     await expect(
-      page.getByRole("link", { name: "See past work and formats" }),
+      page.getByRole("link", { name: "See past work and our reach" }),
     ).toHaveAttribute("href", "/sponsors/partnerships");
   });
 
