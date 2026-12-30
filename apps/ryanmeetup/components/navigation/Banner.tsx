@@ -1,6 +1,6 @@
 "use client";
 
-import { Banner as SharedBanner, Button } from "@ryanmeetup/ui";
+import { Banner as SharedBanner, Button, Text } from "@ryanmeetup/ui";
 import { usePathname } from "next/navigation";
 import { useActiveCampaign } from "@/components/global/useCampaignActive";
 
@@ -25,6 +25,12 @@ const palettes: Record<
     actionStyle?: CSSProperties;
   }
 > = {
+  // Deep green and gold from the St. Ryan's Day III artwork.
+  shamrock: {
+    banner: "border-b-0! bg-[#063426]! text-[#b9934a]!",
+    action:
+      "border-[#b9934a]! bg-[#b9934a]! text-[#063426]! hover:border-[#d4b66e]! hover:bg-[#d4b66e]! dark:text-[#063426]! focus-visible:ring-[#fffbe2]!",
+  },
   sunset: {
     banner: "border-[#f6c500]/40 bg-[#ef3d23] text-[#f4f0df]",
     bannerStyle: {
@@ -65,16 +71,19 @@ export function Banner({ banners, className = "" }: BannerProps) {
     <SharedBanner
       key={banner.id}
       variant="neutral"
+      icon={banner.icon}
+      iconAlign="center"
       aria-label={banner.ariaLabel}
       className={`${className} ${palette.banner}`}
       style={palette.bannerStyle}
+      actionClassName="max-sm:self-stretch"
       action={
         <Button.Link
           href={banner.href}
           size="sm"
           variant="secondary"
           leftIcon={banner.actionIcon}
-          className={`whitespace-nowrap ${palette.action}`}
+          className={`w-full whitespace-nowrap sm:w-auto ${palette.action}`}
           style={palette.actionStyle}
         >
           {banner.actionLabel}
@@ -82,6 +91,11 @@ export function Banner({ banners, className = "" }: BannerProps) {
       }
     >
       <p className="font-cooper text-xl">{banner.message}</p>
+      {banner.description && (
+        <Text className="mt-1 text-sm! text-[#fffbe2]! dark:text-[#fffbe2]!">
+          {banner.description}
+        </Text>
+      )}
     </SharedBanner>
   );
 }
