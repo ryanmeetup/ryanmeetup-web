@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-import Image from "next/image";
 import NextLink from "next/link";
 
 import { Card, Heading, Modal, Text } from "@ryanmeetup/ui";
@@ -17,6 +16,15 @@ type ReachSnapshotProps = {
   eventsPastYear: number;
   pressFeatures: number;
 };
+
+// Vercel Web Analytics for ryanmeetup.com, read December 30, 2026. Country and
+// device shares cover the 12 months to that date.
+const siteTraffic = [
+  { value: "113k+", label: "Visitors" },
+  { value: "238k+", label: "Page views" },
+  { value: "85%", label: "Of visitors from the US" },
+  { value: "76%", label: "Of visitors on a phone" },
+];
 
 const buildReachSnapshot = ({
   activeChapters,
@@ -38,8 +46,8 @@ const buildReachSnapshot = ({
     external: true,
   },
   {
-    value: "140k+",
-    label: "Annual visitors to RyanMeetup.com",
+    value: "113k+",
+    label: "Visitors to RyanMeetup.com in 2026",
     cta: "Site traffic",
     modal: true,
   },
@@ -145,29 +153,30 @@ const ReachSnapshot = (props: ReachSnapshotProps) => {
       <Modal
         open={showTrafficModal}
         setIsOpen={setShowTrafficModal}
-        title="Website Traffic Snapshot"
+        title="RyanMeetup.com in 2026"
         closable
         dismissOnOutsideClick
-        size="2xl"
-        panelClassName="p-4 sm:p-5 lg:p-6"
       >
-        <div className="space-y-4">
-          <Text className="text-sm text-black/70 dark:text-white/70">
-            Recent Ryan Meetup website traffic showing annual visitors, page
-            views, and traffic growth.
-          </Text>
-
-          <div className="overflow-hidden rounded-2xl border border-black/10 dark:border-white/10">
-            <Image
-              src="/stats2.png"
-              alt="Ryan Meetup website traffic snapshot"
-              width={2902}
-              height={890}
-              className="h-auto w-full"
-              priority
-            />
-          </div>
-        </div>
+        <dl className="grid grid-cols-2 gap-3">
+          {siteTraffic.map((item) => (
+            <Card
+              key={item.label}
+              variant="soft"
+              size="md"
+              className="flex flex-col-reverse justify-end gap-1"
+            >
+              <dt className="text-sm text-black/70 dark:text-white/70">
+                {item.label}
+              </dt>
+              <dd className="title text-3xl text-black dark:text-white">
+                {item.value}
+              </dd>
+            </Card>
+          ))}
+        </dl>
+        <Text className="mt-4 text-xs text-black/70 dark:text-white/70">
+          Source: Vercel Web Analytics, January 1 to December 30, 2026.
+        </Text>
       </Modal>
     </>
   );
