@@ -296,10 +296,6 @@ const PartnershipsPage = async () => {
                   event, have us build one around your brand, or put the Ryans
                   in your next campaign.
                 </Text>
-                <Text className="text-sm text-black/70 dark:text-white/70">
-                  “No Bryans allowed” is our running joke. Brand contacts of any
-                  name are welcome.
-                </Text>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Button.Link
