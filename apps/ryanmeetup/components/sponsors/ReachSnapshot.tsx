@@ -1,21 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import type { ReactNode } from "react";
 
 import NextLink from "next/link";
 
-import { Card, Heading, IconBadge, Modal, Text } from "@ryanmeetup/ui";
+import { Card, Heading, Modal, Text } from "@ryanmeetup/ui";
 import {
-  FaBirthdayCake as Age,
   FaCalendarAlt as Events,
-  FaEye as Views,
-  FaFlagUsa as UnitedStates,
   FaGlobeAmericas as Website,
-  FaInstagram as Instagram,
-  FaMale as Men,
   FaMapMarkedAlt as Chapters,
   FaNewspaper as Press,
-  FaPlane as Abroad,
 } from "react-icons/fa";
 import {
   GoArrowRight as ArrowRight,
@@ -42,163 +37,176 @@ const siteTraffic = [
 // shares: 25-34 38.3% and 35-44 25.1%; men 85.1%; US 73.5%; UK 7.9% and
 // Canada 6.7%. Rounded down.
 const followerProfile = [
-  { icon: <Age className="h-4 w-4" />, value: "63%", label: "Aged 25 to 44" },
-  { icon: <Men className="h-4 w-4" />, value: "85%", label: "Men" },
-  {
-    icon: <UnitedStates className="h-4 w-4" />,
-    value: "73%",
-    label: "In the US",
-  },
-  {
-    icon: <Abroad className="h-4 w-4" />,
-    value: "14%",
-    label: "In the UK and Canada",
-  },
+  { percent: 63, label: "Aged 25 to 44" },
+  { percent: 85, label: "Men" },
+  { percent: 73, label: "In the US" },
+  { percent: 14, label: "In the UK and Canada" },
 ];
+
+const instagramUrl = "https://www.instagram.com/ryanmeetup/";
 
 // Instagram figures come from @ryanmeetup's own insights, read December 30,
 // 2026: 119,276 followers; 4,340,984 views in 90 days, 51.4% non-followers.
-const buildReachSnapshot = ({
-  activeChapters,
-  eventsPastYear,
-  pressFeatures,
-}: ReachSnapshotProps) => [
+const headlineStats = [
   {
-    icon: <Instagram className="h-4 w-4" />,
+    value: "4.3M+",
+    label: "Instagram views in 90 days",
+    detail: "Over half come from people who don't follow us yet.",
+  },
+  {
     value: "119k+",
     label: "Instagram followers",
-    href: "https://www.instagram.com/ryanmeetup/",
-    external: true,
-  },
-  {
-    icon: <Views className="h-4 w-4" />,
-    value: "4.3M+",
-    label: "90-day Instagram views",
-    href: "https://www.instagram.com/ryanmeetup/",
-    external: true,
-  },
-  {
-    icon: <Website className="h-4 w-4" />,
-    value: "113k+",
-    label: "Site visitors in 2026",
-    modal: true,
-  },
-  {
-    icon: <Press className="h-4 w-4" />,
-    value: String(pressFeatures),
-    label: "Press features",
-    href: "/press",
-  },
-  {
-    icon: <Chapters className="h-4 w-4" />,
-    value: String(activeChapters),
-    label: "Active chapters",
-    href: "/chapters",
-  },
-  {
-    icon: <Events className="h-4 w-4" />,
-    value: String(eventsPastYear),
-    label: "Events in the past year",
-    href: "/events/all",
+    detail: "Top US cities: New York, Los Angeles, and Chicago.",
   },
 ];
 
-const cardLink =
-  "group block h-full w-full cursor-pointer rounded-2xl text-left focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:focus-visible:ring-white/40";
+const focusRing =
+  "rounded-lg focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:outline-none dark:focus-visible:ring-white/40";
 
-const ReachSnapshot = (props: ReachSnapshotProps) => {
-  const reachSnapshot = buildReachSnapshot(props);
+const arrowStyle =
+  "h-4 w-4 shrink-0 text-black/50 transition group-hover:text-black dark:text-white/50 dark:group-hover:text-white";
+
+const SupportingStat = ({
+  icon,
+  value,
+  label,
+}: {
+  icon: ReactNode;
+  value: string;
+  label: string;
+}) => (
+  <>
+    <span className="flex items-center gap-2">
+      <span
+        aria-hidden
+        className="shrink-0 text-black/70 transition group-hover:text-black dark:text-white/70 dark:group-hover:text-white"
+      >
+        {icon}
+      </span>
+      <span className="font-cooper text-2xl leading-none tracking-wider text-black dark:text-white">
+        {value}
+      </span>
+      <ArrowRight aria-hidden className={arrowStyle} />
+    </span>
+    <span className="mt-1 block text-sm text-black/70 dark:text-white/70">
+      {label}
+    </span>
+  </>
+);
+
+const ReachSnapshot = ({
+  activeChapters,
+  eventsPastYear,
+  pressFeatures,
+}: ReachSnapshotProps) => {
   const [showTrafficModal, setShowTrafficModal] = useState(false);
+  const statLink = `group block ${focusRing}`;
 
   return (
     <>
       <Card variant="solid" size="lg" className="@container space-y-6">
-        <ul className="grid gap-3 @md:grid-cols-2 @min-[40rem]:grid-cols-3">
-          {reachSnapshot.map((item) => {
-            const Arrow = item.external ? ArrowUpRight : ArrowRight;
-            const content = (
-              <Card
-                variant="soft"
-                size="sm"
-                hover
-                // Phones stack the label beside the icon, so six cards stay
-                // short; wider cards run it under the icon and number.
-                className="grid h-full grid-cols-[auto_1fr_auto] content-start items-center gap-x-2.5 @md:gap-y-2"
+        <ul className="grid gap-6 @lg:grid-cols-2">
+          {headlineStats.map((stat) => (
+            <li
+              key={stat.label}
+              className="border-black/10 not-first:border-t not-first:pt-6 @lg:not-first:border-t-0 @lg:not-first:border-l @lg:not-first:pt-0 @lg:not-first:pl-6 dark:border-white/10"
+            >
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={statLink}
               >
-                <IconBadge className="row-span-2 @md:row-span-1">
-                  {item.icon}
-                </IconBadge>
-                <p className="font-cooper text-3xl leading-none tracking-wider text-black dark:text-white">
-                  {item.value}
-                </p>
-                <Arrow
-                  aria-hidden
-                  className="row-span-2 h-4 w-4 text-black/50 transition group-hover:text-black @md:row-span-1 dark:text-white/50 dark:group-hover:text-white"
-                />
-                <Text className="col-start-2 text-sm text-black/70 @md:col-span-full @md:col-start-1 dark:text-white/70">
-                  {item.label}
-                </Text>
-              </Card>
-            );
+                <span className="flex items-start justify-between gap-3">
+                  <span className="font-cooper text-5xl leading-none tracking-wider text-black @min-[40rem]:text-6xl dark:text-white">
+                    {stat.value}
+                  </span>
+                  <ArrowUpRight aria-hidden className={arrowStyle} />
+                </span>
+                <span className="mt-3 block font-semibold text-black dark:text-white">
+                  {stat.label}
+                </span>
+                <span className="mt-1 block text-sm leading-6 text-black/70 dark:text-white/70">
+                  {stat.detail}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
 
-            return (
-              <li key={item.label}>
-                {item.modal ? (
-                  <button
-                    type="button"
-                    onClick={() => setShowTrafficModal(true)}
-                    className={cardLink}
-                  >
-                    {content}
-                  </button>
-                ) : item.external ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={cardLink}
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <NextLink href={item.href!} className={cardLink}>
-                    {content}
-                  </NextLink>
-                )}
-              </li>
-            );
-          })}
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-5 border-t border-black/10 pt-6 @min-[40rem]:grid-cols-4 dark:border-white/10">
+          <li>
+            <button
+              type="button"
+              onClick={() => setShowTrafficModal(true)}
+              className={`${statLink} w-full cursor-pointer text-left`}
+            >
+              <SupportingStat
+                icon={<Website className="h-4 w-4" />}
+                value="113k+"
+                label="Site visitors in 2026"
+              />
+            </button>
+          </li>
+          <li>
+            <NextLink href="/press" className={statLink}>
+              <SupportingStat
+                icon={<Press className="h-4 w-4" />}
+                value={String(pressFeatures)}
+                label="Press features"
+              />
+            </NextLink>
+          </li>
+          <li>
+            <NextLink href="/chapters" className={statLink}>
+              <SupportingStat
+                icon={<Chapters className="h-4 w-4" />}
+                value={String(activeChapters)}
+                label="Active chapters"
+              />
+            </NextLink>
+          </li>
+          <li>
+            <NextLink href="/events/all" className={statLink}>
+              <SupportingStat
+                icon={<Events className="h-4 w-4" />}
+                value={String(eventsPastYear)}
+                label="Events in the past year"
+              />
+            </NextLink>
+          </li>
         </ul>
 
         <div className="space-y-4 border-t border-black/10 pt-6 dark:border-white/10">
           <Heading className="title text-2xl" size="h3">
             Who follows us on Instagram
           </Heading>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-5 @lg:grid-cols-4">
+          <dl className="grid gap-x-8 gap-y-4 @lg:grid-cols-2">
             {followerProfile.map((item) => (
               <div
                 key={item.label}
-                className="flex flex-col-reverse justify-end gap-1"
+                className="grid grid-cols-[1fr_auto] items-end gap-y-2 text-sm"
               >
-                <dt className="text-sm text-black/70 dark:text-white/70">
+                <dt className="text-black/70 dark:text-white/70">
                   {item.label}
                 </dt>
-                <dd className="flex items-center gap-2 font-cooper text-2xl leading-none tracking-wider text-black dark:text-white">
-                  <span
-                    aria-hidden
-                    className="shrink-0 text-black/70 dark:text-white/70"
-                  >
-                    {item.icon}
-                  </span>
-                  {item.value}
+                <dd className="font-semibold text-black dark:text-white">
+                  {item.percent}%
                 </dd>
+                <div
+                  aria-hidden
+                  className="col-span-2 h-2 overflow-hidden rounded-full bg-black/10 dark:bg-white/10"
+                >
+                  <div
+                    className="h-full rounded-full bg-black dark:bg-white"
+                    style={{ width: `${item.percent}%` }}
+                  />
+                </div>
               </div>
             ))}
           </dl>
           <Text className="text-xs text-black/70 dark:text-white/70">
-            Top US cities: New York, Los Angeles, and Chicago. Over half of our
-            views come from people who don&apos;t follow us yet. Instagram and
-            site figures as of December 30, 2026.
+            Instagram and site figures as of December 30, 2026.
           </Text>
         </div>
       </Card>
