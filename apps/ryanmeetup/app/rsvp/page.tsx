@@ -3,9 +3,9 @@ import { createRedirectPage } from "@/utils/redirect";
 const { metadata, RedirectPage } = createRedirectPage({
   url: "https://partiful.com/e/TUGe50sNhsnpu0BHpu8P?c=322xezRr",
   metadata: {
-    title: "RSVP to St. Ryan's Day IV",
+    title: "RSVP to St. Ryan's Day 4",
     description:
-      "RSVP to St. Ryan's Day IV in Nashville, Tennessee on March 20, 2027.",
+      "RSVP to St. Ryan's Day 4 in Nashville, Tennessee on March 20, 2027.",
     canonical: "/rsvp",
     image: {
       url: "/group-photos/stryan2.jpg",

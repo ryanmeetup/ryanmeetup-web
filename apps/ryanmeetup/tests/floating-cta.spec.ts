@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-const ctaName = "RSVP to St. Ryan's Day IV";
+const ctaName = "RSVP to St. Ryan's Day 4";
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-30T12:00:00-05:00") });
   await page.addInitScript(() => localStorage.setItem("bryanCheck", "true"));
 });
 
-test("floating CTA announces St. Ryan's Day IV and links to RSVP", async ({
+test("floating CTA announces St. Ryan's Day 4 and links to RSVP", async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -24,10 +24,10 @@ test("floating CTA announces St. Ryan's Day IV and links to RSVP", async ({
     cta.getByRole("link", { name: ctaName, exact: true }),
   ).toHaveAttribute("href", "/rsvp");
   await expect(
-    cta.getByRole("heading", { name: "St. Ryan's Day IV", exact: true }),
+    cta.getByRole("heading", { name: "St. Ryan's Day 4", exact: true }),
   ).toBeVisible();
   await expect(cta).toContainText("St. Ryan returns with a Tennessee twang.");
-  await expect(cta).toContainText("St. Ryan's Day IV");
+  await expect(cta).toContainText("St. Ryan's Day 4");
   await expect(cta).toContainText("March 20, 2027");
   await expect(cta).toContainText("Nashville, TN");
 });
@@ -40,12 +40,12 @@ test("floating CTA stays dismissed after reloading", async ({ page }) => {
   await expect(cta).toHaveCount(0);
   await page.reload();
   await expect(
-    page.getByRole("complementary", { name: "St. Ryan's Day IV", exact: true }),
+    page.getByRole("complementary", { name: "St. Ryan's Day 4", exact: true }),
   ).toBeVisible();
   await expect(cta).toHaveCount(0);
 });
 
-test("floating CTA expires after St. Ryan's Day IV", async ({ page }) => {
+test("floating CTA expires after St. Ryan's Day 4", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2027-03-20T17:00:00-05:00"));
   await page.goto("/");
   await expect(page.getByRole("main")).toBeVisible();
@@ -61,7 +61,7 @@ test("banner and floating CTA disappear together at expiry without reloading", a
   await page.goto("/contact");
   const cta = page.getByRole("complementary", { name: ctaName, exact: true });
   const banner = page.getByRole("complementary", {
-    name: "St. Ryan's Day IV",
+    name: "St. Ryan's Day 4",
     exact: true,
   });
   await expect(cta).toBeVisible();
@@ -81,7 +81,7 @@ test("floating CTA stays hidden on pages with their own floating controls", asyn
 }) => {
   await page.goto("/awards");
   await expect(
-    page.getByRole("complementary", { name: "St. Ryan's Day IV", exact: true }),
+    page.getByRole("complementary", { name: "St. Ryan's Day 4", exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("complementary", { name: ctaName, exact: true }),

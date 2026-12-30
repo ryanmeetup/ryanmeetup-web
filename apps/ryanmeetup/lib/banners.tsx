@@ -30,14 +30,14 @@ export type SiteBanner = CampaignWindow & {
 };
 
 export const stRyansDayEvent = {
-  name: "St. Ryan's Day IV",
+  name: "St. Ryan's Day 4",
   date: "March 20, 2027",
   location: "Nashville, TN",
   endsAt: "2027-03-20T22:00:00.000Z",
 };
 
 export const stRyansDayBanner: SiteBanner = {
-  id: "st-ryans-day-iv-2027",
+  id: "st-ryans-day-4-2027",
   message: "Feeling lucky, Ryan? St. Ryan's Day returns!",
   description: `Join us on ${stRyansDayEvent.date} in ${stRyansDayEvent.location}, for our fourth annual celebration of having the best name in the world. `,
   icon: <Clover className="h-8 w-8" aria-hidden />,
